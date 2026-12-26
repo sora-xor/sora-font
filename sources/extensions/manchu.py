@@ -461,16 +461,13 @@ def branch(p, c, first, last, alt):
         y = 297
     elif c == 'ᡰ':
         p.stroke((-305, y), (305, y))
-    elif c == 'ᡶ' and first and alt != 'w':
-        # In both Qingwen qimeng impressions the long f crosses the
-        # spine in fe and fengse, while fi starts on it. Turn the lower
-        # tip inward, keeping the upper tip clear of the stem.
+    elif c == 'ᡶ' and alt != 'w':
+        # Long f crosses the spine and turns inward, also within words.
+        # Sanhuaitang II.21 has both forms in jafafi, and III.23 has
+        # the same long stroke in hafan. Only the spine entry changes.
         p.stroke((222, -52), (222, 18, 156, 57, 42, 108),
                  (-166, 201, -374, 228, -374, 308),
                  (-374, 363, -326, 398, -266, 398), (-181, 398))
-    elif c == 'ᡶ' and alt != 'w':
-        p.stroke((280, -52), (280, 81, 205, y, 48, y), (-40, y),
-                 (-242, y, -345, 226, -345, 380))
     elif c in 'ᠸᡶ':
         # The short f of fi and fungse starts on the spine, like wa.
         b = p.bar / 2

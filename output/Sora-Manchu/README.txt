@@ -60,6 +60,16 @@ the stem in fe and fengse. The short initial starts on it in fi and
 fileku. U+180B after f explicitly requests the short initial before e.
 https://upload.wikimedia.org/wikipedia/commons/6/6f/NCPSSD-70040219_清文啓蒙四卷_第一册.pdf#page=16
 https://upload.wikimedia.org/wikipedia/commons/5/5b/NCPSSD-70040222_清文啓蒙四卷_第四册.pdf#page=5
+
+The Sanhuaitang syllabary and Two strokes in one word add 24 details
+from all four books of this printing. Compare the two f strokes in
+ᠵᠠᡶᠠᡶᡳ (jafafi, II.21 L4). The first crosses the stem and turns inward.
+The second begins on the stem. Both use ordinary U+1876. In II.28 L5,
+ᡯ᠋ᡳ ᡳ uses U+180B for the short dz arm and U+202F before the particle.
+In IV.5 L5, compare the endings of ᡶᡠᠩᡴᡡ (wooden block) and ᡶᡠᠩᡴᡠ (towel).
+https://upload.wikimedia.org/wikipedia/commons/6/6f/NCPSSD-70040219_清文啓蒙四卷_第一册.pdf#page=18
+https://upload.wikimedia.org/wikipedia/commons/f/f9/NCPSSD-70040220_清文啓蒙四卷_第二册.pdf#page=21
+https://upload.wikimedia.org/wikipedia/commons/4/49/NCPSSD-70040221_清文啓蒙四卷_第三册.pdf#page=31
 https://upload.wikimedia.org/wikipedia/commons/4/4d/NAJDA-278-0115_御製増訂清文鑑36.pdf#page=20
 
 The Three Character Classic uses a single point after lashalahabi in

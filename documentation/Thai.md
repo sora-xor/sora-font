@@ -58,7 +58,7 @@ The [Thai checks](../sources/check_thai.py) measure the height and stem weights 
 
 ## FontBakery and Thai appearance
 
-Use `python sources/check_thai.py --fonts fonts --reference .build/sora-th` to compare the main family with the compact build above. You can also point `--reference` at a saved release. The comparison checks each curve, advance and shaped mark position across 52 files, including named weights and two intermediate weights in both variable styles.
+Use `python sources/check_thai.py --fonts fonts --reference .build/sora-th` to compare the main family with the compact build above. You can also point `--reference` at a saved release. The comparison checks each curve, advance and shaped mark position across 52 files, including named weights and two intermediate weights in both variable styles. Overlap removal can split a straight vertical stroke where it crosses the baseline. The check compares those lines as a single segment when the two endpoints lie on opposite sides of the baseline and all three x coordinates match exactly.
 
 ### Stock Universal on the all-in-one family
 

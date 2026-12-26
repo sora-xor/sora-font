@@ -1,0 +1,133 @@
+# Qingwen qimeng, Qing Sanhuaitang printing, NCPSSD 70040219–70040222.
+# Volume.scan, side and column from the left | image key (- for text only) | reading | glyphs expected once
+# Count the cover as scan 1. Spaces in drills are editorial. IV pairs are upper, then lower.
+# In II.28 L5 U+180B selects a short dz arm. U+202F introduces a detached particle.
+# The illustrated readings follow the order of the two specimen panels.
+I.16 L1	ko	ᠺᠣ	u183A_u1823.K2O.isol
+I.16 L2	go	ᡬᠣ	u186C_u1823.KhO.isol
+I.16 L3	ho	ᡭᠣ	u186D_u1823.KcO.isol
+I.17 R2	tsy	ᡮᡟ	u186E.Cs.init u185F.Ai.fina
+I.18 L1	dzi	ᡯᡳ	u186F.Zs.init u1873.Iy.fina
+I.18 R3	sy	ᠰᡟ	u1830.S.init u185F.Ai.fina
+I.18 L4	ra	ᡰᠠ	u1870.Rr.init
+I.18 R4	chi	ᡱᡳ	u1871.Cc.init
+I.18 R5	zhi	ᡷᡳ	u1877.Ic.init
+I.24 L1	tsan	ᡮᠠᠨ	u186E.Cs.init u1828.A.fina
+I.24 L2	dzan	ᡯᠠᠨ	u186F.Zs.init u1828.A.fina
+I.61 R2	ak	ᠠᡴ	u1874.Hx2.fina
+II.21 L4	jafafi	ᠵᠠᡶᠠᡶᡳ	u1876.V.medi u1876.W.medi
+III.23 L1	hafan	ᡥᠠᡶᠠᠨ	u1865.Hc.init u1876.V.medi
+III.31 L4	afanggala	ᠠᡶᠠᠩᡤᠠᠯᠠ	u1876.V.medi u1829_u1864.AGHh.medi
+III.23 R1	kungfudzi	ᡴᡠᠩᡶᡠᡯᡳ	u1876.W.medi u186F.Zs.medi u1873.Iy.fina
+II.28 L5	masters	ᡯ᠋ᡳ ᡳ	u186F.Zs2.init u1873.Iy.fina u1873.I.isol
+II.35 R6	joo	ᠵᠣᠣ ᠰᡝᡶᡠ	u1823.O.medi u1876.W.medi
+III.3 L2	sujeo	ᠰᡠᠵᡝᠣ	u1835.J.medi u1823.U.fina
+III.9 R6	cenping	ᠴᡝᠨ ᡦᡳᠩ ᠨᡳ	u1866_u1873.PbI.init u1828.N.init
+IV.5 L5	fungkuu	ᡶᡠᠩᡴᡡ	u1829_u1874.AGH.medi u1861.Ue.fina
+IV.5 L5	fungku	ᡶᡠᠩᡴᡠ	u1829.AG.medi u1874_u1860.GO.fina
+IV.8 L6	jing	ᠵᡳᠩ	u1835.I.init u1829.AG.fina
+IV.8 L6	ging	ᡤᡳᠩ	u1864_u1873.GhI.init u1829.AG.fina
+# Syllable series and examples of pronunciation. Compare the complete letters in the writing lesson.
+I.8 L	-	ᠠ ᡝ ᡳ ᠣ ᡠ ᡡ	-
+I.8 R	-	ᠨᠠ ᠨᡝ ᠨᡳ ᠨᠣ ᠨᡠ ᠨᡡ	-
+I.9 L	-	ᡴᠠ ᡤᠠ ᡥᠠ ᡴᠣ ᡤᠣ ᡥᠣ	-
+I.9 R	-	ᡴᡡ ᡤᡡ ᡥᡡ ᠪᠠ ᠪᡝ ᠪᡳ	-
+I.10 L	-	ᠪᠣ ᠪᡠ ᠪᡡ ᡦᠠ ᡦᡝ ᡦᡳ	-
+I.10 R	-	ᡦᠣ ᡦᡠ ᡦᡡ ᠰᠠ ᠰᡝ ᠰᡳ	-
+I.11 L	-	ᠰᠣ ᠰᡠ ᠰᡡ ᡧᠠ ᡧᡝ ᡧᡳ	-
+I.11 R	-	ᡧᠣ ᡧᡠ ᡧᡡ ᡨᠠ ᡩᠠ ᡨᡝ	-
+I.12 L	-	ᡩᡝ ᡨᡳ ᡩᡳ ᡨᠣ ᡩᠣ ᡨᡠ	-
+I.13 R	-	ᠮᡡ ᠴᠠ ᠴᡝ ᠴᡳ ᠴᠣ ᠴᡠ	-
+I.14 L	-	ᠴᡡ ᠵᠠ ᠵᡝ ᠵᡳ ᠵᠣ ᠵᡠ	-
+I.15 L	-	ᡴᡝ ᡤᡝ ᡥᡝ ᡴᡳ ᡤᡳ ᡥᡳ	-
+I.15 R	-	ᡴᡠ ᡤᡠ ᡥᡠ ᠺᠠ ᡬᠠ ᡭᠠ	-
+I.16 L	-	ᠺᠣ ᡬᠣ ᡭᠣ ᡵᠠ ᡵᡝ ᡵᡳ	-
+I.16 R	-	ᡵᠣ ᡵᡠ ᡵᡡ ᡶᠠ ᡶᡝ ᡶᡳ	-
+I.17 L	-	ᡶᠣ ᡶᡠ ᡶᡡ ᠸᠠ ᠸᡝ ᡮᠠ	-
+I.17 R	-	ᡮᡝ ᡮᡟ ᡮᠣ ᡮᡠ ᡯᠠ ᡯᡝ	-
+I.18 L	-	ᡯᡳ ᡯᠣ ᡯᡠ ᡰᠠ ᡰᡝ ᡰᡳ	-
+I.18 R	-	ᡰᠣ ᡰᡠ ᠰᡟ ᡱᡳ ᡷᡳ	-
+I.18 R3	-	ᠰᡟᠴᡠᠸᠠᠨ	u185F.Ai.medi u1834.Ch.medi u1838.W.medi
+I.18 R4	-	ᡱᡳᠮᡳᠩ	u1871.Cc.init u1829.AG.fina
+I.18 R5	-	ᡷᡳᠮᡳᠩ	u1877.Ic.init u1829.AG.fina
+I.19 L	-	ᠠᡳ ᡝᡳ ᡳᡳ	-
+I.21 L	-	ᠠᡵ ᡝᡵ ᡳᡵ	-
+I.24 L	-	ᡮᠠᠨ ᡮᡝᠨ ᡮᠣᠨ ᡮᡠᠨ	-
+I.24 L	-	ᡯᠠᠨ ᡯᡝᠨ ᡯᠣᠨ ᡯᡠᠨ	-
+I.25 L	-	ᠰᠠᠩ ᠰᡝᠩ ᠰᡳᠩ	-
+I.26 R	-	ᠠᡴ ᡝᡴ ᡳᡴ ᠣᡴ ᡠᡴ ᡡᡴ	-
+I.28 R	-	ᠠᠰ ᡝᠰ ᡳᠰ ᠣᠰ ᡠᠰ ᡡᠰ	-
+I.30 R2	-	ᠠᡨ ᡝᡨ ᡳᡨ ᠣᡨ ᡠᡨ	-
+I.32 L	-	ᠠᠪ ᡝᠪ ᡳᠪ ᠣᠪ ᡠᠪ ᡡᠪ	-
+I.34 L6	-	ᠪᠠᠣ	-
+I.36 L	-	ᠠᠯ ᡝᠯ ᡳᠯ ᠣᠯ ᡠᠯ ᡡᠯ	-
+I.38 L	-	ᠨᠠᠮ ᠨᡝᠮ ᠨᡳᠮ	-
+I.49 L3	-	ᠪᠠᠣ ᡦᠠᠣ ᡧᠠᠣ	-
+I.49 L4	-	ᡨᠠᠣ ᡩᠠᠣ ᠯᠠᠣ	-
+I.49 L6	-	ᠶᠠᠣ ᡮᠠᠣ ᡯᠠᠣ	-
+I.60 L1	-	ᡧᠠ	-
+I.60 R4	-	ᠺᠠ ᠺᠣ	-
+I.61 L2	-	ᡮᠠ	-
+I.61 L3	-	ᡰᠠ	-
+I.61 L4	-	ᡷᡳ	-
+I.61 R3	-	ᠠᠰ	-
+# Dialogues
+II.2 R1	-	ᠴᡳᠩ ᠸᡝᠨ ᡴᡳ ᠮᡝᠩ	-
+II.2 R3	-	ᠮᠠᠨᠵᡠ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠ	-
+II.2 R4	-	ᠮᠠᠵᡳᡤᡝ ᡥᡝᠣᠯᡝᡩᡝᠴᡳ ᠣᠵᠣᡵᠠᡴᡡ	-
+II.3 R3	-	ᠰᡳᠨᡳ ᡤᡳᠰᡠᡵᡝᡵᡝᠩᡤᡝ	-
+II.18 L6	-	ᠮᡝᡩᡝᡵᡳ ᠮᡠᡴᡝ ᠪᡝ	-
+II.18 R6	-	ᡶᡝᠩᡧᡝᠨ	-
+II.18 R6	-	ᠠᡳᠨᠠᡥᠠ ᠰᡝᠮᡝ ᡶᡝᠩᡧᡝᠨ ᠠᡴᡡ ᠪᠠᡩᡝ	-
+II.24 R1	-	ᠠᠰᡳᡥᠠᡨᠠ ᠮᠠᠵᡳᡤᡝ ᡶᡝᡩᡝ	-
+II.24 R1	-	ᡠᡶᠠᡵᠠᠪᡠᡥᠠ	-
+II.28 L5	-	ᡤᡝᡵᡝᠨ ᡯ᠋ᡳ ᡳ ᠪᡳᡨᡥᡝ	-
+II.35 L1	-	ᡥᠠᡶᠠᠨ	-
+II.35 L1	-	ᠠᡳᠰᡳᠯᠠᡴᡡ ᡥᠠᡶᠠᠨ ᡥᡡᡵᡳ	-
+II.35 R6	-	ᠵᠣᠣ ᠰᡝᡶᡠ ᡳ ᡨᠠᠴᡳᡴᡡ ᡩᡝ ᡥᡡᠯᠠᠮᠪᡳ	-
+II.54 L3	-	ᡴᡳᠶᠣᠣ	-
+II.54 L3	-	ᠰᡝᠵᡝᠨ ᡴᡳᠶᠣᠣ ᠮᠣᡵᡳᠨ	-
+II.58 L5	-	ᠵᠠᡶᠠᠮᡝ	-
+II.58 L5	-	ᠵᠠᡶᠠᠮᡝ ᠪᠠᡳᡨᠠ ᠪᡝ ᡳᠴᡳᡥᡳᠶᠠᠴᡳ ᠣᠮᠪᡳ᠉	-
+# Grammar and idioms
+III.3 L2	-	ᡤᡳᠶᠠᠩᠨᠠᠨ ᠰᡠᠵᡝᠣ	-
+III.3 L5	-	ᡮᠠᠩ ᡩᡝ	-
+III.9 R6	-	ᠪᠠ ᠸᠠᠩ ᠨᡳ ᠪᠠᡨᡠᡵᡠ᠈	-
+III.9 R6	-	ᡴᡠᠩ ᠮᡳᠩ ᠨᡳ ᡝᡵᡩᡝᠮᡠ᠈	-
+III.21 R2–3	-	ᠰᡳ ᡥᠠᡶᠠᠨ ᠣᡥᠣᠣ	-
+III.22 L3	-	ᡴᠠᠩᡤᡝᠣ᠈ ᡥᠠᠩᡤᡝᠣ᠈ ᡴᠣᠩᡤᡝᠣ᠈ ᡥᠣᠩᡤᡝᠣ᠈ ᡴᡝᠩᡤᡝᠣ᠈ ᡥᡝᠩᡤᡝᠣ	-
+III.23 L1	-	ᡥᠠᡶᠠᠨ ᠣᡥᠣᠣ	-
+III.23 L1	-	ᡥᠠᡶᠠᠨ ᠣᡥᠣ	-
+III.23 L2	-	ᡥᠠᡶᠠᠨ ᠣᡥᠣᠪᡳ	-
+III.23 R1	-	ᡴᡠᠩᡶᡠᡯᡳ ᠠᡳᡴᠠᠪᠠᡩᡝ	-
+III.31 L6	-	ᡩᠣᡳᡤᠣᠨᡩᡝ ᡳᠰᡳᠨᠠᡥᠠ	-
+III.31 R2	-	ᠵᡠᡵᠠᡵᠠ ᠣᠩᡤᠣᠯᠣ	-
+III.42 R6	-	ᠯᠠᠪᡩᡠ᠈ ᠯᠠᠪᡩᡠᡴᠠᠨ	-
+III.43 R3	-	ᠰᠠᠪᡠᠮᡝ ᠵᠠᡴᠠ	-
+III.44 L1	-	ᡠᠩᡤᡳ᠈ ᠪᠣᠩᡤᡳ᠈ ᡤᠣᠩᡤᡳ᠈ ᡨᡠᠸᠠᠩᡤᡳ	-
+III.44 L2	-	ᡠᠩᡤᡳᠮᠪᡳ	-
+III.44 L3	-	ᡤᠣᠩᡤᡳᠮᠪᡳ	-
+III.59 L3	-	ᡝᠨᡨᡝᡴᡝ	-
+III.59 L3	-	ᡨᡝᠨᡨᡝᡴᡝ	-
+III.61 L4	-	ᡝᠮᡠ ᠴᡳᠮᠠᡵᡳ	-
+III.61 R5	-	ᠣᡳᡥᠣᡵᡳ ᠪᡳᡥᡝᠣ	-
+III.61 R6	-	ᠣᡵᠣᠨ ᠠᡴᡡ	-
+# Dictionary
+IV.4 R5	-	ᡤᡠᠩᡤᡝ	-
+IV.5 L4	-	ᡶᠣᠨᡩᡝ	-
+IV.5 L4	-	ᡶᡠᠨᡩᡝ	-
+IV.8 R2	-	ᡶᡝ	-
+IV.8 R6	-	ᠸᡝ	-
+IV.8 L5	-	ᠰᡠᠸᡝ	-
+IV.9 L4	-	ᡶᡝᠨ	-
+IV.9 L6	-	ᡥᠠᠯᠠ ᡠ	-
+IV.9 L2	-	ᠵᡠᠸᡝ	-
+IV.10 R3	-	ᡴᡝᠰᡳ	-
+IV.10 L5	-	ᡥᠠᠰᠠᡥᠠ	-
+IV.10 R4	-	ᠪᡳᡨᡥᡝ	-
+IV.10 R5	-	ᡝᡵᡤᡝᠨ	-
+IV.12 L2	-	ᡠᠴᡝ	-
+IV.28 R2	-	ᠰᠠᡥᠠᠯᡳᠶᠠᠨ	-
+IV.42 L4	-	ᠵᠠᡳ	-
+IV.42 L2	-	ᠵᠠᡶᠠᠮᠪᡳ	-
+IV.61 L5	-	ᡝᠨᠴᡠ ᡤᡡᠸᠠ	u1861.OI.medi u1838.W.medi

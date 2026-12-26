@@ -449,17 +449,18 @@ def check_h_ring(bodies, holes, label):
         raise ValueError(f"Check the spacing and opening of the loanword h ring in {label!r}")
 
 
-def qimeng_samples(html):
-    """Pair the 24 illustrated readings with their source and expected forms."""
-    path = Path(__file__).with_name("manchu_1732.tsv")
+def qimeng_samples(html, edition="1732"):
+    """Match each printing's illustrated readings to its own scan references."""
+    prefix, count = {"1732": ("qm", 88), "sanhuaitang": ("sh", 124)}[edition]
+    path = Path(__file__).with_name(f"manchu_{edition}.tsv")
     lines = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()
              if line and not line.startswith("#")]
     pairs = re.findall(r'<small>([IV]+\.\d+ [LR]\d)</small></figcaption>\s*'
-                       r'<div class="source-pair">\s*<img src="manchu/qm-([a-z]+)\.jpg"[^>]*>'
+                       rf'<div class="source-pair">\s*<img src="manchu/{prefix}-([a-z]+)\.jpg"[^>]*>'
                        r'\s*<span lang="mnc">([^<]+)</span>', html)
     details = [(ref, key, text) for ref, key, text, _ in lines if key != "-"]
-    if pairs != details or len(pairs) != 24:
-        raise ValueError("Check the 1732 details, scan numbers and readings")
+    if pairs != details or len(pairs) != 24 or len(lines) != count:
+        raise ValueError(f"Check the {edition} details, scan numbers and readings")
     return [(text, {name: 1 for name in targets.split() if name != "-"})
             for _, _, text, targets in lines]
 
@@ -488,13 +489,15 @@ def check_fengse(font, cases):
     if long_f[0] == short_f[0] or long_f[1:] != short_f[1:] or short_f[0] != shape(font, "ᡶᡳ")[0]:
         raise ValueError("FVS1 must change only the initial to the short f of fi")
 
-    # Both tips turn back inward. Only the long stroke crosses the spine
-    # from the right. Probe the ink on each side in sideways coordinates.
-    for gid, crosses in ((long_f[0], True), (short_f[0], False)):
+    # Sanhuaitang II.21 L4 gives both medial strokes in one word. Only
+    # the long f crosses from the right, and both tips turn back inward.
+    jafafi = shape(font, "ᠵᠠᡶᠠᡶᡳ", joined=True)
+    for gid, crosses in ((long_f[0], True), (short_f[0], False),
+                         (jafafi[2], True), (jafafi[4], False)):
         letter = outline(font, gid)
         left, right = sections(letter, 155), sections(letter, 525)
         if len(left) != 2 or left[1][0] - left[0][2] < (60 if crosses else 24):
-            raise ValueError("The inward hook of initial f is missing or closed")
+            raise ValueError(f"Missing or closed hook in {font.glyph_to_string(gid)}")
         if len(right) != int(crosses):
             raise ValueError("Only long f should extend to the right of the stem")
         if crosses and left[0][0] - right[0][0] < 70:
@@ -599,6 +602,7 @@ def check_file(path, reference=None):
     samples = printing_samples(source_text)
     primer = primer_samples(source_text)
     qimeng = qimeng_samples(source_text)
+    sanhuaitang = qimeng_samples(source_text, "sanhuaitang")
     fengse = fengse_samples(source_text)
     if len(passages) != 4:
         raise ValueError("Missing Manchu reading examples")
@@ -616,6 +620,7 @@ def check_file(path, reference=None):
                 check_prose(font, passages)
                 check_printing(font, samples)
                 check_qimeng(font, qimeng)
+                check_lines(font, sanhuaitang)
                 # Use the same short joining strokes as the alphabet specimen.
                 for c in LETTERS:
                     for sample in (c, c + "᠊", "᠊" + c + "᠊", "᠊" + c):

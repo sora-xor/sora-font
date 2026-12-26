@@ -37,6 +37,22 @@ The space between columns matters when setting Ali Gali signs. At a line height 
 
 Preserve the distinction between ordinary and narrow no-break spaces when cleaning up a transcription. Keep variation selectors with the preceding letter. A repeated selector can produce a visible diagnostic glyph.
 
+## Reading the Sanhuaitang printing
+
+[![Medial f in the Sanhuaitang printing, the previous Sora and the revised font](Sora-Manchu-Medial-F.png)](../docs/manchu.html#sanwords-title)
+
+Type **ᠵᠠᡶᠠᡶᡳ** (*jafafi*, holding) using ordinary U+1876 twice. In [II.21 L4](https://upload.wikimedia.org/wikipedia/commons/f/f9/NCPSSD-70040220_清文啓蒙四卷_第二册.pdf#page=21) the first *f* crosses the stem and turns inward before *a*. The second starts at the stem before *i*. The same long stroke appears in **ᡥᠠᡶᠠᠨ** (*hafan*, official) and **ᠠᡶᠠᠩᡤᠠᠯᠠ** (*afanggala*, before fighting). The font selects both forms automatically.
+
+In the [syllabary](../docs/manchu.html#sanhuai-title) and [later volumes](../docs/manchu.html#sanwords-title), the left image shows the printing. Change the weight or style to compare the live text on the right. II.21 L4 means volume II, PDF scan 21, left page, fourth column from the left.
+
+| Location | What to look for |
+| --- | --- |
+| I.16 L1–3 | Compare the unmarked bow in **ᠺᠣ**, the dot in **ᡬᠣ** and the open ring in **ᡭᠣ**. The three initials have separate character codes. |
+| I.17 R2, I.18 R3–5 | Use **ᡟ** (U+185F) for the fork in **ᡮᡟ** and **ᠰᡟ**. In **ᡱᡳ** and **ᡷᡳ** the ring belongs to the initial. |
+| II.28 L5 | In **ᡯ᠋ᡳ ᡳ** (*dzi i*), U+180B after **ᡯ** approximates the shorter arm. The first **ᡳ** completes the syllable. A narrow no-break space (U+202F) introduces the detached genitive **ᡳ**. |
+| III.23 R1 | In **ᡴᡠᠩᡶᡠᡯᡳ** (*kungfudzi*, Confucius), the short *f* precedes *u*. Keep the final **ᡳ** in the spelling. |
+| IV.5 L5 | **ᡶᡠᠩᡴᡡ** (*fungkū*, wooden block) ends in U+1861. **ᡶᡠᠩᡴᡠ** (*fungku*, towel) ends in U+1860. The two vowels also change the shape of the preceding *k*. |
+
 ## The first stroke of fengse
 
 [![Sanhuaitang fe, fi and fengse beside three entries from the imperial dictionary](Sora-Manchu-Fengse.png)](../docs/manchu.html#fengse-title)
@@ -154,7 +170,7 @@ python sources/check_manchu.py .build/sora-mnc/variable/*.ttf .build/sora-mnc/wo
 fontbakery check-universal --skip-network --error-code-on WARN .build/sora-mnc/variable/*.ttf
 ```
 
-Omit `--variable-only` from the first two commands to include the static fonts. The [checks](../sources/check_manchu.py) shape actual words, compare language-specific forms and verify selectors and explicit joining controls. They include [all 36 entries from the printed contents](../sources/manchu_1712.txt), the sixteen live examples, four additional readings, the twelve syllables in the loanword *h* comparison and [88 further cases from all four volumes of the 1732 primer](../sources/manchu_1732.tsv). Six more comparisons test the two forms of initial *f* and the punctuation of the dictionary entries. The checks also test every pair of letters at the beginning, middle and end of a word for gaps at four weights.
+Omit `--variable-only` from the first two commands to include the static fonts. The [checks](../sources/check_manchu.py) shape actual words, compare language-specific forms and verify selectors and explicit joining controls. They include [all 36 entries from the printed contents](../sources/manchu_1712.txt), the sixteen live examples, four additional readings, the twelve syllables in the loanword *h* comparison, [88 cases from the 1732 primer](../sources/manchu_1732.tsv) and [124 from the Sanhuaitang printing](../sources/manchu_sanhuaitang.tsv). Six more comparisons test the two forms of initial *f* and the punctuation of the dictionary entries. The checks also measure the openings of both medial strokes in *jafafi* and test every pair of letters at the beginning, middle and end of a word for gaps at four weights.
 
 The [release workflow](../.github/workflows/manchu.yml) also compares the selected forms with the [Manchu and Manchu Ali Gali reference cases](https://github.com/notofonts/mongolian/tree/2262a36d355c7a1585f5ea2ed7a1a9ee8352b5e4/qa/shaping_tests). It ignores differences in advance widths and the localized glyph name suffix. The drawing tests check for missing dots, unintended closed shapes, and different spellings that accidentally share the same outline. Both variable TTFs are sampled at 29 weights to catch collisions between named instances.
 

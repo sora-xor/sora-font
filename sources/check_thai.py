@@ -183,6 +183,24 @@ def check_thai_variation(font):
             areas[cp] = abs(pen.value)
 
 
+def baseline_paths(commands):
+    """Compare the exact lines even when union splits a stem at the baseline."""
+    # As with Cyrillic dje in static_order, overlap removal can leave an
+    # extra on-curve point at y=0, e.g. on the descender of Thai ฤ.
+    # Require a straight vertical crossing. Keep corners and retraced lines.
+    result = []
+    for op, args in commands:
+        if (op == "lineTo" and len(result) >= 2 and result[-1][0] == "lineTo"
+                and result[-2][0] in ("moveTo", "lineTo")):
+            x0, y0 = result[-2][1][0]
+            x1, y1 = result[-1][1][0]
+            x2, y2 = args[0]
+            if x0 == x1 == x2 and y1 == 0 and y0 * y2 < 0:
+                result.pop()
+        result.append((op, args))
+    return result
+
+
 def compare_thai(font, reference):
     """Compare paths and positioning independently of glyph order or names."""
     compared = set()
@@ -190,7 +208,7 @@ def compare_thai(font, reference):
     def drawing(face, gid):
         pen = RecordingPen()
         face.draw_glyph_with_pen(gid, pen)
-        return face.get_glyph_h_advance(gid), pen.value
+        return face.get_glyph_h_advance(gid), baseline_paths(pen.value)
 
     def compare_glyph(gid, other, label):
         if (gid, other) in compared:

@@ -245,6 +245,9 @@ Additional scripts in separate builds
   Compared fengse with the Sanhuaitang printing and imperial dictionary.
   Redrew long initial f with a diagonal crossing and inward hook. Removed
   the short-form selector from the primer reading. Added six comparisons.
+  Surveyed all four Sanhuaitang volumes. Restored the slope and inward
+  turn of long medial f in jafafi and hafan. Added 24 printed details
+  and 124 checks for the syllabary, dialogues, grammar and dictionary.
   See documentation/Manchu.md for the shared Mongolian source and credits.
 
 * Added Sora Egyptian with 5,067 signs, 146 standardized variants,
