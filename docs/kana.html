@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sora JP ・ Kana</title>
+<style>
+@font-face {
+  font-family: "Sora JP";
+  src: url("fonts/kana/SoraJP%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora JP";
+  src: url("fonts/kana/SoraJP-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --paper: #faf9f6;
+  --ink: #171716;
+  --red: #d91f2a;
+  --weight: 400;
+  --style: normal;
+  font: 500 1rem/1.45 "Sora JP", sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--red);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+header { background: var(--red); color: var(--paper); }
+.wrap { width: min(90%, 80rem); margin: auto; }
+header .wrap { padding-block: 1.4rem 2.5rem; }
+.line, nav, label { display: flex; align-items: center; gap: .7rem; }
+.line, nav { justify-content: space-between; }
+h1 { font-size: 1.45rem; letter-spacing: -.04em; }
+.sample {
+  font-weight: var(--weight);
+  font-style: var(--style);
+  font-kerning: normal;
+}
+.hero { font-size: min(8.3vw, 7.4rem); line-height: 1.12; margin-top: .2em; }
+.controls { background: var(--paper); position: sticky; top: 0; z-index: 1; }
+nav { border-bottom: 1px solid; padding: 1rem 0; flex-wrap: wrap; }
+label { min-height: 2.5rem; cursor: pointer; }
+input { margin: 0; cursor: pointer; }
+input[type=range] { width: min(26vw, 20rem); }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
+output { font-variant-numeric: tabular-nums; color: var(--red); width: 2.5em; }
+a { color: inherit; text-underline-offset: .24em; }
+fieldset { margin: 0; border: 0; padding: 0; display: flex; gap: 1.2rem; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5%; }
+.column-heads { border-bottom: 2px solid; padding-block: .75rem; font-size: .95rem; }
+section { border-bottom: 1px solid; padding: 1.55rem 0 1.9rem; }
+h2 { font-size: 1.08rem; font-weight: 650; color: var(--red); margin-bottom: .85rem; }
+section .sample { font-size: min(2.72vw, 2.42rem); line-height: 1.52; }
+.half { font-feature-settings: "hwid" 1; }
+.native { overflow-wrap: anywhere; line-break: anywhere; }
+footer { padding: 1.6rem 0 3rem; font-size: .88rem; }
+.mobile-sheet { display: none; }
+@media (max-width: 760px) {
+  header .wrap { padding-block: 1.1rem 1.6rem; }
+  h1 { font-size: 1.15rem; }
+  fieldset { width: 100%; justify-content: space-between; gap: .25rem; }
+  .line, nav, .column-heads { font-size: .82rem; }
+  .controls nav { padding-block: .3rem; }
+  .controls a { display: none; }
+  .mobile-sheet { display: block; margin-bottom: 1rem; }
+  .column-heads { font-size: clamp(.72rem, 3.4vw, .82rem); }
+  .column-heads [lang] { display: block; }
+  .grid { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+  section .sample { font-size: 5.6vw; overflow-wrap: anywhere; line-break: anywhere; }
+  section { padding-block: 1rem; }
+}
+@media print {
+  .controls { position: static; }
+  nav, .mobile-sheet { display: none; }
+  header { background: none; color: var(--ink); }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="line"><h1>Sora JP</h1><span lang="ja">かな一覧　/　100 – 800</span></div>
+    <p class="hero sample" lang="ja">Sora　そら　ソラ　ｿﾗ</p>
+  </div>
+</header>
+<div class="controls">
+  <nav class="wrap" aria-label="Type controls">
+    <fieldset aria-label="Font settings">
+      <label>Weight <input id="weight" type="range" min="100" max="800" value="400"> <output for="weight">400</output></label>
+      <label><input id="italic" type="checkbox"> Italic</label>
+    </fieldset>
+    <a href="sora-jp-kana.png">View print sheet</a>
+  </nav>
+  <div class="column-heads wrap grid"><span>Full width <span lang="ja">全角</span></span><span>Half width <span lang="ja">半角</span></span></div>
+</div>
+<main class="wrap">
+  <section>
+    <h2>Hiragana</h2>
+    <div class="grid sample" lang="ja">
+      <p>あいうえおかきくけこさしすせそたちつてと<br>なにぬねのはひふへほまみむめもやゆよらり<br>るれろわゐゑをんぁぃぅぇぉっゃゅょゎゕゖ<br>がぎぐげござじずぜぞだぢづでどばびぶべぼ<br>ぱぴぷぺぽゔ゛゜ゝゞゟ</p>
+    </div>
+  </section>
+  <section>
+    <h2>Katakana</h2>
+    <div class="grid sample" lang="ja">
+      <p>アイウエオカキクケコサシスセソタチツテト<br>ナニヌネノハヒフヘホマミムメモヤユヨラリ<br>ルレロワヰヱヲンァィゥェォッャュョヮヵヶ<br>ガギグゲゴザジズゼゾダヂヅデドバビブベボ<br>パピプペポヴヷヸヹヺ゠・ーヽヾヿ</p>
+    </div>
+  </section>
+  <section>
+    <h2>Small and historical kana</h2>
+    <div class="grid sample" lang="ja">
+      <p>ㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ<br>𛀀𛀁𛄟𛄠𛄡𛄢𛄣𛄤𛄥𛄦𛄧𛄨<br>𛄲𛅐𛅑𛅒𛅕𛅤𛅥𛅦𛅧</p>
+    </div>
+  </section>
+  <section>
+    <h2>Voicing marks</h2>
+    <div class="grid sample" lang="ja">
+      <p>あ゙い゙え゙お゙ん゙か゚き゚く゚け゚こ゚<br>ア゙イ゙エ゙オ゙ン゙カ゚キ゚ク゚ケ゚コ゚セ゚ツ゚ト゚ㇷ゚</p>
+    </div>
+  </section>
+  <section>
+    <h2>Half-width katakana　U+FF61 – FF9F</h2>
+    <p class="native sample" lang="ja">｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ</p>
+  </section>
+</main>
+<footer class="wrap"><p class="mobile-sheet"><a href="sora-jp-kana.png">View print sheet</a></p>Both columns use the same text. The right column enables OpenType Half Widths (<code>hwid</code>).</footer>
+<script>
+for (const row of document.querySelectorAll(".grid.sample")) {
+  const copy = row.firstElementChild.cloneNode(true);
+  copy.className = "half";
+  copy.setAttribute("aria-hidden", "true");
+  row.append(copy);
+}
+const weight = document.querySelector("#weight");
+const italic = document.querySelector("#italic");
+function update() {
+  document.documentElement.style.setProperty("--weight", weight.value);
+  document.documentElement.style.setProperty("--style", italic.checked ? "italic" : "normal");
+  document.querySelector("output").value = weight.value;
+}
+weight.addEventListener("input", update);
+italic.addEventListener("change", update);
+update();
+</script>
+</body>
+</html>

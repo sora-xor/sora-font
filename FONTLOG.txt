@@ -1,1 +1,7 @@
-
+Sora JP 2.100
+* Added original full-width and half-width hiragana and katakana,
+  including voiced, small, historical and vertical forms.
+* Adapted kanji from Noto Sans CJK JP 2.004 with 30,290 encoded Han
+  characters, half-width forms and support for variation sequences.
+* Included upright and italic variable fonts, a kana chart, and
+  an optional web package that loads additional kanji on demand.

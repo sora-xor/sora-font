@@ -1,4 +1,18 @@
-# SORA typeface
+# Sora JP 2.100 ・ 日本語
+
+[Desktop fonts and complete webfonts](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100.zip) · [Optimized web package](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100-Web.zip) · [Japanese guide](documentation/Japanese.md)
+
+![Sora JP with Latin, kanji and original full-width and half-width kana](docs/sora-jp.png)
+
+Sora JP pairs Sora’s Latin and Cyrillic with original hiragana and katakana in both widths, plus 30,290 Han characters. The two variable fonts cover weights from 100 to 800, upright and italic.
+
+全角・半角のひらがなとカタカナ、JIS 第1〜第4水準を含む漢字に対応しています。デスクトップ版を展開し、Desktop フォルダーのフォントを両方インストールしてください。
+
+Open `Kana.html` in the desktop package for an offline preview. See the [Japanese guide](documentation/Japanese.md) for web setup, coverage, design credits and build instructions.
+
+---
+
+## SORA typeface
 
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample.png)
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample-italic-2.png)
