@@ -2,7 +2,7 @@ name: Sora cuneiform
 
 on:
   push:
-    tags-ignore: ['**']
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
