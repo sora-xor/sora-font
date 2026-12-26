@@ -18,17 +18,21 @@ if (/^ba(?:-Cyrl)?(?:-RU)?$/i.test(language)) language = "ba";
 
 const samples = [
   ["Sora", "en"],
-
+/* additional-scripts */
+  ["שָׁמַיִם", "he", "rtl"],
+/* /additional-scripts */
   ["Clear skies", "en"],
   ["Київ", "uk"],
   ["Аспан", "kk"],
   ["Йондоҙҙар аҫтында", "ba"],
   ["₺12,960.00", "tr"],
   ["Affinity", "en"],
-
+/* additional-scripts */
+/* cuneiform */
   ["𒀭𒂗𒆠", "sux"],
   ["𒀝𒅗𒁺", "akk"],
-
+/* /cuneiform */
+/* /additional-scripts */
 ];
 const features = [
   ["tnum", "Tabular figures", "₺12,108.00\n₴44,996.73\n₸80,377.11"],
@@ -79,26 +83,31 @@ function updateTester() {
   measure.lang = text.lang;
   measure.dir = text.dir;
   measure.textContent = text.value;
-  const widthAtOne = measure.getBoundingClientRect().width / 100 + (italic.checked ? .13 : .04);
-  const fitWidth = width * (width < 760 ? .87 : .75) / widthAtOne;
+  let widthAtOne = measure.getBoundingClientRect().width / 100 + (italic.checked ? .13 : .04);
   // Accents and descenders need more headroom than the cap height suggests.
   const style = getComputedStyle(text);
   context.font = (italic.checked ? "italic " : "") + weight.value + " 100px " + style.fontFamily;
   context.direction = style.direction;
   context.lang = text.lang;
   const metrics = context.measureText(text.value);
-  const extent = Math.max(.4, metrics.actualBoundingBoxAscent / 100 - .34,
-    metrics.actualBoundingBoxDescent / 100 + .34);
+  // The input centres its line box. Measure the baseline in em from that
+  // centre at 100px, accounting for each edition's ascent and descent.
+  const offset = (metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 200;
+  const baseline = Number.isFinite(offset) ? offset : .34;
+  poster.style.setProperty("--baseline", baseline);
+  let extent = Math.max(.4, metrics.actualBoundingBoxAscent / 100 - baseline,
+    metrics.actualBoundingBoxDescent / 100 + baseline);
+
+  const fitWidth = width * (width < 760 ? .87 : .75) / widthAtOne;
   const fitHeight = height * .42 / extent;
   size.max = Math.max(12, Math.floor(Math.min(width * .91 / widthAtOne, height * .46 / extent)));
   size.value = manualSize ?? Math.floor(Math.min(fitWidth, fitHeight));
   poster.style.setProperty("--size", size.value + "px");
 
-  // Sora's baseline is 0.34 em below the line centre. The x-height moves
-  // between .520, .534 and .552 em at the three source masters.
+  // The x-height moves between .520, .534 and .552 em at the three masters.
   const w = weight.valueAsNumber;
   const xHeight = w < 400 ? .52 + (w - 100) * .014 / 300 : .534 + (w - 400) * .018 / 400;
-  poster.style.setProperty("--x-offset", .34 - xHeight);
+  poster.style.setProperty("--x-offset", baseline - xHeight);
   byId("guides").hidden = !guides.checked;
   stage.classList.toggle("compact", size.value < 100 || widthAtOne * size.value > width - 320);
 
@@ -115,6 +124,7 @@ function setText(value, lang = "und", dir = "auto") {
   manualSize = undefined;
   byId("announcement").lang = lang;
   byId("announcement").textContent = value;
+
   updateTester();
 }
 
@@ -135,7 +145,9 @@ text.oninput = () => {
   byId("counter").textContent = "Custom";
   let lang = "und";
   if (byId("announcement").lang === "ba" && /\p{Script=Cyrillic}/u.test(text.value)) lang = "ba";
-
+/* additional-scripts */
+  else if (/[\u0590-\u05ff]/.test(text.value)) lang = "he";
+/* /additional-scripts */
   text.lang = lang;
   text.dir = "auto";
   manualSize = undefined;
@@ -227,7 +239,7 @@ for (const feature of features) {
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   checkbox.name = tag;
-  checkbox.defaultChecked = tag === "liga" || tag === "kern";
+  checkbox.defaultChecked = tag === "liga" || tag === "kern" || tag === "calt";
   const label = document.createElement("label");
   label.append(checkbox, name);
   byId("extras").append(label);
@@ -323,6 +335,7 @@ function displayGlyphs() {
   characters.dir = option.dataset.dir || "ltr";
   byId("glyph").lang = characters.lang;
   byId("glyph").dir = characters.dir;
+
   for (const glyph of set) {
     const button = document.createElement("button");
     button.type = "button";

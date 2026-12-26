@@ -1,8 +1,23 @@
 Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
-© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali)
+Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/mongolian)
+Copyright 2023 The Noto Project Authors (https://github.com/notofonts/mongolian)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-persian)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ugaritic)
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font
+Name 'Source'. Source is a trademark of Adobe in the United States
+and/or other countries.
+Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
+Copyright (c) 2011-2025, Regents of the University of California, with Reserved Font Name "UniHieroglyphica".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

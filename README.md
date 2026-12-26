@@ -9,6 +9,16 @@ SORA is a typeface family commissioned for the [SORA](https://sora.org/) decentr
 
 The SORA typeface is an open-source project and available for download and use following the Open Font License (OFL).
 
+## Sora 2.100 multilingual Windows review
+
+Start with the [Windows TODO](TODO.md). This checkout includes all 34 desktop fonts, 18 webfonts and the [checksums](documentation/Multilingual.sha256) of the tested build. Each file covers 4,349 code points. To check WPF and Win32 Edit, open Windows PowerShell in the repository root and run
+
+```powershell
+powershell.exe -NoProfile -STA -File .\sources\check_multilingual_windows.ps1
+```
+
+The [Hebrew guide](documentation/Hebrew.md) covers pointed text and cantillation. The [build and QA instructions](documentation/Building.md) cover the multilingual package, Cyrillic stress marks and browser checks. Keep locally rebuilt fonts separate from the Windows test set.
+
 ## Sora JP 2.100
 
 [**Interactive specimen ・ 試し書き**](https://sora-xor.github.io/sora-font/jp.html) · [**Kana chart ・ かな一覧**](https://sora-xor.github.io/sora-font/kana.html)

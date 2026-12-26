@@ -1,0 +1,696 @@
+# Khmer layout adapted from Noto Sans Khmer 2.004, SIL OFL 1.1.
+# Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+# Positioning values here use the same design grid as khmer.glyphs.
+
+@kmClass1 = [ uni1784 uni1789 uni1793 uni1794 uni1798 uni1799 uni179A uni179B uni179C uni179D
+    uni17D21784 uni17D21789 uni17D21793 uni17D21794 uni17D21798 uni17D21799 uni17D2179A uni17D2179B
+    uni17D2179C uni17D2179D uni200C uni200D ];
+@kmClass2 = [ uni17B7 uni17B8 uni17B9 uni17BA uni17BE uni17D0 ];
+@kmClass4 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21783 uni17D21783.low uni17D21784 uni17D21785
+    uni17D21786 uni17D21787 uni17D21788 uni17D21788.low uni17D21789 uni17D21789.a uni17D2178A
+    uni17D2178A.r uni17D2178B uni17D2178C uni17D2178D uni17D2178D.low uni17D2178E uni17D2178E.alt
+    uni17D2178F uni17D2178F.r uni17D21790 uni17D21791 uni17D21792 uni17D21793 uni17D21794
+    uni17D21794.low uni17D21795 uni17D21796 uni17D21797 uni17D21797.r uni17D21798 uni17D21798.r
+    uni17D21799 uni17D21799.low uni17D2179A uni17D2179A.low uni17D2179B uni17D2179C uni17D2179D
+    uni17D2179E uni17D2179E.low uni17D2179F uni17D2179F.low uni17D217A0 uni17D217A1 uni17D217A2
+    uni17D217A7 uni17D217AB uni17D217AC uni17D217AF ];
+@kmClass19 = [ uni179E uni179F uni17A0 uni17A2 uni17D2179E uni17D2179F uni200D ];
+@kmClass22 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21784 uni17D21785 uni17D21786 uni17D21787
+    uni17D21789 uni17D21789.a uni17D2178A uni17D2178B uni17D2178C uni17D2178E uni17D2178F uni17D21790
+    uni17D21791 uni17D21792 uni17D21793 uni17D21795 uni17D21796 uni17D21797 uni17D21798 uni17D2179B
+    uni17D2179C uni17D217A0 uni17D217A2 ];
+@kmClass24 = [ uni1780 uni1781 uni1782 uni1784 uni1785 uni1786 uni1787 uni178A uni178B uni178C uni178F
+    uni1790 uni1791 uni1792 uni1793 uni1794 uni1795 uni1796 uni1797 uni1798 uni179A uni179C uni179D
+    uni179E uni17A2 uni17A3 ];
+@kmClass25 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21783 uni17D21784 uni17D21785 uni17D21786
+    uni17D21787 uni17D21788 uni17D21789 uni17D21789.a uni17D2178A uni17D2178B uni17D2178C uni17D2178D
+    uni17D2178E uni17D2178F uni17D21790 uni17D21791 uni17D21792 uni17D21793 uni17D21795 uni17D21796
+    uni17D21797 uni17D21798 uni17D2179B uni17D2179C uni17D217A0 uni17D217A2 ];
+@kmClass27 = [ uni17D21783 uni17D21788 uni17D2178D uni17D21794 uni17D21799 uni17D2179F ];
+@kmClass28 = [ uni1780 uni1781 uni1782 uni1783 uni1784 uni1785 uni1786 uni1787 uni1788 uni1789 uni178A
+    uni178B uni178C uni178D uni178E uni178F uni1790 uni1791 uni1792 uni1793 uni1794 uni1795 uni1796
+    uni1797 uni1798 uni1799 uni179A uni179B uni179C uni179D uni179E uni179F uni17A0 uni17A1 uni17A2
+    uni17A3 uni17A4 ];
+@kmClass33 = [ uni17B7 uni17B7.r uni17B717CD uni17B717CD.r uni17B8 uni17B8.r uni17B9 uni17B9.r uni17BA
+    uni17BA.r uni17C6 uni17C6.r uni17C9 uni17C9.a uni17C9.r uni17CA uni17CA.r uni17CB uni17CB.r uni17CC
+    uni17CC.r uni17CD uni17CD.r uni17CE uni17CE.r uni17CF uni17CF.r uni17D0 uni17D1 uni17D1.r uni17D3
+    uni17D3.r uni17DD uni17DD.r ];
+@kmClass34 = [ uni17B7 uni17B717CD uni17B8 uni17B9 uni17BA uni17C6 uni17C9 uni17CA uni17CB uni17CC
+    uni17CD uni17CE uni17CF uni17D1 uni17D3 uni17DD ];
+@kmClass42 = [ uni17B7 uni17B717CD uni17B8 uni17B9 uni17BA uni17C6 uni17C9 uni17CD ];
+@kmClass45 = [ uni17D21783 uni17D21788 uni17D2178D uni17D21794 uni17D21799 uni17D2179E uni17D2179F ];
+@kmClass47 = [ uni1780 uni1781 uni1782 uni1783 uni1784 uni1785 uni1786 uni1787 uni1788 uni1789 uni1789.a
+    uni178A uni178B uni178C uni178D uni178F uni1790 uni1791 uni1792 uni1793 uni1794 uni1795 uni1796
+    uni1797 uni1798 uni1799 uni179A uni179B uni179C uni179D uni179E uni179F uni17A0 uni17A2 uni17A3
+    uni17A4 uni17A5 uni17A7 uni17A8 uni17A9 uni17AA uni17AF uni17B0 uni17B1 uni17B2 uni17B3 ];
+@kmClass48 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21783 uni17D21783.low uni17D21784 uni17D21785
+    uni17D21786 uni17D21787 uni17D21788 uni17D21788.low uni17D21789 uni17D21789.a uni17D2178A
+    uni17D2178B uni17D2178C uni17D2178D uni17D2178E uni17D2178F uni17D21790 uni17D21791 uni17D21792
+    uni17D21793 uni17D21794 uni17D21794.low uni17D21795 uni17D21796 uni17D21797 uni17D21798 uni17D21799
+    uni17D21799.low uni17D2179B uni17D2179C uni17D2179D uni17D2179E uni17D2179E.low uni17D2179F
+    uni17D2179F.low uni17D217A0 uni17D217A2 uni17D217A7 uni17D217AB uni17D217AC uni17D217AF
+    uni17D2178A.r uni17D2178F.r uni17D21797.r uni17D21798.r ];
+@kmClass52 = [ uni17BF.right1 uni17C0.right1 uni17D21783 uni17D21788 uni17D2178D uni17D21794 uni17D21799
+    uni17D2179E uni17D2179F ];
+@kmClass53 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21784 uni17D21785 uni17D21786 uni17D21787
+    uni17D21789 uni17D21789.a uni17D2178A uni17D2178B uni17D2178C uni17D2178E uni17D2178F uni17D21790
+    uni17D21791 uni17D21792 uni17D21793 uni17D21794 uni17D21795 uni17D21796 uni17D21797 uni17D21798
+    uni17D2179B uni17D2179C uni17D217A0 uni17D217A2 ];
+@kmClass54 = [ uni1789 uni1789.a uni17A1 uni17A6 uni17AB uni17AC uni17AD uni17AE uni17B0 ];
+@kmClass56 = [ uni17D21783.low uni17D21788.low uni17D2178D.low uni17D21794.low uni17D21799.low
+    uni17D2179E.low uni17D2179F.low ];
+# Upper signs which reach across a syllable boundary in សេរីនៃ and វិរិយៈ.
+@kmWideAbove = [ uni17B7.r uni17B8.r uni17B9.r uni17BA.r uni17CA.r uni17CC.r uni17CD.r
+    uni17CF.r uni17D0 uni17D1.r ];
+@kmClass66 = [ @kmWideAbove uni17B717CD.r uni17DD.r ];
+@kmClass70 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21784 uni17D21785 uni17D21786 uni17D21787
+    uni17D21789 uni17D2178A uni17D2178B uni17D2178C uni17D2178E uni17D2178F uni17D21790 uni17D21791
+    uni17D21792 uni17D21793 uni17D21795 uni17D21796 uni17D21797 uni17D21798 uni17D2179B uni17D2179C
+    uni17D2179D uni17D217A0 uni17D217A2 uni17D217AB ];
+@kmClass88 = [ uni1780 uni1781 uni1782 uni1783 uni1784 uni1785 uni1786 uni1787 uni1788 uni1789 uni1789.a
+    uni178A uni178B uni178C uni178F uni1790 uni1791 uni1792 uni1793 uni1794 uni1795 uni1796 uni1797
+    uni1798 uni1799 uni179B uni179D uni179E uni179F uni17A2 uni17A7 uni17AA uni17AB ];
+@kmClass89 = [ uni17D21780 uni17D21781 uni17D21782 uni17D21784 uni17D21785 uni17D21786 uni17D21787
+    uni17D21789 uni17D21789.a uni17D2178A uni17D2178B uni17D2178C uni17D2178E uni17D2178F uni17D21790
+    uni17D21791 uni17D21792 uni17D21793 uni17D21795 uni17D21796 uni17D21797 uni17D21798 uni17D2179A
+    uni17D2179B uni17D2179C uni17D217A0 uni17D217A2 ];
+@kmClass103 = [ uni178017B6 uni178117B6 uni178217B6 uni178317B6 uni178417B6 uni178517B6 uni178617B6
+    uni178717B6 uni178817B6 uni178917B6 uni178A17B6 uni178B17B6 uni178C17B6 uni178D17B6 uni178E17B6
+    uni178F17B6 uni179017B6 uni179117B6 uni179217B6 uni179317B6 uni179417B6 uni179417B6.high uni179517B6
+    uni179617B6 uni179717B6 uni179817B6 uni179917B6 uni179A17B6 uni179B17B6 uni179C17B6 uni179D17B6
+    uni179E17B6 uni179F17B6 uni17A017B6 uni17A117B6 uni17A217B6 uni17A4 uni17D2178317B6
+    uni17D2178317B6.low uni17D2178817B6 uni17D2178817B6.low uni17D2178D17B6 uni17D2178D17B6.low
+    uni17D2179417B6 uni17D2179417B6.low uni17D2179917B6 uni17D2179917B6.low uni17D2179E17B6
+    uni17D2179E17B6.low uni17D2179F17B6 uni17D2179F17B6.low ];
+@kmClass110 = [ uni178017B6 uni178017C5 uni178117B6 uni178117C5 uni178217B6 uni178217C5 uni178317B6
+    uni178317C5 uni178417B6 uni178417C5 uni178517B6 uni178517C5 uni178617B6 uni178617C5 uni178717B6
+    uni178717C5 uni178817B6 uni178817C5 uni178917B6 uni178917C5 uni178A17B6 uni178A17C5 uni178B17B6
+    uni178B17C5 uni178C17B6 uni178C17C5 uni178D17B6 uni178D17C5 uni178E17B6 uni178E17C5 uni178F17B6
+    uni178F17C5 uni179017B6 uni179017C5 uni179117B6 uni179117C5 uni179217B6 uni179217C5 uni179317B6
+    uni179317C5 uni179417B6 uni179417B6.high uni179417C5 uni179417C5.high uni179517B6 uni179517C5
+    uni179617B6 uni179617C5 uni179717B6 uni179717C5 uni179817B6 uni179817C5 uni179917B6 uni179917C5
+    uni179A17B6 uni179A17C5 uni179B17B6 uni179B17C5 uni179C17B6 uni179C17C5 uni179D17B6 uni179D17C5
+    uni179E17B6 uni179E17C5 uni179F17B6 uni179F17C5 uni17A017B6 uni17A017C5 uni17A117B6 uni17A117C5
+    uni17A217B6 uni17A217C5 uni17D2178317B6 uni17D2178317B6.low uni17D2178317C5 uni17D2178317C5.low
+    uni17D2178817B6 uni17D2178817B6.low uni17D2178817C5 uni17D2178817C5.low uni17D2178D17B6
+    uni17D2178D17B6.low uni17D2178D17C5 uni17D2178D17C5.low uni17D2179417B6 uni17D2179417B6.low
+    uni17D2179417C5 uni17D2179417C5.low uni17D2179917B6 uni17D2179917B6.low uni17D2179917C5
+    uni17D2179917C5.low uni17D2179E17B6 uni17D2179E17B6.low uni17D2179E17C5 uni17D2179E17C5.low
+    uni17D2179F17B6 uni17D2179F17B6.low uni17D2179F17C5 uni17D2179F17C5.low ];
+
+lookup kmSingleSubstitution28 {
+    sub uni1789 by uni1789.a;
+    sub uni17BB by uni17BB.b;
+    sub uni17BC by uni17BC.b;
+    sub uni17BD by uni17BD.b;
+    sub uni17C9 by uni17BB;
+    sub uni17C9.r by uni17BB;
+    sub uni17CA by uni17BB;
+    sub uni17D21789 by uni17D21789.a;
+    sub uni17D2178A by uni17D2178A.r;
+    sub uni17D2178E by uni17D2178E.alt;
+    sub uni17D2178F by uni17D2178F.r;
+    sub uni17D21797 by uni17D21797.r;
+    sub uni17D21798 by uni17D21798.r;
+    sub uni17D2179A by uni17D2179A.low;
+} kmSingleSubstitution28;
+
+lookup kmChainedContextualGSUB13 {
+    sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 [uni17B7 uni17B8 uni17B9 uni17BA uni17D0];
+    sub [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass1 [uni17B7 uni17B8 uni17B9 uni17BA uni17D0];
+} kmChainedContextualGSUB13;
+
+lookup kmSingleSubstitution29 {
+    sub uni17B7 by uni17B7.r;
+    sub uni17B717CD by uni17B717CD.r;
+    sub uni17B8 by uni17B8.r;
+    sub uni17B9 by uni17B9.r;
+    sub uni17BA by uni17BA.r;
+    sub uni17C6 by uni17C6.r;
+    sub uni17C9 by uni17C9.r;
+    sub uni17CA by uni17CA.r;
+    sub uni17CB by uni17CB.r;
+    sub uni17CC by uni17CC.r;
+    sub uni17CD by uni17CD.r;
+    sub uni17CE by uni17CE.r;
+    sub uni17CF by uni17CF.r;
+    sub uni17D1 by uni17D1.r;
+    sub uni17D3 by uni17D3.r;
+    sub uni17DD by uni17DD.r;
+} kmSingleSubstitution29;
+
+lookup kmSingleSubstitution30 {
+    sub uni17BF.right1 by uni17BF.right2;
+    sub uni17C0.right1 by uni17C0.right2;
+    sub uni17C9 by uni17C9.a;
+    sub uni17CA by uni17CA.r;
+} kmSingleSubstitution30;
+
+lookup kmSingleSubstitution31 {
+    sub uni17BF.right1 by uni17BF.right3;
+    sub uni17C0.right1 by uni17C0.right3;
+} kmSingleSubstitution31;
+
+lookup kmSingleSubstitution33 {
+    sub uni17C0.right1 by uni17C0.right3;
+} kmSingleSubstitution33;
+
+lookup kmSingleSubstitution32 {
+    sub uni17BF.right1 by uni17BF.right2;
+    sub uni17C0.right1 by uni17C0.right2;
+    sub uni17D21783 by uni17D21783.low;
+    sub uni17D21788 by uni17D21788.low;
+    sub uni17D2178D by uni17D2178D.low;
+    sub uni17D21794 by uni17D21794.low;
+    sub uni17D21799 by uni17D21799.low;
+    sub uni17D2179E by uni17D2179E.low;
+    sub uni17D2179F by uni17D2179F.low;
+} kmSingleSubstitution32;
+
+lookup kmSingleSubstitution34 {
+    sub uni17BF.right1 by uni17BF.right2;
+    sub uni17C0.right1 by uni17C0.right2;
+    sub uni17D21783 by uni17D21783.low;
+    sub uni17D21788 by uni17D21788.low;
+    sub uni17D2178D by uni17D2178D.low;
+    sub uni17D21794 by uni17D21794.low;
+    sub uni17D21799 by uni17D21799.low;
+    sub uni17D2179E by uni17D2179E.low;
+    sub uni17D2179F by uni17D2179F.low;
+} kmSingleSubstitution34;
+
+lookup kmSingleSubstitution35 {
+    sub uni1794 by uni1794.a2;
+    sub uni17C0.right1 by uni17C0.right1.high;
+} kmSingleSubstitution35;
+
+lookup kmSingleSubstitution37 {
+    sub uni1794 by uni1794.a2;
+} kmSingleSubstitution37;
+
+lookup kmSingleSubstitution36 {
+    sub uni1794 by uni1794.a;
+} kmSingleSubstitution36;
+
+# At a script boundary the parenthesis or Latin letter may be shaped
+# separately. Put the clearance on the narrow Khmer base, keeping
+# normal spacing inside the text and the mark attached to its base.
+@kmText = [ @kmClass28 @kmClass47 @kmClass48 @kmClass110 @kmClass33
+            uni17A6 uni17AB uni17AC uni17AD uni17AE uni17BB uni17BC uni17BD
+            uni17C1 uni17C2 uni17C3 uni17C4 uni17C5 uni17C7 uni17C8
+            uni17D2179A uni17D2179A.low space ];
+
+# Reserve the right side before abvm attaches the upper sign.
+# Core Text keeps the attachment offset from the time it places the mark.
+lookup kmEndSpace {
+    ignore pos [uni179A uni179C]' @kmWideAbove @kmText;
+    pos [uni179A uni179C]' <0 0 72 0> @kmWideAbove;
+} kmEndSpace;
+
+lookup kmSinglePositioning1 {
+    pos [uni17C2 uni17C3] <72 0 72 0>;
+} kmSinglePositioning1;
+
+lookup kmSinglePositioning2 {
+    pos [uni179A uni179C] <123 0 123 0>;
+} kmSinglePositioning2;
+
+lookup kmChainedContextualGPOS5 {
+    pos @kmWideAbove [uni17C2 uni17C3]' lookup kmSinglePositioning1;
+    pos @kmWideAbove space [uni17C2 uni17C3]' lookup kmSinglePositioning1;
+} kmChainedContextualGPOS5;
+
+lookup kmChainedContextualGPOS6 {
+    pos @kmWideAbove [uni179A uni179C]' lookup kmSinglePositioning2 @kmClass66;
+    pos @kmWideAbove space [uni179A uni179C]' lookup kmSinglePositioning2 @kmClass66;
+    pos @kmWideAbove uni179A' lookup kmSinglePositioning2 uni17BB @kmClass66;
+    pos @kmWideAbove space uni179A' lookup kmSinglePositioning2 uni17BB @kmClass66;
+    pos @kmWideAbove uni179A' lookup kmSinglePositioning2 uni17BB @kmClass70 @kmClass66;
+    pos @kmWideAbove space uni179A' lookup kmSinglePositioning2 uni17BB @kmClass70 @kmClass66;
+    pos @kmWideAbove uni179A' lookup kmSinglePositioning2 @kmClass70 @kmClass66;
+    pos @kmWideAbove space uni179A' lookup kmSinglePositioning2 @kmClass70 @kmClass66;
+    pos [uni179A uni179C] @kmClass70 uni179A' lookup kmSinglePositioning2 @kmClass70;
+    pos [uni179A uni179C] @kmClass70 space uni179A' lookup kmSinglePositioning2 @kmClass70;
+    pos @kmClass70 [uni17B7.r uni17B717CD.r uni17B8.r uni17B9.r uni17BA.r] uni179A' lookup kmSinglePositioning2 @kmClass70;
+    pos @kmClass70 [uni17B7.r uni17B717CD.r uni17B8.r uni17B9.r uni17BA.r] space uni179A' lookup kmSinglePositioning2 @kmClass70;
+    pos uni17D21798 uni179A' lookup kmSinglePositioning2 [uni17BC uni17BD];
+    pos uni17D21798 space uni179A' lookup kmSinglePositioning2 [uni17BC uni17BD];
+    pos [uni179A uni179C] @kmClass70 uni179A' lookup kmSinglePositioning2 [uni17BC uni17BD];
+    pos [uni179A uni179C] @kmClass70 space uni179A' lookup kmSinglePositioning2 [uni17BC uni17BD];
+} kmChainedContextualGPOS6;
+
+lookup kmSinglePositioning16 {
+    pos uni17D0 <497 0 0 0>;
+} kmSinglePositioning16;
+
+lookup kmSinglePositioning17 {
+    pos uni17D0 <798 0 0 0>;
+} kmSinglePositioning17;
+
+lookup kmSinglePositioning18 {
+    pos uni17D0 <491 0 0 0>;
+} kmSinglePositioning18;
+
+lookup kmSinglePositioning19 {
+    pos uni17D0 <352 0 0 0>;
+} kmSinglePositioning19;
+
+lookup kmSinglePositioning20 {
+    pos uni17D0 <542 0 0 0>;
+} kmSinglePositioning20;
+
+lookup kmSinglePositioning21 {
+    pos uni17D0 <428 0 0 0>;
+} kmSinglePositioning21;
+
+lookup kmSinglePositioning22 {
+    pos [uni17B7 uni17B8 uni17B9 uni17BA uni17CE] <0 266 0 0>;
+} kmSinglePositioning22;
+
+lookup kmSinglePositioning23 {
+    pos [uni17BB uni17BC uni17BD] <0 -270 0 0>;
+} kmSinglePositioning23;
+
+lookup kmSinglePositioning24 {
+    pos uni17C9.r <-20 0 0 0>;
+} kmSinglePositioning24;
+
+lookup kmChainedContextualGPOS25 {
+    pos @kmClass88 @kmClass89 uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos @kmClass88 uni17BB uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos @kmClass88 uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos @kmClass88 uni17C9 uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos @kmClass88 uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning16 uni17C7;
+    pos uni178E @kmClass89 uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos uni178E uni17BB uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos uni178E uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos uni178E uni17C9 uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos uni178E uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning17 uni17C7;
+    pos [uni178D uni17A0 uni17A1] @kmClass89 uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos [uni178D uni17A0 uni17A1] uni17BB uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos [uni178D uni17A0 uni17A1] uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos [uni178D uni17A0 uni17A1] uni17C9 uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos [uni178D uni17A0 uni17A1] uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning18 uni17C7;
+    pos [uni179A uni179C] @kmClass89 uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos [uni179A uni179C] uni17BB uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos [uni179A uni179C] uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos [uni179A uni179C] uni17C9 uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos [uni179A uni179C] uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning19 uni17C7;
+    pos uni17AC @kmClass89 uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos uni17AC uni17BB uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos uni17AC uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos uni17AC uni17C9 uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos uni17AC uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning20 uni17C7;
+    pos @kmClass103 @kmClass89 uni17D0' lookup kmSinglePositioning21 uni17C7;
+    pos @kmClass89 uni17D0' lookup kmSinglePositioning21 uni17C7;
+    pos @kmClass103 uni17BB uni17D0' lookup kmSinglePositioning21 uni17C7;
+    pos @kmClass103 uni17D0' lookup kmSinglePositioning21 uni17C7;
+    pos @kmClass103 uni17C9 uni17D0' lookup kmSinglePositioning21 uni17C7;
+    pos @kmClass103 uni17C9 [uni17BB uni17BC uni17BD] uni17D0' lookup kmSinglePositioning21 uni17C7;
+} kmChainedContextualGPOS25;
+
+lookup kmChainedContextualGPOS26 {
+    ignore pos uni17C9 uni17D0' uni17C7;
+    pos @kmClass110 uni17C9 uni17CE' lookup kmSinglePositioning22;
+    pos uni17C9 uni17C5.right uni17CE' lookup kmSinglePositioning22;
+    pos uni17C9 @kmClass22 [uni17B7 uni17B8 uni17B9 uni17BA]' lookup kmSinglePositioning22;
+} kmChainedContextualGPOS26;
+
+lookup kmChainedContextualGPOS27 {
+    pos [uni17BB uni17BC uni17BD]' lookup kmSinglePositioning23 @kmClass4 [uni17B7 uni17B8 uni17B9 uni17BA uni17D0];
+} kmChainedContextualGPOS27;
+
+lookup kmChainedContextualGPOS28 {
+    pos uni179C17C5 uni17C9.r' lookup kmSinglePositioning24;
+} kmChainedContextualGPOS28;
+
+lookup kmSinglePositioning39 {
+    pos [uni17BB uni17BC uni17BD] <0 -270 0 0>;
+} kmSinglePositioning39;
+
+lookup kmSinglePositioning40 {
+    pos uni17BB <145 0 0 0>;
+    pos uni17BC <59 0 0 0>;
+    pos uni17BD <42 0 0 0>;
+} kmSinglePositioning40;
+
+lookup kmChainedContextualGPOS41 {
+    pos @kmClass19 uni17BB' lookup kmSinglePositioning39 @kmClass22;
+    pos [uni17BB uni17BC uni17BD]' lookup kmSinglePositioning39 @kmClass4 [uni17B7 uni17B8 uni17B9 uni17BA uni17D0];
+} kmChainedContextualGPOS41;
+
+lookup kmChainedContextualGPOS42 {
+    pos uni17D2179A.low @kmClass28 @kmClass22 [uni17BB uni17BC uni17BD]' lookup kmSinglePositioning40;
+} kmChainedContextualGPOS42;
+
+feature pref {
+    script khmr;
+
+    lookup kmLigatureSubstitution1 {
+        sub uni17D2 uni179A by uni17D2179A;
+    } kmLigatureSubstitution1;
+} pref;
+
+feature abvf {
+    script khmr;
+    sub uni17BE by uni17B8;
+} abvf;
+
+feature blwf {
+    script khmr;
+
+    lookup kmLigatureSubstitution2 {
+        sub uni17D2 uni1780 by uni17D21780;
+        sub uni17D2 uni1781 by uni17D21781;
+        sub uni17D2 uni1782 by uni17D21782;
+        sub uni17D2 uni1784 by uni17D21784;
+        sub uni17D2 uni1785 by uni17D21785;
+        sub uni17D2 uni1786 by uni17D21786;
+        sub uni17D2 uni1787 by uni17D21787;
+        sub uni17D2 uni1789 by uni17D21789;
+        sub uni17D2 uni178A by uni17D2178A;
+        sub uni17D2 uni178B by uni17D2178B;
+        sub uni17D2 uni178C by uni17D2178C;
+        sub uni17D2 uni178E by uni17D2178E;
+        sub uni17D2 uni178F by uni17D2178F;
+        sub uni17D2 uni1790 by uni17D21790;
+        sub uni17D2 uni1791 by uni17D21791;
+        sub uni17D2 uni1792 by uni17D21792;
+        sub uni17D2 uni1793 by uni17D21793;
+        sub uni17D2 uni1795 by uni17D21795;
+        sub uni17D2 uni1796 by uni17D21796;
+        sub uni17D2 uni1797 by uni17D21797;
+        sub uni17D2 uni1798 by uni17D21798;
+        sub uni17D2 uni179B by uni17D2179B;
+        sub uni17D2 uni179C by uni17D2179C;
+        sub uni17D2 uni179D by uni17D2179D;
+        sub uni17D2 uni179E by uni17D2179E;
+        sub uni17D2 uni17A0 by uni17D217A0;
+        sub uni17D2 uni17A1 by uni17D217A1;
+        sub uni17D2 uni17A2 by uni17D217A2;
+        sub uni17D2 uni17A7 by uni17D217A7;
+        sub uni17D2 uni17AB by uni17D217AB;
+        sub uni17D2 uni17AC by uni17D217AC;
+        sub uni17D2 uni17AF by uni17D217AF;
+    } kmLigatureSubstitution2;
+
+    lookup kmChainedContextualGSUB3 {
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass2;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass4 @kmClass2;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass4 @kmClass4 @kmClass2;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 uni17BE;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 uni17C6;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 uni17D0;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 uni17B6 uni17C6;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass4 uni17B6 uni17C6;
+        sub @kmClass1 [uni17C9 uni17C9.r]' lookup kmSingleSubstitution28 @kmClass4 @kmClass4 uni17B6 uni17C6;
+    } kmChainedContextualGSUB3;
+
+    lookup kmDropTriisap {
+        sub [uni179F uni17A0 uni17A2] uni17CA' lookup kmSingleSubstitution28 @kmClass2;
+        sub [uni179F uni17A0 uni17A2] uni17CA' lookup kmSingleSubstitution28 @kmClass22 @kmClass2;
+        # Leave the upper tier to nikahit, including over the NYO + AA ligature.
+        sub [uni1789 uni179F uni17A0 uni17A2] uni17CA' lookup kmSingleSubstitution28 uni17B6 uni17C6;
+    } kmDropTriisap;
+    sub [uni179A uni179C] [uni17D2178A uni17D2178F uni17D21797 uni17D21798]' lookup kmSingleSubstitution28;
+
+    lookup kmLigatureSubstitution6 {
+        sub uni200D uni17C9 by uni17C9;
+        sub uni200D uni17CA by uni17CA;
+    } kmLigatureSubstitution6;
+} blwf;
+
+feature pstf {
+    script khmr;
+    sub uni17D2 uni1783 by uni17D21783;
+    sub uni17D2 uni1788 by uni17D21788;
+    sub uni17D2 uni178D by uni17D2178D;
+    sub uni17D2 uni1794 by uni17D21794;
+    sub uni17D2 uni1799 by uni17D21799;
+    sub uni17D2 uni179F by uni17D2179F;
+} pstf;
+
+feature pres {
+    script khmr;
+    sub uni17D2179A' lookup kmSingleSubstitution28 @kmClass24 @kmClass25;
+} pres;
+
+feature blws {
+    script khmr;
+
+    lookup kmChainedContextualGSUB10 {
+        # Remove the lower loop of NYO when the coeng needs that space.
+        sub uni17D2179A uni1789' lookup kmSingleSubstitution28;
+        sub uni1789' lookup kmSingleSubstitution28 [uni17D2179E uni17D217A1];
+        sub uni1789' lookup kmSingleSubstitution28 @kmClass22;
+        sub uni1789' lookup kmSingleSubstitution28 @kmClass27;
+    } kmChainedContextualGSUB10;
+
+    lookup kmChainedContextualGSUB11 {
+        sub uni1789.a uni17D21789' lookup kmSingleSubstitution28;
+    } kmChainedContextualGSUB11;
+
+    lookup kmChainedContextualGSUB12 {
+        sub uni17D2179A @kmClass28 [uni17BB uni17BC uni17BD]' lookup kmSingleSubstitution28;
+        sub uni17D2179A @kmClass28 [uni17C9 uni17CA] [uni17BB uni17BC uni17BD]' lookup kmSingleSubstitution28;
+        sub uni17D2179A.low @kmClass28 uni17D2178E' lookup kmSingleSubstitution28;
+    } kmChainedContextualGSUB12;
+
+    lookup kmChainedContextualGSUB14 {
+        sub [uni179A uni179C] @kmClass33 [uni17D2178A uni17D2178F uni17D21797 uni17D21798]' lookup kmSingleSubstitution28;
+    } kmChainedContextualGSUB14;
+} blws;
+
+feature abvs {
+    script khmr;
+    sub uni17B7 uni17CD by uni17B717CD;
+
+    lookup kmChainedContextualGSUB16 {
+        sub [uni179A uni179C] @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni179A uni179C] uni200C @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni179A uni179C] [uni17B6 uni17C5.right] @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni179A uni179C] uni200C [uni17B6 uni17C5.right] @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni179A uni179C] uni17BB @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni17C9.r uni17CA.r] uni200C @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni17C9.r uni17CA.r] [uni17B6 uni17C5.right] @kmClass34' lookup kmSingleSubstitution29;
+        sub [uni17C9.r uni17CA.r] uni200C [uni17B6 uni17C5.right] @kmClass34' lookup kmSingleSubstitution29;
+        sub uni17D2178A.r @kmClass42' lookup kmSingleSubstitution29;
+        sub uni17D21797.r @kmClass42' lookup kmSingleSubstitution29;
+        sub uni17D21798.r @kmClass42' lookup kmSingleSubstitution29;
+    } kmChainedContextualGSUB16;
+
+    lookup kmChainedContextualGSUB17 {
+        sub uni179A uni17C9' lookup kmSingleSubstitution29 uni17B6;
+        sub @kmClass45 uni17C9' lookup kmSingleSubstitution30 uni17B6;
+        sub @kmClass45 uni17C9' lookup kmSingleSubstitution30 uni17C4;
+    } kmChainedContextualGSUB17;
+
+    lookup kmChainedContextualGSUB18 {
+        sub uni17CA' lookup kmSingleSubstitution30 uni17C5;
+    } kmChainedContextualGSUB18;
+    lookup kmChainedContextualGSUB18;
+} abvs;
+
+feature psts {
+    script khmr;
+
+    lookup kmSingleSubstitution19 {
+        sub uni17BF by uni17BF.right1;
+        sub uni17C0 by uni17C0.right1;
+        sub uni17C4 by uni17B6;
+        sub uni17C5 by uni17C5.right;
+    } kmSingleSubstitution19;
+
+    lookup kmChainedContextualGSUB20 {
+        sub @kmClass47 @kmClass48 [uni17BF.right1 uni17C0.right1]' lookup kmSingleSubstitution30;
+        sub @kmClass47 @kmClass48 @kmClass48 [uni17BF.right1 uni17C0.right1]' lookup kmSingleSubstitution31;
+    } kmChainedContextualGSUB20;
+
+    lookup kmChainedContextualGSUB21 {
+        sub uni17A1 @kmClass45' lookup kmSingleSubstitution32;
+        sub @kmClass53 @kmClass52' lookup kmSingleSubstitution32;
+        sub @kmClass54 [uni17BF.right1 uni17C0.right1]' lookup kmSingleSubstitution32;
+        sub @kmClass27 [uni17BF.right1 uni17C0.right1]' lookup kmSingleSubstitution32;
+        sub @kmClass56 uni17C0.right1' lookup kmSingleSubstitution33;
+    } kmChainedContextualGSUB21;
+
+    lookup kmChainedContextualGSUB22 {
+        sub @kmClass53 @kmClass52' lookup kmSingleSubstitution34;
+    } kmChainedContextualGSUB22;
+
+    lookup kmChainedContextualGSUB23 {
+        sub uni17CA uni17C0.right1' lookup kmSingleSubstitution35;
+    } kmChainedContextualGSUB23;
+} psts;
+
+# Khmer vowel joins belong to a single syllable. Keep them in the Khmer
+# shaper's clig step, independent of discretionary Latin ligature settings.
+feature clig {
+    script khmr;
+
+    lookup kmChainedContextualGSUB24 {
+        sub uni1794' lookup kmSingleSubstitution35 uni17B6 @kmClass22;
+        sub uni1794' lookup kmSingleSubstitution35 @kmClass22 [uni17C9 uni17C9.r] [uni17B6 uni17C4 uni17C5];
+        sub uni1794' lookup kmSingleSubstitution35 @kmClass22 [uni17B6 uni17C4 uni17C5];
+        sub uni1794' lookup kmSingleSubstitution35 [uni17C9 uni17C9.r] [uni17B6 uni17C4 uni17C5] @kmClass22;
+        sub uni1794' lookup kmSingleSubstitution35 [uni17C9 uni17C9.r] @kmClass22 [uni17B6 uni17C4 uni17C5];
+    } kmChainedContextualGSUB24;
+
+    lookup kmChainedContextualGSUB25 {
+        sub uni1794' lookup kmSingleSubstitution36 [uni17B6 uni17C4 uni17C5 uni17C5.right];
+        sub uni1794' lookup kmSingleSubstitution36 [uni17BB uni17C9 uni17C9.r uni17CA] [uni17B6 uni17C4 uni17C5 uni17C5.right];
+        sub uni1794' lookup kmSingleSubstitution37 @kmClass22 uni17C4;
+        sub uni1794' lookup kmSingleSubstitution37 @kmClass22 uni17C5;
+    } kmChainedContextualGSUB25;
+
+    lookup kmLigatureSubstitution26 {
+        lookupflag IgnoreMarks;
+        sub uni1780 uni17B6 by uni178017B6;
+        sub uni1780 uni17C5.right by uni178017C5;
+        sub uni1781 uni17B6 by uni178117B6;
+        sub uni1781 uni17C5.right by uni178117C5;
+        sub uni1782 uni17B6 by uni178217B6;
+        sub uni1782 uni17C5.right by uni178217C5;
+        sub uni1783 uni17B6 by uni178317B6;
+        sub uni1783 uni17C5.right by uni178317C5;
+        sub uni1784 uni17B6 by uni178417B6;
+        sub uni1784 uni17C5.right by uni178417C5;
+        sub uni1785 uni17B6 by uni178517B6;
+        sub uni1785 uni17C5.right by uni178517C5;
+        sub uni1786 uni17B6 by uni178617B6;
+        sub uni1786 uni17C5.right by uni178617C5;
+        sub uni1787 uni17B6 by uni178717B6;
+        sub uni1787 uni17C5.right by uni178717C5;
+        sub uni1788 uni17B6 by uni178817B6;
+        sub uni1788 uni17C5.right by uni178817C5;
+        sub uni1789 uni17B6 by uni178917B6;
+        sub uni1789 uni17C5.right by uni178917C5;
+        sub uni1789.a uni17B6 by uni178917B6.a;
+        sub uni1789.a uni17C5.right by uni178917C5.a;
+        sub uni178A uni17B6 by uni178A17B6;
+        sub uni178A uni17C5.right by uni178A17C5;
+        sub uni178B uni17B6 by uni178B17B6;
+        sub uni178B uni17C5.right by uni178B17C5;
+        sub uni178C uni17B6 by uni178C17B6;
+        sub uni178C uni17C5.right by uni178C17C5;
+        sub uni178D uni17B6 by uni178D17B6;
+        sub uni178D uni17C5.right by uni178D17C5;
+        sub uni178E uni17B6 by uni178E17B6;
+        sub uni178E uni17C5.right by uni178E17C5;
+        sub uni178F uni17B6 by uni178F17B6;
+        sub uni178F uni17C5.right by uni178F17C5;
+        sub uni1790 uni17B6 by uni179017B6;
+        sub uni1790 uni17C5.right by uni179017C5;
+        sub uni1791 uni17B6 by uni179117B6;
+        sub uni1791 uni17C5.right by uni179117C5;
+        sub uni1792 uni17B6 by uni179217B6;
+        sub uni1792 uni17C5.right by uni179217C5;
+        sub uni1793 uni17B6 by uni179317B6;
+        sub uni1793 uni17C5.right by uni179317C5;
+        sub uni1794.a uni17B6 by uni179417B6;
+        sub uni1794.a uni17C5.right by uni179417C5;
+        sub uni1794.a2 uni17B6 by uni179417B6.high;
+        sub uni1794.a2 uni17C5.right by uni179417C5.high;
+        sub uni1795 uni17B6 by uni179517B6;
+        sub uni1795 uni17C5.right by uni179517C5;
+        sub uni1796 uni17B6 by uni179617B6;
+        sub uni1796 uni17C5.right by uni179617C5;
+        sub uni1797 uni17B6 by uni179717B6;
+        sub uni1797 uni17C5.right by uni179717C5;
+        sub uni1798 uni17B6 by uni179817B6;
+        sub uni1798 uni17C5.right by uni179817C5;
+        sub uni1799 uni17B6 by uni179917B6;
+        sub uni1799 uni17C5.right by uni179917C5;
+        sub uni179A uni17B6 by uni179A17B6;
+        sub uni179A uni17C5.right by uni179A17C5;
+        sub uni179B uni17B6 by uni179B17B6;
+        sub uni179B uni17C5.right by uni179B17C5;
+        sub uni179C uni17B6 by uni179C17B6;
+        sub uni179C uni17C5.right by uni179C17C5;
+        sub uni179D uni17B6 by uni179D17B6;
+        sub uni179D uni17C5.right by uni179D17C5;
+        sub uni179E uni17B6 by uni179E17B6;
+        sub uni179E uni17C5.right by uni179E17C5;
+        sub uni179F uni17B6 by uni179F17B6;
+        sub uni179F uni17C5.right by uni179F17C5;
+        sub uni17A0 uni17B6 by uni17A017B6;
+        sub uni17A0 uni17C5.right by uni17A017C5;
+        sub uni17A1 uni17B6 by uni17A117B6;
+        sub uni17A1 uni17C5.right by uni17A117C5;
+        sub uni17A2 uni17B6 by uni17A217B6;
+        sub uni17A2 uni17C5.right by uni17A217C5;
+        sub uni17D21783 uni17B6 by uni17D2178317B6;
+        sub uni17D21783 uni17C5.right by uni17D2178317C5;
+        sub uni17D21783.low uni17B6 by uni17D2178317B6.low;
+        sub uni17D21783.low uni17C5.right by uni17D2178317C5.low;
+        sub uni17D21788 uni17B6 by uni17D2178817B6;
+        sub uni17D21788 uni17C5.right by uni17D2178817C5;
+        sub uni17D21788.low uni17B6 by uni17D2178817B6.low;
+        sub uni17D21788.low uni17C5.right by uni17D2178817C5.low;
+        sub uni17D2178D uni17B6 by uni17D2178D17B6;
+        sub uni17D2178D uni17C5.right by uni17D2178D17C5;
+        sub uni17D2178D.low uni17B6 by uni17D2178D17B6.low;
+        sub uni17D2178D.low uni17C5.right by uni17D2178D17C5.low;
+        sub uni17D21794 uni17B6 by uni17D2179417B6;
+        sub uni17D21794 uni17C5.right by uni17D2179417C5;
+        sub uni17D21794.low uni17B6 by uni17D2179417B6.low;
+        sub uni17D21794.low uni17C5.right by uni17D2179417C5.low;
+        sub uni17D21799 uni17B6 by uni17D2179917B6;
+        sub uni17D21799 uni17C5.right by uni17D2179917C5;
+        sub uni17D21799.low uni17B6 by uni17D2179917B6.low;
+        sub uni17D21799.low uni17C5.right by uni17D2179917C5.low;
+        sub uni17D2179E uni17B6 by uni17D2179E17B6;
+        sub uni17D2179E uni17C5.right by uni17D2179E17C5;
+        sub uni17D2179E.low uni17B6 by uni17D2179E17B6.low;
+        sub uni17D2179E.low uni17C5.right by uni17D2179E17C5.low;
+        sub uni17D2179F uni17B6 by uni17D2179F17B6;
+        sub uni17D2179F uni17C5.right by uni17D2179F17C5;
+        sub uni17D2179F.low uni17B6 by uni17D2179F17B6.low;
+        sub uni17D2179F.low uni17C5.right by uni17D2179F17C5.low;
+    } kmLigatureSubstitution26;
+} clig;
+
+feature abvm {
+    # Automatic Code
+    script khmr;
+    lookup kmChainedContextualGPOS25;
+    lookup kmChainedContextualGPOS26;
+    lookup kmChainedContextualGPOS27;
+    lookup kmChainedContextualGPOS28;
+} abvm;
+
+feature blwm {
+    # Automatic Code
+    script khmr;
+    lookup kmChainedContextualGPOS41;
+    lookup kmChainedContextualGPOS42;
+    # Apply after the automatic mark anchors. Keep UU and UA clear of
+    # the sweep of subscript RO in ទ្រូ and ទ្រួ.
+    pos [uni1781 uni1791] uni17BC.b' <16 0 0 0>;
+    pos [uni1781 uni1791] uni17BD.b' <34 0 0 0>;
+} blwm;
+
+feature dist {
+    # Automatic Code
+    script khmr;
+    lookup kmEndSpace;
+    # LA has its own descender. Keep the second LA clear of it.
+    pos uni17A1 <0 0 268 0> uni17D217A1;
+    # Make room for YA and IE beside wide subscripts on narrow bases.
+    pos [uni17D21797.r uni17D21798.r] uni17BF.right2' <32 0 32 0>;
+    pos [uni17D21797.r uni17D21798.r] uni17C0.right2' <20 0 20 0>;
+    lookup kmChainedContextualGPOS5;
+    lookup kmChainedContextualGPOS6;
+    lookup kmStartSpace {
+        ignore pos @kmText [uni179A uni179C]' @kmWideAbove;
+        pos [uni179A uni179C]' <36 0 36 0> @kmWideAbove;
+        # Keep PHO clear of a preceding comma in ExtraBold Italic.
+        ignore pos @kmText [uni1797 uni179717B6]';
+        pos [uni1797 uni179717B6]' <19 0 19 0>;
+    } kmStartSpace;
+} dist;

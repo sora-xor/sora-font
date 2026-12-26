@@ -1,3 +1,22 @@
+Sora multilingual 2.100
+
+* Added original Hebrew letters and final forms, vowel points, cantillation,
+  punctuation, Yiddish digraphs and the shekel sign in both widths.
+  Added a right-to-left Hebrew specimen and mark positioning checks.
+  Adjusted meteg, holam and cantillation spacing, including contextual
+  vowel placement under qof. Replaced the reflected nun component with
+  an outline and added collision checks across the weight range.
+* Positioned combining marks on the new letters and corrected dot
+  removal under accents in į, ĳ, Ukrainian і and Cyrillic ј.
+* Raised Cyrillic stress marks over б, ф, ђ, ћ, Ґ and ґ and adjusted
+  their spacing over a macron or dieresis. Restored lower attachments
+  on А, а, Ӑ and ӑ and moved commas below central descenders.
+* Added coverage for Armenian, Georgian, Arabic, Urdu, Divehi, Bengali,
+  Devanagari, Thai, Burmese, Khmer, Ethiopic, Tibetan, Dzongkha,
+  Mongolian and Manchu alongside Latin, Cyrillic, Hebrew and cuneiform.
+* Added checks of the desktop files, on-demand webfont delivery,
+  and Windows rendering using WPF and Win32 Edit.
+
 Sora JP 2.100
 * Added original full-width and half-width hiragana and katakana,
   including voiced, small, historical and vertical forms.

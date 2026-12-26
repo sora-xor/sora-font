@@ -226,9 +226,9 @@ nav a:hover, footer a:hover, .options button:hover, #try-glyph:hover { color: va
 }
 #guides span::after { right: auto; width: calc(var(--gutter) - 1rem); opacity: .85; }
 #guides .x-height::before { border-bottom-style: dashed; }
-#guides .cap { top: calc(-.39 * var(--size)); }
+#guides .cap { top: calc((var(--baseline, .34) - .73) * var(--size)); }
 #guides .x-height { top: calc(var(--x-offset, -.205) * var(--size)); }
-#guides .baseline { top: calc(.34 * var(--size)); }
+#guides .baseline { top: calc(var(--baseline, .34) * var(--size)); }
 #stage.compact #guides span { color: transparent; }
 #stage.compact #guides span::before, #stage.compact #guides span::after { color: var(--rule, white); }
 #poster[data-theme=paper] { --rule: var(--ink); }

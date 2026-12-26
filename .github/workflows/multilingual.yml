@@ -1,0 +1,104 @@
+name: Sora multilingual
+
+on:
+  pull_request:
+    paths:
+      - "sources/**"
+      - "requirements.txt"
+      - ".github/workflows/multilingual.yml"
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      FONTS: .build/multilingual
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build the multilingual family
+        run: bash sources/build.sh --output "$FONTS"
+      - name: Compare Armenian drawings and shaping in both variable editions
+        run: |
+          bash sources/build.sh --armenian --variable-only --output .build/armenian-reference
+          python sources/check_armenian.py --fonts "$FONTS" --variable-only --reference .build/armenian-reference
+      - name: Compare Divehi with the compact edition in every format
+        run: |
+          bash sources/build.sh --thaana --output .build/divehi-reference
+          python sources/check_thaana.py --fonts "$FONTS" --reference .build/divehi-reference --extended
+      - name: Check all scripts and distribution formats
+        run: |
+          python sources/check.py --fonts "$FONTS" --amharic --arabic --armenian --bengali --burmese --cuneiform \
+            --devanagari --dzongkha --georgian --hebrew --khmer --mongolian --thaana --thai --tibetan --urdu
+          python sources/check_georgian.py --fonts "$FONTS"
+          python sources/check_devanagari.py --fonts "$FONTS" --variable-only
+          python sources/check_cyrillic.py --fonts "$FONTS"
+          python sources/check_bashkir.py --fonts "$FONTS"
+          python sources/check_webfonts.py --fonts "$FONTS"
+          python sources/check_multilingual_marks.py --fonts "$FONTS" --static --dotted-circle
+          python sources/check_outlines.py --fonts "$FONTS"
+          python sources/check_spacing.py --fonts "$FONTS"
+          python sources/check_multilingual_spacing.py --fonts "$FONTS"
+          python sources/check_armenian.py --fonts "$FONTS"
+          python sources/check_hebrew.py --fonts "$FONTS"
+          python sources/check_tibetan.py --fonts "$FONTS" --extended
+          python sources/check_khmer.py --fonts "$FONTS"
+          python sources/check_thai.py --fonts "$FONTS" --variable-only --extended
+          python sources/check_burmese.py --fonts "$FONTS"
+      - name: Validate each desktop format separately
+        run: |
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --full-lists --error-code-on FAIL \
+              --loglevel INFO --ghmarkdown ".build/$format.md" --json ".build/$format.json" "$FONTS/$format/"*
+          done
+          python sources/check_multilingual_fontbakery.py --fonts "$FONTS" --reports .build
+          python sources/check_multilingual_contours.py --fonts "$FONTS"
+      - name: Check desktop size growth, character coverage and counters
+        run: |
+          fontbakery check-profile sources/fontbakery_sora.py --jobs 0 --skip-network --error-code-on WARN \
+            --loglevel INFO --json .build/sora-desktop.json \
+            "$FONTS"/variable/*.ttf "$FONTS"/ttf/*.ttf "$FONTS"/otf/*.otf
+      - name: Package and compare every font with the tested files
+        run: |
+          python sources/package_multilingual.py --fonts "$FONTS"
+          (cd dist && sha256sum --check Sora-Multilingual-SHA256SUMS)
+          python sources/check_multilingual_delivery.py --fonts "$FONTS" --report .build/web-sizes.json
+          for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
+            unzip -q "dist/$edition.zip" -d ".build/$edition"
+            (cd ".build/$edition" && sha256sum --check SHA256SUMS)
+          done
+          diff -qr "$FONTS" .build/Sora-Multilingual/fonts
+      - name: Test the offline specimens in Chromium
+        run: |
+          npm install --no-save --prefix .build/browser playwright@1.66.1
+          .build/browser/node_modules/.bin/playwright install --with-deps chromium
+          export NODE_PATH="$PWD/.build/browser/node_modules"
+          for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
+            node sources/check_multilingual_browser.cjs "dist/$edition.zip"
+          done
+      - name: Save FontBakery reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Multilingual-QA
+          path: |
+            .build/*.md
+            .build/*.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Multilingual
+          path: |
+            dist/Sora-Multilingual*.zip
+            dist/Sora-Multilingual-SHA256SUMS
+          if-no-files-found: error

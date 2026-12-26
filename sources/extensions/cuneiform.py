@@ -17,32 +17,53 @@ _MASTERS = (100, 400, 800)
 
 
 class _CFFContours(ContourFilterPen):
-    """Drop paths reduced to one point or a line by CFF coordinate rounding."""
+    """Remove only exact collapses and retraced lines after CFF rounding."""
 
     removed = False
 
     def filterContour(self, contour):
+        path = [contour[0]]
+        for op, points in contour[1:-1]:
+            if all(p == path[-1][1][-1] for p in points):
+                continue
+            if op == "lineTo" and path[-1][0] == "lineTo" and points[0] == path[-2][1][-1]:
+                path.pop()  # A to B and immediately back to A
+                continue
+            path.append((op, points))
+        # The first line can also retrace the implicit closing edge.
+        if len(path) > 2 and path[1][0] == "lineTo" and path[1][1][0] == path[-1][1][-1]:
+            path[:2] = [("moveTo", path[1][1])]
+
         # Count cubic controls as well as endpoints. A closed curve can have
         # just one on-curve point and still enclose a valid impression.
-        if len({p for _, points in contour for p in points}) < 3:
-            self.removed = True
-            return []
-        return contour
+        points = {p for _, coords in path for p in coords}
+        if len(points) >= 3:
+            x, y = points.pop()
+            u, v = points.pop()
+            if any((a - x) * (v - y) != (b - y) * (u - x) for a, b in points):
+                path.append(contour[-1])
+                self.removed |= len(path) != len(contour)
+                return path
+        self.removed = True
+        return []
 
 
 def clean_cff(font):
     """Repair only affected static charstrings after overlap removal."""
     top = font["CFF "].cff[0]
-    for cp, name in font.getBestCmap().items():
-        if not (0x10380 <= cp <= 0x103D5 or 0x12000 <= cp <= 0x12686):
-            continue
+    names = {name for cp, name in font.getBestCmap().items()
+             if 0x10380 <= cp <= 0x103D5 or 0x12000 <= cp <= 0x12686}
+    # Tibetan stacks, Dzongkha alternates and Bengali conjuncts often have
+    # no cmap entry but can leave rounded slivers after overlap removal.
+    names.update(name for name in font.getGlyphOrder() if name.startswith("uni0F") or "beng" in name)
+    for name in sorted(names):
         drawing = RecordingPen()
         pen = _CFFContours(drawing)
         top.CharStrings[name].draw(pen)
         if pen.removed:
             advance = font["hmtx"][name][0]
             width = None if advance == top.Private.defaultWidthX else advance - top.Private.nominalWidthX
-            output = T2CharStringPen(width, None)
+            output = T2CharStringPen(width, None, roundTolerance=0)
             drawing.replay(output)
             top.CharStrings[name] = output.getCharString(private=top.Private, globalSubrs=top.GlobalSubrs)
 

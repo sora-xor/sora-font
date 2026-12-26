@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-sample="sux">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Try Sora in cuneiform, Latin and Cyrillic with eight weights, italics, tabular figures and a slashed zero.">
-  <title>Sora — Cuneiform</title>
+  <meta name="description" content="Try Sora in Latin, Cyrillic, Hebrew and cuneiform.">
+  <title>Sora — Interactive type specimen</title>
   <link rel="icon" href="sora.svg" type="image/svg+xml">
   <link rel="stylesheet" href="specimen.css">
   <script defer src="specimen.js"></script>
@@ -40,7 +40,7 @@
         <div class="poster-tools">
           <div class="samples">
             <button class="icon" id="previous" type="button" aria-label="Previous sample"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <span id="counter">08 / 09</span>
+            <span id="counter">01 / 10</span>
             <button class="icon" id="next" type="button" aria-label="Next sample"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <span class="sr" id="announcement" role="status" dir="auto"></span>
           </div>
@@ -56,7 +56,7 @@
             <span class="x-height">x-height</span>
             <span class="baseline">Baseline</span>
           </div>
-          <input id="text" dir="auto" type="text" aria-label="Editable specimen text" aria-describedby="editing-help" lang="sux" value="𒀭𒂗𒆠" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <input id="text" dir="auto" type="text" aria-label="Editable specimen text" aria-describedby="editing-help" value="Sora" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off">
           <span class="sr" id="editing-help">Edit the text or use the sample arrows. The text shrinks as you type, down to 12 pixels.</span>
           <span id="measure" dir="auto" aria-hidden="true"></span>
         </div>
@@ -100,7 +100,7 @@
     <section id="styles" class="chapter">
       <div class="chapter-intro">
         <h2>Styles</h2>
-        <p>Sora covers 1,638 cuneiform characters. Use the arrow keys to browse signs in the glyph grid. Try any of the eight weights in upright or italic.</p>
+        <p>Sora means sky in Japanese. Its open counters and tall lowercase letters keep text clear at small sizes. Try any of the eight weights in upright or italic.</p>
       </div>
       <div id="weights"></div>
     </section>
@@ -133,7 +133,8 @@
             <option>Cyrillic</option>
             <option>Figures &amp; symbols</option>
             <option>Punctuation</option>
-
+<!-- additional-scripts -->
+<!-- cuneiform -->
             <optgroup label="Cuneiform">
               <option data-ranges="12000-12399" data-lang="akk">Sumero-Akkadian</option>
               <option data-ranges="12400-1247F" data-lang="und-Xsux">Numbers &amp; punctuation</option>
@@ -142,7 +143,10 @@
               <option data-ranges="10380-1039D 1039F" data-lang="uga">Ugaritic</option>
               <option data-ranges="103A0-103C3 103C8-103D5" data-lang="peo">Old Persian</option>
             </optgroup>
-
+<!-- /cuneiform -->
+            <option data-lang="he" data-dir="rtl" data-ranges="05D0-05EA 05EF-05F4 05B0-05C9 20AA">Hebrew</option>
+            <option data-lang="he" data-dir="rtl" data-ranges="0591-05AF">Hebrew cantillation</option>
+<!-- /additional-scripts -->
           </select>
           <svg aria-hidden="true"><use href="#chevron"/></svg>
         </label>
@@ -159,13 +163,13 @@
     <section id="download" class="chapter">
       <div>
         <h2>Download</h2>
-        <p>Use Sora in personal and commercial projects under the SIL Open Font License. The desktop fonts are in the Sora Cuneiform archives.</p>
+        <p>Use Sora in personal and commercial projects under the <a href="https://github.com/sora-xor/sora-font/blob/master/OFL.txt">SIL Open Font License</a>.</p>
       </div>
       <div class="downloads">
         <a download href="fonts/Sora%5Bwght%5D.woff2">Sora Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
         <a download href="fonts/Sora-Italic%5Bwght%5D.woff2">Sora Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
 
-        <a download="OFL.txt" href="../OFL.txt">Font license <span>TXT</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a href="https://github.com/sora-xor/sora-font/tree/master/fonts">All formats <span>GitHub</span><svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
   </main>

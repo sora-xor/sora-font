@@ -1,0 +1,43 @@
+# Thai layout adapted from Noto Sans Thai 2.002, SIL OFL 1.1.
+# Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+
+@thBelow = [uni0E38 uni0E39 uni0E3A];
+@thTones = [uni0E48 uni0E49 uni0E4A uni0E4B uni0E4C];
+@thHigh = [uni0E31 uni0E34 uni0E35 uni0E36 uni0E37 uni0E47 @thTones uni0E4D];
+@thNarrow = [uni0E31.narrow uni0E34.narrow uni0E35.narrow uni0E36.narrow
+             uni0E37.narrow uni0E47.narrow uni0E48.narrow uni0E49.narrow
+             uni0E4A.narrow uni0E4B.narrow uni0E4C.narrow uni0E4D.narrow];
+@thTall = [uni0E1B uni0E1D uni0E1F];
+
+feature ccmp {
+    script thai;
+    # Shapers normally decompose sara am before GSUB.
+    sub uni0E33 by uni0E4D uni0E32;
+
+    # Remove detachable tails, shorten the others and lower their vowels.
+    lookup thTails {
+        sub [uni0E0D uni0E10 uni0E0E uni0E0F uni0E24 uni0E26]' @thBelow
+            by [uni0E0D.less uni0E10.less uni0E0E.short uni0E0F.short uni0E24.short uni0E26.short];
+        sub [uni0E0E.short uni0E0F.short uni0E24.short uni0E26.short] @thBelow'
+            by [uni0E38.small uni0E39.small uni0E3A.small];
+    } thTails;
+
+    # Look through below-base vowels for an upper mark beside an ascender.
+    lookup thAscenders {
+        lookupflag UseMarkFilteringSet [@thHigh uni0E4E];
+        sub uni0E2C' [@thHigh uni0E4E] by uni0E2C.short;
+        sub @thTall @thHigh' by @thNarrow;
+    } thAscenders;
+
+    # Second-tier tone marks follow the vowel's mark-to-mark anchor.
+    lookup thStack {
+        sub [@thHigh @thNarrow uni0E4E] @thTones'
+            by [uni0E48.small uni0E49.small uni0E4A.small uni0E4B.small uni0E4C.small];
+    } thStack;
+} ccmp;
+
+feature liga {
+    script thai;
+    sub uni0E24 uni0E45 by uni0E240E45;
+    sub uni0E26 uni0E45 by uni0E260E45;
+} liga;
