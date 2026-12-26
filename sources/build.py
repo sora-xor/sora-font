@@ -19,6 +19,7 @@ from ufo2ft.instantiator import Instantiator
 
 from extensions import cuneiform, cyrillic, cyrillic_plus, finance, latin, latin_plus, marks, ogonek, refinements
 from extensions.static_order import OrderCFFContours, normalize_ttf
+from extensions.static_woff2 import encode_static
 from metadata import WEIGHTS, add_stat, finish, static_name, variable_name
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,11 +71,14 @@ def output(font, path):
     font.save(path)
     if path.suffix == ".ttf":
         # Only compress completed binaries. Don't read older releases from fonts/.
-        web = TTFont(path, recalcTimestamp=False)
-        web.flavor = "woff2"
         dest = path.parent.parent / "woff2" / path.with_suffix(".woff2").name
         dest.parent.mkdir(exist_ok=True)
-        web.save(dest)
+        with TTFont(path, recalcTimestamp=False) as web:
+            if "fvar" in web:
+                web.flavor = "woff2"
+                web.save(dest)
+            else:
+                dest.write_bytes(encode_static(web))
     print(f"Built {path.name}", flush=True)
 
 

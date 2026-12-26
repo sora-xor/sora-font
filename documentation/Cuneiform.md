@@ -54,6 +54,7 @@ Use Python 3.12 and the [pinned dependencies](../requirements.txt). From the rep
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python sources/test_cuneiform_repro.py
 bash sources/build.sh --cuneiform --output .build/cuneiform-release
 python sources/check.py --cuneiform --fonts .build/cuneiform-release
 python sources/check_outlines.py --fonts .build/cuneiform-release
@@ -78,3 +79,13 @@ python sources/check_cuneiform_pdf.py
 ```
 
 The browser test checks the standalone and extracted testers offline. It verifies keyboard navigation, all six cuneiform menus, both webfont downloads and the license. Chromium also checks the actual font used for each character set. It prints the proof on one landscape US Letter page, using static Sora faces for searchable PDF text. The PDF check verifies the embedded fonts and compares both columns of extracted text with the HTML source. The browser version uses the variable upright font.
+
+## Reproducible font builds
+
+The [cuneiform workflow](../.github/workflows/cuneiform.yml) compiles the same sources independently on Linux and macOS. It extracts the fonts from the Linux release ZIP, requires 52 files and compares the entire directory with the macOS output using `diff -qr`. To repeat the comparison locally, copy the two clean output directories to one machine and run `diff -qr linux-fonts macos-fonts`. Use the same dependency versions and the same `SOURCE_DATE_EPOCH` on both hosts. The build supplies a fixed epoch by default.
+
+Compound signs use dot products on the integer design grid to decide whether a corner projects inside an edge. This keeps floating-point rounding at the endpoints from changing wedge spacing. Fourteen perpendicular joins retain the clearances of the reviewed 2.100 drawings. After overlap removal the compiler orders repeated impressions and the dotted circle consistently, and removes a redundant baseline point from the straight stem of Cyrillic small dje before hinting.
+
+The static WOFF2 writer uses Brotli quality 9. At quality 11, Linux and macOS produced different compressed streams for two faces even though the transformed tables were identical. Quality 9 trades a modest increase in file size for reproducible compression. The variable WOFF2 files retain their original compression.
+
+The [published 2.100 archives](https://github.com/sora-xor/sora-font/releases/tag/cuneiform-v2.100) predate this change. Their variable fonts are unchanged. Static files rebuilt from the updated sources can have different checksums from the original release because contour order affects hinting and CFF compression. The comparison covers the TTF, OTF and WOFF2 files. ZIP container metadata and the browser-generated proof are outside the comparison.
