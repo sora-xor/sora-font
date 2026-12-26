@@ -1,0 +1,155 @@
+name: Cuneiform release reproducibility
+run-name: Verify ${{ github.event.release.tag_name || inputs.tag }} from both source archives
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published cuneiform-v… tag to verify
+        required: true
+        type: string
+      publish:
+        description: Update the release attachments after successful verification
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cuneiform-verify-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  SCRIPTS: .github/scripts/cuneiform
+
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'cuneiform-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.pin.outputs.commit }}
+      tree: ${{ steps.pin.outputs.tree }}
+      id: ${{ steps.pin.outputs.id }}
+      inventory: ${{ steps.pin.outputs.inventory }}
+    steps:
+      - &helpers
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: /.github/
+          sparse-checkout-cone-mode: false
+      - &python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s "$SCRIPTS"
+      - id: pin
+        name: Resolve the release, tag, source tree and asset hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/release.py"
+
+  rebuild:
+    needs: prepare
+    name: ${{ matrix.os }}-${{ matrix.archive }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [Linux, macOS]
+        archive: [zip, tar.gz]
+    runs-on: ${{ matrix.os == 'Linux' && 'ubuntu-latest' || 'macos-latest' }}
+    timeout-minutes: 45
+    env:
+      FORMAT: ${{ matrix.archive }}
+      COMMIT: ${{ needs.prepare.outputs.commit }}
+      TREE: ${{ needs.prepare.outputs.tree }}
+      PYTHONNOUSERSITE: '1'
+      PIP_NO_CACHE_DIR: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - *helpers
+      - *python
+      - name: Check every archive member against the tagged tree and exclude prebuilt fonts
+        run: |
+          curl -fsSL --retry 4 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/refs/tags/$TAG.$FORMAT" -o "source.$FORMAT"
+          python "$SCRIPTS/extract.py" "$FORMAT" "$COMMIT" "$TREE"
+      - name: Compile and test in a fresh environment using only the archived inputs
+        run: |
+          python -m venv "$RUNNER_TEMP/build-env"
+          source "$RUNNER_TEMP/build-env/bin/activate"
+          python -m pip install --disable-pip-version-check --no-cache-dir -r source/requirements.txt
+          python -m pip freeze > report/packages.txt
+          unset SOURCE_DATE_EPOCH
+          test ! -e out
+          cd source
+          python sources/test_cuneiform_repro.py
+          bash sources/build.sh --cuneiform --output "$GITHUB_WORKSPACE/out"
+          python sources/check.py --cuneiform --fonts "$GITHUB_WORKSPACE/out"
+          python sources/check_outlines.py --fonts "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}-${{ matrix.archive }}
+          path: |
+            report/
+            out/
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 7
+
+  verify:
+    needs: [prepare, rebuild]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - *helpers
+      - *python
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '{Linux,macOS}-*'
+          path: builds
+          digest-mismatch: error
+      - name: Compare all 208 files with the release and prepare the attachments
+        env: &pins
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.prepare.outputs.id }}
+          COMMIT: ${{ needs.prepare.outputs.commit }}
+          TREE: ${{ needs.prepare.outputs.tree }}
+          INVENTORY: ${{ needs.prepare.outputs.inventory }}
+        run: python "$SCRIPTS/report.py"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-release
+          path: attachments/
+          overwrite: true
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, verify]
+    if: >-
+      github.event_name == 'release' ||
+      (inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - *helpers
+      - *python
+      - uses: actions/download-artifact@v8
+        with:
+          name: verified-release
+          path: attachments
+          digest-mismatch: error
+      - name: Publish verified evidence and replace the checksums last
+        env: *pins
+        run: python "$SCRIPTS/publish.py"
