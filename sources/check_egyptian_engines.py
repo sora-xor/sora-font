@@ -42,12 +42,16 @@ def check_engines(path):
     pairs = [column + "𓐱𓅓", "𓅓𓐱" + column, column + "𓐱" + column]
     blanks = [chr(cp) + "𓐰𓀀" for cp in (0x13441, 0x13442)]
     sample = " ".join([sample, "𓈖𓐰𓈖", *grids, *insertions, *pairs, *blanks])
+    # This reaches CoreText's syllable limit on the seventh sign.
+    dense = ["𓐰".join(["𓐱".join([unit] * 3)] * 3) for unit in ("𓂑︀𓑀𓑇", "𓑃︀𓑀𓑕")]
     for direction in ("ltr", "rtl"):
         # CoreText can emit a mark before its base in RTL. Compare the
-        # multiset of absolute placements for these short editorial runs.
-        for marked in ("𓀀𓑇𓐰𓉐 𓀀𓐰𓉐𓑕 𓉐𓏤𓑕𓉐", "𓀀𓑀𓑇𓐱𓉐 𓑃︀𓐱𓑃︀ 𓑃︀𓐰𓑃︀"):
+        # multiset of absolute placements for these editorial runs.
+        for marked in ("𓀀𓑇𓐰𓉐 𓀀𓐰𓉐𓑕 𓉐𓏤𓑕𓉐", "𓀀𓑀𓑇𓐱𓉐 𓑃︀𓐱𓑃︀ 𓑃︀𓐰𓑃︀", *dense):
             ot, width = placed(path, font, "ot", direction, marked)
             ct, ct_width = placed(path, font, "coretext", direction, marked)
+            if marked in dense and (width != 740 or len(ot) != 18):
+                raise ValueError(f"Expected nine signs and nine masks in {marked!r}")
             if not ot or sorted(ot) != sorted(ct) or width != ct_width:
                 raise ValueError(f"Different {direction} editorial placements: {ot} vs {ct}")
         ot, width = placed(path, font, "ot", direction, sample)

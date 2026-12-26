@@ -4,6 +4,8 @@
 
 Install the [upright](../fonts/variable/SoraEgyptian%5Bwght%5D.ttf) and [italic](../fonts/variable/SoraEgyptian-Italic%5Bwght%5D.ttf) variable fonts and select **Sora Egyptian**. Both include Sora’s Latin and Cyrillic and support weights 100–800. For the web, use the [upright](../fonts/woff2/SoraEgyptian%5Bwght%5D.woff2) and [italic](../fonts/woff2/SoraEgyptian-Italic%5Bwght%5D.woff2) WOFF2s.
 
+For Pages, TextEdit and other native macOS applications, install [Sora Egyptian Mac](../output/Sora-Egyptian-Mac/) or **Sora Egyptian Mac Cover** for densely annotated groups. The Mac fonts keep all 5,067 signs and use the same outlines, metrics and layout as their standard counterparts. Choose the Mac family in the application. No changes to the inscription are needed.
+
 ## Try the signs
 
 Open the [specimen](../docs/index.html?lang=egy). Choose **Glyphs → Egyptian hieroglyphs** or **Egyptian Extended-A**, select a sign and press **Try in tester**. Use Unicode signs directly. Typing English letters leaves them in English.
@@ -100,6 +102,7 @@ for family in static variable; do
     fontbakery check-universal --skip-network --error-code-on WARN --json "$small/$family.json" "$small/$family"/*.ttf || exit 1
     python sources/check_egyptian_reports.py "$small/$family.json" "$small/$family" || exit 1
 done
+python sources/package_egyptian_mac.py --source "$release" --output dist
 python sources/package_egyptian.py --source "$release" --output dist
 python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
 python sources/check_egyptian_editorial.py docs/fonts/SoraEgyptianCore*.woff2
@@ -112,5 +115,9 @@ The static build reads the original Sora 2.000 revision `7f9a9c5d0ccd1c099cfac42
 The regional test renders every sign and its reflection at 256 pixels per em in all eight named weights. It requires increasing pixel coverage and rejects losses above 2% of the originally dark region between any two weights. Paired layout tests allow two design units of integer rounding when comparing variable instances with static faces. Native FreeType tests report any raster overflow directly. The full poster scan covers both orientations at all three masters and in the two static fonts. The 63-sign regression set also covers every named intermediate weight. Off-grid sizes expose nearly level bars that land on a single scanline at certain pixel boundaries. A separate PNG tool test compares the two raster paths at 256 pixels per em and renders the 39 regression signs up to 4,096 pixels per em.
 
 With Playwright and Chromium installed, run `node sources/check_egyptian_specimen.cjs` to check the fonts Chromium actually uses for transliteration and mixed-script lines.
+
+A dense quadrat can make CoreText inject dotted circles between a sign and its modifiers. The fonts keep these placeholders transparent during grouping and restore the drawing for a typed circle. Independently, at a 64-unit UTF-16 buffer boundary CoreText can ask the font for a high surrogate in isolation. Only the Mac families answer the five such probes for the Egyptian blocks. Those non-scalar entries are internal to CoreText font selection. Use the standard family for general distribution, web fonts and subsetting.
+
+On macOS run `python sources/check_egyptian_mac.py --source "$release" --mac dist/Sora-Egyptian-Mac` to check the actual fonts, glyph IDs, positions and line widths with both private and process-registered fonts.
 
 On macOS with a CoreText-enabled build of `hb-shape`, compare both shaping engines in each direction with `python sources/check_egyptian_engines.py "$release"/{static,variable}/*.ttf`.

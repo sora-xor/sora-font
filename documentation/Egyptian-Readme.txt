@@ -12,6 +12,11 @@ the asterisk, capital sharp S and selected math operators. Stylistic set
 1 includes the split asterisk. The layout engine handles soft hyphens.
 You can install the cover fonts alongside Sora Egyptian.
 
+Native macOS applications
+Use the separate Sora Egyptian Mac or Sora Egyptian Mac Cover family for
+dense groups with variation selectors, reflection and damage marks. This
+keeps CoreText from switching fonts partway through an inscription.
+
 Smaller desktop files
 Each full TTF exceeds 1 MiB. The separate Text edition includes 200
 signs. The Ranges package divides the 5,067 signs among 20 families.

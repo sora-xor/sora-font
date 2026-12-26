@@ -7,9 +7,10 @@ No rule depends on the number of base signs or enumerates pairs of glyphs.
 
 from functools import cache
 from itertools import product
-from math import radians, tan
+from math import cos, pi, radians, sin, tan
 
 from fontTools.otlLib.builder import (
+    LOOKUP_FLAG_IGNORE_BASE_GLYPHS,
     LOOKUP_FLAG_IGNORE_MARKS,
     buildAnchor,
     buildCoverage,
@@ -155,6 +156,22 @@ def set_blank_forms(font, names):
         glyf[name] = glyph
 
 
+def _dotted_circle(slope):
+    """Draw a visible dotted circle for explicitly typed U+25CC."""
+    pen = TTGlyphPen(None)
+    for i in range(12):
+        angle = i * pi / 6
+        y = round(365 + 255 * sin(angle))
+        x = round(330 + 255 * cos(angle) + slope * (y - 365))
+        pen.moveTo((x + 32, y))
+        pen.qCurveTo((x + 32, y - 32), (x, y - 32))
+        pen.qCurveTo((x - 32, y - 32), (x - 32, y))
+        pen.qCurveTo((x - 32, y + 32), (x, y + 32))
+        pen.qCurveTo((x + 32, y + 32), (x + 32, y))
+        pen.closePath()
+    return pen.glyph()
+
+
 def add_layout(font, italic, envelopes):
     """Use the same reference geometry for the cover and variable faces."""
     cmap = font.getBestCmap()
@@ -179,6 +196,22 @@ def add_layout(font, italic, envelopes):
         hmtx[name] = width, glyph.xMin
         if variations is not None:
             variations[name] = []
+
+    # CoreText inserts dotted circles inside a dense group, including one
+    # at a consumed variation selector that never goes through GSUB. Give
+    # that placeholder zero ink and advance. Explicit circles get a drawing
+    # during composition below.
+    dot = "uni25CC.placeholder"
+    visible = "uni25CC"
+    # The variable family already has a weight-aware dotted circle.
+    # Put any new advancing glyph before the zero-width fitted signs
+    # so hmtx can continue sharing their trailing advance.
+    if 0x25CC not in cmap:
+        variant(visible, _dotted_circle(slope), 660)
+    variant(dot, Glyph(), 0)
+    for table in font["cmap"].tables:
+        if table.isUnicode() and table.format in (4, 12):
+            table.cmap[0x25CC] = dot
 
     # Each orientation has its own clockwise base. Size forms use only
     # positive uniform scales, without reflections, shear or nesting.
@@ -294,6 +327,12 @@ def add_layout(font, italic, envelopes):
     sub = font["GSUB"].table
     pos = font["GPOS"].table
     classes = font["GDEF"].table.GlyphClassDef.classDefs
+    # The dotted circle is a base, not a combining mark. Egyptian signs
+    # use the unclassified GDEF class, so their dedicated lookups can
+    # skip the placeholder while retaining the real marks and sign bases.
+    classes[dot] = 1
+    skip_dot = LOOKUP_FLAG_IGNORE_BASE_GLYPHS
+    group_flags = skip_dot | LOOKUP_FLAG_IGNORE_MARKS
     all_masks = masks + [name for mapping in damage.values() for name in mapping.values()]
     for mark in [cmap[0x13440], *all_masks]:
         classes[mark] = 3
@@ -323,7 +362,8 @@ def add_layout(font, italic, envelopes):
     signs = [*envelopes, *mirrors.values()]
     plain = buildCoverage(signs, gids)
     toggle = single({**mirrors, **{v: k for k, v in mirrors.items()}})
-    reflect = lookup(sub, [_context([plain, buildCoverage([cmap[0x13440]], gids)], [(0, toggle)])])
+    reflect = lookup(sub, [_context([plain, buildCoverage([cmap[0x13440]], gids)], [(0, toggle)])],
+                     skip_dot)
     # The shallow class reuses the row components. It needs no additional
     # outlines and is identical in the cover and variable masters.
     shallow = {name for name, height in envelopes.items()
@@ -344,9 +384,9 @@ def add_layout(font, italic, envelopes):
         return [_context([coverage, mask_coverage], [(1, apply)]),
                 _context([coverage, mirror_tag, mask_coverage], [(2, apply)])]
 
-    hatch = {key: lookup(sub, mask_rules(plain, key)) for key in (*SIZES, "shallow")}
+    hatch = {key: lookup(sub, mask_rules(plain, key), skip_dot) for key in (*SIZES, "shallow")}
     individual = lookup(sub, [rule for width, names in standalone.items()
-                              for rule in mask_rules(buildCoverage(names, gids), width)])
+                              for rule in mask_rules(buildCoverage(names, gids), width)], skip_dot)
     sizes["shallow"] = sizes["row"]
     groups["shallow"] = buildCoverage([substitutions["row"][name] for name in shallow], gids)
     fitted = buildCoverage({g for group in groups.values() for g in group.glyphs}, gids)
@@ -390,8 +430,8 @@ def add_layout(font, italic, envelopes):
                     place.append((i, move(round(x), round(y), CELL if i == last else 0)))
             sub_rules.append(_context(before, scale))
             pos_rules.append(_context(after, place, positioning=True))
-    compose = lookup(sub, sub_rules, LOOKUP_FLAG_IGNORE_MARKS)
-    position = lookup(pos, pos_rules, LOOKUP_FLAG_IGNORE_MARKS)
+    compose = lookup(sub, sub_rules, group_flags)
+    position = lookup(pos, pos_rules, group_flags)
     # Attach quarter-damage marks to the actual width of the preceding sign.
     marks = {name: (0, buildAnchor(0, 365)) for name in all_masks}
     bases = {name: {0: buildAnchor(hmtx[name][0] // 2, 365)} for name in signs}
@@ -402,9 +442,21 @@ def add_layout(font, italic, envelopes):
         chunk = {name: {0: buildAnchor(CELL // 2, 365)}
                  for name in fitted.glyphs[start:start + 512]}
         subtables.append(buildMarkBasePosSubtable(marks, chunk, gids))
-    attach = lookup(pos, subtables)
+    attach = lookup(pos, subtables, skip_dot)
     # HarfBuzz applies ccmp inside individual USE syllables. A reversed
     # segment boundary may divide a two-column group into multiple syllables.
     # Compose the group in rlig, after direction and reflection are resolved.
-    _register(sub, {"rtla": [rtl], "ccmp": [prepare, reflect], "rlig": [compose, individual]})
+    # Explicit reflection must also see across CoreText's syllable split.
+    # Before grouping, leave only the inserted chain of placeholders inert.
+    show = single({dot: visible})
+    dots = buildCoverage([dot], gids)
+    restore = lookup(sub, [
+        _context([dots, buildCoverage([dot, cmap[0x13440], *masks], gids)], []),
+        _context([dots], [(0, show)]),
+    ])
+    for record in sub.FeatureList.FeatureRecord:
+        if record.FeatureTag == "ccmp":
+            record.Feature.LookupListIndex.append(show)
+            record.Feature.LookupCount += 1
+    _register(sub, {"rtla": [rtl], "ccmp": [prepare, restore], "rlig": [reflect, compose, individual]})
     _register(pos, {"dist": [position], "mark": [attach]})

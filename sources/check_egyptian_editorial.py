@@ -160,6 +160,19 @@ def check_losses(font, direction):
                 raise ValueError(f"Expanded {rows}×{cols} loss {i} has {path.bounds}, expected {expected}")
 
 
+def check_circles(font, direction):
+    # The Mac shaper injects placeholders. A circle actually in the input
+    # must still display, both on its own and among Egyptian signs.
+    circle, width = shape(font, "◌", direction)
+    if len(circle) != 1 or width <= 0:
+        raise ValueError("A typed dotted circle disappeared")
+    run, total = shape(font, "𓀀◌𓀀", direction)
+    pair, advance = shape(font, "𓀀𓀀", direction)
+    if (len(run) != 3 or run[1][0] != circle[0][0] or total != advance + width
+            or [run[0][0], run[-1][0]] != [g[0] for g in pair]):
+        raise ValueError("A typed circle changed adjacent Egyptian signs")
+
+
 def check_font(path):
     with TemporaryDirectory() as temp:
         if path.suffix.lower() == ".woff2":
@@ -175,6 +188,7 @@ def check_font(path):
             font.set_variations({"wght": weight})
         for direction in ("ltr", "rtl"):
             try:
+                check_circles(font, direction)
                 check_damage(font, direction, italic)
                 check_losses(font, direction)
             except ValueError as error:
