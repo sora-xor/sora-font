@@ -64,6 +64,10 @@ Choose one installation format at a time. Remove older Sora copies before instal
 | 700 | Bold | Bold Italic |
 | 800 | ExtraBold | ExtraBold Italic |
 
+## Testing Ctrl+B on Windows
+
+The optional [Office families](documentation/Office.md) pair Thin, ExtraLight, Light and Medium with real Bold and Bold Italic faces. Select the full Office family name in existing documents. [Issue #17](https://github.com/sora-xor/sora-font/issues/17) tracks the remaining checks in Word and PowerPoint for Windows.
+
 ## Bashkir · Башҡорт теле
 
 [![Sora in Bashkir and English, with the nine Bashkir letter pairs](docs/sora-bashkir.png)](docs/index.html?lang=ba)

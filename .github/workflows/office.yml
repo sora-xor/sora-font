@@ -1,0 +1,47 @@
+name: Sora Office style links
+
+on:
+  push:
+    paths:
+      - 'fonts/ttf/*.ttf'
+      - 'sources/*office*'
+      - 'sources/Test-Sora-Office.cmd'
+      - 'sources/metadata.py'
+      - 'sources/package.py'
+      - 'documentation/Office.md'
+      - '.github/workflows/office.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build and validate the four Office families
+        run: |
+          python sources/package_office.py
+          unzip -q dist/Sora-Multilingual-Office.zip -d kit
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sora-Office-Windows
+          path: kit/
+          if-no-files-found: error
+
+  windows-font-selection:
+    needs: package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Sora-Office-Windows
+      - name: Check Windows GDI selection without Office applications
+        shell: powershell
+        run: .\sources\check_office_windows.ps1 -Fonts . -GdiOnly

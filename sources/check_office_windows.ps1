@@ -1,13 +1,16 @@
 #requires -Version 5.1
 <#
-Use an interactive Windows desktop with all sixteen Sora Office faces installed.
-See documentation/Office.md. This script does not install fonts or modify Office settings.
+Run on an interactive Windows desktop. Missing fonts are loaded for the
+current session and unloaded when the test finishes. See Office.md.
 #>
 [CmdletBinding()]
 param(
     [string]$Fonts = (Join-Path $PSScriptRoot '..\dist\Office'),
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\.build\office-windows'),
-    [string]$Python = 'python'
+    [string]$Python = 'python',
+    [switch]$GdiOnly,
+    [switch]$DeferPdfCheck,
+    [switch]$Review
 )
 
 Set-StrictMode -Version Latest
@@ -190,34 +193,146 @@ function New-PowerPointProof {
     }
 }
 
-if ($env:OS -ne 'Windows_NT') { throw 'Run this test on a Windows desktop with Word and PowerPoint.' }
-if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') { throw 'Start PowerShell with -STA.' }
-Assert-OfficeIdle 'WINWORD'
-Assert-OfficeIdle 'POWERPNT'
-$checker = Join-Path $PSScriptRoot 'check_office_pdf.py'
-if (-not (Test-Path -LiteralPath $checker -PathType Leaf)) { throw "Missing $checker" }
-& $Python -c 'import pypdf, fontTools'
-if ($LASTEXITCODE -ne 0) { throw 'Install pypdf and fonttools in the selected Python environment.' }
-
+if ($env:OS -ne 'Windows_NT') { throw 'This test needs Windows.' }
+if ($GdiOnly -and $Review) { throw 'The visual review requires both Office applications.' }
+$Fonts = (Resolve-Path -LiteralPath $Fonts).Path
 $cases = @(Get-ProofCases)
-Add-Type -AssemblyName System.Drawing
-$installed = New-Object System.Drawing.Text.InstalledFontCollection
-try {
-    $names = @($installed.Families | ForEach-Object { $_.Name })
-    foreach ($case in $cases) {
-        if ($case.Family -notin $names) { throw "Install all four faces of $($case.Family) before testing." }
-        $file = ($case.Family + '-' + $case.Style).Replace(' ', '') + '.ttf'
-        $reference = Join-Path (Join-Path $Fonts $case.Family) $file
-        if (-not (Test-Path -LiteralPath $reference -PathType Leaf)) { throw "Missing reference $reference" }
+if (-not $GdiOnly) {
+    if (-not [Environment]::UserInteractive -or [Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {
+        throw 'Start PowerShell with -STA on an interactive desktop.'
     }
-} finally { $installed.Dispose() }
+    Assert-OfficeIdle 'WINWORD'
+    Assert-OfficeIdle 'POWERPNT'
+    if (-not $DeferPdfCheck) {
+        $checker = Join-Path $PSScriptRoot 'check_office_pdf.py'
+        if (-not (Test-Path -LiteralPath $checker -PathType Leaf)) { throw "Missing $checker" }
+        & $Python -c 'import pypdf, fontTools'
+        if ($LASTEXITCODE -ne 0) { throw 'Install pypdf and fonttools or use -DeferPdfCheck.' }
+    }
+}
 
-# A fresh random subdirectory prevents subsequent runs from overwriting proofs.
-$run = 'Sora-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N')
-$folder = (New-Item -ItemType Directory -Path (Join-Path $OutputDirectory $run)).FullName
-Write-Host "Proofs in $folder"
-New-WordProof $cases $folder
-New-PowerPointProof $cases $folder
-& $Python $checker --fonts $Fonts (Join-Path $folder 'Sora-Word.pdf') (Join-Path $folder 'Sora-PowerPoint.pdf')
-if ($LASTEXITCODE -ne 0) { throw 'An exported Office proof failed validation.' }
-Write-Host 'Both files reopened with the requested styles. Review the PDFs at 100% and enlarged.'
+# Style flags alone do not distinguish simulated bold. Ask the Windows
+# font mapper for each family/style pair and compare the underlying font.
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition @'
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public static class SoraOfficeFonts {
+    [DllImport("gdi32.dll", CharSet=CharSet.Unicode)]
+    public static extern int AddFontResourceEx(string path, uint flags, IntPtr reserved);
+    [DllImport("gdi32.dll", CharSet=CharSet.Unicode)]
+    public static extern bool RemoveFontResourceEx(string path, uint flags, IntPtr reserved);
+    [DllImport("user32.dll")]
+    static extern bool SendNotifyMessage(IntPtr window, uint message, IntPtr w, IntPtr l);
+    public static void Notify() {
+        SendNotifyMessage(new IntPtr(0xffff), 0x001d, IntPtr.Zero, IntPtr.Zero); // WM_FONTCHANGE
+    }
+    [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr device);
+    [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
+    [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
+    [DllImport("gdi32.dll")] static extern IntPtr SelectObject(IntPtr dc, IntPtr obj);
+    [DllImport("gdi32.dll", CharSet=CharSet.Unicode)]
+    static extern IntPtr CreateFont(int height, int width, int angle, int orientation, int weight,
+        uint italic, uint underline, uint strike, uint charset, uint output, uint clip,
+        uint quality, uint pitch, string family);
+    [DllImport("gdi32.dll")]
+    static extern uint GetFontData(IntPtr dc, uint table, uint offset, [Out] byte[] data, uint count);
+
+    public static void Check(string file, string family, bool bold, bool italic) {
+        IntPtr dc = CreateCompatibleDC(IntPtr.Zero);
+        if (dc == IntPtr.Zero) throw new Exception("Cannot create a device context");
+        IntPtr font = CreateFont(-48,0,0,0,bold ? 700 : 400,italic ? 1u : 0u,0,0,1,4,0,5,0,family);
+        IntPtr old = IntPtr.Zero;
+        try {
+            if (font == IntPtr.Zero) throw new Exception("Cannot create font for " + family);
+            old = SelectObject(dc, font);
+            if (old == IntPtr.Zero || old == new IntPtr(-1))
+                throw new Exception("Cannot select font for " + family);
+            var expected = File.ReadAllBytes(file);
+            var actual = new byte[expected.Length];
+            if (GetFontData(dc,0,0,null,0) != expected.Length ||
+                GetFontData(dc,0,0,actual,(uint)actual.Length) != actual.Length)
+                throw new Exception("Unexpected face length for " + file);
+            for (int i=0; i<actual.Length; i++)
+                if (actual[i] != expected[i]) throw new Exception("Wrong face for " + file);
+        } finally {
+            if (old != IntPtr.Zero && old != new IntPtr(-1)) SelectObject(dc,old);
+            if (font != IntPtr.Zero) DeleteObject(font);
+            DeleteDC(dc);
+        }
+    }
+}
+'@
+
+# FR_PRIVATE is sufficient on CI. Office runs in separate processes and
+# must see the faces in the current logon session. Don't replace user fonts.
+$flags = if ($GdiOnly) { 16 } else { 0 }
+$added = [Collections.Generic.List[string]]::new()
+$references = @{}
+$installed = [Drawing.Text.InstalledFontCollection]::new()
+try { $existing = @($installed.Families | ForEach-Object { $_.GetName(1033) }) }
+finally { $installed.Dispose() }
+try {
+    foreach ($case in $cases) {
+        $filename = ($case.Family + '-' + $case.Style).Replace(' ', '') + '.ttf'
+        $path = Join-Path (Join-Path $Fonts $case.Family) $filename
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing $path" }
+        $references[$case] = $path
+        if (-not $GdiOnly -and $case.Family -in $existing) { continue }
+        if ([SoraOfficeFonts]::AddFontResourceEx($path, $flags, [IntPtr]::Zero) -lt 1) {
+            throw "Cannot temporarily load $filename"
+        }
+        $added.Add($path)
+    }
+    if ($added.Count -and -not $GdiOnly) { [SoraOfficeFonts]::Notify() }
+    foreach ($case in $cases) {
+        [SoraOfficeFonts]::Check($references[$case], $case.Family, [bool]$case.Bold, [bool]$case.Italic)
+        Write-Host "GDI matched $($case.Family) $($case.Style)"
+    }
+    if ($GdiOnly) { Write-Host 'GDI only. No Office applications tested.'; return }
+
+    $run = 'Sora-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N')
+    $folder = (New-Item -ItemType Directory -Path (Join-Path $OutputDirectory $run)).FullName
+    Write-Host "Proofs in $folder"
+    $report = Join-Path $folder 'Results.txt'
+    $os = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+    "Windows build $($os.CurrentBuildNumber).$($os.UBR)" | Set-Content $report
+    'GDI matched all 16 Sora Office font files.' | Add-Content $report
+    foreach ($proof in 'New-WordProof', 'New-PowerPointProof') {
+        & $proof $cases $folder 6>&1 | ForEach-Object {
+            Write-Host "$_"
+            "$_" | Add-Content $report
+        }
+        "$proof saved, reopened and exported." | Add-Content $report
+    }
+    if ($DeferPdfCheck) {
+        Write-Host 'Run check_office_pdf.py on both saved PDFs before accepting this build.'
+    } else {
+        & $Python $checker --fonts $Fonts (Join-Path $folder 'Sora-Word.pdf') (Join-Path $folder 'Sora-PowerPoint.pdf')
+        if ($LASTEXITCODE -ne 0) { throw 'An exported Office proof failed validation.' }
+    }
+    if ($Review) {
+        Invoke-Item -LiteralPath $folder
+        Write-Host 'Keep this window open. Open the DOCX in Word and the PPTX in PowerPoint.'
+        Write-Host 'On pages and slides 1, 5, 9 and 13 select the sample at 12 and 48 pt.'
+        Write-Host 'Press Ctrl+B. Check the w joins and i dots. Compare with 3, 7, 11 and 15.'
+        Write-Host 'Press Ctrl+B again to restore the light text. Close both apps without saving.'
+        foreach ($app in 'Word', 'PowerPoint') {
+            $answer = Read-Host "$app Ctrl+B at both sizes in all four families (PASS, SKIP or describe the failure)"
+            if (-not $answer.Trim()) { $answer = 'SKIP' }
+            "$app visual check by tester - $answer" | Add-Content $report
+        }
+        Write-Host "Results saved in $report"
+    } else {
+        Write-Host 'The documents reopened. Verify Ctrl+B on screen in both applications separately.'
+    }
+} finally {
+    $left = @()
+    foreach ($file in $added) {
+        if (-not [SoraOfficeFonts]::RemoveFontResourceEx($file, $flags, [IntPtr]::Zero)) { $left += $file }
+    }
+    if ($added.Count -and -not $GdiOnly) { [SoraOfficeFonts]::Notify() }
+    if ($left.Count) { throw "Sign out to unload the remaining fonts: $left" }
+}
