@@ -24,7 +24,10 @@ public static class SoraWindows
         { "km-KH", "ខ្មែរ សេរី" }, { "bo-CN", "བོད་ཡིག" },
         { "dz-BT", "རྫོང་ཁ" }, { "mn-Mong-CN", "ᠮᠣᠩᠭᠣᠯ" },
         { "", "ᠮᠠᠨᠵᡠ" }, { "", "𒀭𒂗𒆠" }, { "", "𒖨𒖩𒖪" },
-        { "", "𐎀𐎁𐎂" }, { "", "𐎠𐎡𐎢" }
+        { "", "𐎀𐎁𐎂" }, { "", "𐎠𐎡𐎢" },
+        // Keep the first 23 row numbers stable for comparisons with earlier proofs.
+        { "bn-BD", "(মেনু)" }, { "he-IL", "(לָאוֹר֙)" },
+        { "my-MM", "(နေ့)" }, { "dz-BT", "(རྫོང་ཁ)" }
     };
     public static int SampleCount { get { return Samples.GetLength(0); } }
     const int Width = 920, Row = 100, Size = 42;

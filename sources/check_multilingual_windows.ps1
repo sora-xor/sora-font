@@ -134,7 +134,9 @@ $summary = @(
     "OS $([Environment]::OSVersion.VersionString), Windows PowerShell $($PSVersionTable.PSVersion)"
     "WPF $(@($results | Where-Object App -eq 'WPF').Count) faces, Win32 Edit $(@($results | Where-Object App -eq 'Win32').Count) faces"
     "$([SoraWindows]::SampleCount) samples per proof, $failed failed face checks"
-    'WPF validates actual glyph runs. Edit validates the selected GDI font and visible ink.'
+    'WPF validates actual glyph runs.'
+    if (-not $Lightweight) { 'Edit validates the selected GDI font and visible ink.' }
+    'Inspect rows 24-27 in each proof for marks touching parentheses. See samples.txt and TODO.md.'
 )
 $summary | Set-Content -LiteralPath (Join-Path $folder.FullName 'summary.txt') -Encoding UTF8
 $summary | Write-Host

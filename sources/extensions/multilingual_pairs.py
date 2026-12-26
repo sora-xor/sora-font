@@ -248,6 +248,15 @@ LETTER_PAIRS = (
 # (script, preceding glyph is a mark, first glyphs, second glyphs, adjustments).
 # Keep the variants of a single shape together, independent of its Unicode spelling.
 GLYPH_PAIRS = (
+    # A low vowel or reph can overhang the headline. Move the following
+    # delimiter and its advance together, without detaching the mark.
+    ('Beng', True,
+        'uMatrabeng uMatrabeng.alt uMatrabeng.alt1 uMatrabeng.alt2 uMatrabeng.deep '
+        'uMatrabeng.low uMatrabeng.round uMatrabeng.side '
+        'uuMatrabeng uuMatrabeng.alt uuMatrabeng.alt1 uuMatrabeng.alt2 uuMatrabeng.deep '
+        'uuMatrabeng.low uuMatrabeng.round uuMatrabeng.side uuMatrabeng.side2 '
+        'rephbeng rephbeng.altAuLength rephbeng.altIiMatra rephbeng.altTtha',
+        'parenright bracketright braceright', (96, 108, 116)),
     ('Beng', False, 'ibeng', 'percent', (0, 0, 24)),
     ('Beng', False,
         'aaMatrabeng aabeng abeng auLengthbeng babeng bhabeng cabeng chabeng dabeng ddabeng '

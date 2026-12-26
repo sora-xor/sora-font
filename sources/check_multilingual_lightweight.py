@@ -6,15 +6,16 @@ from pathlib import Path
 
 import ots
 import uharfbuzz as hb
+from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 from check import ROOT, require
-from check_mongolian import check_joins
+from check_mongolian import CJK_PUNCTUATION, check_joins
 from check_multilingual_spacing import EXTENDED, MONGOLIAN_JOINS, SAMPLES
 from check_webfonts import normalize_head
 from extensions.multilingual_pairs import LETTER_PAIRS
-from metadata import WEIGHTS, static_name, style
+from metadata import VENDOR_ID, VERSION, WEIGHTS, static_name, style
 from multilingual_web import GROUPS, RUN_SAMPLES
 from package_multilingual import checksums
 from package_multilingual_lightweight import ASIA, GROUP_NAMES, LIMIT, TEXT, coverage
@@ -24,20 +25,26 @@ def cases(family, scripts):
     for script, lang, _, *words in SAMPLES + EXTENDED:
         if script in scripts:
             for text in words:
-                yield script, lang, text
+                yield script, lang, text, None
     for name in sorted(GROUP_NAMES[family]):
         for lang, text in GROUPS[name][1] + RUN_SAMPLES.get(name, []):
-            yield None, lang, text
+            yield None, lang, text, None
+    # The master's vert feature lives under mong, but HarfBuzz can apply
+    # these 25 alternates even to a Latin or Cyrillic punctuation run.
+    punctuation = "‘’“”⁈⁉" + CJK_PUNCTUATION
+    for script, lang in (("Latn", "en"), ("Cyrl", "ru"), (None, "und")):
+        yield script, lang, punctuation, "ttb"
     if family == ASIA:
         for text in MONGOLIAN_JOINS:
-            yield "Mong", "mn", text
+            yield "Mong", "mn", text, None
+        yield "Mong", "mn", "ᠠ" + punctuation, "ttb"
     for left, right, *_ in LETTER_PAIRS:
         for a in left:
             for b in right:
-                yield None, None, a + b
+                yield None, None, a + b, None
 
 
-def run(font, names, script, lang, text):
+def run(font, names, script, lang, text, direction):
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
@@ -45,6 +52,8 @@ def run(font, names, script, lang, text):
         buf.script = script
     if lang:
         buf.language = lang
+    if direction:
+        buf.direction = direction
     hb.shape(font, buf)
     require(all(i.codepoint for i in buf.glyph_infos), f"Missing letter in {text!r}")
     return [(names[i.codepoint], i.cluster, p.x_advance, p.y_advance, p.x_offset, p.y_offset)
@@ -57,12 +66,33 @@ def drawing(font, gid):
     return pen.value
 
 
+def check_names(font, path, family, weight, italic):
+    ps = static_name(weight, italic, family)
+    legacy = family if weight in (400, 700) else f"{family} {WEIGHTS[weight]}"
+    expected = {
+        1: legacy, 2: style(700 if weight == 700 else 400, italic),
+        3: f"{VERSION};{VENDOR_ID};{ps}", 4: f"{family} {style(weight, italic)}",
+        5: f"Version {VERSION}", 6: ps,
+    }
+    if legacy != family:
+        expected.update({16: family, 17: style(weight, italic)})
+    for key, value in expected.items():
+        require(font["name"].getDebugName(key) == value, f"Expected name ID {key} = {value!r} in {path}")
+    require(font["name"].getBestFamilyName() == family and
+            font["name"].getBestSubFamilyName() == style(weight, italic) and
+            font["CFF "].cff.fontNames[0] == ps, f"Invalid names in {path}")
+    require(font["head"].fontRevision == floatToFixedToFloat(float(VERSION), 16) and
+            font["CFF "].cff[0].version == VERSION,
+            f"Expected revision {VERSION} in {path}")
+
+
 def compare(task):
     source, folder, weight, italic = task
     original = source / 'otf' / (static_name(weight, italic) + '.otf')
     master = hb.Font(hb.Face(original.read_bytes()))
     matched, samples, seen = 0, 0, set()
     with TTFont(original, lazy=True) as reference:
+        check_names(reference, original, "Sora", weight, italic)
         master_names = reference.getGlyphOrder()
         master_ids = reference.getReverseGlyphMap()
         retained = set()
@@ -77,11 +107,7 @@ def compare(task):
             with TTFont(path, lazy=True) as font:
                 require(font.getBestCmap() == {cp: cmap[cp] for cp in chars}, f"Changed mapping in {path}")
                 seen.update(chars)
-                names = font["name"]
-                require(names.getBestFamilyName() == family and
-                        names.getBestSubFamilyName() == style(weight, italic) and
-                        names.getDebugName(6) == postscript and
-                        font["CFF "].cff.fontNames[0] == postscript, f"Invalid names in {path}")
+                check_names(font, path, family, weight, italic)
                 require(set(font["meta"].data["slng"].split(", ")) == scripts, f"Script tags in {path}")
                 maximum = max(advance for advance, _ in font["hmtx"].metrics.values())
                 require(font["hhea"].advanceWidthMax == maximum,
@@ -99,10 +125,10 @@ def compare(task):
                             drawing(child, gid) == drawing(master, master_ids[name]),
                             f"{path.name} changed the shape or spacing of {name}")
                 matched += len(glyphs)
-                for script, lang, text in cases(family, scripts):
-                    args = script, lang, text
+                for args in cases(family, scripts):
+                    script, lang, text, direction = args
                     require(run(child, glyphs, *args) == run(master, master_names, *args),
-                            f"{path.name} changed shaping of {text!r} in {lang}")
+                            f"{path.name} changed shaping of {text!r} in {script}/{lang}/{direction}")
                     samples += 1
                 if family == ASIA:
                     for word in MONGOLIAN_JOINS:

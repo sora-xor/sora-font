@@ -20,6 +20,14 @@ from extensions.multilingual_pairs import LETTER_PAIRS
 # only cluster edges for joined text, and only punctuation for connected scripts.
 # These samples remain independent of the generated pair groups.
 HEBREW_PARENTHESIS = ('Hebr', 'he', 'letters', '(וַ֚)')
+# Check shaped punctuation against actual mark outlines, including the
+# localized Dzongkha stack. Joined headlines inside a word may overlap.
+MARK_EDGES = (
+    ('Hebr', 'he', 'edge', '(לָאוֹר֙)', '(ר֙)', 'ר֙/'),
+    ('Beng', 'bn', 'edge', '(মেনু)', '(মধু)', '(বাবু)', '(সূর্য)', '[আলু]', '{তবু}'),
+    ('Mymr', 'my', 'edge', '(နေ့)'),
+    ('Tibt', 'dz', 'edge', '(རྫོང་ཁ)'),
+)
 SAMPLES = (
     ('Latn', 'sk', 'letters', 'veľký', 'choď!', "loď'", 'ďř', 'ľĺ', 'ď1'),
     ('Latn', 'ro', 'letters', 'ț]', 'ț}', 'ț,', 'ț;', '«î»'),
@@ -46,7 +54,7 @@ SAMPLES = (
     ('Ugar', 'uga', 'letters', '𐎀𐎁𐎂'),
     ('Xpeo', 'peo', 'letters', '𐎠𐎡𐎢'),
 )
-EXTENDED = (
+EXTENDED = MARK_EDGES + (
     ('Mymr', 'my', 'clusters', 'ခေါ်’', 'ပေါ်"', "ပေါ်'", 'ပေါ်!', 'ပေါ်/', 'ပေါ်?', 'ပေါ်]'),
     ('Armn', 'hy', 'letters', 'Հայերեն', 'Բարև։'),
     ('Geor', 'ka', 'letters', 'ქართული', 'ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ'),
@@ -152,12 +160,12 @@ def check_file(path, weight, *, extended=None, quick=False):
     weights = (weight,) if weight else ((100, 400, 800) if quick else range(100, 801, 25))
     try:
         count = sum(inspect(font, w, extended=extended, all_pairs=not quick) for w in weights)
-        # The closest approach of yetiv to the parenthesis in the italic
-        # is between named weights. Cover every integer on the weight axis.
+        # Minimum mark clearance can occur between named weights.
+        # Check every integer on the weight axis for these regressions.
         if extended and weight is None and not quick:
             for w in range(100, 801):
                 if w not in weights:
-                    count += inspect(font, w, extended=False, samples=(HEBREW_PARENTHESIS,))
+                    count += inspect(font, w, extended=False, samples=(HEBREW_PARENTHESIS,) + MARK_EDGES)
         return count
     except ValueError as error:
         raise ValueError(f'{path} {error}') from error

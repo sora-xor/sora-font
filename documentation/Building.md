@@ -50,6 +50,8 @@ python sources/check_multilingual_delivery.py --fonts "$fonts" --report .build/w
 (cd dist && shasum -a 256 -c Sora-Multilingual-SHA256SUMS)
 ```
 
+The 2.102 spacing checks shape Bengali **(মেনু)**, Hebrew **(לָאוֹר֙)**, Burmese **(နေ့)** and Dzongkha **(རྫོང་ཁ)** with their language tags. They test the filled outlines against the surrounding punctuation at every integer variable weight and in both slants. The [lightweight checks](../lightweight/README.md#verification) also compare vertical punctuation in both desktop families with the full OTFs.
+
 The [multilingual workflow](../.github/workflows/multilingual.yml) runs these checks and compares the extracted family with the tested files. Keep the desktop formats separate during validation because they share family and style names.
 
 FontBakery runs the Universal profile offline with its default size limits. The [report verifier](../sources/check_multilingual_fontbakery.py) rejects incomplete runs, errors, failures and unreviewed warnings. Every desktop font must pass the OpenType Sanitizer, TTX round trip, FreeType rasterization, cap centering, glyph name and reachability checks. TrueType fonts must also pass the overlapping segment check, and both variable fonts must pass interpolation. A skipped check cannot satisfy these requirements. The verifier prints the two known advisories.

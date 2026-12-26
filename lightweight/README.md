@@ -1,6 +1,6 @@
-# Sora 2.100 lightweight edition
+# Sora 2.102 lightweight edition
 
-The desktop edition pairs two families at each of eight weights, upright and italic. Together they contain all 4,349 Unicode characters and all 11,099 glyphs of the corresponding [full OTF](../fonts/otf/). The largest desktop file is 1,019,396 bytes. The largest webfont is 980,156 bytes.
+The desktop edition pairs two families at each of eight weights, upright and italic. Together they contain all 4,349 Unicode characters and all 11,099 glyphs of the corresponding [full OTF](../fonts/otf/). The largest desktop file is 1,021,712 bytes. The largest webfont is 979,892 bytes.
 
 ## Windows
 
@@ -32,7 +32,7 @@ FontBakery 1.1.0 ran Universal offline with warnings treated as errors. All 32 d
 | Sora Text | 1,122 | 48 | 682 | 0 | 0 | 0 |
 | Sora Inner Asia | 1,106 | 48 | 698 | 0 | 0 | 0 |
 
-All 191,536 outline comparisons and 35,104 shaping comparisons passed. Shared glyphs were checked in both families. The Windows rendering checks remain open.
+All 191,936 outline comparisons and 35,472 shaping comparisons passed. Both families match the full font for the 25 shared vertical punctuation alternates. The Windows rendering checks remain open.
 
 The [manifest](SHA256SUMS) covers all 48 binaries. The [checker](../sources/check_multilingual_lightweight.py) compares the two desktop families to each source OTF, including unencoded alternates, outlines, advances, line metrics and shaping. It also checks every decompressed webfont table against the source, accounting for the WOFF2 checksum and compression flag.
 

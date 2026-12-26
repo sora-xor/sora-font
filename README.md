@@ -9,9 +9,9 @@ SORA is a typeface family commissioned for the [SORA](https://sora.org/) decentr
 
 The SORA typeface is an open-source project and available for download and use following the Open Font License (OFL).
 
-## Sora 2.100 multilingual Windows review
+## Sora 2.102 multilingual Windows review
 
-The [lightweight edition](lightweight/README.md) offers eight static weights and matching italics below 1 MiB per file. Install both desktop families for all 4,349 characters. Each lightweight webfont covers the full repertoire. Use the original `fonts/` edition for continuous weights or a single desktop family.
+The [lightweight edition](lightweight/README.md) offers eight static weights and matching italics below 1 MiB per file. Install both desktop families for all 4,349 characters. Each lightweight webfont covers the full repertoire. Use the full `fonts/` edition for continuous weights or a single desktop family.
 
 Start with the [Windows TODO](TODO.md). This checkout includes all 34 desktop fonts, 18 webfonts and the [checksums](documentation/Multilingual.sha256) of the tested build. Each file covers 4,349 code points. To check WPF and Win32 Edit, open Windows PowerShell in the repository root and run
 

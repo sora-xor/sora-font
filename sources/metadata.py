@@ -22,7 +22,7 @@ from fontTools.ttLib.tables.ttProgram import Program
 
 WEIGHTS = dict(zip(range(100, 801, 100),
                    ("Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold")))
-VERSION = "2.100"
+VERSION = "2.102"
 URDU_VERSION = "2.101"
 # Space for the joined run, including stacked damma and low kasratan, plus
 # a little clearance for integer pixel rounding at small text sizes.
@@ -241,6 +241,7 @@ def finish(font, weight, italic, family_name="Sora"):
         cff = font["CFF "].cff
         cff.fontNames[0] = ps
         top = cff.topDictIndex[0]
+        top.version = version
         top.FullName, top.FamilyName, top.Weight = family[4], family_name, WEIGHTS[weight]
         if bengali:
             years = "2022, 2023, 2025" if mongolian else "2022, 2025"

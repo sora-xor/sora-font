@@ -71,10 +71,17 @@ def _context(table, font, scripts, tag, rules):
     start = len(table.LookupList.Lookup)
     for lookup in extra.LookupList.Lookup:
         for sub in lookup.SubTable:
-            if lookup.LookupType == 8 and sub.Format != 3:
-                raise ValueError('Expected a coverage-based contextual rule')
-            for record in getattr(sub, 'PosLookupRecord', ()):
-                record.LookupListIndex += start
+            if lookup.LookupType != 8:
+                continue
+            if sub.Format == 1:
+                contexts = (rule for group in sub.ChainPosRuleSet if group for rule in group.ChainPosRule)
+            elif sub.Format == 3:
+                contexts = (sub,)
+            else:
+                raise ValueError('Unsupported contextual positioning format')
+            for rule in contexts:
+                for record in rule.PosLookupRecord:
+                    record.LookupListIndex += start
     table.LookupList.Lookup.extend(extra.LookupList.Lookup)
     indices = extra.FeatureList.FeatureRecord[0].Feature.LookupListIndex
     _attach(table, scripts, tag, [start + i for i in indices])
@@ -128,6 +135,28 @@ def _other_contexts(table, font, italic):
         pos [u1828.N.init._isol.mnc u1836.Y.init._isol.mnc] u18A9' <0 -80 0 0>;
         pos u1867.Sp.init._isol.mnc u18A9' <0 -116 0 0>;
     ''')
+    _punctuation_contexts(table, font, italic)
+
+
+def _punctuation_contexts(table, font, italic):
+    # PointedEdges already gives pashta its clearance after dagesh.
+    _context(table, font, {'hebr'}, 'kern', '''
+        ignore pos uni05BC uni0599 [parenleft slash]';
+        pos uni0599 parenleft' <0 0 48 0>;
+        pos uni0599 slash' <0 0 32 0>;
+    ''')
+    # Only the slanted dot under NA reaches into the parenthesis.
+    if italic:
+        _context(table, font, {'mym2'}, 'dist', """
+            pos myna mydot_below parenright' <24 0 24 0>;
+        """)
+    # The localized Dzongkha bases put vowel O farther left than the
+    # Tibetan defaults. Only adjust punctuation next to the marked stack.
+    _context(table, font, {'tibt'}, 'dist', """
+        pos parenleft' <0 0 32 0> [uni0F45.dz uni0F49.dz uni0F4B.dz uni0F62.dz uni0F64.dz
+            uni0F68.dz uni0F620F99.dz uni0F620FAB.dz uni0F620FAD.dz uni0F620FB3.dz] uni0F7C;
+        pos parenleft' <0 0 56 0> uni0F620FA9.dz uni0F7C;
+    """)
 
 
 def _pair_data(font, italic):

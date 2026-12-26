@@ -1,3 +1,14 @@
+Sora multilingual 2.102
+
+* Kept closing punctuation clear of Bengali lower vowels and reph, including
+  (মেনু) and (সূর্য). Preserved the original headlines and mark placement.
+* Spaced Hebrew pashta beside parentheses and slashes, including (לָאוֹר֙).
+  Preserved the existing spacing for pashta after dagesh.
+* Kept the Burmese dot in (နေ့) and the Dzongkha vowel in (རྫོང་ཁ)
+  separate from parentheses. Added these samples to Windows QA.
+* Preserved all 25 shared vertical punctuation alternates in Sora Text.
+  Both desktop editions and their webfonts use revision 2.102.
+
 Sora multilingual 2.100
 
 * Added original Hebrew letters and final forms, vowel points, cantillation,

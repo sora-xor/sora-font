@@ -13,7 +13,7 @@ from fontTools.unicodedata import ot_tags_from_script
 
 from check import ROOT, require
 from extensions.mongolian import restore_languages
-from metadata import WEIGHTS, rename_companion, static_name
+from metadata import VERSION, WEIGHTS, rename_companion, static_name
 from multilingual_web import GROUPS, SHARED, languages, partition
 from package_multilingual import checksums, face_rule
 
@@ -33,6 +33,24 @@ def coverage(codes, family):
     return chars, scripts
 
 
+def text_source(font):
+    """Expose shared vertical punctuation before dropping the mong script."""
+    # The master registers vert only under mong, but HarfBuzz also applies
+    # it to vertical runs of other scripts. Keep that lookup through DFLT
+    # without importing Mongolian joining rules or claiming script support.
+    gsub = font["GSUB"].table
+    default = next(r.Script.DefaultLangSys for r in gsub.ScriptList.ScriptRecord
+                   if r.ScriptTag == "DFLT")
+    vert, = (i for i, r in enumerate(gsub.FeatureList.FeatureRecord) if r.FeatureTag == "vert")
+    if vert not in default.FeatureIndex:
+        default.FeatureIndex.append(vert)
+        default.FeatureIndex.sort()
+        default.FeatureCount = len(default.FeatureIndex)
+    data = BytesIO()
+    font.save(data)
+    return hb.Face(data.getvalue())
+
+
 def make_face(face, family, weight, italic):
     codes, scripts = coverage(face.unicodes, family)
     tags = {"DFLT"}
@@ -50,10 +68,11 @@ def make_face(face, family, weight, italic):
     if family == TEXT:
         # The Unicode closure misses 19 Devanagari/Vedic UI forms and the
         # side form of Bengali jha referenced by contextual substitutions.
-        with TTFont(BytesIO(face.blob.data), lazy=True) as full:
+        with TTFont(BytesIO(face.blob.data), lazy=True, recalcTimestamp=False) as full:
             keep = [gid for gid, name in enumerate(full.getGlyphOrder())
                     if name.endswith('.UI') or name == 'jhbeng.side']
             request.glyph_set.update(keep)
+            face = text_source(full)
     plan = hb.SubsetPlan(face, request)
     # The widest sign may belong to the other family. Let fontTools calculate
     # head, CFF and hhea extents from each actual glyph set at compilation.
@@ -84,7 +103,7 @@ def make_face(face, family, weight, italic):
 def build_style(task):
     source, output, weight, italic = task
     face = hb.Face((source / "otf" / (static_name(weight, italic) + ".otf")).read_bytes())
-    require(len(face.unicodes) == 4349, "Expected the complete Sora 2.100 multilingual release")
+    require(len(face.unicodes) == 4349, f"Expected the complete Sora {VERSION} multilingual release")
     for family in (TEXT, ASIA):
         data = make_face(face, family, weight, italic)
         path = output / "otf" / family.replace(" ", "") / (static_name(weight, italic, family) + ".otf")
