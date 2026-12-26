@@ -31,6 +31,17 @@ Save your work and close both desktop apps. Choose one method.
 
 GitHub lists the ZIP until March 26, 2027. The [build instructions](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#build-and-check) reproduce the kit at `8018f5e`.
 
+## Windows testing for the lightweight edition
+
+- [ ] In a Windows desktop session, run the following command from the repository root. It reads the [companion fonts](lightweight/README.md) directly and verifies their [checksums](lightweight/SHA256SUMS).
+
+  ```powershell
+  powershell.exe -NoProfile -STA -File .\sources\check_multilingual_windows.ps1 -Lightweight
+  ```
+
+- [ ] Require exit code 0, 32 passing WPF faces and 16 PNG proofs in `.build\lightweight-windows`. Check rows 16–19 for Tibetan, Dzongkha, Mongolian and Manchu in Sora Inner Asia. The other 19 rows use Sora Text. Compare the Hebrew accent in **(וַ֚)** and the Burmese quote in **ခေါ်”** with the full OTF proofs below.
+- [ ] In a desktop editor, select the two families explicitly for their respective passages. Confirm the chosen styles survive saving, reopening and printing. Record the Windows version, app version and commit with the results. The full-family Win32 and variable font checks remain separate.
+
 ## Native Windows testing for the full multilingual family
 
 **Pending on Windows 10 or 11.** Use the 4,349-code-point release of Sora 2.100. The desktop set contains two variable TTFs, 16 static TTFs and 16 static OTFs. Test the files from the same build together. Keep the separate CJK, Egyptian and single-script families out of this check.

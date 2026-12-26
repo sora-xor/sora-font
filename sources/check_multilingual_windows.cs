@@ -75,12 +75,23 @@ public static class SoraWindows
         return run.GlyphIndices.Count;
     }
 
-    public static void Wpf(string file, string png, int weight, bool italic)
+    static Typeface PrivateFace(string file, string family, int weight, bool italic)
     {
         var directory = new Uri(Path.GetDirectoryName(file) + Path.DirectorySeparatorChar);
-        var face = new Typeface(new FontFamily(directory, "./#Sora"),
+        return new Typeface(new FontFamily(directory, "./#" + family),
             italic ? FontStyles.Italic : FontStyles.Normal,
             FontWeight.FromOpenTypeWeight(weight), FontStretches.Normal);
+    }
+
+    public static void Wpf(string file, string png, int weight, bool italic)
+    {
+        DrawProof(file, null, png, weight, italic);
+    }
+
+    public static void DrawProof(string primary, string companion, string png, int weight, bool italic)
+    {
+        var main = PrivateFace(primary, companion == null ? "Sora" : "Sora Text", weight, italic);
+        var asia = companion == null ? null : PrivateFace(companion, "Sora Inner Asia", weight, italic);
         var visual = new DrawingVisual();
         int height = SampleCount * Row;
         using (var page = visual.RenderOpen())
@@ -91,6 +102,12 @@ public static class SoraWindows
                 var culture = Culture(i);
                 var direction = culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
                 string text = Samples[i, 1];
+                // Select the companion for the whole Tibetan or Mongolian row,
+                // including its punctuation. Inspect still rejects any fallback.
+                bool useAsia = asia != null && System.Text.RegularExpressions.Regex.IsMatch(
+                    text, @"[\u0F00-\u0FFF\u1800-\u18AF]");
+                var face = useAsia ? asia : main;
+                var file = useAsia ? companion : primary;
                 var line = new FormattedText(text, culture, direction, face, Size, Brushes.Black, 1.0);
                 var group = new DrawingGroup();
                 using (var dc = group.Open()) dc.DrawText(line, new Point());

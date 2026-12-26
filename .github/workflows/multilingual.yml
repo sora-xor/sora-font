@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "sources/**"
+      - "lightweight/**"
+      - "fonts/otf/**"
       - "requirements.txt"
       - ".github/workflows/multilingual.yml"
   push:
@@ -78,6 +80,13 @@ jobs:
             (cd ".build/$edition" && sha256sum --check SHA256SUMS)
           done
           diff -qr "$FONTS" .build/Sora-Multilingual/fonts
+      - name: Verify the checked-in lightweight edition against the full desktop fonts
+        run: |
+          python sources/check_multilingual_lightweight.py
+          for family in SoraText SoraInnerAsia; do
+            fontbakery check-universal --skip-network --error-code-on WARN --loglevel INFO \
+              --json ".build/$family.json" "lightweight/otf/$family/"*.otf
+          done
       - name: Test the offline specimens in Chromium
         run: |
           npm install --no-save --prefix .build/browser playwright@1.66.1
@@ -87,6 +96,7 @@ jobs:
             node sources/check_multilingual_browser.cjs "dist/$edition.zip"
           done
           node sources/check_multilingual_web_spacing.cjs dist/Sora-Multilingual-Web.zip "$FONTS"
+          node sources/check_multilingual_browser.cjs lightweight
       - name: Save FontBakery reports
         if: always()
         uses: actions/upload-artifact@v4

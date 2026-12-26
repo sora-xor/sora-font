@@ -240,7 +240,7 @@ async function packaged(page, cdp, dir, mode) {
     assert.deepEqual(requests.sort(), expected.sort(), 'Expected every web subset in the specimen');
   }
   const faces = await page.evaluate(() => [...document.fonts].map(f => f.status));
-  assert.equal(faces.length, web ? expected.length : mode === 'static' ? 16 : 2);
+  assert.equal(faces.length, web ? expected.length : mode === 'variable' ? 2 : 16);
   assert(faces.every(status => status === 'loaded'), 'Unloaded font ' + faces);
   await currency(page, cdp, samples);
   console.log(mode, faces.length, 'WOFF2 files loaded, currency widths passed at 16 styles');
@@ -356,7 +356,10 @@ async function main() {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('DOM.enable');
     await cdp.send('CSS.enable');
-    const samples = await packaged(page, cdp, dir, 'variable');
+    const lightweight = fs.existsSync(path.join(dir, 'woff2/Sora-Regular.woff2')) &&
+      fs.existsSync(path.join(dir, 'otf/SoraInnerAsia'));
+    assert(!(lightweight && values.docs), '--docs requires the full or variable ZIP');
+    const samples = await packaged(page, cdp, dir, lightweight ? 'lightweight' : 'variable');
     const statics = fs.existsSync(path.join(dir, 'sora-static.css'));
     if (path.basename(input) === 'Sora-Multilingual.zip') assert(statics, 'Missing sora-static.css');
     if (statics) await packaged(page, cdp, dir, 'static');
