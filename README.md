@@ -11,7 +11,9 @@ The SORA typeface is an open-source project and available for download and use f
 
 ## Sora JP 2.100
 
-[![Sora JP specimen showing English, kanji, hiragana and katakana at different weights and in both widths](docs/sora-jp.png)](docs/sora-jp.png)
+[**Interactive specimen ・ 試し書き**](https://sora-xor.github.io/sora-font/jp.html) · [**Kana chart ・ かな一覧**](https://sora-xor.github.io/sora-font/kana.html)
+
+[![Sora JP specimen showing English, kanji, hiragana and katakana at different weights and in both widths](docs/sora-jp.png)](https://sora-xor.github.io/sora-font/jp.html)
 
 Sora JP pairs Sora’s Latin and Cyrillic with original full-width and half-width kana and 30,290 Han characters. Both upright and italic support weights from 100 to 800.
 
@@ -22,7 +24,7 @@ Sora JP pairs Sora’s Latin and Cyrillic with original full-width and half-widt
 
 デスクトップ版は、`Desktop` フォルダー内のフォントを両方インストールしてください。`Kana.html` を開くと、全角と半角の字形を比較できます。
 
-[Japanese guide](documentation/Japanese.md) · [Full and half-width kana chart](docs/sora-jp-kana.png) · [Release notes and checksums](https://github.com/sora-xor/sora-font/releases/tag/jp-v2.100)
+[Japanese guide](documentation/Japanese.md) · [Printable kana chart](docs/sora-jp-kana.png) · [Release notes and checksums](https://github.com/sora-xor/sora-font/releases/tag/jp-v2.100)
 
 ## Sora Cuneiform 2.100
 

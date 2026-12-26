@@ -1,10 +1,10 @@
 # Sora JP ・ 日本語
 
-![Sora JP in upright and italic at four weights, with full-width and half-width Japanese](../docs/sora-jp.png)
+[![Sora JP in upright and italic at four weights, with full-width and half-width Japanese](../docs/sora-jp.png)](https://sora-xor.github.io/sora-font/jp.html)
 
 Install both variable fonts from the [desktop package](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100.zip) and choose **Sora JP**. Both contain Sora’s Latin and Cyrillic, so you can set mixed text in one family. The weight range runs from Thin (100) to ExtraBold (800). Regular is 400.
 
-The Japanese faces are separate from the smaller Sora fonts. The [kana chart](../docs/kana.html) shows the same letters in both widths as you change the weight or switch to italic. Open `Kana.html` from the extracted desktop ZIP to use the chart offline.
+Try your own text in the [interactive specimen](https://sora-xor.github.io/sora-font/jp.html). The [kana chart](https://sora-xor.github.io/sora-font/kana.html) compares full-width and half-width forms as you change the weight or switch to italic. Open `Kana.html` from the extracted desktop ZIP to use the chart offline.
 
 ## インストールと使い方
 
@@ -48,7 +48,7 @@ Choose one web package and copy its entire `Web` directory to the site. Use the 
 
 Keep the original filenames and serve WOFF2 files as `font/woff2`. Avoid preloading all the files. If the fonts live on another origin, configure that server to allow requests from the site. Deploy updates in a versioned directory if you use long cache lifetimes.
 
-Both packages support the same characters, variation sequences and widths. The [kana chart](../docs/kana.html) uses two smaller subsets under `docs/fonts/kana/` with only the characters needed for that specimen. The desktop ZIP embeds these subsets in `Kana.html` so the preview works offline.
+Both packages support the same characters, variation sequences and widths. The [kana chart](https://sora-xor.github.io/sora-font/kana.html) uses two smaller subsets under `docs/fonts/kana/` with only the characters needed for that specimen. The desktop ZIP embeds these subsets in `Kana.html` so the preview works offline.
 
 ## Design and source
 
