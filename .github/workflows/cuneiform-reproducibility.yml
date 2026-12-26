@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       publish:
-        description: Update the release attachments after successful verification
+        description: Update release notes, QA and attachments after successful verification
         default: false
         type: boolean
 
@@ -118,7 +118,7 @@ jobs:
           pattern: '{Linux,macOS}-*'
           path: builds
           digest-mismatch: error
-      - name: Compare all 208 files with the release and prepare the attachments
+      - name: Compare all 208 files and prepare verified release notes, QA and checksums
         env: &pins
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ needs.prepare.outputs.id }}
@@ -150,6 +150,6 @@ jobs:
           name: verified-release
           path: attachments
           digest-mismatch: error
-      - name: Publish verified evidence and replace the checksums last
+      - name: Publish the evidence, QA, checksums and release notes
         env: *pins
         run: python "$SCRIPTS/publish.py"

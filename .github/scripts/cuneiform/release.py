@@ -59,18 +59,18 @@ def digests(assets):
     return result
 
 
-def inventory(assets):
+def inventory(assets, body=""):
     for name in assets:
         if re.match(r"(?:next|previous)-[0-9]+-", name):
             raise ValueError(f"Resolve leftover temporary release asset before retrying: {name}")
-    return hashlib.sha256(json.dumps(digests(assets), sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([digests(assets), body or ""], sort_keys=True).encode()).hexdigest()
 
 
 def current(tag):
     data, assets = release(tag)
     if (str(data["id"]) != os.environ["RELEASE_ID"] or tag_commit(tag) != os.environ["COMMIT"]
-            or inventory(assets) != os.environ["INVENTORY"]):
-        raise ValueError("Release, tag or assets changed during verification. Start a new run.")
+            or inventory(assets, data.get("body")) != os.environ["INVENTORY"]):
+        raise ValueError("Release notes, tag or assets changed during verification. Start a new run.")
     return data, assets
 
 
@@ -107,7 +107,7 @@ def prepare(tag):
     print(f"Verifying {tag} at {commit} against {len(entries)} Git blobs")
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print(f"commit={commit}\ntree={tree_digest(entries)}", file=out)
-        print(f"id={data['id']}\ninventory={inventory(assets)}", file=out)
+        print(f"id={data['id']}\ninventory={inventory(assets, data.get('body'))}", file=out)
 
 
 if __name__ == "__main__":

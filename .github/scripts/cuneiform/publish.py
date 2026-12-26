@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 from compare import MANIFEST
+from notes import NOTES, QA
 from release import SUMS, TABLE, api, current, digests, fetch, release, report_name, tag_commit
 
 
@@ -24,11 +25,23 @@ def remove(asset):
     api(f"releases/assets/{asset['id']}", "-X", "DELETE")
 
 
+def body(data):
+    return (data.get("body") or "").replace("\r\n", "\n")
+
+
+def set_body(data, text):
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / NOTES
+        path.write_text(text, encoding="utf-8")
+        api(f"releases/{data['id']}", "-X", "PATCH", "-F", f"body=@{path}")
+
+
 def publish(tag, folder):
     data, assets = current(tag)
     if data.get("immutable"):
         raise ValueError("Cannot update an immutable release")
-    names = (report_name(tag), TABLE, MANIFEST, SUMS)
+    names = (report_name(tag), TABLE, MANIFEST, QA, SUMS)
+    notes = (folder / NOTES).read_text(encoding="utf-8")
     original = digests(assets)
     expected = original.copy()
     for name in names:
@@ -41,6 +54,7 @@ def publish(tag, folder):
 
     prefix = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}-"
     staged, previous = {}, {}
+    editing_notes = False
     try:
         for name in names:
             if original.get(name) == expected[name]:
@@ -64,20 +78,34 @@ def publish(tag, folder):
         with TemporaryDirectory() as tmp:
             for name in names:
                 fetch(live[name], Path(tmp) / name)
+
+        # Check for edits made while the new downloads were being verified.
+        latest = api(f"releases/{data['id']}")
+        if body(latest) != body(data):
+            raise ValueError("Release notes changed during upload")
+        if notes != body(data):
+            editing_notes = True
+            set_body(data, notes)
+            if body(api(f"releases/{data['id']}")) != notes:
+                raise ValueError("Published release notes do not match the verified preview")
     except Exception:
         # Only remove uploads created by this run. Keep old IDs until all checks pass.
         for name, asset in reversed(staged.items()):
             remove(asset)
             if name in previous:
                 rename(previous[name], name)
+        # A PATCH can have succeeded even when its response was lost.
+        if editing_notes and body(api(f"releases/{data['id']}")) == notes:
+            set_body(data, body(data))
         raise
 
     for old in previous.values():
         remove(old)
-    if digests(release(tag)[1]) != expected:
-        raise ValueError("Final asset list does not match the published checksums")
+    final, assets = release(tag)
+    if body(final) != notes or digests(assets) != expected:
+        raise ValueError("Final notes or assets do not match the verified results")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-        print(f"Verified [{tag}]({data['html_url']}) downloads and {len(expected)-1} checksums.", file=summary)
+        print(f"Verified [{tag}]({data['html_url']}) release notes, QA and {len(expected)-1} checksums.", file=summary)
         for name in names:
             print(f"- [{name}]({live[name]['browser_download_url']})", file=summary)
 

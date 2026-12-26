@@ -20,16 +20,27 @@ fonts. All four runners must pass the regression, build, shaping and outline che
 
 A separate job compares each rebuilt font byte for byte and by SHA-256 against the
 published package. It checks both variable desktop fonts in the smaller ZIP too.
-After 208 successful comparisons the publishing job verifies the release ID, commit
-and asset hashes again, stages the attachments and switches the checksum list last.
-It verifies the downloads before retiring superseded copies. The workflow leaves the
-tag, release notes, packages and unrelated assets alone.
+After 208 successful comparisons the workflow refreshes the verification sections
+in the release notes and QA report. Both link to the current run, all four jobs and
+the tagged commit. The QA file lists download hashes. The workflow hashes that file
+before writing the checksum list, then includes both final hashes in the notes.
+
+The publisher checks the release ID, commit, existing notes and asset hashes again.
+It stages the attachments, switches the checksum list last and verifies the public
+downloads before updating the release body. A failed update rolls back the staged
+changes. The tag, font packages and unrelated assets stay intact.
+
+Keep manual edits outside the HTML comments `<!-- cuneiform-verification:start -->`
+and `<!-- cuneiform-verification:end -->`. The workflow replaces the section between
+them on subsequent runs. It also recognizes the original unmarked 2.100 verification
+text and creates a QA report if the release has none.
 
 | Attachment | Contents |
 | --- | --- |
 | `Sora-Cuneiform-<version>-verification.zip` | Report, workflow, run links, environment details, input hashes and results for each build |
 | `font-comparison.tsv` | One row per font with the release hash and four rebuilt hashes |
 | `Sora-Cuneiform-fonts.sha256` | Checksums for the 52 extracted fonts, created if absent |
+| `Sora-Cuneiform-QA.md` | QA findings, current verification run and SHA-256 comparisons |
 | `Sora-Cuneiform-SHA256SUMS` | SHA-256 of every release attachment except this file |
 
 The GitHub-generated source archives are separate from release attachments. Their
@@ -40,7 +51,8 @@ and run `shasum -a 256 -c Sora-Cuneiform-SHA256SUMS`. To verify the extracted fo
 ## Rechecking an existing tag
 
 Run the workflow on the default branch with the exact release tag. By default it
-produces a `verified-release` Actions artifact and leaves the public release unchanged.
+produces a `verified-release` Actions artifact with all five attachments and a
+`release-notes.md` preview. The public release stays unchanged.
 
 ```sh
 gh workflow run cuneiform-reproducibility.yml --ref master -f tag=cuneiform-v2.100

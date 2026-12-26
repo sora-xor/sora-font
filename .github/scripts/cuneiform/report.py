@@ -9,6 +9,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from compare import FONTS, LABELS, MANIFEST, compare
+from notes import QA, write_documents
 from release import PACKAGES, SUMS, TABLE, api, check_sums, current, digests, fetch, report_name
 
 
@@ -87,11 +88,17 @@ def main():
     if SUMS in assets:
         check_sums((release / SUMS).read_text(), hashes)
 
+    # QA is editable release documentation, separate from the archived build inputs.
+    qa_text = ""
+    if QA in assets:
+        fetch(assets[QA], release / QA)
+        qa_text = (release / QA).read_text(encoding="utf-8")
+
     compare(release, builds, report)
     results = collect(builds, report, commit, os.environ["TREE"], run)
     info = dict(github_run=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}",
                 release=data["html_url"], tag=tag, commit=commit,
-                reference_hashes={f.name: hashes[f.name] for f in sorted(release.iterdir())},
+                reference_hashes={f.name: hashes[f.name] for f in sorted(release.iterdir()) if f.name != QA},
                 builds=results)
     (report / "builds.json").write_text(json.dumps(info, indent=2) + "\n")
     (report / "README.md").write_text(readme(info))
@@ -107,10 +114,10 @@ def main():
         shutil.copyfile(report / name, output / name)
     for path in output.iterdir():
         hashes[path.name] = sha256(path.read_bytes()).hexdigest()
-    (output / SUMS).write_text("".join(f"{hashes[n]}  {n}\n" for n in sorted(hashes) if n != SUMS))
+    write_documents(info, hashes, data.get("body") or "", qa_text, output)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
         print(readme(info).split("[Individual SHA-256", 1)[0], file=summary)
-        print("The verified-release artifact includes the report, comparison table and checksums.", file=summary)
+        print("The verified-release artifact includes the report, comparison table, checksums, QA and release notes preview.", file=summary)
 
 
 if __name__ == "__main__":
