@@ -43,6 +43,10 @@ Choose the two variable TTFs for most desktop apps. The full package also includ
 
 The [SIL Open Font License 1.1](OFL.txt) covers the fonts. The [design notes](documentation/Cuneiform.md#design-and-sources) credit the source drawings. The older beta files under `fonts/ttf/v2.1beta/` are archival and excluded from the downloads.
 
+## Testing Ctrl+B on Windows
+
+The [Office test kit and checklist](documentation/Office.md) pair Thin, ExtraLight, Light and Medium with real Bold and Bold Italic faces. The optional families use separate menu names. Desktop Word and PowerPoint verification is pending in [issue #17](https://github.com/sora-xor/sora-font/issues/17).
+
 ## Currently available styles
 
 | Name                 | Weight class
