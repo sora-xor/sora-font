@@ -1,0 +1,10 @@
+system DWrite SHA-256 174dc97f6cc75d4197ff98c24e0350f387fdc691cd1a49e316f3765194404212
+Shaped 23976 runs, rasterized 71928 samples
+Verified positions for 54 instances, 23166 Divehi pairs and 810 text samples.
+Compared 51516 glyphs. Maximum difference in positions or advances was 0 design units.
+All pairs, bare letters and samples compared with HarfBuzz. Counter({'tiles': 102384, 'distinct': 92664}) Minimum peak 8-bit contrast change by size {12: 62, 16: 87, 24: 141, 46: 231}
+dv-results 594 standalone signs had the expected one circle and 594 explicit circles led to an extra circle.
+Windows proof saved.
+Identical-captures
+Identical-EDIT-images
+Sat Dec 26 22:59:00 JST 2026

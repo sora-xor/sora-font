@@ -2,9 +2,9 @@
 
 [![Sora JP in upright and italic at four weights, with full-width and half-width Japanese](../docs/sora-jp.png)](https://sora-xor.github.io/sora-font/jp.html)
 
-Install both variable fonts from the [desktop package](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100.zip) and choose **Sora JP**. Both contain Sora’s Latin and Cyrillic, so you can set mixed text in one family. The weight range runs from Thin (100) to ExtraBold (800). Regular is 400.
+Install the [upright](../fonts/variable/SoraJP%5Bwght%5D.ttf) and [italic](../fonts/variable/SoraJP-Italic%5Bwght%5D.ttf) variable fonts and choose **Sora JP**. Both contain Sora’s Latin and Cyrillic, so you can set mixed text in one family. The weight range runs from Thin (100) to ExtraBold (800). Regular is 400.
 
-Try your own text in the [interactive specimen](https://sora-xor.github.io/sora-font/jp.html). The [kana chart](https://sora-xor.github.io/sora-font/kana.html) compares full-width and half-width forms as you change the weight or switch to italic. Open `Kana.html` from the extracted desktop ZIP to use the chart offline.
+The Japanese faces are separate from the smaller Sora fonts. The [kana chart](https://sora-xor.github.io/sora-font/kana.html) shows the same letters in both widths as you change the weight or switch to italic. The [specimen](https://sora-xor.github.io/sora-font/jp.html) loads the fonts on demand. Use the arrows to compare `Sora 空` and `そら・ソラ・ｿﾗ`, or enter Japanese text directly.
 
 ## インストールと使い方
 
@@ -62,20 +62,19 @@ The [Japanese extension](../sources/extensions/japanese.py) adapts kanji and oth
 
 ## Build and verify
 
-The Japanese build pins the two Latin and Cyrillic variable font inputs in `sources/core/`. Japanese outlines and layout are added to these fonts. Use Python 3.12 from the repository root.
+Install the Python 3.12 dependencies in [Building Sora](Building.md). From the repository root, the following commands rebuild both styles, validate them and refresh the local specimen.
 
 ```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-jp.txt
-PYTHONHASHSEED=0 python sources/build_japanese.py
+sources/build.sh --japanese
 python sources/package_japanese.py --update-site
 python sources/package_japanese_web.py
 (cd dist && shasum -a 256 -c SoraJP-*.zip.sha256)
 ```
 
-The `--update-site` option writes both full webfonts beside the stylesheet in `docs/fonts/` and refreshes the small chart fonts.
+The first build downloads the [pinned Japanese source](../sources/build_japanese.py) and checks its SHA-256 digest. For offline builds, place that file at `.build/jp/NotoSansCJKjp-VF.ttf` first. Use `--serial` for lower peak memory. The default build writes both formats to `fonts/` and copies the full webfonts to `docs/fonts/`. Packaging writes a versioned ZIP and a checksum file to `dist/`. The ZIP includes both TTFs and WOFF2s, a stylesheet, usage notes, the license, printable samples, an offline chart and a `SHA256SUMS` manifest.
 
-The [builder](../sources/build_japanese.py) downloads the pinned Noto Sans CJK JP source and checks its SHA-256 digest. For an offline build, place the source at `.build/jp/NotoSansCJKjp-VF.ttf` first. The [desktop packager](../sources/package_japanese.py) checks the JIS sets, original kana drawings, widths, vertical layout, variation selectors, weights and desktop/web outline agreement. The [web packager](../sources/package_japanese_web.py) verifies the character ranges and shaping of each subset.
+The [web packager](../sources/package_japanese_web.py) builds the optional on-demand ZIP. It verifies that every character appears in one file per style, keeps variation sequences with their base characters and checks both widths against the original glyphs.
 
-For the published files, extract each archive into its own directory and run `shasum -a 256 -c SHA256SUMS` inside it.
+For an isolated build, pass `--output .build/check-jp` to the build and `--fonts .build/check-jp --output .build/jp-dist` to each packager. Omit `--update-site` to keep the site unchanged. The [Japanese workflow](../.github/workflows/japanese.yml) runs targeted FontBakery checks on both styles and verifies both archives.
+
+To run just the font checks, use `python sources/check_japanese.py fonts/variable/SoraJP*.ttf fonts/woff2/SoraJP*.woff2`. The checks derive the JIS kanji sets from Python’s EUC-JP and Shift_JIS-2004 codecs. They run OpenType Sanitizer and use HarfBuzz to verify widths, voicing, vertical layout, selector forms and weight changes. They compare the compiled kana outlines and weight deltas with the original drawings. Packaging also compares each desktop and web pair and tests the preview fonts. Reference data is available from [Unicode Unihan](https://www.unicode.org/reports/tr38/) and the [Ideographic Variation Database](https://www.unicode.org/ivd/).

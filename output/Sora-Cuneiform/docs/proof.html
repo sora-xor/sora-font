@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora 2.100 · Reading proof</title>
+<style>
+@font-face {font-family:Sora;src:url("fonts/Sora%5Bwght%5D.woff2") format("woff2");font-weight:100 800}
+@font-face {font-family:Sora;src:url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");font-weight:100 800;font-style:italic}
+* {box-sizing:border-box}
+:root {--red:#ce1e29;--muted:#615f5c;--rule:1px solid #d6d3cf}
+body {margin:0;background:#eeece8;color:#191918;font:400 11pt/1.5 Sora,sans-serif;font-synthesis:none}
+article {background:white;padding:14mm;margin:28px auto;max-width:210mm;min-height:284mm;display:flex;flex-direction:column}
+header,footer {display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+header,footer,h2,.id {font-size:9pt;font-weight:550}
+header {border-bottom:2px solid;padding-bottom:10pt}
+header b,footer span,.id {color:var(--red);font-weight:700}
+h1,h2,p {margin:0}
+h1 {font-size:39pt;font-weight:630;letter-spacing:-.05em;line-height:1.06;margin:20pt 0}
+h2 {border-top:var(--rule);padding-top:7pt;color:var(--muted);margin-bottom:8pt}
+footer {margin-top:auto;padding-top:10pt;border-top:var(--rule);color:var(--muted)}
+section {margin-bottom:18pt;break-inside:avoid}
+.columns {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20pt}
+.columns p + p {margin-top:9pt}
+.alphabet {font-size:17pt;line-height:1.45}
+.rows>div {display:grid;align-items:baseline;grid-template-columns:12% 45% 43%;border-top:var(--rule);font-size:20pt;padding:3pt 0;font-weight:var(--w)}
+.rows .id {font-variant-numeric:tabular-nums}
+table {width:100%;border-collapse:collapse;font-size:14pt;font-variant-numeric:tabular-nums slashed-zero}
+td,th {padding:2pt 0;text-align:right;font-weight:inherit}
+th {font-size:9pt;color:var(--muted);border-bottom:var(--rule);padding-bottom:6pt}
+th:first-child,td:first-child {text-align:left}
+td:nth-child(3) {font-weight:500}
+td:nth-child(4) {font-style:italic;font-weight:700}
+@media screen and (max-width:760px) {
+  article {margin:0 0 1em;min-height:0;padding:5vw}
+  .columns {grid-auto-flow:row;gap:14pt}
+  h1 {font-size:8vw}
+  .rows>div {font-size:3.9vw}
+  .alphabet {font-size:3.65vw}
+  table {font-size:2.85vw}
+  td,th,.id {white-space:nowrap}
+  th,.id,header,footer {font-size:2.2vw}
+}
+@page {size:A4;margin:14mm}
+@media print {
+  body {background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  article {margin:0;min-height:266mm;max-width:none;padding:0}
+  article + article {break-before:page}
+}
+</style>
+</head>
+<body>
+<article>
+  <header><b>Sora</b>Reading proof <span>2.100 &nbsp;/&nbsp; 01</span></header>
+  <h1>Latin &amp; Cyrillic</h1>
+  <section class="rows">
+    <div style="--w:100"><span class="id">100</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:200"><span class="id">200</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:300"><span class="id">300</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:400"><span class="id">400</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:500"><span class="id">500</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:600"><span class="id">600</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:700"><span class="id">700</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+    <div style="--w:800"><span class="id">800</span><span lang="uk">Київ у травні</span><i lang="kk">Көктемгі аспан</i></div>
+  </section>
+  <section class="columns">
+    <div lang="uk">
+      <h2 lang="en">Ukrainian · 11 pt</h2>
+      <p>У Києві вже світало. На ґанку стояла чашка чаю, а за вікном у ранковому небі з’являлися перші промені сонця.</p>
+      <p><i>Її потяг вирушає о восьмій. До вокзалу є час пройтися пішки.</i></p>
+    </div>
+    <div lang="kk">
+      <h2 lang="en">Kazakh · 11 pt</h2>
+      <p>Таңғы аспан ашық. Күннің алғашқы сәулесі терезеге түсті. Бүгін біз өзен жағасына барып, құстардың үнін тыңдаймыз.</p>
+      <p><i>Әжем үйдің алдында гүл суарып жүр. Алыстан таулар көрінеді.</i></p>
+    </div>
+    <div lang="ba">
+      <h2 lang="en">Bashkir · 11 pt</h2>
+      <p>Ҡояш байыны. Күктә тәүге йондоҙҙар күренде. Беҙ йылға буйындағы һуҡмаҡтан ауылға ҡайтабыҙ.</p>
+      <p><i>Ауыл өҫтөндә ай ҡалҡты. Алыҫтан ҡурай моңо ишетелә.</i></p>
+    </div>
+  </section>
+  <section>
+    <h2>Regional letters · 17 pt</h2>
+    <p class="alphabet">Ґґ Єє Іі Її Йй ʼ Әә Ғғ Ҙҙ Ққ Ҡҡ Ңң Өө Ҫҫ Ұұ Үү Һһ Ҕҕ Ҥҥ Ӕӕ</p>
+    <p class="alphabet"><i>Ґґ Єє Іі Її Йй ʼ Әә Ғғ Ҙҙ Ққ Ҡҡ Ңң Өө Ҫҫ Ұұ Үү Һһ Ҕҕ Ҥҥ Ӕӕ</i></p>
+  </section>
+  <footer><span>01 / 02</span> Look for tight joins, closed counters and uneven word spacing.</footer>
+</article>
+<article>
+  <header><b>Sora</b>Reading proof <span>2.100 &nbsp;/&nbsp; 02</span></header>
+  <h1>Figures &amp; details</h1>
+  <section>
+    <h2>Tabular figures with slashed zero · 14 pt</h2>
+    <table>
+      <thead><tr><th>Currency</th><th>Regular</th><th>Medium</th><th>Bold Italic</th></tr></thead>
+      <tbody>
+        <tr><td>TRY</td><td>₺12,960.00</td><td>₺12,960.00</td><td>₺12,960.00</td></tr>
+        <tr><td>UAH</td><td>₴84,318.42</td><td>₴84,318.42</td><td>₴84,318.42</td></tr>
+        <tr><td>KZT</td><td>₸70,845.10</td><td>₸70,845.10</td><td>₸70,845.10</td></tr>
+        <tr><td>MNT</td><td>₮29,105.50</td><td>₮29,105.50</td><td>₮29,105.50</td></tr>
+        <tr><td>INR</td><td>₹35,022.71</td><td>₹35,022.71</td><td>₹35,022.71</td></tr>
+        <tr><td>KRW</td><td>₩18,085.00</td><td>₩18,085.00</td><td>₩18,085.00</td></tr>
+        <tr><td>RUB</td><td>₽91,206.08</td><td>₽91,206.08</td><td>₽91,206.08</td></tr>
+        <tr><td>BTC</td><td>₿00,002.01</td><td>₿00,002.01</td><td>₿00,002.01</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Pairs &amp; accents · 17 pt</h2>
+    <p class="alphabet">AV To KA Wî Tï ľk ĽY Çağrı Ǻǻ ąų ẞß İı Ģģ Ʒʒ ĳ́ į́ m̃</p>
+    <p class="alphabet" style="font-weight:800"><i>AV To KA Wî Tï ľk ĽY Çağrı Ǻǻ ąų ẞß İı Ģģ Ʒʒ ĳ́ į́ m̃</i></p>
+    <p class="alphabet">ГА То ТА Уа ЛТ ДА Ки́їв Ґанок Қазақ тілі <span lang="ba">Ҡыҫҡа һүҙ</span></p>
+    <p class="alphabet" style="font-weight:800"><i>ГА То ТА Уа ЛТ ДА Ки́їв Ґанок Қазақ тілі <span lang="ba">Ҡыҫҡа һүҙ</span></i></p>
+  </section>
+  <section>
+    <h2>Natural and alternate forms · 17 pt</h2>
+    <p class="alphabet">0O 01Il IQ R7 ft * 1/2 3/4 &nbsp; + − × ÷ = ± &lt; &gt; ≤ ≥</p>
+    <p class="alphabet" style="font-feature-settings:'ss01','zero'">0O 01Il IQ R7 ft * <span style="font-feature-settings:'frac'">1/2 3/4</span> &nbsp; + − × ÷ = ± &lt; &gt; ≤ ≥</p>
+  </section>
+  <section class="columns">
+    <div><h2>Regular · 11 pt</h2><p>Willow trees line the river. Look for the path between the last two windows and follow it to the water.</p></div>
+    <div><h2>Bold Italic · 11 pt</h2><p><b><i>Willow trees line the river. Look for the path between the last two windows and follow it to the water.</i></b></p></div>
+  </section>
+  <footer><span>02 / 02</span> Check figure alignment, accents, diagonal pairs and italic joins.</footer>
+</article>
+</body>
+</html>

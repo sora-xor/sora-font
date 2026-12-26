@@ -12,7 +12,144 @@
   font-display: swap;
 }
 
+/* additional-scripts */
+/* Use the Mongolian optical sizes without changing the Manchu edition. */
+@font-face {
+  font-family: "Sora Mongolian";
+  src: url("fonts/SoraMongolian%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Mongolian";
+  src: url("fonts/SoraMongolian-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:lang(mn), :is(#sample, .measure):lang(mn) { font-family: "Sora Mongolian", Sora, sans-serif; }
+@font-face {
+  font-family: "Sora Manchu";
+  src: url("fonts/SoraManchu%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Manchu";
+  src: url("fonts/SoraManchu-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:lang(mnc), :is(#sample, .measure):lang(mnc) { font-family: "Sora Manchu", Sora, sans-serif; }
+/* All signs and joiners in a group must be shaped by the same face. */
+@font-face {
+  font-family: "Sora Egyptian Core";
+  src: url("fonts/SoraEgyptianCore%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Egyptian Core";
+  src: url("fonts/SoraEgyptianCore-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Egyptian";
+  src: url("fonts/SoraEgyptian%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Egyptian";
+  src: url("fonts/SoraEgyptian-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+.egyptian-extended { --egyptian-face: "Sora Egyptian"; }
+:lang(egy) { font-family: var(--egyptian-face, "Sora Egyptian Core"), Sora, sans-serif; }
+/* Select Japanese by language. Registering these Han ranges on the base
+   family would fetch Sora JP as soon as Chinese text is pasted. */
+@font-face {
+  font-family: "Sora JP";
+  src: url("fonts/SoraJP%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora JP";
+  src: url("fonts/SoraJP-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("fonts/SoraKR%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("fonts/SoraKR-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
 
+/* Han characters share code points across locales. Select outlines
+   by language, including in the glyph grid and live region. */
+@font-face {
+  font-family: "Sora SC";
+  src: url("fonts/SoraSC%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora SC";
+  src: url("fonts/SoraSC-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC";
+  src: url("fonts/SoraTC%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC";
+  src: url("fonts/SoraTC-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC Ext";
+  src: url("fonts/SoraTCExt%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+20000-3FFFF;
+}
+@font-face {
+  font-family: "Sora TC Ext";
+  src: url("fonts/SoraTCExt-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20000-3FFFF;
+}
+:lang(ja) { font-family: "Sora JP", Sora, sans-serif; }
+:lang(ko) { font-family: "Sora KR", Sora, sans-serif; }
+:lang(zh) { font-family: "Sora SC", sans-serif; }
+:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO) {
+  font-family: "Sora TC", "Sora TC Ext", sans-serif;
+}
+/* /additional-scripts */
 :root {
   --paper: #faf9f6;
   --ink: #191918;
@@ -226,9 +363,9 @@ nav a:hover, footer a:hover, .options button:hover, #try-glyph:hover { color: va
 }
 #guides span::after { right: auto; width: calc(var(--gutter) - 1rem); opacity: .85; }
 #guides .x-height::before { border-bottom-style: dashed; }
-#guides .cap { top: calc(-.39 * var(--size)); }
+#guides .cap { top: calc((var(--baseline, .34) - .73) * var(--size)); }
 #guides .x-height { top: calc(var(--x-offset, -.205) * var(--size)); }
-#guides .baseline { top: calc(.34 * var(--size)); }
+#guides .baseline { top: calc(var(--baseline, .34) * var(--size)); }
 #stage.compact #guides span { color: transparent; }
 #stage.compact #guides span::before, #stage.compact #guides span::after { color: var(--rule, white); }
 #poster[data-theme=paper] { --rule: var(--ink); }
@@ -399,7 +536,213 @@ h2 { font-size: clamp(min(3.5rem, 16vw), 6.15vw, 8rem); line-height: 1; font-wei
 #characters button:focus-visible { outline-offset: -5px; }
 #characters.cuneiform { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
 #characters.cuneiform button { aspect-ratio: 1.35; font-size: calc(2.5rem * var(--fit, 1)); }
-
+/* additional-scripts */
+/* bengali */
+.glyph-preview:has(#glyph:lang(bn)) #glyph-code { max-width: 10em; }
+#demo-text:lang(bn) { line-height: 1.7; letter-spacing: normal; }
+/* /bengali */
+/* amharic */
+/* Keep all seven orders of each Amharic consonant on one row. */
+#characters:lang(am) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (min-width: 48rem) {
+  #characters:lang(am) button { aspect-ratio: 1.3; font-size: clamp(1.5rem, 2.8vw, 4rem); }
+}
+/* /amharic */
+/* Use the main Sora files with taller editor metrics to leave room for
+   Ethiopic marks and keep the mixed-script baseline on the guides. */
+:is(#text, #measure):is(:lang(am), :lang(und-Ethi)) { font-family: "Sora Tall", Sora, sans-serif; }
+/* korean */
+/* Size a Korean print sample to its page, including when the desktop
+   window was wider than the printable area. */
+@media print {
+  #stage:has(#text:lang(ko)) #guides { display: none; }
+  #text:lang(ko) { font-size: min(var(--size), 15vh, calc(84vw / var(--kr-ems, 10))); }
+}
+/* Wrap the list of conjoining jamo beside the syllable on narrow screens. */
+.glyph-preview:has(#glyph:lang(ko)) #glyph-code { max-width: 10em; }
+@media (max-width: 359px) {
+  [data-sample="ko"] .brand { font-size: 1.05rem; gap: .35em; white-space: nowrap; }
+}
+/* /korean */
+/* mongolian */
+/* Keep each Mongolian or Manchu word in a single joined run, read from top to bottom. */
+:is(#text, #glyph, #characters button):is(:lang(mn-Mong), :lang(mnc)) {
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+}
+#text:is(:lang(mn-Mong), :lang(mnc)) {
+  top: 3%;
+  left: 50%;
+  width: max(3rem, 1.75em);
+  height: 94%;
+  transform: translateX(-50%);
+}
+#stage:has(#text:is(:lang(mn-Mong), :lang(mnc))) #guides {
+  top: 0;
+  left: 50%;
+  right: auto;
+  width: var(--column-length);
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+}
+#glyph:is(:lang(mn-Mong), :lang(mnc)) { justify-self: center; }
+#characters:is(:lang(mn-Mong), :lang(mnc)) button { border-right: 1px solid var(--line); }
+/* /mongolian */
+/* urdu */
+/* A single-line input clips ink to the font metrics. Leave room for
+   stacked vowels on rising joins while keeping the 0.34em baseline. */
+@font-face {
+  font-family: "Sora Urdu";
+  src: url("fonts/SoraUrduPreview%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora Urdu";
+  src: url("fonts/SoraUrduPreview-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+/* The standalone Urdu family has taller line metrics even for Latin.
+   Use the same editor baseline for all its samples and guide lines. */
+:root[data-sample="ur"] :is(#text, #measure),
+:is(#text, #measure):is(:lang(ur), :lang(ar)) { font-family: "Sora Urdu", Sora, sans-serif; }
+#text:is(:lang(ur), :lang(ar)) { height: max(3rem, 3em); }
+/* /urdu */
+/* khmer */
+/* thai */
+/* bengali */
+/* Chromium clips single-line inputs to the font metrics. Expand the
+   editor's line box while keeping the baseline 0.34em below its centre. */
+@font-face {
+  font-family: "Sora Tall";
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  ascent-override: 132%;
+  descent-override: 64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sora Tall";
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  ascent-override: 132%;
+  descent-override: 64%;
+  line-gap-override: 0%;
+}
+:is(#text, #measure):is(:lang(bn), :lang(km), :lang(th)) { font-family: "Sora Tall", Sora, sans-serif; }
+/* tibetan */
+/* burmese */
+/* Leave space above and below consonants for vowels and subscripts. */
+:is(#text, #measure, #glyph):is(:lang(bn), :lang(km), :lang(my), :lang(bo), :lang(dz), :lang(th)) { line-height: 1.7; }
+#text:is(:lang(bn), :lang(km), :lang(my), :lang(bo), :lang(dz), :lang(th)) { height: max(3rem, 2em); }
+#characters:is(:lang(bn), :lang(km), :lang(my), :lang(bo), :lang(dz), :lang(th)) { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); }
+#characters:is(:lang(bn), :lang(km), :lang(my), :lang(bo), :lang(dz), :lang(th)) button { font-size: calc(2rem * var(--fit, 1)); line-height: 1.7; }
+/* /burmese */
+/* /tibetan */
+/* /bengali */
+/* /thai */
+/* /khmer */
+/* thai */
+/* Keep the guide lines aligned when switching from Thai to a Latin sample
+   in the standalone edition, whose default metrics allow extra depth. */
+:root[data-sample="th"] :is(#text, #measure) { font-family: "Sora Tall", Sora, sans-serif; }
+:root[data-sample="th"] #text { height: max(3rem, 2em); }
+/* /thai */
+/* tibetan */
+/* Reserve room below the baseline for deep stacks and the lotus seat. The
+   editor's baseline stays 0.34em below centre to match the guides. */
+@font-face {
+  font-family: "Sora Tibetan";
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  ascent-override: 236%;
+  descent-override: 168%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sora Tibetan";
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  ascent-override: 236%;
+  descent-override: 168%;
+  line-gap-override: 0%;
+}
+/* Use the same baseline for Latin samples in the standalone Tibetan tester. */
+:root[data-sample="bo"] :is(#text, #measure),
+:is(#text, #measure):is(:lang(bo), :lang(dz)) { font-family: "Sora Tibetan", Sora, sans-serif; }
+:root[data-sample="bo"] #text,
+#text:is(:lang(bo), :lang(dz)) { height: max(3rem, 4.04em); line-height: 4.04; }
+/* Keep the whole stack in view below the header on short landscape screens. */
+:root[data-sample="bo"] body:not(.expanded) #poster,
+body:not(.expanded) #poster:has(#text:is(:lang(bo), :lang(dz))) {
+  max-height: max(15rem, 100svh - var(--header));
+}
+/* /tibetan */
+/* burmese */
+#demo-text:lang(my) { line-height: 1.7; letter-spacing: normal; }
+/* /burmese */
+/* Serve the reviewed Khmer edition on the site. The offline proof
+   embeds the same files under the default family name. */
+@font-face {
+  font-family: "Sora Khmer";
+  src: url("fonts/SoraKhmer%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  ascent-override: 132%;
+  descent-override: 64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sora Khmer";
+  src: url("fonts/SoraKhmer-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 132%;
+  descent-override: 64%;
+  line-gap-override: 0%;
+}
+:lang(km), :is(#text, #measure, #glyph, #demo-text, #characters):lang(km) {
+  font-family: "Sora Khmer", Sora, sans-serif;
+}
+/* devanagari */
+/* Single-line editors clip the combining vi in क꣰ above 1.33em. Use the
+   same main Sora files with extra vertical room inside the input only. */
+@font-face {
+  font-family: "Sora Indic Preview";
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  ascent-override: 144%;
+  descent-override: 76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Sora Indic Preview";
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 144%;
+  descent-override: 76%;
+  line-gap-override: 0%;
+}
+:root[data-sample="hi"] :is(#text, #measure),
+:is(#text, #measure):is(:lang(hi), :lang(mr), :lang(ne)) {
+  font-family: "Sora Indic Preview", Sora, sans-serif;
+}
+:is(#glyph, #demo-text):is(:lang(hi), :lang(mr), :lang(ne)) { line-height: 1.7; }
+:root[data-sample="hi"] #text,
+#text:is(:lang(hi), :lang(mr), :lang(ne)) { height: max(3rem, 2.2em); line-height: 2.2; }
+.glyph-preview:has(#glyph:is(:lang(hi), :lang(mr), :lang(ne))) #glyph-code { max-width: 10em; }
+#characters:is(:lang(hi), :lang(mr), :lang(ne)) { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); }
+#characters:is(:lang(hi), :lang(mr), :lang(ne)) button { font-size: calc(2rem * var(--fit, 1)); line-height: 1.7; }
+/* /devanagari */
+/* /additional-scripts */
 #download p { max-width: 29em; margin-top: 2rem; }
 .downloads { border-bottom: 1px solid #ffffff80; }
 .downloads a {

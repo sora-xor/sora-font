@@ -1,0 +1,102 @@
+name: Sora Egyptian
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/egyptian.yml'
+      - 'requirements.txt'
+      - 'sources/*egyptian*.py'
+      - 'sources/extensions/egyptian*'
+      - 'sources/build.py'
+      - 'sources/metadata.py'
+      - 'documentation/Egyptian*'
+      - 'docs/sora-egyptian.png'
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FONTS: .build/egyptian/release
+      SMALL: .build/egyptian/small
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The cover faces use the original English outlines from Sora 2.000.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build the variable, web and whitepaper faces
+        run: |
+          python sources/check_egyptian_curves.py
+          python sources/check_egyptian_cleanup.py
+          python sources/check_egyptian_bars.py
+          bash sources/build.sh --egyptian --output "$FONTS"
+          python sources/build_egyptian.py --cover "$FONTS/static"
+      - name: Verify shaping, strokes and rendering
+        run: |
+          desktop=("$FONTS"/{static,variable}/*.ttf)
+          python sources/check_egyptian_cover.py "$FONTS"/static/*.ttf
+          python sources/check_egyptian.py "${desktop[@]}" "$FONTS"/woff2/*.woff2
+          python sources/check_egyptian_ink.py "$FONTS"/variable/*.ttf
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --sizes 16 32 64 128 256 512
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --default-hinting --sizes 16 32 64 128 256 512
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --poster --sizes 256 384 512 513 768 1024 2048 3000 3072 3600 3952 4000 4030 4069 4082 4095 4096
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --poster --mirrored --sizes 256 384 512 513 768 1024 2048 3000 3072 3600 3952 4000 4030 4069 4082 4095 4096
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --sizes 768 1024 2048 4096
+          python sources/check_egyptian_freetype.py "${desktop[@]}" --mirrored --sizes 768 1024 2048 4096
+          # Close to a master, a small fractional slope can put several bars on one scanline.
+          for orientation in "" "--mirrored"; do
+            python sources/check_egyptian_freetype.py "$FONTS"/variable/*.ttf $orientation \
+              --weights 101 110 125 150 399 401 410 425 450 799 --sizes 4096
+          done
+          python sources/check_egyptian_raster.py "${desktop[@]}"
+          python sources/check_egyptian_typeset.py "${desktop[@]}"
+      - name: Build the size-limited editions and verify their text layout
+        run: |
+          python sources/package_egyptian_text.py --source "$FONTS" --output "$SMALL"
+          python sources/package_egyptian_text.py --source "$FONTS" --output "$SMALL" --ranges
+          python sources/check_egyptian_text.py --source "$FONTS" --output "$SMALL"
+          fontbakery check-universal --skip-network --error-code-on WARN \
+            -c file_size -c contour_count -c interpolation_issues -c math_signs_width \
+            -c opentype/post_table_version -c overlapping_path_segments -c soft_hyphen \
+            -c stylisticset_description -c unreachable_glyphs \
+            --json .build/egyptian-pages.json "$SMALL"/1??/{static,variable}/*.ttf
+      - name: Run the universal FontBakery profile on each desktop family
+        run: |
+          for family in static variable; do
+            fontbakery check-universal --skip-network --error-code-on FAIL \
+              --json ".build/egyptian-$family.json" "$FONTS/$family"/*.ttf
+            python sources/check_egyptian_reports.py ".build/egyptian-$family.json" "$FONTS/$family"
+            fontbakery check-universal --skip-network --error-code-on WARN \
+              --json ".build/egyptian-text-$family.json" "$SMALL/$family"/*.ttf
+            python sources/check_egyptian_reports.py ".build/egyptian-text-$family.json" "$SMALL/$family"
+          done
+      - name: Verify the archive and the Core subsets
+        run: |
+          python sources/package_egyptian.py --source "$FONTS" --output dist --web-root .build/web
+          python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
+          unzip -q dist/Sora-Egyptian.zip -d .build/unpacked
+          cd ".build/unpacked/Sora Egyptian"
+          python Tools/egyptian_typeset.py '𓐷𓀀𓐰𓉐𓐸𓐱𓅓' --rtl -o group.svg
+          python Tools/egyptian_raster.py '𓒴' --size 2048 -o sign.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sora-Egyptian-QA
+          path: .build/egyptian-*.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Egyptian
+          path: |
+            dist/Sora-Egyptian.zip
+            .build/egyptian/small/Sora-Egyptian-*.zip
+          if-no-files-found: error

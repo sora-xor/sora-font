@@ -1,0 +1,28 @@
+@font-face {
+  font-family: "Sora Tibetan";
+  src: url("./woff2/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 142%;
+  descent-override: 168%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Sora Tibetan";
+  src: url("./woff2/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 142%;
+  descent-override: 168%;
+  line-gap-override: 0%;
+}
+
+:lang(bo), :lang(dz) {
+  font-family: "Sora Tibetan", sans-serif;
+  font-synthesis: none;
+  letter-spacing: normal;
+  line-height: 3.1;
+}

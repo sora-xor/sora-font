@@ -1,0 +1,79 @@
+#requires -Version 5.1
+# Run in a fresh Windows PowerShell process so WPF has no cached private fonts.
+[CmdletBinding()]
+param(
+    [string]$Fonts = (Join-Path $PSScriptRoot '..\fonts'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\.build\multilingual-windows')
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+if ($env:OS -ne 'Windows_NT' -or $PSVersionTable.PSEdition -ne 'Desktop') {
+    throw 'Run with powershell.exe -NoProfile -STA -File .\sources\check_multilingual_windows.ps1 on Windows.'
+}
+if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') { throw 'Start PowerShell with -STA.' }
+Add-Type -AssemblyName WindowsBase, PresentationCore, PresentationFramework, System.Xaml, System.Windows.Forms, System.Drawing
+$references = @(
+    [System.Uri].Assembly.Location
+    [System.Windows.Point].Assembly.Location
+    [System.Windows.Media.DrawingGroup].Assembly.Location
+    [System.Windows.FrameworkElement].Assembly.Location
+    [System.Xaml.XamlReader].Assembly.Location
+    [System.Windows.Forms.TextBox].Assembly.Location
+    [System.Drawing.Bitmap].Assembly.Location
+)
+$code = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'check_multilingual_windows.cs') -Raw -Encoding UTF8
+Add-Type -ReferencedAssemblies $references -TypeDefinition $code
+
+$root = (Get-Item -LiteralPath $Fonts).FullName
+$folder = [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory))
+[SoraWindows]::SampleRows() | Set-Content -LiteralPath (Join-Path $folder.FullName 'samples.txt') -Encoding UTF8
+$weights = 'Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'
+$results = foreach ($format in 'variable', 'ttf', 'otf') {
+    foreach ($weight in 100, 200, 300, 400, 500, 600, 700, 800) {
+        # WPF exposes these variable faces at their default weight.
+        if ($format -eq 'variable' -and $weight -ne 400) { continue }
+        foreach ($italic in $false, $true) {
+            $style = $weights[$weight / 100 - 1]
+            if ($italic) { $style = if ($weight -eq 400) { 'Italic' } else { "${style}Italic" } }
+            $name = if ($format -ne 'variable') { "Sora-$style.$format" }
+                    elseif ($italic) { 'Sora-Italic[wght].ttf' } else { 'Sora[wght].ttf' }
+            $file = Join-Path (Join-Path $root $format) $name
+            $legacy = if ($weight -in 400, 700) { 'Sora' } else { 'Sora ' + $weights[$weight / 100 - 1] }
+            foreach ($app in 'WPF', 'Win32') {
+                if ($app -eq 'Win32' -and $format -ne 'ttf') { continue }
+                $png = Join-Path $folder.FullName "$app-$format-$style.png"
+                $hash = ''
+                $detail = ''
+                try {
+                    $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
+                    if ($app -eq 'WPF') { [SoraWindows]::Wpf($file, $png, $weight, $italic) }
+                    else { [SoraWindows]::Win32($file, $png, $weight, $italic, $legacy) }
+                    Write-Host "PASS $app $format $style"
+                } catch {
+                    $detail = $_.Exception.GetBaseException().Message
+                    Write-Warning "FAIL $app $format $style $detail"
+                }
+                [pscustomobject]@{
+                    App = $app
+                    File = "$format/$name"
+                    SHA256 = $hash
+                    Result = if ($detail) { 'FAIL' } else { 'PASS' }
+                    Detail = $detail
+                    Proof = if (-not $detail) { [IO.Path]::GetFileName($png) }
+                }
+            }
+        }
+    }
+}
+$results | Export-Csv -LiteralPath (Join-Path $folder.FullName 'results.csv') -NoTypeInformation -Encoding UTF8
+$failed = @($results | Where-Object Result -eq 'FAIL').Count
+$summary = @(
+    "Sora multilingual desktop checks, $([DateTime]::UtcNow.ToString('u'))"
+    "OS $([Environment]::OSVersion.VersionString), Windows PowerShell $($PSVersionTable.PSVersion)"
+    "WPF $(@($results | Where-Object App -eq 'WPF').Count) faces, Win32 Edit $(@($results | Where-Object App -eq 'Win32').Count) faces"
+    "$([SoraWindows]::SampleCount) samples per face, $failed failed face checks"
+    'WPF validates actual glyph runs. Edit validates the selected GDI font and visible ink.'
+)
+$summary | Set-Content -LiteralPath (Join-Path $folder.FullName 'summary.txt') -Encoding UTF8
+$summary | Write-Host
+if ($failed -or $results.Count -ne 50) { throw "Inspect results.csv in $($folder.FullName)" }

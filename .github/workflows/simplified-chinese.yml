@@ -1,0 +1,40 @@
+name: Sora Simplified Chinese
+
+on:
+  push:
+    paths:
+      - 'sources/**'
+      - 'requirements.txt'
+      - 'OFL.txt'
+      - 'docs/sora-sc.png'
+      - '.github/workflows/simplified-chinese.yml'
+  pull_request:
+    paths:
+      - 'sources/**'
+      - 'requirements.txt'
+      - 'OFL.txt'
+      - 'docs/sora-sc.png'
+      - '.github/workflows/simplified-chinese.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  variable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: sources/build.sh --simplified-chinese --serial --output .build/check-sc
+      - run: fontbakery check-opentype --skip-network --succinct -l WARN .build/check-sc/variable/SoraSC*.ttf
+      - run: python sources/package_chinese.py --fonts .build/check-sc --output .build/release-sc
+      - run: |
+          unzip -q .build/release-sc/SoraSC-*.zip -d .build/unpacked-sc
+          cd .build/unpacked-sc
+          sha256sum --check SHA256SUMS

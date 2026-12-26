@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora · Divehi paragraphs on Windows</title>
+<style>
+@font-face{font-family:Sora;src:url("../../../docs/fonts/Sora[wght].woff2");font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}
+body{color:#1b2529;background:#f6f5f0;font:400 15px/1.6 Sora,system-ui,sans-serif;margin:0}
+main{max-width:1080px;padding:clamp(18px,4vw,46px);margin:auto}
+header,section,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #bed0cd;padding-bottom:16px}
+header b{font-size:21px;letter-spacing:-.04em}header b span{color:#bc402c}
+.small{letter-spacing:.09em;font-size:11px;font-weight:600;text-transform:uppercase;color:#48605f}
+h1{font-size:clamp(26px,4.4vw,46px);font-weight:600;line-height:1.2;letter-spacing:-.048em;margin:.85em 0 .3em}
+p{margin:0;max-width:77ch}
+section{margin:28px 0 16px;align-items:end;justify-content:flex-start}
+label{display:grid;gap:6px}
+select,button{font:inherit;color:inherit;background:#fff;border:1px solid #bbc6c4;border-radius:7px;padding:10px 14px;min-height:46px;cursor:pointer}
+button{margin-left:auto}button[aria-pressed=true]{color:#005c50;background:#e0f2ec;border-color:#69a999}
+article{border:1px solid #d3d9d6;border-radius:10px;margin:14px 0;overflow:hidden;background:#fff}
+.row{padding:12px 20px;gap:2px 10px;font-size:14px;border-bottom:1px solid #edf0ed}
+.row span{color:#56706a;font-size:13px}.before .row b{color:#983020}.after .row b{color:#006352}
+.viewport{display:block;width:100%;height:auto;overflow:hidden}
+aside{display:flex;gap:14px;align-items:baseline;margin-top:15px;padding:10px 0 20px;font-size:14px}
+#delta{font-weight:600;color:#006352}
+footer{border-top:1px solid #bed0cd;margin-top:8px;padding-top:17px;font-size:12px;color:#455c5a}
+a{color:#006352;text-underline-offset:3px}
+.tone{color:#56706a;font-size:13px}
+@media(max-width:700px){header{gap:5px}section{gap:10px}button{margin:0}article .row{padding:10px 13px}aside{display:block}label,select,button{width:100%}footer{align-items:start}}
+main{max-width:894px}
+section{margin-top:18px;align-items:center}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.controls button{min-height:40px;margin:0;padding:6px 14px}
+.controls button[aria-pressed=true]{background:#075d53;color:white}
+strong{color:#075d53;font-weight:600}
+.viewport{max-width:768px;margin:auto}
+@media(max-width:700px){.controls{display:grid;width:100%;grid-template-columns:1fr 1fr}.row span{font-size:12px}section{margin-bottom:10px}}
+@media print{body{background:white}section{display:none}article{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><b>Sora <span>·</span> Divehi</b><span class="small">Windows ARM64 · Win32 EDIT</span></header>
+<h1>Divehi after reopening</h1>
+<p>These captures show the same three paragraphs in a native Windows text field. At 36 px the first paragraph wraps. Each sample matched the original, down to the last pixel.</p>
+<section aria-label="Font style">
+<div class="controls" role="group" aria-label="Choose a font style">
+<button aria-pressed="true">Regular</button><button aria-pressed="false">Italic</button><button aria-pressed="false">Bold</button><button aria-pressed="false">Bold Italic</button>
+</div>
+<strong id="status" aria-live="polite">Regular · 0 changed pixels</strong>
+</section>
+<article>
+<div class="row"><b>18 px</b><span>3 lines · Divehi, English and numerals</span></div>
+<svg class="viewport" role="img" aria-label="Windows paragraph at 18 pixels" viewBox="0 0 768 152"><image width="768" height="4608" href="8f3c9c67/ARM64/Paragraph.png" y="0"/></svg>
+</article><article>
+<div class="row"><b>36 px</b><span>4 lines · Divehi, English and numerals</span></div>
+<svg class="viewport" role="img" aria-label="Windows paragraph at 36 pixels" viewBox="0 0 768 404"><image width="768" height="4608" href="8f3c9c67/ARM64/Paragraph.png" y="-576"/></svg>
+</article><p class="tone">Windows saved the text as UTF-16, then reopened it in a new control. The test reapplied each style and checked the selected font against its original TTF file. Plain text stores no font settings. On narrow screens these captures scale to fit.</p>
+<footer><span>Sora 2.100 · Release 8f3c9c67 · Windows 10.0.26100.10068</span>
+<a href="8f3c9c67/ARM64/document.txt" download="Divehi.txt">Sample text</a>
+<a href="8f3c9c67/ARM64/paragraph.txt" download="paragraph.txt">Windows log</a>
+<a href="8f3c9c67/ARM64/Paragraph.png" download="Paragraph.png">Original capture</a></footer>
+</main>
+<script>
+const buttons=Array.from(document.querySelectorAll(".controls button"));
+buttons.forEach((button,face)=>button.addEventListener("click",()=>{
+  buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  document.querySelectorAll("svg image").forEach((image,i)=>image.setAttribute("y",-576*(face*2+i)));
+  document.getElementById("status").textContent=button.textContent+" · 0 changed pixels";
+}));
+</script>
+</body></html>

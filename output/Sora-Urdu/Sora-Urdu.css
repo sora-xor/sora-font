@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Sora Urdu";
+  src: url("woff2/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Urdu";
+  src: url("woff2/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+.sora-urdu {
+  font-family: "Sora Urdu", sans-serif;
+  font-synthesis: none;
+  letter-spacing: normal;
+  line-height: 1.65;
+}
+
+.sora-urdu.vocalized {
+  line-height: 2;
+}

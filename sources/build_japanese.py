@@ -7,6 +7,7 @@ from urllib.request import urlopen
 from fontTools.ttLib import TTFont
 
 from extensions import japanese
+from metadata import rename_companion
 
 ROOT = Path(__file__).resolve().parent.parent
 REVISION = "f8d157532fbfaeda587e826d4cd5b21a49186f7c"
@@ -33,11 +34,7 @@ def japanese_source():
 
 def name_family(font, source):
     names = font["name"]
-    for record in names.names:
-        if record.nameID in (1, 4, 16):
-            record.string = record.toUnicode().replace("Sora", "Sora JP")
-        elif record.nameID in (3, 6, 25) or record.nameID >= 256:
-            record.string = record.toUnicode().replace("Sora", "SoraJP")
+    rename_companion(names, "Sora JP")
     for key, text in {
         0: names.getDebugName(0) + "\n" + source["name"].getDebugName(0),
         9: names.getDebugName(9) + ", Adobe (Japanese source outlines)",

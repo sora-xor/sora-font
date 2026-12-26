@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sora KR · Old Hangul</title>
+  <!-- SORA_KR_PDF_ASSETS -->
+  <link rel="stylesheet" href="SoraKR.css">
+  <script defer src="SoraKR-print.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    :root { --ink: #221b20; --red: #cf2338; --weight: 400; --size: 24pt; --slant: normal; }
+    body { margin: 0; background: #f6f4ef; color: var(--ink); font: 14px/1.55 "Sora KR", sans-serif; }
+    header { background: var(--red); color: white; }
+    .bar, main { width: min(100% - 48px, 980px); margin: auto; }
+    .bar { display: flex; align-items: center; justify-content: space-between; padding: 21px 0; }
+    h1 { font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -.04em; }
+    h1 span { margin-left: 12px; padding-left: 15px; border-left: 1px solid #ffffff66; font-size: 16px; font-weight: 450; letter-spacing: 0; }
+    button, input, select { font: inherit; color: inherit; accent-color: var(--red); }
+    button, select { cursor: pointer; }
+    button { padding: 10px 19px; border: 0; border-radius: 5px; background: white; color: #b0182a; font-weight: 630; }
+    button:hover { background: #ffecec; }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    #download { background: transparent; color: white; border: 1px solid #ffffff99; }
+    #download:hover { background: #ffffff20; }
+    #status { color: var(--ink); font-weight: 600; }
+    #status:empty { display: none; }
+    button:disabled { opacity: .6; }
+    main { margin-top: 36px; margin-bottom: 36px; }
+    .controls { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 16px; }
+    label { display: inline-flex; align-items: center; gap: 8px; }
+    label[for=passage] { font-size: 17px; font-weight: 640; margin-right: auto; }
+    select { padding: 5px 8px; border: 1px solid #ccc5bd; border-radius: 4px; background: white; }
+    input[type=checkbox] { width: 16px; height: 16px; margin: 0; }
+    textarea, article { font-family: inherit; font-size: var(--size); font-style: var(--slant); font-weight: var(--weight);
+      line-height: 1.8; }
+    textarea { width: 100%; min-height: 46vh; padding: clamp(18px, 4vw, 44px); border: 1px solid #d6d1c9;
+      white-space: pre-wrap; overflow-wrap: anywhere; resize: vertical; border-radius: 5px;
+      display: block; background: white; color: var(--ink); }
+    textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    p { color: #5c5554; max-width: 76ch; }
+    article { display: none; white-space: pre; }
+    @media(max-width: 650px) {
+      .bar, main { width: calc(100% - 32px); }
+      .controls { gap: 10px; font-size: 13px; }
+      .actions { gap: 6px; }
+      button { font-size: 13px; padding: 9px 10px; }
+      .bar { gap: 10px; flex-wrap: wrap; }
+      h1 { font-size: 21px; }
+      h1 span { display: none; }
+      label[for=passage] { width: 100%; }
+      textarea { min-height: 50vh; }
+    }
+    @page { size: A4; margin: 20mm; }
+    @media print {
+      header, main { display: none; }
+      body { background: white; color: black; }
+      article { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <h1>Sora KR <span lang="ko">옛한글</span></h1>
+    <div class="actions">
+      <button id="download" type="button" disabled>Download PDF</button>
+      <button id="print" type="button">Print</button>
+    </div>
+  </div></header>
+  <main>
+    <div class="controls">
+      <label for="passage">Your text</label>
+      <label>Size <select id="size"></select></label>
+      <label>Weight <select id="weight"></select></label>
+      <label><input type="checkbox" id="italic"> Italic</label>
+      <label><input type="checkbox" id="fit" aria-describedby="layout"> Fit to A4</label>
+      <label>Copy in <select id="reader" aria-describedby="help">
+        <option value="chrome">Chrome</option>
+        <option value="literal">Other PDF readers</option>
+      </select></label>
+    </div>
+    <textarea id="passage" lang="ko" rows="6" spellcheck="false" aria-describedby="layout help">ᄒᆞᆫ글 ᄒᆞᄂᆞᆯ ᄉᆞᄅᆞᆷ ᄆᆞᆯ
+ᄆᆞᆯ〮 ᄆᆞᆯ〯 나랏〮말〯ᄊᆞ미
+ᄒᆞᆫ〮ᄆᆞᆯ〯 ᄒᆞ〯ᄒᆞ〮
+ꥵᅨ ᄤᅨ ᄐᆋᇫ ᄽᅡᆶ ᅀᆎᆶ ꥠힰퟋ
+훈민정음 訓民正音</textarea>
+    <p id="status" role="status"></p>
+    <p id="help"><span id="chrome-help">Choose <b>Print</b> → <b>Save as PDF</b> with headers and footers off. Use Select All in Chrome to copy the whole passage. Chrome removes the zero-width separators between spaces when you copy.</span><span id="literal-help" hidden>Choose <b>Print</b> → <b>Save as PDF</b> with headers and footers off for ordinary spaces without separators. If your reader trims blank lines, use <b>Download PDF</b> instead. It includes a note on page one with the full text. Open the note and select all inside it.</span> Your text stays on this device.</p>
+    <p id="layout" aria-live="polite"></p>
+  </main>
+  <article lang="ko" id="paper" data-sora-kr-lines="auto"></article>
+  <script>
+    (() => {
+      const el = id => document.getElementById(id);
+      const text = el("passage"), size = el("size"), weight = el("weight");
+      for (const value of [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 60, 72])
+        size.add(new Option(value + " pt", value, false, value === 24));
+      for (let value = 100; value <= 800; value += 100)
+        weight.add(new Option(value, value, false, value === 400));
+      function update() {
+        const style = document.documentElement.style;
+        style.setProperty("--size", size.value + "pt");
+        style.setProperty("--weight", weight.value);
+        style.setProperty("--slant", el("italic").checked ? "italic" : "normal");
+        const fit = el("fit").checked;
+        el("paper").dataset.soraKrLines = fit ? "a4" : "auto";
+        const literal = el("reader").value === "literal";
+        el("paper").dataset.soraKrReader = el("reader").value;
+        el("chrome-help").hidden = literal;
+        el("literal-help").hidden = !literal;
+        const layout = fit
+          ? "Each line fits on A4. Long lines reduce the text size across the document."
+          : "Each line stays together in the PDF. Long lines widen the page, even when they wrap in the editor.";
+        if (el("layout").textContent !== layout) el("layout").textContent = layout;
+        const paper = el("paper");
+        if (!paper.children.length && paper.textContent !== text.value) paper.textContent = text.value;
+        el("print").disabled = !text.value.trim();
+        if (!el("download").hasAttribute("aria-busy")) el("download").disabled = !text.value.trim();
+      }
+      document.addEventListener("input", () => {
+        el("status").textContent = "";
+        update();
+      });
+      window.addEventListener("beforeprint", update);
+      window.addEventListener("pageshow", update);
+      el("print").onclick = async () => {
+        update();
+        await window.soraKrFontsReady;
+        await document.fonts.ready;
+        window.print();
+      };
+      update();
+    })();
+  </script>
+</body>
+</html>

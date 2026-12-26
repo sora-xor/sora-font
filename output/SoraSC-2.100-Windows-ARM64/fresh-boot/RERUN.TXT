@@ -1,0 +1,18 @@
+Checking Sora SC with system DirectWrite
+100 Upright PASS Pinyin NFC/NFD, 16624 ink pixels (6118 rare)
+200 Upright PASS Pinyin NFC/NFD, 24937 ink pixels (8329 rare)
+300 Upright PASS Pinyin NFC/NFD, 32303 ink pixels (10213 rare)
+400 Upright 34184 Han rasterized PASS Pinyin NFC/NFD, 40302 ink pixels (12556 rare)
+500 Upright PASS Pinyin NFC/NFD, 45952 ink pixels (13833 rare)
+600 Upright PASS Pinyin NFC/NFD, 52631 ink pixels (15216 rare)
+700 Upright PASS Pinyin NFC/NFD, 57377 ink pixels (16346 rare)
+800 Upright PASS Pinyin NFC/NFD, 63548 ink pixels (17562 rare)
+100 Italic PASS Pinyin NFC/NFD, 16622 ink pixels (6145 rare)
+200 Italic PASS Pinyin NFC/NFD, 24752 ink pixels (8259 rare)
+300 Italic PASS Pinyin NFC/NFD, 32418 ink pixels (10182 rare)
+400 Italic 34184 Han rasterized PASS Pinyin NFC/NFD, 40226 ink pixels (12615 rare)
+500 Italic PASS Pinyin NFC/NFD, 46282 ink pixels (13858 rare)
+600 Italic PASS Pinyin NFC/NFD, 52363 ink pixels (15139 rare)
+700 Italic PASS Pinyin NFC/NFD, 57589 ink pixels (16261 rare)
+800 Italic PASS Pinyin NFC/NFD, 63278 ink pixels (17486 rare)
+PASS 16 faces, 736 sample rasters, 11 Pinyin normalization pairs and 5 nasal marks per face

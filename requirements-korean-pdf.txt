@@ -1,0 +1,4 @@
+fonttools==4.69.1
+uharfbuzz==0.57.0
+reportlab==5.2.0
+pypdf==7.4.2

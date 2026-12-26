@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgian and English in Sora · 100–800</title>
+<style>
+@font-face {
+  font-family: Sora;
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+}
+@font-face {
+  font-family: Sora;
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+}
+* { box-sizing: border-box }
+:root { --ink: #191918; --red: #d31e2a; --paper: #fcfbf8; --muted: #625f5c }
+body {
+  margin: 0; background: #eeece8; color: var(--ink);
+  font: 500 16px/1.4 Sora, sans-serif; font-synthesis: none;
+}
+main { max-width: 1200px; margin: auto; container-type: inline-size }
+nav {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; flex-wrap: wrap;
+}
+button {
+  font: inherit; font-size: 14px; padding: 8px 13px; cursor: pointer;
+  border: 1px solid #c9c7c2; color: inherit; background: transparent; border-radius: 2em;
+}
+button:hover { background: white }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+article { padding: 3.1cqw 4.4cqw 2.6cqw; background: var(--paper); --size: 6.35cqw }
+header, h1, .key { display: flex; align-items: center }
+header { justify-content: space-between; margin-bottom: 3.2cqw }
+h1 { margin: 0; font-size: 4.1cqw; line-height: 1; letter-spacing: -.055em; gap: .24em; font-weight: 680 }
+h1 img { width: .8em; height: .8em }
+.key { gap: 2.1cqw; font-size: 1.85cqw; font-weight: 520 }
+.key span { display: flex; align-items: center; gap: .5em }
+.key span::before { content: ""; width: .48em; height: .48em; border-radius: 50%; background: currentColor }
+.italic { font-style: italic; color: var(--red) }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left }
+col:first-child { width: 18% }
+col:nth-child(2) { width: 46% }
+th, td { padding: 0; font-weight: inherit }
+thead { font-size: 1.82cqw; font-weight: 590; border-bottom: .16cqw solid var(--ink) }
+thead th { padding-bottom: .94cqw }
+tbody tr + tr { border-top: max(1px, .085cqw) solid #d4d2ce }
+tbody th { font-size: 1.85cqw; font-weight: 470; color: var(--muted) }
+tbody th b {
+  display: block; font-size: 2.65cqw; line-height: 1.4; color: var(--ink);
+  font-weight: 580; font-variant-numeric: tabular-nums;
+}
+td {
+  font-size: var(--size); font-weight: var(--weight);
+  white-space: nowrap; line-height: 1.18; padding: .82cqw 0 1.24cqw;
+}
+td span { display: block }
+@media (max-width: 680px) {
+  .key, thead { font-size: max(10px, 2.2cqw) }
+  h1 { font-size: 5.6cqw }
+  header { margin-bottom: 5.2cqw }
+  tbody th { font-size: 2.4cqw }
+  tbody th b { font-size: 3.3cqw }
+  td { padding-block: 1.6cqw 2.2cqw }
+  button { font-size: 12px; padding: 7px 10px }
+}
+@media print {
+  @page { size: A4; margin: 8mm }
+  body, article { background: white; print-color-adjust: exact }
+  nav { display: none }
+  article { break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Choose sample text"></nav>
+  <article>
+    <header>
+      <h1><img src="sora.svg" alt="">Sora</h1>
+      <div class="key"><span>Upright</span><span class="italic">Italic</span></div>
+    </header>
+    <table aria-label="Georgian and English at matching sizes, upright then italic">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><th scope="col">Weight</th><th scope="col">Georgian</th><th scope="col">English</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </article>
+</main>
+<script>
+const samples = [
+  ['ლურჯი ცა', 'Blue sky', 6.35],
+  ['თბილისი', 'Tbilisi', 6.35],
+  ['ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ', 'GEORGIA', 4.35],
+  ['დილა მშვიდობისა', 'Good morning', 3.55],
+  ['ბილეთი 12 ₾', 'Ticket 12 ₾', 5.35]
+];
+const weights = ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'];
+const panel = document.querySelector('article');
+const body = document.querySelector('tbody');
+const menu = document.querySelector('nav');
+weights.forEach((name, index) => {
+  const row = body.insertRow();
+  const weight = (index + 1) * 100;
+  row.style.setProperty('--weight', weight);
+  const label = document.createElement('th');
+  label.scope = 'row';
+  label.appendChild(document.createElement('b')).textContent = weight;
+  label.append(name);
+  row.append(label);
+  for (const lang of ['ka', 'en']) {
+    const cell = row.insertCell();
+    cell.lang = lang;
+    cell.appendChild(document.createElement('span'));
+    cell.appendChild(document.createElement('span')).className = 'italic';
+  }
+});
+function show(index) {
+  const [ka, en, size] = samples[index];
+  panel.style.setProperty('--size', size + 'cqw');
+  body.querySelectorAll('td span').forEach(el => {
+    el.textContent = el.parentElement.lang === 'ka' ? ka : en;
+  });
+  Array.from(menu.children).forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+}
+samples.forEach(([, en], i) => {
+  const button = menu.appendChild(document.createElement('button'));
+  button.textContent = en;
+  button.onclick = () => show(i);
+});
+show(0);
+</script>
+</body>
+</html>

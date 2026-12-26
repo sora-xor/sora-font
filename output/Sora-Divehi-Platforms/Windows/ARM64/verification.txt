@@ -1,0 +1,7 @@
+Rejected truncated, incorrect, duplicated and failed raster logs.
+Shaped 23976 runs, rasterized 71928 samples
+Verified positions for 54 instances, 23166 Divehi pairs and 810 text samples.
+Compared 51516 glyphs. Maximum difference in positions or advances was 0 design units.
+All pairs, bare letters and samples compared with HarfBuzz. Counter({'tiles': 102384, 'distinct': 92664}) Minimum peak 8-bit contrast change by size {12: 62, 16: 87, 24: 141, 46: 231}
+dv-results 594 standalone signs had the expected one circle and 594 explicit circles led to an extra circle.
+Windows proof saved.

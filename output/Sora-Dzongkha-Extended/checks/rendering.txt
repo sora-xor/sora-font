@@ -1,0 +1,89 @@
+Reference paths below describe the tests before replacing the previous optimized pair.
+Previous and current file digests are in production.txt.
+
+Original extended files vs current TTFs, grayscale with and without hinting
+FreeType 2.15.0, output/Sora-Tibetan/variable/Sora-Italic[wght].ttf vs .build/dz-next/baseline/variable/Sora-Italic[wght].ttf
+Weight 100 comparisons=17316 errors=0
+Weight 266 comparisons=34632 errors=0
+Weight 375 comparisons=51948 errors=0
+Weight 400 comparisons=69264 errors=0
+Weight 555 comparisons=86580 errors=0
+Weight 625 comparisons=103896 errors=0
+Weight 800 comparisons=121212 errors=0
+FreeType 2.15.0, output/Sora-Tibetan/variable/Sora[wght].ttf vs .build/dz-next/baseline/variable/Sora[wght].ttf
+Weight 100 comparisons=17316 errors=0
+Weight 266 comparisons=34632 errors=0
+Weight 375 comparisons=51948 errors=0
+Weight 400 comparisons=69264 errors=0
+Weight 555 comparisons=86580 errors=0
+Weight 625 comparisons=103896 errors=0
+Weight 800 comparisons=121212 errors=0
+
+Previous optimized files vs current TTFs, grayscale and monochrome with and without hinting
+FreeType 2.15.0 GIDs 0..4220
+Ref output/Sora-Dzongkha-Extended/variable/Sora[wght].ttf
+New .build/dz-next/baseline/variable/Sora[wght].ttf
+Masks 1=advance 2=bearing 4=dimensions 8=pixels 16=metrics 32=load error
+wght=100 cumulative comparisons=50652 diffs=0
+wght=266 cumulative comparisons=101304 diffs=0
+wght=375 cumulative comparisons=151956 diffs=0
+wght=400 cumulative comparisons=202608 diffs=0
+wght=555 cumulative comparisons=253260 diffs=0
+wght=625 cumulative comparisons=303912 diffs=0
+wght=800 cumulative comparisons=354564 diffs=0
+gray hinted  comparisons=88641 diffs=0 distinct_GIDs=0
+gray unhinted  comparisons=88641 diffs=0 distinct_GIDs=0
+mono hinted  comparisons=88641 diffs=0 distinct_GIDs=0
+mono unhinted  comparisons=88641 diffs=0 distinct_GIDs=0
+advance=0 bearing=0 dimensions=0 pixels=0 metrics=0 load_error=0
+Total comparisons=354564 diffs=0 distinct_GIDs=0
+
+FreeType 2.15.0 GIDs 0..4221
+Ref output/Sora-Dzongkha-Extended/variable/Sora-Italic[wght].ttf
+New .build/dz-next/baseline/variable/Sora-Italic[wght].ttf
+Masks 1=advance 2=bearing 4=dimensions 8=pixels 16=metrics 32=load error
+wght=100 cumulative comparisons=50664 diffs=0
+wght=266 cumulative comparisons=101328 diffs=0
+wght=375 cumulative comparisons=151992 diffs=0
+wght=400 cumulative comparisons=202656 diffs=0
+wght=555 cumulative comparisons=253320 diffs=0
+wght=625 cumulative comparisons=303984 diffs=0
+wght=800 cumulative comparisons=354648 diffs=0
+gray hinted  comparisons=88662 diffs=0 distinct_GIDs=0
+gray unhinted  comparisons=88662 diffs=0 distinct_GIDs=0
+mono hinted  comparisons=88662 diffs=0 distinct_GIDs=0
+mono unhinted  comparisons=88662 diffs=0 distinct_GIDs=0
+advance=0 bearing=0 dimensions=0 pixels=0 metrics=0 load_error=0
+Total comparisons=354648 diffs=0 distinct_GIDs=0
+
+FreeType 2.12.0, unhinted points and advances at 4000 ppem on glyphs with new masks
+Sora-Italic[wght].ttf
+FreeType samples 100900 differences 0 []
+100 199 elapsed 9.3
+FreeType samples 100900 differences 0 []
+200 299 elapsed 14.3
+FreeType samples 100900 differences 0 []
+300 399 elapsed 16.5
+FreeType samples 100900 differences 0 []
+400 499 elapsed 19.8
+FreeType samples 100900 differences 0 []
+500 599 elapsed 24.0
+FreeType samples 100900 differences 0 []
+600 699 elapsed 34.9
+FreeType samples 101909 differences 0 []
+700 800 elapsed 43.5
+Sora[wght].ttf
+FreeType samples 114800 differences 0 []
+100 199 elapsed 4.9
+FreeType samples 114800 differences 0 []
+200 299 elapsed 11.5
+FreeType samples 114800 differences 0 []
+300 399 elapsed 17.7
+FreeType samples 114800 differences 0 []
+400 499 elapsed 26.8
+FreeType samples 114800 differences 0 []
+500 599 elapsed 37.9
+FreeType samples 114800 differences 0 []
+600 699 elapsed 49.7
+FreeType samples 115948 differences 0 []
+700 800 elapsed 68.6

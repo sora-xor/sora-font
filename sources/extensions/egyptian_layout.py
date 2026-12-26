@@ -1,0 +1,318 @@
+"""OpenType layout for Egyptian signs, rectangular groups and insertions.
+
+A small set of reusable composite sizes keeps the repertoire below TrueType's
+glyph limit. GSUB picks a size and GPOS distributes signs inside a single cell.
+No rule depends on the number of base signs or enumerates pairs of glyphs.
+"""
+
+from functools import cache
+from itertools import product
+from math import radians, tan
+
+from fontTools.otlLib.builder import (
+    LOOKUP_FLAG_IGNORE_MARKS,
+    buildAnchor,
+    buildCoverage,
+    buildLookup,
+    buildMarkBasePosSubtable,
+    buildSingleSubstSubtable,
+    buildValue,
+)
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.tables import otTables as ot
+from fontTools.ttLib.tables._g_l_y_f import UNSCALED_COMPONENT_OFFSET, Glyph
+from fontTools.varLib.featureVars import sortFeatureList
+
+CELL = 740
+# Horizontal and vertical bounds, independent of the active weight.
+SIZES = {"cell": (704, 744), "row": (704, 352), "half": (354, 352), "third": (227, 228)}
+VERTICAL, HORIZONTAL, OVERLAY, START, END = 0x13430, 0x13431, 0x13436, 0x13437, 0x13438
+INSERT = {
+    0x13432: (-228, 245), 0x13433: (-228, -245), 0x13434: (228, 245),
+    0x13435: (228, -245), 0x13439: (0, 0), 0x1343A: (0, 245), 0x1343B: (0, -245),
+}
+
+
+def _context(coverages, actions, positioning=False):
+    """Make a format 3 contextual rule using shared coverage tables."""
+    rule = ot.ChainContextPos() if positioning else ot.ContextSubst()
+    rule.Format = 3
+    records = []
+    for position, index in actions:
+        record = ot.PosLookupRecord() if positioning else ot.SubstLookupRecord()
+        record.SequenceIndex = position
+        record.LookupListIndex = index
+        records.append(record)
+    if positioning:
+        # GPOS type 8 works on clients that skip type 7. The context here
+        # consists entirely of the input group, with no surrounding signs.
+        rule.BacktrackCoverage = []
+        rule.InputCoverage = coverages
+        rule.LookAheadCoverage = []
+        rule.PosLookupRecord = records
+        rule.PosCount = len(records)
+    else:
+        rule.Coverage = coverages
+        rule.GlyphCount = len(coverages)
+        rule.SubstLookupRecord = records
+        rule.SubstCount = len(records)
+    return rule
+
+
+def _register(table, features):
+    lang = ot.LangSys()
+    lang.LookupOrder = None
+    lang.ReqFeatureIndex = 0xFFFF
+    lang.FeatureIndex = []
+    table.LookupList.LookupCount = len(table.LookupList.Lookup)
+    records = table.FeatureList.FeatureRecord
+    for tag, lookups in features.items():
+        record = ot.FeatureRecord()
+        record.FeatureTag = tag
+        record.Feature = ot.Feature()
+        record.Feature.FeatureParams = None
+        record.Feature.LookupListIndex = lookups
+        record.Feature.LookupCount = len(lookups)
+        lang.FeatureIndex.append(len(records))
+        records.append(record)
+    table.FeatureList.FeatureCount = len(records)
+    lang.FeatureCount = len(lang.FeatureIndex)
+    script = ot.ScriptRecord()
+    script.ScriptTag = "egyp"
+    script.Script = ot.Script()
+    script.Script.DefaultLangSys = lang
+    script.Script.LangSysRecord = []
+    script.Script.LangSysCount = 0
+    scripts = table.ScriptList.ScriptRecord
+    scripts.append(script)
+    scripts.sort(key=lambda item: item.ScriptTag)
+    table.ScriptList.ScriptCount = len(scripts)
+    sortFeatureList(table)
+
+
+def _patterns():
+    """Yield controls interleaved with (size, x, y) in logical reading order."""
+    # Wide, shallow signs such as N35 retain the width of a whole row.
+    # The special cases precede generic stacks of the same length.
+    for rows in (2, 3):
+        pattern = []
+        for i in range(rows):
+            if i:
+                pattern.append(VERTICAL)
+            pattern.append(("shallow", 0, (rows - 1 - 2 * i) * 120))
+        yield pattern
+    for rows in range(1, 4):
+        for columns in product(range(1, 4), repeat=rows):
+            if columns == (1,):
+                continue
+            pattern = []
+            for i, count in enumerate(columns):
+                if i:
+                    pattern.append(VERTICAL)
+                y = (rows - 1 - 2 * i) * (CELL / rows) / 2
+                size = "third" if max(rows, count) == 3 else "row" if count == 1 else "half"
+                for j in range(count):
+                    if j:
+                        pattern.append(HORIZONTAL)
+                    x = (2 * j + 1 - count) * CELL / count / 2
+                    pattern.append((size, x, y))
+            yield pattern
+    # Explicit segments reverse the default precedence, for example two
+    # vertical pairs placed side by side rather than three rows.
+    for left, right in ((1, 2), (2, 1), (2, 2)):
+        pattern = []
+        for x, count in ((-185, left), (185, right)):
+            if pattern:
+                pattern.append(HORIZONTAL)
+            if count == 1:
+                pattern.append(("half", x, 0))
+            else:
+                pattern.extend([START, ("half", x, 185), VERTICAL, ("half", x, -185), END])
+        yield pattern
+    yield [("cell", 0, 0), OVERLAY, ("cell", 0, 0)]
+    for control, (dx, dy) in INSERT.items():
+        # These are the conventional coordinates of the seven insertion
+        # points. The SVG compositor additionally measures actual white space.
+        yield [("cell", 0, 0), control, ("third", dx, dy)]
+
+
+def set_blank_forms(font, names):
+    """Use the font's SPACE for each Egyptian full and half blank.
+
+    The blank letters express an empty part of a quadrat. They must carry
+    their own signs' advances and take part in grouping like visible signs.
+    Reuse SPACE directly in each size to keep the component graph flat.
+    """
+    space = font.getBestCmap()[0x20]
+    glyf = font["glyf"]
+    if glyf[space].numberOfContours:
+        raise ValueError("Expected a blank, simple SPACE glyph")
+    for name in names:
+        pen = TTGlyphPen(glyf.glyphs)
+        pen.addComponent(space, (1, 0, 0, 1, 0, 0))
+        glyph = pen.glyph(componentFlags=UNSCALED_COMPONENT_OFFSET)
+        glyph.xMin = glyph.yMin = glyph.xMax = glyph.yMax = 0
+        glyf[name] = glyph
+
+
+def add_layout(font, italic, envelopes):
+    """Use the same reference geometry for the cover and variable faces."""
+    cmap = font.getBestCmap()
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    variations = font["gvar"].variations if "gvar" in font else None
+    slope = tan(radians(9)) if italic else 0
+
+    def variant(name, glyph, width):
+        if glyph.isComposite():
+            component, (sx, _, _, sy, x, y) = glyph.components[0].getComponentInfo()
+            base = glyf[component]
+            if not base.numberOfContours:
+                glyph.xMin = glyph.yMin = glyph.xMax = glyph.yMax = 0
+            else:
+                # A positive uniform scale preserves the extrema.
+                # Use the quantized F2Dot14 matrix written by the pen.
+                glyph.xMin, glyph.xMax = (round(v * sx + x) for v in (base.xMin, base.xMax))
+                glyph.yMin, glyph.yMax = (round(v * sy + y) for v in (base.yMin, base.yMax))
+        else:
+            glyph.recalcBounds(glyf)
+        glyf[name] = glyph
+        hmtx[name] = width, glyph.xMin
+        if variations is not None:
+            variations[name] = []
+
+    # Each orientation has its own clockwise base. Size forms use only
+    # positive uniform scales, without reflections, shear or nesting.
+    mirrors = {name: name + ".mirror" for name in envelopes}
+    substitutions = {size: {} for size in SIZES}
+    fitted_forms = {}
+    for size, (maxw, maxh) in SIZES.items():
+        for reflected in (False, True):
+            for base, height in envelopes.items():
+                name = mirrors[base] if reflected else base
+                width = hmtx[name][0]
+                scale = min(1, maxw / width, maxh / height)
+                # For a tall sign the same constraint can determine several
+                # fits. Reuse the identical composite and its zero advance.
+                key = (name, scale)
+                if key in fitted_forms:
+                    substitutions[size][name] = fitted_forms[key]
+                    continue
+                destination = name + "." + size
+                fitted_forms[key] = destination
+                substitutions[size][name] = destination
+                transform = (scale, 0, 0, scale, (CELL - scale * width) / 2, (1 - scale) * 365)
+                pen = TTGlyphPen(glyf.glyphs)
+                pen.addComponent(name, transform)
+                variant(destination, pen.glyph(componentFlags=UNSCALED_COMPONENT_OFFSET), 0)
+
+    blanks = [cmap[0x13441], cmap[0x13442]]
+    blanks += [mirrors[name] for name in blanks]
+    set_blank_forms(font, blanks + [forms[name] for forms in substitutions.values() for name in blanks])
+
+    # A logical-order shaper runs the first ccmp lookup before rtla. A
+    # visual-order shaper like HarfBuzz reverses the buffer and applies rtla
+    # first. Distinguish these two passes before grouping asymmetric rows.
+    logical, reverse = {}, {}
+    for cp in range(0x13430, 0x1343C):
+        name = cmap[cp]
+        logical[name] = name + ".logical"
+        reverse[name] = name + ".rtl"
+        reverse[logical[name]] = name + ".logicalRTL"
+    for operator_name in (*logical.values(), *reverse.values()):
+        variant(operator_name, Glyph(), 0)
+    for bits in range(1, 16):
+        swapped = ((bits & 3) << 2) | (bits >> 2)
+        reverse[cmap[0x13446 + bits]] = cmap[0x13446 + swapped]
+    font.setGlyphOrder(glyf.glyphOrder)
+    gids = font.getReverseGlyphMap()
+    sub = font["GSUB"].table
+    pos = font["GPOS"].table
+    classes = font["GDEF"].table.GlyphClassDef.classDefs
+    for cp in (0x13440, *range(0x13447, 0x13456)):
+        classes[cmap[cp]] = 3
+
+    def lookup(table, subtables, flags=0):
+        lookups = table.LookupList.Lookup
+        lookups.append(buildLookup(subtables, flags))
+        return len(lookups) - 1
+
+    def single(mapping):
+        # Use compact format 1 substitutions on the contiguous ranges.
+        # A single nonconsecutive entry otherwise forces an entire 10,000
+        # element array of destination IDs. Keep sparse maps in format 2.
+        if len(mapping) > 1024:
+            runs = {}
+            for source, target in mapping.items():
+                delta = gids[target] - gids[source]
+                runs.setdefault(delta, {})[source] = target
+                if len(runs) > 40:
+                    break
+            else:
+                return lookup(sub, [buildSingleSubstSubtable(part) for part in runs.values()])
+        return lookup(sub, [buildSingleSubstSubtable(mapping)])
+
+    prepare = single(logical)
+    rtl = single({**mirrors, **reverse})
+    signs = [*envelopes, *mirrors.values()]
+    plain = buildCoverage(signs, gids)
+    toggle = single({**mirrors, **{v: k for k, v in mirrors.items()}})
+    reflect = lookup(sub, [_context([plain, buildCoverage([cmap[0x13440]], gids)], [(0, toggle)])])
+    # The shallow class reuses the row components. It needs no additional
+    # outlines and is identical in the cover and variable masters.
+    shallow = {name for name, height in envelopes.items()
+               if height * min(1, 704 / hmtx[name][0]) <= 216}
+    shallow.update(mirrors[name] for name in tuple(shallow))
+    narrow = buildCoverage(shallow, gids)
+    sizes = {size: single(mapping) for size, mapping in substitutions.items()}
+    groups = {size: buildCoverage(mapping.values(), gids) for size, mapping in substitutions.items()}
+    sizes["shallow"] = sizes["row"]
+    groups["shallow"] = buildCoverage([substitutions["row"][name] for name in shallow], gids)
+    fitted = buildCoverage({g for group in groups.values() for g in group.glyphs}, gids)
+
+    @cache
+    def move(x, y, advance):
+        rule = ot.SinglePos()
+        rule.Format = 1
+        rule.Coverage = fitted
+        rule.Value = buildValue({"XPlacement": x, "YPlacement": y, "XAdvance": advance})
+        rule.ValueFormat = rule.Value.getFormat()
+        return lookup(pos, [rule])
+
+    @cache
+    def operator(cp, mode):
+        name = cmap[cp]
+        if mode != "visual":
+            name = logical[name]
+        return buildCoverage([name if mode == "ltr" else reverse[name]], gids)
+
+    sub_rules, pos_rules = [], []
+    for pattern in sorted(_patterns(), key=len, reverse=True):
+        for mode in ("ltr", "visual", "logical"):
+            inputs = pattern[::-1] if mode == "visual" else pattern
+            trailing = min if mode == "logical" else max
+            last = trailing(i for i, value in enumerate(inputs) if isinstance(value, tuple))
+            before, after, scale, place = [], [], [], []
+            for i, value in enumerate(inputs):
+                if isinstance(value, int):
+                    before.append(operator(value, mode))
+                    after.append(before[-1])
+                else:
+                    size, x, y = value
+                    x = (-x if mode != "ltr" else x) + slope * y
+                    before.append(narrow if size == "shallow" else plain)
+                    after.append(groups[size])
+                    scale.append((i, sizes[size]))
+                    place.append((i, move(round(x), round(y), CELL if i == last else 0)))
+            sub_rules.append(_context(before, scale))
+            pos_rules.append(_context(after, place, positioning=True))
+    compose = lookup(sub, sub_rules, LOOKUP_FLAG_IGNORE_MARKS)
+    position = lookup(pos, pos_rules, LOOKUP_FLAG_IGNORE_MARKS)
+    # Attach quarter-damage marks to the actual width of the preceding sign.
+    marks = {cmap[cp]: (0, buildAnchor(0, 365)) for cp in range(0x13447, 0x13456)}
+    bases = {name: {0: buildAnchor(hmtx[name][0] // 2, 365)} for name in signs}
+    attach = lookup(pos, [buildMarkBasePosSubtable(marks, bases, gids)])
+    # HarfBuzz applies ccmp inside individual USE syllables. A reversed
+    # segment boundary may divide a two-column group into multiple syllables.
+    # Compose the group in rlig, after direction and reflection are resolved.
+    _register(sub, {"rtla": [rtl], "ccmp": [prepare, reflect], "rlig": [compose]})
+    _register(pos, {"dist": [position], "mark": [attach]})

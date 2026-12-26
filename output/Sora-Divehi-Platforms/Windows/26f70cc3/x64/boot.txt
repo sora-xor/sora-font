@@ -1,0 +1,24 @@
+
+Microsoft Windows [Version 10.0.26100.10068]
+Native Windows platform AMD64 
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    EditionID    REG_SZ    WinVOS
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    BuildLabEx    REG_SZ    26100.10068.amd64fre.ge_release_svc_prod3.261110-2249
+
+ Volume in drive C is CORESYSTEM
+ Volume Serial Number is EA56-69AE
+
+ Directory of C:\windows\System32
+
+11/11/2026  06:37 AM         2,506,752 DWrite.dll
+               1 File(s)      2,506,752 bytes
+               0 Dir(s)  31,047,475,200 bytes free
+Initial exit 0 
+Initial match 0 
+Using DWriteCreateFactory
+Shaped 1239 runs, rasterized 3717 samples
+Matched 1239 runs.

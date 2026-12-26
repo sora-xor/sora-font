@@ -1,0 +1,5 @@
+Microsoft Windows Validation OS 10.0.26100.10068 x64 ran under QEMU with an emulated x64 processor on Apple silicon. The test used the Windows system DirectWrite library. All 34 desktop files read back from the guest matched the earlier 26f70cc3 multilingual release and its test kit.
+
+The pilot passed. All 1,239 runs matched the HarfBuzz reference and Windows ARM64 output. DirectWrite rasterized 3,717 samples at 16, 32 and 64 px. The pilot covered 15 examples in each of 54 instances and 429 letter and mark combinations in Regular.
+
+The extended run was interrupted. All 23,517 complete position records recovered from the guest matched the corresponding reference rows out of 23,976 planned runs. The partial final row was excluded. There was no final raster summary. The current c4b5ffe8 release has not been verified on Windows x64.

@@ -1,0 +1,11 @@
+Sora 2.100 · Dzongkha and Tibetan
+
+This edition includes the full inventory of Tibetan stacks and all 266 local Dzongkha forms.
+
+Install both TTF files in variable/ for weights 100 through 800, upright and italic. Open “Try Sora.html” to compare Dzongkha and Tibetan forms offline. For websites, keep sora.css beside the woff2/ folder and link it from your page.
+
+These files share the Sora family name with other editions. Use one edition and one desktop format at a time.
+
+Set the language to Dzongkha in an app with OpenType shaping, or use lang="dz" on the web. Tibetan and untagged text use the shared Tibetan forms. Use normal letter spacing and a line height of 1.8 for running text. Extended Sanskrit stacks may need more space.
+
+The Tibetan-script layout, marks and shared forms are adapted from Noto Serif Tibetan 2.103. See OFL.txt for the credits and the SIL Open Font License 1.1.

@@ -1,0 +1,35 @@
+Sora SC 2.100 | Windows DirectWrite | 2026-12-26T17:59:32Z
+Native Windows ARM64 NT 10.0.26100 | MiniNT key absent
+EditionID WinVOS
+DisplayVersion 24H2
+System32\kernel32.dll 10.0.26100.10068
+System32\dwrite.dll 10.0.26100.10068
+
+SHA-256
+174dc97f6cc75d4197ff98c24e0350f387fdc691cd1a49e316f3765194404212  System32\dwrite.dll
+01aec0efc97586b2d015fd2fc7fb9e9bf23fba6e42ba6098a5b21e3b9a446ae4  sc-aarch64.exe
+0f64a40304d4cdbabd1e892d01a68372b2a63e86ea27ed2a74148bd22716ac27  Desktop\SoraSC[wght].ttf
+558713ed87cf4e450d444c0c977e42ec627cfb14dcb0fa889905c120dbb19a82  Desktop\SoraSC-Italic[wght].ttf
+
+> sc-aarch64.exe Desktop
+Checking Sora SC with system DirectWrite
+100 Upright PASS Pinyin NFC/NFD, 16624 ink pixels (6118 rare)
+200 Upright PASS Pinyin NFC/NFD, 24937 ink pixels (8329 rare)
+300 Upright PASS Pinyin NFC/NFD, 32303 ink pixels (10213 rare)
+400 Upright 34184 Han rasterized PASS Pinyin NFC/NFD, 40302 ink pixels (12556 rare)
+500 Upright PASS Pinyin NFC/NFD, 45952 ink pixels (13833 rare)
+600 Upright PASS Pinyin NFC/NFD, 52631 ink pixels (15216 rare)
+700 Upright PASS Pinyin NFC/NFD, 57377 ink pixels (16346 rare)
+800 Upright PASS Pinyin NFC/NFD, 63548 ink pixels (17562 rare)
+100 Italic PASS Pinyin NFC/NFD, 16622 ink pixels (6145 rare)
+200 Italic PASS Pinyin NFC/NFD, 24752 ink pixels (8259 rare)
+300 Italic PASS Pinyin NFC/NFD, 32418 ink pixels (10182 rare)
+400 Italic 34184 Han rasterized PASS Pinyin NFC/NFD, 40226 ink pixels (12615 rare)
+500 Italic PASS Pinyin NFC/NFD, 46282 ink pixels (13858 rare)
+600 Italic PASS Pinyin NFC/NFD, 52363 ink pixels (15139 rare)
+700 Italic PASS Pinyin NFC/NFD, 57589 ink pixels (16261 rare)
+800 Italic PASS Pinyin NFC/NFD, 63278 ink pixels (17486 rare)
+PASS 16 faces, 736 sample rasters, 11 Pinyin normalization pairs and 5 nasal marks per face
+
+DirectWrite test exit code 0 (0x00000000)
+Launcher PASS 0

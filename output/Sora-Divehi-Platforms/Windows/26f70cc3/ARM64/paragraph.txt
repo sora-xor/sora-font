@@ -1,0 +1,26 @@
+SKIP RichEdit print layout, neither system RichEdit DLL is available
+Sora-Regular 18 px exact GDI face yes
+  original 3 lines, ink 2280 843 801, changed pixels 0
+  reopened 3 lines, ink 2280 843 801, changed pixels 0
+Sora-Regular 36 px exact GDI face yes
+  original 4 lines, ink 5028 2760 2866 2576, changed pixels 0
+  reopened 4 lines, ink 5028 2760 2866 2576, changed pixels 0
+Sora-Italic 18 px exact GDI face yes
+  original 3 lines, ink 2350 843 818, changed pixels 0
+  reopened 3 lines, ink 2350 843 818, changed pixels 0
+Sora-Italic 36 px exact GDI face yes
+  original 4 lines, ink 5034 2747 2867 2591, changed pixels 0
+  reopened 4 lines, ink 5034 2747 2867 2591, changed pixels 0
+Sora-Bold 18 px exact GDI face yes
+  original 3 lines, ink 3081 1055 1006, changed pixels 0
+  reopened 3 lines, ink 3081 1055 1006, changed pixels 0
+Sora-Bold 36 px exact GDI face yes
+  original 4 lines, ink 7171 4024 3758 3445, changed pixels 0
+  reopened 4 lines, ink 7171 4024 3758 3445, changed pixels 0
+Sora-BoldItalic 18 px exact GDI face yes
+  original 3 lines, ink 3090 1161 1009, changed pixels 0
+  reopened 3 lines, ink 3090 1161 1009, changed pixels 0
+Sora-BoldItalic 36 px exact GDI face yes
+  original 4 lines, ink 7151 4007 3759 3445, changed pixels 0
+  reopened 4 lines, ink 7151 4007 3759 3445, changed pixels 0
+EDIT save/reopen 8/8, RichEdit print layout 0/0, proof saved yes, exit 0

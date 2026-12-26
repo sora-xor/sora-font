@@ -1,0 +1,53 @@
+name: Sora Thai
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+    paths:
+      - "sources/**"
+      - "fonts/variable/Sora*.ttf"
+      - "fonts/ttf/Sora-*.ttf"
+      - "fonts/otf/Sora-*.otf"
+      - "fonts/woff2/Sora*.woff2"
+      - "requirements.txt"
+      - ".github/workflows/thai.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  thai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build the compact Thai reference
+        run: bash sources/build.sh --thai --output .build/sora-th
+      - name: Compare Thai outlines, advances and mark positions in the shipped family
+        run: python sources/check_thai.py --fonts fonts --reference .build/sora-th --extended
+      - name: Check the main desktop budgets and contours alongside the multilingual Universal audit
+        run: |
+          fontbakery check-profile sources/fontbakery_sora_release.py --jobs 0 --skip-network \
+            --error-code-on WARN --full-lists --json .build/main-thai.json \
+            -c file_size -c sora/contour_count -c sora/ink_topology \
+            -c sora/multilingual_coverage -c sora/desktop_growth \
+            'fonts/variable/Sora[wght].ttf' 'fonts/variable/Sora-Italic[wght].ttf' \
+            fonts/ttf/Sora-*.ttf fonts/otf/Sora-*.otf
+      - name: Run the complete compact Thai profile in each desktop format
+        run: |
+          for format in variable ttf otf; do
+            fontbakery check-profile sources/fontbakery_thai.py --skip-network --full-lists \
+              --error-code-on WARN --json ".build/thai-$format.json" .build/sora-th/"$format"/*tf
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sora-Thai-FontBakery
+          path: .build/*.json

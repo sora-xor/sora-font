@@ -1,0 +1,23 @@
+Sora SC in Microsoft Word
+Compare the same line in four styles, then check the tone marks and rare characters.
+Regular
+天空设计 Sora 2026 你好，世界！
+Italic
+天空设计 Sora 2026 你好，世界！
+Bold
+天空设计 Sora 2026 你好，世界！
+Bold italic
+天空设计 Sora 2026 你好，世界！
+Simplified Chinese and punctuation
+山中日出，天空渐亮。北京、西安和上海……
+“早上好！” 《旅行》 １２３４ 1234 …… ⋯⋯
+Pinyin in composed and decomposed forms
+nǐ hǎo lǜ sè yuè liàng M̄ Ḿ M̌ M̀ N̄ m̄ ḿ m̌ m̀ n̄
+nǐ hǎo lǜ sè yuè liàng M̄ Ḿ M̌ M̀ N̄ m̄ ḿ m̌ m̀ n̄
+Rare Han characters
+𫍙 𩾁 𰲖 𰪣 𬦀 𬬇 𬞘 𱌏 𬘹
+PDF copy sample
+山中日出……天空⋯⋯汉字 M̄ Ḿ M̌ M̀ N̄ m̄ ḿ m̌ m̀ n̄ 早上好！
+Body text at 12 points
+清晨六点，第一班列车从北京出发。窗外，远山和村庄在晨光中慢慢醒来。
+The first train leaves Beijing at 6 am. Beyond the window, the hills catch the light.

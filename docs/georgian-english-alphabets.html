@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora · Georgian and English alphabets</title>
+<style>
+@font-face {
+  font-family: Sora;
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+}
+@font-face {
+  font-family: Sora;
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+}
+* { box-sizing: border-box }
+:root { --ink: #191918; --red: #ce1c28; --paper: #fcfbf8; --rule: #ceccc7 }
+body {
+  margin: 0; background: #eeece8; color: var(--ink);
+  font: 500 16px/1.4 Sora, sans-serif; font-synthesis: none;
+}
+main { max-width: 2100px; margin: auto; container-type: inline-size }
+nav {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  padding: 13px; background: #eeece8; font-size: 14px;
+  position: sticky; top: 0; z-index: 1;
+}
+a { color: inherit; text-underline-offset: .22em }
+button {
+  font: inherit; cursor: pointer; color: inherit; background: transparent;
+  border: 1px solid #bfbcb7; border-radius: 2em; padding: 7px 15px;
+}
+button:hover { background: white }
+button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink) }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+nav button:last-of-type { margin-inline: 12px }
+article {
+  --size: 2.23cqw; --ka: 17; --en: 13;
+  padding: 2.5cqw 3cqw 1.5cqw; background: var(--paper);
+}
+header, h1, .key, .key span { display: flex; align-items: center }
+header { justify-content: space-between; margin-bottom: 2.5cqw }
+h1 { margin: 0; font-size: 3.25cqw; line-height: 1.1; font-weight: 680; letter-spacing: -.05em }
+h1 img { height: .79em; margin-right: .24em }
+h1 span {
+  font-size: .7em; font-weight: 460; margin-left: .7em; padding-left: .7em;
+  letter-spacing: -.025em; border-left: 1px solid var(--rule);
+}
+.key { font-size: 1.42cqw; gap: 1.75cqw }
+.key span { gap: .45em }
+.key span::before { content: ""; width: .52em; height: .52em; border-radius: 50%; background: currentColor }
+.key span:last-child, .capital { color: var(--red) }
+.columns { display: grid; grid-template-columns: 11% 49% 37%; column-gap: 1.5%; align-items: center }
+.head { padding-bottom: .7cqw; border-bottom: .12cqw solid var(--ink); font-size: 1.52cqw; font-weight: 600 }
+.head small { display: inline-block; margin-left: .4em; color: #67645f; font-size: .8em; font-weight: 450 }
+section { padding: 1cqw 0 1.35cqw; break-inside: avoid }
+section + section { border-top: max(1px,.075cqw) solid var(--rule) }
+h2 { margin: 0; color: #67645f; font-weight: 460; font-size: 1.38cqw }
+h2 b { display: block; font-size: 1.54em; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums }
+.letters {
+  display: grid; grid-template-columns: repeat(var(--ka), minmax(0, 1fr));
+  row-gap: .46em; font-size: var(--size); line-height: 1.14; font-weight: var(--weight);
+}
+.letters[lang="en"] { grid-template-columns: repeat(var(--en), minmax(0, 1fr)) }
+.pair { display: flex; flex-direction: column; align-items: center }
+article.italic .letters, article.italic h1 span { font-style: italic }
+article.large { --ka: 9; --en: 7; --size: 4cqw }
+@media screen and (max-width: 940px) {
+  article { --ka: 11; --en: 9; --size: 3.65cqw; padding: 4cqw 3cqw }
+  article.large { --ka: 7; --en: 6; --size: 5.55cqw }
+  h1 { font-size: 5.4cqw }
+  header { margin-bottom: 4cqw }
+  .columns { grid-template-columns: 53% 44%; column-gap: 3%; align-items: start }
+  .head { font-size: 2.65cqw; padding-bottom: 1.4cqw }
+  .head > :first-child { display: none }
+  .key { font-size: 2.35cqw }
+  section { padding: 2cqw 0 3cqw }
+  h2 { grid-column: 1 / -1; display: flex; gap: .45em; align-items: baseline; font-size: 2.25cqw; margin-bottom: 1.5cqw }
+  h2 b { font-size: 1.14em }
+}
+@media screen and (max-width: 560px) {
+  nav { font-size: 12px; padding: 9px 3px; gap: 4px }
+  nav button:last-of-type { margin-inline: 4px }
+  button { padding: 6px 9px }
+  article { --ka: 7; --en: 6; --size: 5.55cqw }
+  article.large { --ka: 5; --en: 4; --size: 7.7cqw }
+  .key { font-size: 2.7cqw }
+  .head { font-size: 3.4cqw }
+  h2 { font-size: 3cqw; margin-bottom: 2.25cqw }
+}
+@media print {
+  @page { size: A4; margin: 8mm }
+  body, article { background: white; print-color-adjust: exact }
+  nav { display: none }
+  article.large { --ka: 17; --en: 13; --size: 2.23cqw }
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Alphabet display">
+    <button aria-pressed="true" id="upright">Upright</button>
+    <button aria-pressed="false" id="italic">Italic</button>
+    <button aria-pressed="false" id="enlarge">Enlarge</button>
+    <a href="georgian-english.html">Word samples</a>
+  </nav>
+  <article>
+    <header>
+      <h1><img src="sora.svg" alt="">Sora <span>Upright</span></h1>
+      <div class="key"><span>Lowercase</span><span>Capitals</span></div>
+    </header>
+    <div class="columns head">
+      <div>Weight</div>
+      <div>Georgian <small>33 letters</small></div>
+      <div>English <small>26 letters</small></div>
+    </div>
+  </article>
+</main>
+<script>
+const styles = ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'];
+const alphabets = [
+  ['ka', 'Georgian', 'აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ'],
+  ['en', 'English', 'abcdefghijklmnopqrstuvwxyz']
+];
+const sheet = document.querySelector('article');
+styles.forEach((name, index) => {
+  const weight = (index + 1) * 100;
+  const row = sheet.appendChild(document.createElement('section'));
+  row.className = 'columns';
+  row.style.setProperty('--weight', weight);
+  const label = row.appendChild(document.createElement('h2'));
+  label.appendChild(document.createElement('b')).textContent = weight;
+  label.append(name);
+  for (const [lang, script, letters] of alphabets) {
+    const group = row.appendChild(document.createElement('div'));
+    group.className = 'letters';
+    group.lang = lang;
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', script + ' ' + name);
+    for (const ch of letters) {
+      const pair = group.appendChild(document.createElement('span'));
+      pair.className = 'pair';
+      const cap = pair.appendChild(document.createElement('span'));
+      cap.className = 'capital';
+      cap.textContent = ch.toUpperCase();
+      pair.appendChild(document.createElement('span')).textContent = ch;
+    }
+  }
+});
+const upright = document.getElementById('upright');
+const italic = document.getElementById('italic');
+const enlarge = document.getElementById('enlarge');
+function setItalic(enabled) {
+  sheet.classList.toggle('italic', enabled);
+  sheet.querySelector('h1 span').textContent = enabled ? 'Italic' : 'Upright';
+  upright.setAttribute('aria-pressed', !enabled);
+  italic.setAttribute('aria-pressed', enabled);
+}
+function selectStyle(button) {
+  history.replaceState(null, '', '#' + button.id);
+  setItalic(button === italic);
+}
+upright.onclick = () => selectStyle(upright);
+italic.onclick = () => selectStyle(italic);
+enlarge.onclick = () => enlarge.setAttribute('aria-pressed', sheet.classList.toggle('large'));
+window.addEventListener('hashchange', () => setItalic(location.hash === '#italic'));
+setItalic(location.hash === '#italic');
+</script>
+</body>
+</html>

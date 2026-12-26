@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "Sora TC";
+  src: url("SoraTC[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC";
+  src: url("SoraTC-Italic[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC Ext";
+  src: url("SoraTCExt[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  unicode-range: U+20000-3FFFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora TC Ext";
+  src: url("SoraTCExt-Italic[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  unicode-range: U+20000-3FFFF;
+  font-display: swap;
+}
+:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO) {
+  font-family: "Sora TC", "Sora TC Ext", sans-serif;
+}

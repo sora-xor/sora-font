@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora · Multilingual specimen</title>
+<link rel="stylesheet" href="sora.css">
+<style>
+* { box-sizing: border-box }
+:root {
+  --ink: #191918;
+  --muted: #635f5b;
+  --accent: #c91928;
+  --line: 1px solid #d8d5d1;
+  --label: max(13px, 1.08em);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #edebe7;
+  font-family: Sora, sans-serif;
+  font-synthesis: none;
+}
+section {
+  max-width: 1500px;
+  margin: auto;
+  padding: 3.7em 4.75em;
+  background: white;
+  font-size: min(1vw, 15px);
+}
+section + section { margin-top: 2rem }
+header, footer, .title { display: flex; justify-content: space-between; align-items: baseline }
+header {
+  font-size: var(--label);
+  font-weight: 540;
+  padding-bottom: .7em;
+  border-bottom: 2px solid;
+}
+h1, h2, p, figure { margin: 0 }
+h1, h2 { font-size: inherit; font-weight: inherit }
+header b { font-weight: 690; font-size: 1.5em; color: var(--accent) }
+header span, th { font-variant-numeric: tabular-nums }
+.title {
+  padding: .42em 0 .5em;
+  font-size: 6.25em;
+  font-weight: 610;
+  letter-spacing: -.045em;
+  line-height: 1.3;
+}
+.title i { color: var(--accent); padding-right: .08em }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left }
+tr { border-top: var(--line); break-inside: avoid }
+thead tr { border-top: 2px solid var(--ink) }
+th, td { padding: 0 }
+th { font-size: var(--label); color: var(--muted); font-weight: 540 }
+th:first-child { width: 13% }
+thead th { line-height: 2.85 }
+thead th:not(:first-child) { color: var(--accent); font-weight: 630 }
+tr > :last-child { font-style: italic }
+td { font-size: 2.06em; line-height: 1.95 }
+td[dir="rtl"] { font-size: 2.3em; text-align: left; padding-left: .08em }
+.historical {
+  display: grid;
+  grid-template-columns: 62% 1fr 1fr;
+  align-items: start;
+  gap: 2em;
+  padding-top: 1.4em;
+  border-top: var(--line);
+}
+.historical th { width: 21% }
+.historical tr:first-child { border: 0 }
+.historical td { font-size: 2.36em }
+figure {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 1em;
+}
+figcaption { grid-column: span 2; text-align: center; color: var(--muted); font-size: var(--label); font-weight: 540 }
+figure span, figure i {
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+  white-space: nowrap;
+  font-size: 2.3em;
+  line-height: 2.1;
+}
+footer {
+  margin-top: 1.5em;
+  padding-top: 1em;
+  border-top: var(--line);
+  color: var(--muted);
+  font-size: var(--label);
+  line-height: 1.6;
+  gap: 1em;
+}
+a { color: var(--accent); font-weight: 600; text-underline-offset: .2em; white-space: nowrap }
+.weights {
+  display: grid;
+  grid-template-columns: 13% 1fr 1fr;
+  padding: .18em 0 .26em;
+  font-size: 10.5em;
+  font-weight: 600;
+}
+.weights span { grid-column: 2 }
+.range td { font-weight: var(--weight); font-size: 2.68em; line-height: 1.85 }
+.range th span { display: inline-block; min-width: 2.8em; color: var(--accent) }
+.marks { margin-top: 2.5em }
+.marks td { font-weight: 515; font-size: 2.8em; line-height: 1.72; padding-top: .26em; word-spacing: .11em }
+.marks .tall td { font-weight: 800 }
+.marks .words td { font-weight: 420; font-size: 2.23em; line-height: 2; padding: 0; word-spacing: normal }
+.note { font-size: max(15px, 1.3em); line-height: 1.6; margin: 1.6em 0; text-wrap: balance }
+.note strong { color: var(--accent); font-weight: 630 }
+@media screen and (max-width: 1050px) {
+  .range th span { display: block; min-width: 0 }
+  .marks th { font-size: 12px }
+}
+@media screen and (max-width: 800px) {
+  :root { --label: 12px }
+  .range tbody th { line-height: 1.2 }
+}
+@media screen and (min-width: 681px) {
+  #languages > table td { font-size: max(16px, 2.06em) }
+  #languages > table td[dir="rtl"] { font-size: max(16px, 2.3em) }
+}
+@media screen and (max-width: 680px) {
+  :root { --label: max(13px, 1.08em) }
+  section { font-size: clamp(12px, 2vw, 15px); padding: 2em 5vw }
+  header { font-size: max(12px, .94em) }
+  header b { font-size: 1.3em }
+  .title { display: block; font-size: 12.8vw; padding: .6em 0; line-height: 1.18 }
+  .title i { display: block; text-align: right }
+  .weights { display: flex; font-size: 17.5vw; padding: .42em 0 }
+  table, tbody, tr, td, th { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tr { padding: .9em 0 1em }
+  tbody tr:first-child { border-top: 2px solid var(--ink) }
+  th:first-child, .historical th, .marks th {
+    display: block; width: auto; font-size: var(--label); color: var(--accent); margin-bottom: .45em
+  }
+  .range th span { display: inline-block; min-width: 2.8em }
+  td, .range td, .marks .words td { font-size: min(5.35vw, 30px); line-height: 1.65 }
+  td[dir="rtl"] { font-size: min(7.1vw, 35px); line-height: 1.95; text-align: right; padding-right: .12em }
+  .marks td { font-size: min(6.65vw, 32px); line-height: 1.7 }
+  .historical { grid-template-columns: 1fr 1fr; padding: 0; gap: 1.6em 1em }
+  .historical table { grid-column: span 2 }
+  .historical tr { display: grid; grid-template-columns: 1fr 1fr }
+  .historical th { grid-column: span 2 }
+  .historical td { font-size: min(6vw, 34px) }
+  figure { gap: .7em }
+  figure span, figure i { font-size: min(8.25vw, 40px) }
+  figcaption { font-size: 1em }
+  footer { display: block }
+  footer a { display: block; margin-top: .7em }
+}
+@page { margin: 14mm }
+@media print {
+  :root { --label: 7.4pt }
+  body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  section { font-size: 5.45pt; padding: 0; margin: 0 }
+  section + section { break-before: page; margin: 0 }
+  #languages > table td { line-height: 1.7 }
+  .note { font-size: 8.5pt; margin: 1em 0 }
+  .range th span { min-width: 2.55em }
+  footer a { display: none }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="languages" aria-labelledby="specimen">
+  <header><b>Sora</b><h1 id="specimen">Multilingual specimen</h1><span>01 / 02</span></header>
+  <p class="title"><span>Summer skies</span><i lang="uk">Лі́тнє не́бо</i></p>
+  <table aria-label="Languages in Sora Regular and Italic">
+    <thead><tr><th scope="col">Language</th><th scope="col">Upright</th><th scope="col">Italic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">English</th><td>The stars shine over Kyiv.</td><td>The stars shine over Kyiv.</td></tr>
+      <tr><th scope="row">Polish</th><td lang="pl">Świt nad Wisłą.</td><td lang="pl">Świt nad Wisłą.</td></tr>
+      <tr><th scope="row">Turkish</th><td lang="tr">Gökyüzü açık.</td><td lang="tr">Gökyüzü açık.</td></tr>
+      <tr><th scope="row">Ukrainian</th><td lang="uk">Над Ки́євом ся́ють зо́рі.</td><td lang="uk">Над Ки́євом ся́ють зо́рі.</td></tr>
+      <tr><th scope="row">Russian</th><td lang="ru">Над реко́й встаёт луна́.</td><td lang="ru">Над реко́й встаёт луна́.</td></tr>
+      <tr><th scope="row">Kazakh</th><td lang="kk">Таңғы аспан ашық.</td><td lang="kk">Таңғы аспан ашық.</td></tr>
+      <tr><th scope="row">Bashkir</th><td lang="ba">Ҡояш байыны.</td><td lang="ba">Ҡояш байыны.</td></tr>
+      <tr><th scope="row">Armenian</th><td lang="hy">Երկինքը պարզ է։</td><td lang="hy">Երկինքը պարզ է։</td></tr>
+      <tr><th scope="row">Georgian</th><td lang="ka">მზე მთებს მიღმა ჩადის.</td><td lang="ka">მზე მთებს მიღმა ჩადის.</td></tr>
+      <tr><th scope="row">Mongolian</th><td lang="mn">Үүлгүй хөх тэнгэр</td><td lang="mn">Үүлгүй хөх тэнгэр</td></tr>
+      <tr><th scope="row">Amharic</th><td lang="am">ሰማዩ ጥርት ብሏል።</td><td lang="am">ሰማዩ ጥርት ብሏል።</td></tr>
+      <tr><th scope="row">Hebrew</th><td lang="he" dir="rtl">הַכּוֹכָבִים מְאִירִים.</td><td lang="he" dir="rtl">הַכּוֹכָבִים מְאִירִים.</td></tr>
+      <tr><th scope="row">Arabic</th><td lang="ar" dir="rtl">السَّمَاءُ صَافِيَةٌ.</td><td lang="ar" dir="rtl">السَّمَاءُ صَافِيَةٌ.</td></tr>
+      <tr><th scope="row">Urdu</th><td lang="ur" dir="rtl">ٹھنڈی ہوا چل رہی ہے۔</td><td lang="ur" dir="rtl">ٹھنڈی ہوا چل رہی ہے۔</td></tr>
+      <tr><th scope="row">Divehi</th><td lang="dv" dir="rtl">ދިވެހި ބަސް</td><td lang="dv" dir="rtl">ދިވެހި ބަސް</td></tr>
+      <tr><th scope="row">Hindi</th><td lang="hi">खिड़की से चाँद दिखा।</td><td lang="hi">खिड़की से चाँद दिखा।</td></tr>
+      <tr><th scope="row">Bengali</th><td lang="bn">বর্ষার শেষে রোদ উঠেছে।</td><td lang="bn">বর্ষার শেষে রোদ উঠেছে।</td></tr>
+      <tr><th scope="row">Burmese</th><td lang="my">မင်္ဂလာပါ။ မြန်မာစာကို ဖတ်ကြည့်ပါ။</td><td lang="my">မင်္ဂလာပါ။ မြန်မာစာကို ဖတ်ကြည့်ပါ။</td></tr>
+      <tr><th scope="row">Khmer</th><td lang="km">ខ្ញុំស្រឡាញ់ភាសាខ្មែរ។</td><td lang="km">ខ្ញុំស្រឡាញ់ភាសាខ្មែរ។</td></tr>
+      <tr><th scope="row">Thai</th><td lang="th">ท้องฟ้าสีครามเหนือแม่น้ำ</td><td lang="th">ท้องฟ้าสีครามเหนือแม่น้ำ</td></tr>
+      <tr><th scope="row">Tibetan</th><td lang="bo">ནམ་མཁའ་སྔོན་པོ།</td><td lang="bo">ནམ་མཁའ་སྔོན་པོ།</td></tr>
+      <tr><th scope="row">Dzongkha</th><td lang="dz">རྫོང་ཁ · སྤྱི་ལོ་༢༠༢༦</td><td lang="dz">རྫོང་ཁ · སྤྱི་ལོ་༢༠༢༦</td></tr>
+    </tbody>
+  </table>
+  <div class="historical">
+    <table aria-label="Cuneiform samples in upright and italic">
+      <tbody>
+        <tr><th scope="row">Sumerian</th><td lang="sux">𒀭𒂗𒆠</td><td lang="sux">𒀭𒂗𒆠</td></tr>
+        <tr><th scope="row">Akkadian</th><td lang="akk">𒀝𒅗𒁺</td><td lang="akk">𒀝𒅗𒁺</td></tr>
+        <tr><th scope="row">Ugaritic</th><td lang="uga">𐎀𐎁𐎂𐎃</td><td lang="uga">𐎀𐎁𐎂𐎃</td></tr>
+        <tr><th scope="row">Old Persian</th><td lang="peo">𐎭𐎠𐎼𐎹𐎺𐎢𐏁</td><td lang="peo">𐎭𐎠𐎼𐎹𐎺𐎢𐏁</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <figcaption>Mongolian</figcaption>
+      <span lang="mn-Mong">ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ</span>
+      <i lang="mn-Mong">ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ</i>
+    </figure>
+    <figure>
+      <figcaption>Manchu</figcaption>
+      <span lang="mnc">ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ</span>
+      <i lang="mnc">ᠮᠠᠨᠵᡠ ᡥᡝᡵᡤᡝᠨ</i>
+    </figure>
+  </div>
+  <footer>Regular and Italic · Weight 400<a href="#stress">Cyrillic stress marks</a></footer>
+</section>
+<section id="stress" aria-labelledby="accents">
+  <header><b>Sora</b><h2 id="accents">Cyrillic stress marks</h2><span>02 / 02</span></header>
+  <p class="title weights" lang="uk"><span>Ки́їв</span><i>Ки́їв</i></p>
+  <table class="range" aria-label="Ukrainian across eight weights">
+    <thead><tr><th scope="col">Weight</th><th scope="col">Upright</th><th scope="col">Italic</th></tr></thead>
+    <tbody>
+      <tr style="--weight: 100"><th scope="row"><span>100</span>Thin</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 200"><th scope="row"><span>200</span>ExtraLight</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 300"><th scope="row"><span>300</span>Light</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 400"><th scope="row"><span>400</span>Regular</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 500"><th scope="row"><span>500</span>Medium</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 600"><th scope="row"><span>600</span>SemiBold</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 700"><th scope="row"><span>700</span>Bold</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+      <tr style="--weight: 800"><th scope="row"><span>800</span>ExtraBold</th><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td><td lang="uk">Ки́їв · Украї́на · її́ · мо́ре</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Type the <strong>combining acute accent (U+0301)</strong> after the stressed vowel. In Russian, <span lang="ru">за́мок</span> means “castle” and <span lang="ru">замо́к</span> means “lock”.</p>
+  <table class="marks" aria-label="Combining accents and mixed text">
+    <thead><tr><th scope="col">U+0301</th><th scope="col">Upright</th><th scope="col">Italic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lowercase</th><td lang="uk">а́ е́ є́ и́ і́ ї́ о́ у́ ю́ я́</td><td lang="uk">а́ е́ є́ и́ і́ ї́ о́ у́ ю́ я́</td></tr>
+      <tr><th scope="row">Uppercase</th><td lang="uk">А́ Е́ Є́ И́ І́ Ї́ О́ У́ Ю́ Я́</td><td lang="uk">А́ Е́ Є́ И́ І́ Ї́ О́ У́ Ю́ Я́</td></tr>
+      <tr><th scope="row">Stacked</th><td lang="und-Cyrl">Ё́ ё́ Ї́ ї́ Й́ й́ Ў́ ў́ Ӧ́ ӧ́</td><td lang="und-Cyrl">Ё́ ё́ Ї́ ї́ Й́ й́ Ў́ ў́ Ӧ́ ӧ́</td></tr>
+      <tr class="tall"><th scope="row">Tall letters</th><td lang="und-Cyrl">б́ ф́ ђ́ ћ́ Ґ́ ґ́</td><td lang="und-Cyrl">б́ ф́ ђ́ ћ́ Ґ́ ґ́</td></tr>
+      <tr><th scope="row">NFC</th><td lang="und-Cyrl">Ѓ ѓ Ќ ќ Й ї́ Ё́ Ӧ́</td><td lang="und-Cyrl">Ѓ ѓ Ќ ќ Й ї́ Ё́ Ӧ́</td></tr>
+      <tr><th scope="row">NFD</th><td lang="und-Cyrl">Г&#x301; г&#x301; К&#x301; к&#x301; И&#x306; і&#x308;&#x301; Е&#x308;&#x301; О&#x308;&#x301;</td><td lang="und-Cyrl">Г&#x301; г&#x301; К&#x301; к&#x301; И&#x306; і&#x308;&#x301; Е&#x308;&#x301; О&#x308;&#x301;</td></tr>
+      <tr class="words"><th scope="row">Mixed text</th><td>Kyiv · <span lang="uk">Ки́їв</span> / café · <span lang="uk">ка́ва</span></td><td>Kyiv · <span lang="uk">Ки́їв</span> / café · <span lang="uk">ка́ва</span></td></tr>
+      <tr class="words"><th scope="row">Stress pairs</th><td lang="ru">за́мок · замо́к / му́ка · мука́</td><td lang="ru">за́мок · замо́к / му́ка · мука́</td></tr>
+    </tbody>
+  </table>
+  <footer>NFC and NFD show the same letters in composed and decomposed form.<a href="#languages">Back to languages</a></footer>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Preserve the original Windows line endings and report digests.
+*.TXT -text
+Verification.txt -text

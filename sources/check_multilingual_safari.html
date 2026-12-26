@@ -1,0 +1,211 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sora · Safari rendering checks</title>
+<link rel="stylesheet" href="sora.css">
+<style>
+@font-face{font-family:Control;src:url("control.ttf")}
+body{background:#edf0f4;color:#10294b;margin:32px auto;padding:0 16px;max-width:1000px;font:17px system-ui}
+canvas{width:100%;height:auto;box-shadow:0 4px 25px #10294b1a}
+#sample{position:absolute;top:0;left:-2500px;white-space:pre;width:max-content;height:max-content;font-synthesis:none}
+</style>
+<p id="status">Checking Sora in Safari…</p>
+<span id="sample"></span>
+<canvas id="proof"></canvas>
+<script>
+'use strict';
+const config = /*CONFIG*/;
+const report = {ua: navigator.userAgent, errors: [], runs: [], summary: {}};
+const node = document.querySelector('#sample');
+const proof = document.querySelector('#proof');
+const statusLine = document.querySelector('#status');
+const sheet = proof.getContext('2d');
+const scratch = document.createElement('canvas');
+scratch.width = 1050;
+scratch.height = 112;
+const ctx = scratch.getContext('2d', {willReadFrequently:true});
+const rtl = lang => ['he','ar','ur','dv'].includes(lang);
+const vertical = lang => ['mn-Mong','mnc'].includes(lang);
+function raster(font, lang, text, capture = false) {
+    scratch.lang = lang;
+    ctx.clearRect(0,0,1050,112);
+    ctx.font = font;
+    ctx.direction = rtl(lang) ? 'rtl' : 'ltr';
+    ctx.textAlign = 'left';
+    ctx.fillText(text,12,72);
+    const w = Math.min(1050, Math.ceil(ctx.measureText(text).width) + 28);
+    const pixels = ctx.getImageData(0,0,w,112).data;
+    if (capture) return {pixels, w};
+    let ink = 0, hash = 2166136261;
+    for (let i = 3; i < pixels.length; i += 4) {
+        ink += pixels[i];
+        hash = Math.imul(hash ^ pixels[i], 16777619);
+    }
+    return ink ? hash : null;
+}
+function measure(font, lang, text) {
+    node.style.font = font;
+    node.lang = lang;
+    node.dir = rtl(lang) ? 'rtl' : 'ltr';
+    node.style.writingMode = vertical(lang) ? 'vertical-lr' : 'horizontal-tb';
+    node.style.textOrientation = vertical(lang) ? 'sideways' : 'mixed';
+    node.textContent = text;
+    const box = node.getBoundingClientRect();
+    const letters = [...text.matchAll(/\p{L}/gu)];
+    function at(index) {
+        const r = new Range();
+        const m = letters.at(index);
+        r.setStart(node.firstChild, m.index);
+        r.setEnd(node.firstChild, m.index + m[0].length);
+        return r.getBoundingClientRect();
+    }
+    const a = at(0), b = at(-1);
+    return [vertical(lang) ? box.height : box.width,
+            vertical(lang) ? b.y - a.y : rtl(lang) ? a.x - b.x : b.x - a.x];
+}
+function drawProof() {
+    proof.width = 1440;
+    const rows = config.samples.filter(row => !vertical(row[0]));
+    const columns = config.samples.filter(row => vertical(row[0]));
+    proof.height = 190 + rows.length * 82 + 382;
+    sheet.fillStyle = '#ffffff';
+    sheet.fillRect(0,0,proof.width,proof.height);
+    sheet.fillStyle = '#112743';
+    sheet.fillRect(0,0,proof.width,122);
+    sheet.fillStyle = '#ffffff';
+    sheet.font = '600 46px Sora';
+    sheet.fillText('Sora',48,74);
+    sheet.font = '500 25px system-ui';
+    sheet.fillText('Safari   /   ' + config.codes.toLocaleString('en-US') + ' code points',905,72);
+    sheet.fillStyle = '#376188';
+    sheet.font = 'bold 18px system-ui';
+    sheet.fillText('LANGUAGE',48,165);
+    sheet.fillText('REGULAR  400',350,165);
+    sheet.fillText('ITALIC  400',900,165);
+    rows.forEach(([lang,label,text],i) => {
+        const y = 190 + 82*i;
+        sheet.fillStyle = i % 2 ? '#fff' : '#f1f5f9';
+        sheet.fillRect(0,y,proof.width,82);
+        sheet.fillStyle = '#37526e';
+        sheet.font = '550 22px system-ui';
+        sheet.fillText(label,48,y+49);
+        sheet.fillStyle = '#142335';
+        proof.lang = lang;
+        sheet.direction = rtl(lang) ? 'rtl' : 'ltr';
+        sheet.textAlign = 'left';
+        for (const italic of [false,true]) {
+            sheet.font = (italic ? 'italic ' : '') + '400 37px Sora';
+            sheet.fillText(text,italic ? 900 : 350,y+53);
+        }
+        sheet.direction = 'ltr';
+    });
+    const top = 190 + rows.length * 82;
+    sheet.fillStyle = '#f1f5f9';
+    sheet.fillRect(0,top,proof.width,382);
+    columns.forEach(([lang,label,text],i) => {
+        const x = 48 + 690*i;
+        sheet.fillStyle = '#37526e';
+        sheet.font = '550 22px system-ui';
+        sheet.fillText(label,x,top+52);
+        sheet.fillStyle = '#142335';
+        proof.lang = lang;
+        for (const italic of [false,true]) {
+            sheet.save();
+            sheet.translate(x + (italic ? 465 : 345), top+34);
+            sheet.rotate(Math.PI/2);
+            sheet.font = (italic ? 'italic ' : '') + '400 37px Sora';
+            sheet.fillText(text,0,0);
+            sheet.restore();
+        }
+    });
+    report.proof = proof.toDataURL();
+}
+async function main() {
+    if (config.count === 26) {
+        report.downloads = [];
+        const expected = ['fonts/Sora-latin-cyrillic-normal.woff2'];
+        for (const [lang, text] of [['uk','Sora Ки́їв'], ['he','שָׁלוֹם']]) {
+            measure('400 40px Sora', lang, text);
+            await document.fonts.ready;
+            if (lang === 'he') expected.unshift('fonts/Sora-hebrew-normal.woff2');
+            const files = await (await fetch('downloads')).json();
+            report.downloads.push({text,files});
+            if (Object.keys(files).sort().join() !== expected.join())
+                report.errors.push('Unexpected requests for ' + lang + ': ' + Object.keys(files).join());
+        }
+    }
+    const faces = [...document.fonts];
+    await Promise.all(faces.map(face => face.load()));
+    await document.fonts.ready;
+    if (faces.length !== config.count + 1 || faces.some(f => f.status !== 'loaded'))
+        report.errors.push('FontFace loading failed ' + faces.length);
+    if (config.compare) {
+        report.comparisons = [];
+        for (const style of ['normal', 'italic']) {
+            const face = new FontFace('Reference', 'url("reference-' + style + '.woff2")',
+                                      {style,weight:'100 800'});
+            document.fonts.add(await face.load());
+        }
+    }
+    const weights = [100,200,300,400,500,600,700,800];
+    const families = config.static ? ['Sora','SoraStatic'] : ['Sora'];
+    const styles = new Map();
+    for (const family of families) for (const italic of [false,true]) {
+        for (const weight of family === 'Sora' ? [...weights, 437] : weights) {
+            const prefix = (italic ? 'italic ' : '') + weight + ' 40px ';
+            const font = prefix + family;
+            const key = [family,italic,weight].join('/');
+            const signatures = [];
+            for (const [lang, , text] of config.samples) {
+                const id = key + '/' + lang;
+                const [extent, order] = measure(font,lang,text);
+                const [guarded] = measure(font + ', Control',lang,text);
+                const [control] = measure(prefix + 'Control',lang,text);
+                if (!(extent > 0 && order > 0)) report.errors.push(id + ' incorrect direction or dimensions');
+                if (extent !== guarded || extent === control) report.errors.push(id + ' unexpected fallback metrics');
+                const ink = raster(font,lang,text);
+                signatures.push(ink);
+                if (!ink || ink !== raster(font + ', Control',lang,text))
+                    report.errors.push(id + ' missing or substituted ink');
+                if (lang === 'uk' || lang === 'ru') {
+                    if (ink !== raster(font,lang,text.normalize('NFD'))) report.errors.push(id + ' NFC/NFD');
+                    if (ink === raster(font,lang,text.replaceAll('\u0301',''))) report.errors.push(id + ' lost stress');
+                }
+                if (config.compare && family === 'Sora') {
+                    const [rw, ro] = measure(prefix + 'Reference',lang,text);
+                    if (extent !== rw || order !== ro) report.errors.push(id + ' changed layout');
+                    const a = raster(font,lang,text,true);
+                    const b = raster(prefix + 'Reference',lang,text,true);
+                    let delta = 0, total = 0, peak = 0;
+                    for (let y = 0; y < 112; y++) for (let x = 0; x < Math.max(a.w,b.w); x++) {
+                        const pixel = x < a.w ? a.pixels[4*(y*a.w+x)+3] : 0;
+                        const ref = x < b.w ? b.pixels[4*(y*b.w+x)+3] : 0;
+                        const diff = Math.abs(pixel-ref);
+                        delta += diff;
+                        total += ref;
+                        peak = Math.max(peak,diff);
+                    }
+                    report.comparisons.push({id,delta,total,peak,widths:[a.w,b.w]});
+                    // Allow only small edge antialiasing differences at 40 px.
+                    // Python also verifies exact outlines and shaping for every nonzero delta.
+                    if (!total || delta / total >= .001 || peak >= 128 || a.w !== b.w)
+                        report.errors.push(id + ' changed ink');
+                }
+                report.runs.push({id,extent,order,ink});
+            }
+            const value = signatures.join('/');
+            if (!styles.has(family)) styles.set(family,new Set());
+            if (styles.get(family).has(value)) report.errors.push(key + ' duplicate style');
+            styles.get(family).add(value);
+        }
+    }
+    report.summary = {codes:config.codes, files:config.count, languages:config.samples.length,
+        runs:report.runs.length, styles:Object.fromEntries([...styles].map(([k,v]) => [k,v.size]))};
+    drawProof();
+}
+window.addEventListener('load',async () => {
+    try { await main(); } catch (error) { report.errors.push(String(error) + '\n' + error.stack); }
+    statusLine.textContent = report.errors.length ? report.errors.slice(0,4).join(' · ') :
+        'Passed ' + report.runs.length + ' rendering checks in Safari. You can close this tab.';
+    await fetch('result',{method:'POST',body:JSON.stringify(report)});
+});
+</script>

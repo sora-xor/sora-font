@@ -10,6 +10,21 @@ permissions:
   contents: read
 
 jobs:
+  variable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: bash sources/build.sh --variable-only --output .build/cuneiform
+      - run: python sources/check.py --fonts .build/cuneiform --variable-only --cuneiform --mongolian --thaana --khmer --tibetan --dzongkha --arabic --urdu --burmese --hebrew
+      - run: python sources/check_mongolian.py .build/cuneiform/variable/*.ttf
+      - run: python sources/check_tibetan.py --fonts .build/cuneiform --variable-only --extended
+
   cuneiform-release:
     runs-on: ubuntu-latest
     timeout-minutes: 45

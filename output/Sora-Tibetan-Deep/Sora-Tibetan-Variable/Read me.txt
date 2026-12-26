@@ -1,0 +1,3 @@
+Install both variable TrueType files in variable/ for upright and italic weights from 100 to 800. Use one Sora edition and one desktop format at a time.
+
+These are the uncompressed desktop versions of the two variable webfonts. They include all 1,075 Tibetan stacks. For websites use the smaller WOFF2 files and stylesheet in Sora-Tibetan.zip.

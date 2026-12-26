@@ -1,4 +1,4 @@
-"""Check the Sora Latin, Cyrillic and cuneiform desktop and web fonts."""
+"""Regression checks against the actual binary files users install."""
 
 import argparse
 from pathlib import Path
@@ -9,7 +9,23 @@ import uharfbuzz as hb
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
-from metadata import VERSION, WEIGHTS, static_name, style, variable_name
+from check_amharic import REQUIRED as AMHARIC, check_amharic, check_amharic_variation
+from check_arabic import check_arabic, check_arabic_variation, check_vertical_limits
+from check_armenian import REQUIRED as ARMENIAN, check_armenian, check_armenian_variation
+from check_bengali import REQUIRED as BENGALI, check_bengali, check_bengali_variation
+from check_burmese import MYANMAR, check_burmese
+from check_devanagari import REQUIRED as DEVANAGARI, check_devanagari, check_devanagari_variation
+from check_dzongkha import DZONGKHA, check_dzongkha, check_dzongkha_variation
+from check_georgian import GEORGIAN, check_georgian, check_georgian_variation
+from check_khmer import check_khmer, check_khmer_variation
+from check_manchu import check_manchu
+from check_mongolian import check_mongolian, check_mongolian_variation
+from check_thaana import check_thaana
+from check_thai import REQUIRED as THAI, check_thai, check_thai_variation
+from check_tibetan import REQUIRED as TIBETAN, check_tibetan, check_tibetan_variation
+from check_urdu import check_urdu, check_urdu_edges, check_urdu_variation, shape as shape_urdu
+from metadata import (URDU_ASCENT, URDU_DESCENT, URDU_VERSION, VENDOR_ID, VERSION,
+                      WEIGHTS, static_name, style, variable_name)
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGNS = "₺₽₸₮₴₹₩₿"
@@ -18,6 +34,10 @@ BASHKIR = "АӘБВГҒДҘЕЁЖЗИЙКҠЛМНҢОӨПРСҪТУҮФХҺЦЧ�
 REQUIRED = set(range(0x0400, 0x0460)) | set(range(32, 127)) | set(map(ord,
     "ˇ˘˙˛˝ǻ◌ҐґЄєІіЇїҚқҰұ№ʼŁłẞßĐđØøĩŪūŤťĢģ¡¿ȘșȚțİı" + SIGNS + BASHKIR + BASHKIR.lower()))
 DIGITS = "0123456789"
+HEBREW_LETTERS = "אבגדהוזחטיךכלםמןנסעףפץצקרשת"
+# Include Unicode 18 points U+05C8–05C9, even on older Python Unicode databases.
+HEBREW = set(range(0x0591, 0x05CA)) | set(range(0x05EF, 0x05F5)) | set(map(ord, HEBREW_LETTERS + "₪"))
+HEBREW_MARKS = set(range(0x0591, 0x05CA)) - {0x05BE, 0x05C0, 0x05C3, 0x05C6}
 # Unicode 18.0, Scripts.txt. Include all assigned characters of Xsux,
 # Pcun, Ugar and Xpeo. Keep this separate from the drawing sources.
 CUNEIFORM = tuple(
@@ -27,7 +47,6 @@ CUNEIFORM = tuple(
         (0x103A0, 0x103C3), (0x103C8, 0x103D5),
     )
 )
-CUNEIFORM_CODES = {ord(char) for run in CUNEIFORM for char in run}
 
 
 def require(condition, message):
@@ -139,6 +158,50 @@ def check_shaping(font, weight):
         require({width for _, width in figures} == {676}, f"unequal tabular widths {figures}")
 
 
+def check_hebrew(font):
+    for cp in HEBREW:
+        gid = font.get_nominal_glyph(cp)
+        box = font.get_glyph_extents(gid)
+        require(gid and box and box.width > 0 and box.height < 0, f"blank U+{cp:04X}")
+        advance = font.get_glyph_h_advance(gid)
+        require(advance == 0 if cp in HEBREW_MARKS else advance > 0,
+                f"unexpected advance {advance} for U+{cp:04X}")
+
+    text = "שָׁלוֹם"
+    pointed = shape(font, text, language="he")
+    visual = [font.get_nominal_glyph(ord(c)) for c in reversed("שלום")]
+    require([gid for gid, width in pointed if width] == visual and len(pointed) == len(text),
+            "incorrect RTL order or niqqud advances")
+    require(shape(font, "₪", tnum=True)[0][1] == 676, "unequal tabular shekel width")
+
+    def mark_center(pair):
+        # In visual order the zero-width mark shares its following base's origin.
+        (mark, pos), (_, base) = glyph_positions(font, pair, language="he")
+        box = font.get_glyph_extents(mark.codepoint)
+        x = pos.x_offset + box.x_bearing + box.width / 2
+        y = pos.y_offset + box.y_bearing + box.height / 2
+        return x / base.x_advance, y
+
+    x, y = mark_center("בּ")
+    require(0 < x < 1 and 0 < y < 500, "dagesh outside bet")
+    x, y = mark_center("שָ")
+    require(0 < x < 1 and y < 0, "qamats misplaced under shin")
+    x, y = mark_center("ךָ")
+    require(0 < x < .5 and 0 < y < 300, "qamats outside final kaf")
+    right, shin = mark_center("שׁ")
+    left, sin = mark_center("שׂ")
+    require(left < .5 < right and min(shin, sin, mark_center("וֹ")[1]) > 550,
+            "misplaced shin or sin dot or holam")
+    # The below-base accent must move to the left of an accompanying vowel.
+    marks = {i.codepoint: p.x_offset for i, p in glyph_positions(font, "בָּ֣", language="he")
+             if not p.x_advance}
+    require(marks[font.get_nominal_glyph(0x05A3)] < marks[font.get_nominal_glyph(0x05B8)],
+            "munah and qamats overlap")
+
+
+CUNEIFORM_CODES = {ord(char) for run in CUNEIFORM for char in run}
+
+
 def check_cuneiform_tables(font):
     names = font.getBestCmap()
     missing = CUNEIFORM_CODES - names.keys()
@@ -197,7 +260,7 @@ def check_cuneiform(font):
     require(len(seen) == 1638, "expected a distinct glyph for each cuneiform character")
 
 
-def check_font(path, italic, weight, cmap):
+def load_font(path):
     # Shape the shipped sfnt directly. OTS also unpacks the webfont for
     # HarfBuzz, so checking it needn't recompile outlines or layout tables.
     path = Path(path)
@@ -206,7 +269,11 @@ def check_font(path, italic, weight, cmap):
         result = ots.sanitize(str(path), str(unpacked), capture_output=True)
         require(result.returncode == 0, result.stderr.decode(errors="replace"))
         sfnt = unpacked if path.suffix == ".woff2" else path
-        hb_font = hb.Font(hb.Face(sfnt.read_bytes()))
+        return hb.Font(hb.Face(sfnt.read_bytes()))
+
+
+def check_font(path, italic, weight, cmap, *, desktop_forms=False):
+    hb_font = load_font(path)
     font = TTFont(path, recalcTimestamp=False, lazy=True)
     name = font["name"].getDebugName
     actual = set(font.getBestCmap())
@@ -218,41 +285,246 @@ def check_font(path, italic, weight, cmap):
                          "Rebuild the static and variable fonts together.")
     w = weight or 400
     os2, hhea = font["OS/2"], font["hhea"]
-    require(name(5).startswith("Version " + VERSION), name(5))
-    require(name(6) == static_name(w, italic), f"PostScript name {name(6)}")
-    require((name(16) or name(1), name(17) or name(2)) == ("Sora", style(w, italic)), "style name")
-    require(name(1) == ("Sora" if w in (400, 700) else "Sora " + WEIGHTS[w]), "style link")
+    armenian = not ARMENIAN.isdisjoint(actual)
+    if armenian:
+        require(ARMENIAN <= actual, f"missing Armenian characters {sorted(ARMENIAN - actual)}")
+        require("Armn" in font["meta"].data["slng"] and 10 in os2.getUnicodeRanges(), "missing Armenian metadata")
+    amharic = not AMHARIC.isdisjoint(actual)
+    if amharic:
+        require(AMHARIC <= actual, "incomplete Ethiopic coverage")
+        require("Ethi" in font["meta"].data["slng"] and 75 in os2.getUnicodeRanges(), "missing Ethiopic metadata")
+        require(name(0).count("notofonts/ethiopic") == 1, "incorrect Ethiopic copyright notice")
+        if weight is None:
+            names = font.getBestCmap()
+            for cp in sorted(AMHARIC):
+                require(font["gvar"].variations.get(names[cp]), f"no weight variation for U+{cp:04X}")
+    georgian = not GEORGIAN.isdisjoint(actual)
+    if georgian:
+        require(GEORGIAN <= actual, f"missing Georgian characters {sorted(GEORGIAN - actual)}")
+        require("Geor" in font["meta"].data["slng"] and 26 in os2.getUnicodeRanges(), "missing Georgian metadata")
+    arabic = 0x0627 in actual  # Arabic-Indic digits are also used in Divehi.
+    if arabic:
+        require("Arab" in font["meta"].data["slng"] and 13 in os2.getUnicodeRanges()
+                and 6 in os2.getCodePageRanges(), "missing Arabic metadata")
+    thaana = 0x0780 in actual
+    if thaana:
+        require("Thaa" in font["meta"].data["slng"] and 72 in os2.getUnicodeRanges(), "missing Thaana metadata")
+        if weight is None:
+            names = font.getBestCmap()
+            for cp in range(0x0780, 0x07B2):
+                require(font["gvar"].variations.get(names.get(cp)), f"no weight variation for U+{cp:04X}")
+    devanagari = 0x0915 in actual  # The danda is also used by other scripts.
+    if devanagari:
+        require(DEVANAGARI <= actual, f"missing Devanagari characters {sorted(DEVANAGARI - actual)}")
+        require("Deva" in font["meta"].data["slng"] and 15 in os2.getUnicodeRanges(), "missing Devanagari metadata")
+        require(name(0).count("notofonts/devanagari") == 1, "incorrect Devanagari copyright notice")
+    thai = not THAI.isdisjoint(actual)
+    if thai:
+        require(THAI <= actual, f"missing Thai characters {sorted(THAI - actual)}")
+        require("Thai" in font["meta"].data["slng"] and 24 in os2.getUnicodeRanges()
+                and 16 in os2.getCodePageRanges(), "missing Thai metadata")
+        require(name(0).count("notofonts/thai") == 1, "incorrect Thai copyright notice")
+    tibetan = not TIBETAN.isdisjoint(actual)
+    if tibetan:
+        require("Tibt" in font["meta"].data["slng"] and 70 in os2.getUnicodeRanges(), "missing Tibetan metadata")
+        require(name(0).count("notofonts/tibetan") == 1, "incorrect Tibetan copyright notice")
+    bengali = 0x0995 in actual
+    if bengali:
+        require(BENGALI <= actual, f"missing Bengali characters {sorted(BENGALI - actual)}")
+        require("Beng" in font["meta"].data["slng"] and 16 in os2.getUnicodeRanges(), "missing Bengali metadata")
+        require(name(0).count("notofonts/bengali") == 1, "incorrect Bengali copyright notice")
+    burmese = 0x1000 in actual
+    if burmese:
+        require("Mymr" in font["meta"].data["slng"] and 74 in os2.getUnicodeRanges(), "missing Myanmar metadata")
+        require("notofonts/myanmar" in name(0), "missing Myanmar credits")
+        if weight is None:
+            names = font.getBestCmap()
+            for cp in sorted(MYANMAR):
+                require(font["gvar"].variations.get(names.get(cp)), f"no weight variation for U+{cp:04X}")
+    mongolian = 0x1820 in actual
+    if mongolian:
+        require("Mong" in font["meta"].data["slng"] and 81 in os2.getUnicodeRanges(), "missing Mongolian metadata")
+        require(name(0).count("notofonts/mongolian") == 1, "incorrect Mongolian copyright notice")
+    khmer = 0x1780 in actual  # The core already includes the riel sign.
+    if khmer:
+        require("Khmr" in font["meta"].data["slng"] and 80 in os2.getUnicodeRanges(), "missing Khmer metadata")
+        require(name(0).count("notofonts/khmer") == 1, "incorrect Khmer copyright notice")
+    if 0x05D0 in actual:
+        require(HEBREW <= actual, f"missing Hebrew characters {sorted(HEBREW - actual)}")
+        require("Hebr" in font["meta"].data["slng"] and 11 in os2.getUnicodeRanges()
+                and 5 in os2.getCodePageRanges(), "missing Hebrew metadata")
+        names = font.getBestCmap()
+        classes = font["GDEF"].table.GlyphClassDef.classDefs
+        require(all(classes.get(names[cp]) == 3 for cp in HEBREW_MARKS), "unclassified Hebrew mark")
+        gpos = font["GPOS"].table
+        script = next((s.Script for s in gpos.ScriptList.ScriptRecord if s.ScriptTag == "hebr"), None)
+        require(script and script.DefaultLangSys and {"mark", "mkmk"} <= {
+            gpos.FeatureList.FeatureRecord[i].FeatureTag for i in script.DefaultLangSys.FeatureIndex
+        }, "missing Hebrew mark positioning")
+        if weight is None:
+            for char in HEBREW_LETTERS + "₪":
+                require(font["gvar"].variations.get(names[ord(char)]), f"no weight variation for {char}")
+    family_name = "Sora Urdu" if (name(16) or name(1)) == "Sora Urdu" else "Sora"
+    version = URDU_VERSION if family_name == "Sora Urdu" else VERSION
+    require(name(5).startswith("Version " + version), name(5))
+    require(os2.achVendID == VENDOR_ID, f"Incorrect OS/2 vendor ID in {path}")
+    require(name(3) == f"{version};{VENDOR_ID};{name(6)}", f"Inconsistent unique font ID in {path}")
+    if amharic and 0x12000 not in actual:
+        family_name = "Sora Amharic"
+    if armenian and 0x12000 not in actual:
+        family_name = "Sora Armenian"
+    if bengali and 0x12000 not in actual:
+        family_name = "Sora Bengali"
+    if burmese and 0x12000 not in actual:
+        family_name = "Sora Burmese"
+    if devanagari and 0x12000 not in actual:
+        family_name = "Sora Devanagari"
+    if georgian and 0x12000 not in actual:
+        family_name = "Sora Georgian"
+    if family_name == "Sora Urdu":
+        require(0x0679 in actual and 0x12000 not in actual, "unexpected Sora Urdu repertoire")
+    require(name(6) == static_name(w, italic, family_name), f"PostScript name {name(6)}")
+    require((name(16) or name(1), name(17) or name(2)) == (family_name, style(w, italic)), "style name")
+    require(name(1) == (family_name if w in (400, 700) else family_name + " " + WEIGHTS[w]), "style link")
     require(name(2) == style(700 if w == 700 else 400, italic), "legacy subfamily")
     require(os2.fsType == 0, "embedding must match the OFL release")
     require(os2.usWeightClass == w and bool(os2.fsSelection & 0x80), "OS/2 weight/line spacing")
     require(bool(os2.fsSelection & 1) == italic and bool(os2.fsSelection & 32) == (w == 700), "style flags")
     require(font["head"].macStyle == (2 * italic + (w == 700)), "macStyle")
     require(font["post"].italicAngle == (-9 if italic else 0), "italic angle")
-    expected_metrics = (970, -290, 0)
+    expected_metrics = (1060, -480, 0) if thai else (970, -290, 0)
+    if bengali or burmese or tibetan:
+        expected_metrics = (1060, -640, 0)
+    if family_name == "Sora Devanagari":
+        expected_metrics = (1130, -570, 0)
+    deep_tibetan = tibetan and 0x12000 not in actual and os2.sTypoDescender == -1640
+    if deep_tibetan:
+        expected_metrics = (2180, -1640, 0)
+    elif tibetan and 0x12000 not in actual:
+        expected_metrics = (1160, -640, 0)
+    if tibetan and 0x12000 in actual:
+        expected_metrics = (1200, -640, 0)
+        require(os2.xAvgCharWidth == os2.recalcAvgCharWidth(font), "stale average advance")
+    if family_name == "Sora Urdu":
+        expected_metrics = (URDU_ASCENT, -URDU_DESCENT, 0)
+        require(round(font["head"].fontRevision, 3) == float(version), "Urdu revision")
+        require(font["head"].yMax >= URDU_ASCENT and font["head"].yMin <= -URDU_DESCENT,
+                "Android font padding clips Urdu vowels")
+        if "CFF " in font:
+            bbox = font["CFF "].cff.topDictIndex[0].FontBBox
+            require(bbox[3] >= URDU_ASCENT and bbox[1] <= -URDU_DESCENT, "Urdu CFF bounds")
     require((hhea.ascent, hhea.descent, hhea.lineGap) ==
             (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == expected_metrics, "line metrics")
-    require((os2.usWinAscent, os2.usWinDescent) == (1220, 320), "Windows metrics")
+    windows = (1220, 480 if thai else 320)
+    if deep_tibetan:
+        windows = (2180, 1640)
+    elif tibetan:
+        windows = (1280, 960)
+    elif bengali or khmer or burmese:
+        windows = (1220, 640)
+    if devanagari:
+        windows = (max(windows[0], 1440), max(windows[1], 640))
+    if 0x0679 in actual:
+        windows = (max(windows[0], 1760), max(windows[1], 640))
+    if family_name == "Sora Urdu":
+        windows = (URDU_ASCENT, URDU_DESCENT)
+    require((os2.usWinAscent, os2.usWinDescent) == windows, "Windows metrics")
     require(("fvar" in font) == (weight is None), "unexpected variable/static font")
+    stat_tags = ["wght", "ital"]
     if weight is None:
+        if family_name == "Sora Urdu":
+            # Android 8 gives incorrect intermediate weights with identity
+            # avar, and needs HVAR for advances of glyphs without contours.
+            require("avar" not in font and "HVAR" in font and "gvar" in font,
+                    "Sora Urdu needs a linear weight axis and variable horizontal metrics")
+            for glyph, variations in font["gvar"].variations.items():
+                require(all(None not in var.coordinates for var in variations),
+                        f"Sparse gvar deltas can double the advance adjustment on Android 8: {glyph}")
         axes = [(a.axisTag, a.minValue, a.defaultValue, a.maxValue) for a in font["fvar"].axes]
-        require(axes == [("wght", 100, 400, 800)], f"weight mapping {axes}")
+        expected = [("wght", 100, 400, 800)]
+        if mongolian and len(axes) > 1:
+            expected.append(("opsz", 3, 14, 14))
+            stat_tags.insert(1, "opsz")
+            require(all(i.coordinates["opsz"] == 14 for i in font["fvar"].instances),
+                    "named instances should use the default optical size")
+        require(axes == expected, f"weight mapping {axes}")
         instances = [(i.coordinates["wght"], name(i.subfamilyNameID)) for i in font["fvar"].instances]
         require(instances == [(k, style(k, italic)) for k in WEIGHTS], f"named instances {instances}")
-    has_cuneiform = not CUNEIFORM_CODES.isdisjoint(actual)
-    if has_cuneiform:
+    if CUNEIFORM_CODES & actual:
         check_cuneiform_tables(font)
     stat = font["STAT"].table
-    require([a.AxisTag for a in stat.DesignAxisRecord.Axis] == ["wght", "ital"], "STAT axes")
+    require([a.AxisTag for a in stat.DesignAxisRecord.Axis] == stat_tags, "STAT axes")
     require([a.Value for a in stat.AxisValueArray.AxisValue if a.AxisIndex == 0] == ([weight] if weight else list(WEIGHTS)), "STAT weights")
-    require([a.Value for a in stat.AxisValueArray.AxisValue if a.AxisIndex == 1] == [int(italic)], "STAT italic")
+    if "opsz" in stat_tags:
+        require([a.Value for a in stat.AxisValueArray.AxisValue if a.AxisIndex == 1] == [3, 5, 7, 10, 14], "STAT optical sizes")
+    require([a.Value for a in stat.AxisValueArray.AxisValue if a.AxisIndex == stat_tags.index("ital")] == [int(italic)], "STAT italic")
     if "glyf" in font and weight:
         require("fpgm" in font and "prep" in font, "missing autohinting")
         require(os2.usWeightClass == w and font["head"].flags & 8, "hinting flags")
     font.close()
+    urdu = 0x0679 in actual  # Urdu tteh
     for test_weight in [None] if weight else [*WEIGHTS, 375, 625]:
         check_shaping(hb_font, test_weight)
-        if has_cuneiform:
+        if armenian:
+            check_armenian(hb_font)
+        if arabic:
+            check_arabic(hb_font)
+            check_vertical_limits(hb_font, os2.usWinAscent, os2.usWinDescent)
+        if bengali:
+            check_bengali(hb_font)
+        if burmese:
+            check_burmese(hb_font)
+        if devanagari:
+            check_devanagari(hb_font, desktop_forms=desktop_forms)
+        if amharic:
+            check_amharic(hb_font)
+        if georgian:
+            check_georgian(hb_font)
+        if 0x12000 in actual:
             check_cuneiform(hb_font)
+        if 0x05D0 in actual:
+            check_hebrew(hb_font)
+        if khmer:
+            check_khmer(hb_font)
+        if mongolian:
+            check_mongolian(hb_font)
+            check_manchu(hb_font)
+        if thaana:
+            check_thaana(hb_font)
+        if thai:
+            check_thai(hb_font)
+        if tibetan:
+            check_tibetan(hb_font)
+            check_dzongkha(hb_font)
+        if urdu:
+            check_urdu(hb_font)
+            if family_name == "Sora Urdu":
+                check_urdu_edges(hb_font)
+                require(shape_urdu(hb_font, "مسلسل", language="und") == shape_urdu(hb_font, "مسلسل"),
+                        "compact edition must use Urdu joins without a language tag")
+    if armenian and weight is None:
+        check_armenian_variation(hb_font)
+    if bengali and weight is None:
+        check_bengali_variation(hb_font)
+    if amharic and weight is None:
+        check_amharic_variation(hb_font)
+    if arabic and weight is None:
+        check_arabic_variation(hb_font)
+    if devanagari and weight is None:
+        check_devanagari_variation(hb_font)
+    if georgian and weight is None:
+        check_georgian_variation(hb_font)
+    if urdu and weight is None:
+        check_urdu_variation(hb_font)
+    if khmer and weight is None:
+        check_khmer_variation(hb_font)
+    if mongolian and weight is None:
+        check_mongolian_variation(hb_font)
+    if thai and weight is None:
+        check_thai_variation(hb_font)
+    if tibetan and weight is None:
+        check_tibetan_variation(hb_font)
+        check_dzongkha_variation(hb_font)
 
 
 def files(variable_only=False):
@@ -270,13 +542,58 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fonts", type=Path, default=ROOT / "fonts")
     parser.add_argument("--variable-only", action="store_true")
+    parser.add_argument("--amharic", action="store_true", help="require Ethiopic coverage and Amharic shaping")
+    parser.add_argument("--arabic", action="store_true", help="require Arabic coverage and shaping")
+    parser.add_argument("--armenian", action="store_true", help="require Armenian coverage and shaping")
+    parser.add_argument("--bengali", action="store_true", help="require Bengali coverage and shaping")
+    parser.add_argument("--burmese", action="store_true", help="require Burmese coverage and shaping")
     parser.add_argument("--cuneiform", action="store_true", help="require the full Unicode 18 cuneiform repertoire")
+    parser.add_argument("--devanagari", action="store_true", help="require Devanagari coverage and shaping")
+    parser.add_argument("--dzongkha", action="store_true", help="require Dzongkha coverage and localized forms")
+    parser.add_argument("--georgian", action="store_true", help="require Mkhedruli, Mtavruli and the lari sign")
+    parser.add_argument("--hebrew", action="store_true", help="require Hebrew coverage and shaping")
+    parser.add_argument("--khmer", action="store_true", help="require Khmer and Khmer Symbols coverage and shaping")
+    parser.add_argument("--mongolian", "--manchu", action="store_true",
+                        help="require traditional Mongolian and Manchu coverage and shaping")
+    parser.add_argument("--thaana", action="store_true", help="require Divehi coverage and Thaana mark positioning")
+    parser.add_argument("--thai", action="store_true", help="require Thai coverage, mark positioning and figures")
+    parser.add_argument("--tibetan", action="store_true", help="require Tibetan coverage, stacks and vowel placement")
+    parser.add_argument("--urdu", action="store_true", help="require Urdu coverage and shaping")
     args = parser.parse_args()
     paths = list(files(args.variable_only))
-    with TTFont(args.fonts / paths[0][0], lazy=True) as font:
-        cmap = set(font.getBestCmap())
+    cmap = set(TTFont(args.fonts / paths[0][0]).getBestCmap())
+    if args.amharic:
+        require(AMHARIC <= cmap, "Incomplete or missing Ethiopic coverage")
+    if args.arabic:
+        require(0x0627 in cmap, "Arabic missing from this build")
+    if args.armenian:
+        require(ARMENIAN <= cmap, "Incomplete or missing Armenian coverage")
+    if args.bengali:
+        require(BENGALI <= cmap, "Bengali missing from this build")
+    if args.burmese:
+        require(0x1000 in cmap, "Burmese missing from this build")
     if args.cuneiform:
-        require(CUNEIFORM_CODES <= cmap, "Incomplete or missing Unicode 18 cuneiform coverage")
+        require(0x12000 in cmap, "cuneiform missing from this build")
+    if args.devanagari:
+        require(DEVANAGARI <= cmap, "Incomplete or missing Devanagari coverage")
+    if args.dzongkha:
+        require(set(map(ord, DZONGKHA)) <= cmap, "Incomplete or missing Dzongkha coverage")
+    if args.georgian:
+        require(GEORGIAN <= cmap, "Incomplete or missing Georgian coverage")
+    if args.hebrew:
+        require(0x05D0 in cmap, "Hebrew missing from this build")
+    if args.khmer:
+        require(0x1780 in cmap, "Khmer missing from this build")
+    if args.mongolian:
+        require(0x1820 in cmap, "Mongolian missing from this build")
+    if args.thaana:
+        require(0x0780 in cmap, "Thaana missing from this build")
+    if args.thai:
+        require(THAI <= cmap, "Incomplete or missing Thai coverage")
+    if args.tibetan:
+        require(TIBETAN <= cmap, "Incomplete or missing Tibetan coverage")
+    if args.urdu:
+        require(0x0679 in cmap, "Urdu missing from this build")
     for rel, italic, weight in paths:
         try:
             check_font(args.fonts / rel, italic, weight, cmap)

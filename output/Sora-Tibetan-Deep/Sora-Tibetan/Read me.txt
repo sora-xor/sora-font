@@ -1,0 +1,14 @@
+Sora · བོད་ཡིག
+
+Open “Try Sora.html” to type Tibetan, browse the 211 characters and compare Sora in Tibetan and English. The tester works offline.
+
+Install the 16 styles in either ttf/ or otf/ for desktop use. For continuous weight adjustment on the desktop, use the two files in the companion Sora-Tibetan-Variable.zip instead. Use one edition of Sora at a time. This edition shares the family name Sora with the multilingual edition.
+
+For web use, copy sora-tibetan.css and the woff2/ folder together and load the stylesheet. It uses the two variable webfonts. Set lang="bo" for Tibetan or lang="dz" for the localized Dzongkha forms.
+
+<link rel="stylesheet" href="sora-tibetan.css">
+<p lang="bo">ནམ་མཁའ་སྔོན་པོ།</p>
+
+Use OpenType shaping and normal letter spacing. The stylesheet uses a line height of 3.1 to leave room for tall marks and deep stacks on adjacent lines. Keep 1.68em below the last baseline in fixed-height controls. Regular is a good starting point for small text.
+
+Sora was designed by Jonathan Barnbrook and Julián Moncada. The Tibetan outlines, marks and layout were adapted from Noto Serif Tibetan 2.103 by the Noto Project Authors. Sora includes new Tibetan digits and punctuation. See OFL.txt for the credits and the SIL Open Font License 1.1.

@@ -1,0 +1,7 @@
+C:\SoraQA\Kit\check_tc_print.ps1 : Exception calling "Check" with "2" argument(s): "XPS
+Unicode text did not survive round-trip."
+    + CategoryInfo          : NotSpecified: (:) [check_tc_print.ps1], MethodInvocationExcepti
+   on
+    + FullyQualifiedErrorId : Exception,check_tc_print.ps1
+
+WPF exit 1

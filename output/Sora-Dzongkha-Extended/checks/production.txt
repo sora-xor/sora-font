@@ -1,0 +1,44 @@
+Sora[wght].ttf preserved 2886 glyphs, checked 109,367 points in 1,067 converted glyphs and 1,335 new parts.
+Repacked 1,148 glyphs, verified 361,665 delta pairs across 7,559 tuples.
+1,925,864 to 1,645,352 bytes, saved 280,512. At or above 1 MiB.
+Rebuild matches tested TTF byte for byte.
+
+Sora-Italic[wght].ttf preserved 2886 glyphs, checked 111,006 points in 1,085 converted glyphs and 1,336 new parts.
+Repacked 1,009 glyphs, verified 359,295 delta pairs across 7,537 tuples.
+1,974,436 to 1,677,484 bytes, saved 296,952. At or above 1 MiB.
+Rebuild matches tested TTF byte for byte.
+
+Sora-Italic[wght].ttf PASS OTS, metadata, coverage and shaping for 798 Unicode codepoints
+Sora-Italic[wght].ttf PASS extended Dzongkha checks
+Sora-Italic[wght].ttf PASS extended Tibetan checks
+Sora[wght].ttf PASS OTS, metadata, coverage and shaping for 798 Unicode codepoints
+Sora[wght].ttf PASS extended Dzongkha checks
+Sora[wght].ttf PASS extended Tibetan checks
+
+Checked 99 outlines at 71 weights in both styles.
+Checked 33086 decomposed spellings and 568 soft-dotted bases.
+
+Spacing passed for 216 pairs and 40 examples at 29 weights in both variable fonts.
+
+LINK	0	Sora-Regular
+LINK	1	Sora-Italic
+LINK	2	Sora-Bold
+LINK	3	Sora-BoldItalic
+variable 20 instances 16680 shapes 0 differences []
+
+FreeType in Python (2, 12, 0)
+Sora-Italic[wght].ttf
+Previous SHA256 fb767d685e3a0a0625f8fce01496ac96b13fb9da33a5212cadf6ea5dea1f3683
+Repacked SHA256 391d68ee569134d3719acec50f371ce783f8cb428b9adf783fb9fe25ac5568d1
+4222 glyphs and 798 Unicode mappings unchanged
+glyf bytes 552083 gvar bytes 751827 combined 1303910
+All tables match byte for byte except gvar and head.checkSumAdjustment.
+Bytes saved 2460 over 1 MiB 628908
+Sora[wght].ttf
+Previous SHA256 495f06b5db30e83eaaa38241c05a443df2ce07956d2fd3747ba084b9b48bd46d
+Repacked SHA256 b4007e84471e9a7360dcab5c1f93a126dfe50097e1ad9116b7a053b5ebb44069
+4221 glyphs and 798 Unicode mappings unchanged
+glyf bytes 532822 gvar bytes 748969 combined 1281791
+All tables match byte for byte except gvar and head.checkSumAdjustment.
+Bytes saved 3468 over 1 MiB 596776
+11 verification cases passed, including rejection of changed deltas and new fractional interpolation.

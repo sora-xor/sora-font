@@ -1,0 +1,1769 @@
+# Myanmar shaping adapted from Noto Sans Myanmar 2.107. See documentation/Burmese.md.
+# Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
+# SIL Open Font License 1.1
+
+@my_class1 = [
+    myba myba_shn mybba_mon myca myda myddha mydha mye_m myfa_rpg myga myga_dot myga_shn myja myka_shn
+    myka_shn_dot mykha mykha_shn myma myma_dot myna myna_khm myna_khm_dot mynga mynga_dot mypa
+    mypa_dot mypha mysha_skt myssa_skt mytha_wpk myvocRR_skt myvocR_skt
+];
+
+@my_class107 = [
+    myjha.sub mymedial_ya mymedial_ya_ha mymedial_ya_wa mymedial_ya_wa_ha mymedial_ya_wa_ha_ovl
+    mymedial_ya_wa_ovl
+];
+
+@my_class110 = [
+    myba myba_shn myba_tlg mybba_mon myca mycha_khm mycha_khm_dot myda myddha mydha mye_m myfa_khm
+    myfa_khm_dot myfa_rpg myga myga_dot myga_shn mygha_shn myha_shn myja myka_shn myka_shn_dot mykha
+    mykha_shn myma myma_dot myna myna.alt myna_khm myna_khm_dot mynga mynga_dot mynna_tlg mypa
+    mypa_dot mypha mypwa_wpk myra_khm mysha_skt myssa_skt mytha_wpk uni25CC myvocLL_skt myvocL_skt
+    myvocRR_skt myvocR_skt mywa
+];
+
+@my_class112 = [
+    myaa_shn myba myba_shn myba_tlg mybba_mon mybha mybha_shn mybha_tlg myca myca_khm myca_khm_dot
+    myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn mycha_shw myda myda_shn myda_tlg
+    mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm mydha_tlg myfa_khm myfa_khm_dot
+    myfa_rpg myfa_tlg myga myga_dot myga_khm myga_khm_dot myga_shn myga_tlg mygha mygha_shn mygha_tlg
+    myghwa_epk mygreat_sa myha myha_khm myhathi_skn myhha_khm myja myja_khm myja_khm_dot myja_tlg
+    myjha_khm myjha_khm_dot myjha_shn myka myka_dot myka_shn myka_shn_dot mykepho_skn mykha mykha_shn
+    myla myla_dot mylla_tlg myma myma_dot myna myna.alt myna_khm myna_khm_dot myna_shn mynga mynga_dot
+    mynga_mon mynna mynna_epk mynna_shn mynna_tlg mynya_khm mynya_shn mynya_shn_dot mynya_tlg mypa
+    mypa_dot mypha mypha_shn mypwa_wpk myra myra.alt myra.alt1 myra.alt2 myra_atn myra_atn_dot
+    myra_khm myra_rsbwide150.alt myra_rsbwide150.alt2 myra_rsbwide220 mysa mysa_khm mysa_khm_dot
+    mysa_tlg mysha_shw mysha_skt myssa_skt myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot
+    mytha_wpk mytta_khm mytta_khm_dot myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa
+    mywa_dot myxa_khm myya myya_dot myywa_epk myza_khm myza_shn
+];
+
+@my_class113 = [
+    myaa_shn myba myba_shn myba_tlg mybba_mon mybbe_mon mybha mybha_shn mybha_tlg myca myca_khm
+    myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn mycha_shw myda myda_shn
+    myda_tlg mydda mydda_dda mydda_ddha mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha
+    mydha_khm mydha_tlg myfa_khm myfa_khm_dot myfa_rpg myfa_shn myfa_tlg myga myga_dot myga_khm
+    myga_khm_dot myga_shn myga_tlg mygha mygha_shn mygha_tlg myghwa_epk mygreat_sa myha myha_khm
+    myha_shn myhathi_skn myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha myjha_khm myjha_khm_dot
+    myjha_mon myjha_shn myka myka_dot myka_shn myka_shn_dot mykepho_skn mykha mykha_shn myla myla_dot
+    mylla.notail mylla_lla mylla_tlg myma myma_dot myna myna.alt myna_khm myna_khm_dot myna_shn mynga
+    mynga_dot mynga_mon mynna mynna_dda mynna_epk mynna_shn mynna_tlg mynna_tta mynna_ttha
+    mynnya.notail mynya.notail mynya_khm mynya_khm_dot mynya_shn mynya_shn_dot mynya_tlg mypa mypa_dot
+    mypha mypha_shn mypwa_wpk myra myra.alt myra.alt1 myra.alt2 myra_atn myra_atn_dot myra_khm
+    myra_rsbwide150.alt myra_rsbwide150.alt2 myra_rsbwide220 mysa mysa_khm mysa_khm_dot mysa_tlg
+    mysha_shw mysha_skn mysha_skt myssa_dda myssa_skt myssa_ttha myta myta_dot mytha mytha_dot
+    mytha_shn mytha_shn_dot mytha_wpk mytta mytta.alt mytta_khm mytta_khm_dot mytta_tta mytta_ttha
+    myttha myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa mywa_dot myxa_khm myya
+    myya_dot myywa_epk myza_khm myza_shn
+];
+
+@my_w1_5 = [ mycha_khm mycha_khm_dot myfa_khm myfa_khm_dot myjha myjha_mon myra_khm ];
+
+@my_w2 = [
+    mya_m mya_shn mya_shn_dot mybha mybha_shn mybha_tlg myca_khm myca_khm_dot myca_shn myca_shn_dot
+    mycha mycha_shn myda_shn myda_tlg mydda_khm mydda_tlg myddha_khm myddha_tlg mydha_khm mydha_tlg
+    myfa_shn myfa_tlg myga_khm myga_khm_dot myga_tlg mygha mygha_tlg myghwa_epk myha myha_khm
+    myhha_khm myi_m myii myja_khm myja_khm_dot myja_tlg myjha_khm myjha_khm_dot myjha_shn myka
+    myka_dot myla myla_dot mylla_tlg myna_shn mynna_dda mynna_shn mynna_tta mynnya mynnya.notail
+    mynya_khm mynya_khm_dot mynya_shn mynya_shn_dot mynya_tlg mypha_shn mysa myta myta_dot mytha
+    mytha_dot mytha_shn mytha_shn_dot mytta_khm mytta_khm_dot myttha_khm myxa_khm myya myya_dot
+    myywa_epk myza_shn
+];
+
+@my_w2_5 = [ mynna mynna_epk mysa_khm mysa_khm_dot mysa_tlg myza_khm ];
+
+@my_class117 = [
+    mymedial_ra mymedial_ra.w1_5 mymedial_ra.w2 mymedial_ra.w2_5 mymedial_ra.w3 mymedial_ra_wa
+    mymedial_ra_wa.w1_5 mymedial_ra_wa.w2 mymedial_ra_wa.w2_5 mymedial_ra_wa.w3 mymedial_ra_wa_ha
+    mymedial_ra_wa_ha.w1_5 mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha.w2_5 mymedial_ra_wa_ha.w3
+    mymedial_ra_wa_ha_ovl mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl.w2
+    mymedial_ra_wa_ha_ovl.w2_5 mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ovl mymedial_ra_wa_ovl.w1_5
+    mymedial_ra_wa_ovl.w2 mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl.w3
+];
+
+@my_class118 = [
+    mya_m mya_shn mya_shn_dot myba myba_shn myba_tlg mybba_mon mybbe_mon mybha mybha_shn mybha_tlg
+    myca myca_khm myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn myda
+    myda_shn myda_tlg mydda mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm mydha_tlg
+    mye_m mye_mon myfa_khm myfa_khm_dot myfa_rpg myfa_shn myfa_tlg myga myga_dot myga_khm myga_khm_dot
+    myga_shn myga_tlg mygha mygha_shn mygha_tlg myghwa_epk mygreat_sa myha myha_khm myha_shn myhha_khm
+    myja myja_khm myja_khm_dot myja_tlg myjha myjha_khm myjha_khm_dot myjha_mon myjha_shn myka
+    myka_dot myka_shn myka_shn_dot mykha mykha_shn myla myla_dot mylla mylla.notail mylla_tlg myma
+    myma_dot myna myna.alt myna_khm myna_khm_dot myna_shn mynga mynga_dot mynga_mon mynna mynna_epk
+    mynna_shn mynna_tlg mynnya mynnya.notail mynya mynya.narrow mynya.notail mynya_khm mynya_khm_dot
+    mynya_shn mynya_shn_dot mynya_tlg mypa mypa_dot mypha mypha_shn mypwa_wpk myra myra.alt myra.alt1
+    myra.alt2 myra_atn myra_atn_dot myra_khm myra_rsbwide150.alt myra_rsbwide150.alt2 myra_rsbwide220
+    mysa mysa_khm mysa_khm_dot mysa_tlg mysha_skn mysha_skt myssa_skt myta myta_dot mytha mytha_dot
+    mytha_shn mytha_shn_dot mytha_wpk mytta mytta.alt mytta_khm mytta_khm_dot myttha myttha_khm myu_m
+    myvocRR_skt myvocR_skt myxa_khm myya myya_dot myywa_epk myza_khm myza_shn
+];
+
+@my_class119 = [
+    my_ai my_e_above my_e_above_shn my_f_above_shn my_i my_i_ai my_i_anusvara my_ii my_ii_anusvara
+    my_ii_mon my_o_mon my_tall_aa_asat myasat myee_kyh mykinzi mykinzi_ai mykinzi_anusvara
+    mykinzi_asat mykinzi_i mykinzi_i_anusvara mykinzi_ii mykinzi_ii_anusvara mykinzi_ii_mon myoe_kyh
+    myra_asat myra_i myra_ii myra_mark mysaw_shn myu_kyh
+];
+
+@my_class124 = [
+    mymedial_ra mymedial_ra.w1_5 mymedial_ra.w2 mymedial_ra.w2_5 mymedial_ra.w3 mymedial_ra_tt
+    mymedial_ra_tt.w1_5 mymedial_ra_tt.w2 mymedial_ra_tt.w2_5 mymedial_ra_tt.w3
+];
+
+@my_class125 = [
+    mya_m mya_shn mya_shn_dot myba myba_shn mybba_mon myca mycha_khm mycha_khm_dot myda myddha mydha
+    mye_m myfa_khm myfa_khm_dot myfa_rpg myga myga_dot myga_shn myja myka_shn myka_shn_dot mykha
+    mykha_shn myma myma_dot myna myna.alt myna_khm myna_khm_dot mynga mynga_dot mypa mypa_dot mypha
+    myra_khm mysha_skt myssa_skt mytha_wpk myvocRR_skt myvocR_skt
+];
+
+@my_class126 = [
+    my_medialLa_mon my_medialMa_mon my_medialNa_mon myba.sub myba_shn.sub mybba_mon.sub mybbe_mon.sub
+    myca.sub myda.sub myddha.sub mydha.sub mye_m.sub myfa_rpg.sub myga.sub myga_dot.sub myga_shn.sub
+    myha_shn.sub myja.sub myjha_mon.sub myka_shn.sub myka_shn_dot.sub mykha.sub mykha_shn.sub myma.sub
+    myma_dot.sub myna.sub mynga.sub mynga_dot.sub mynga_mon.sub mypa.sub mypa_dot.sub mypha.sub
+    mypwa_wpk.sub myra.sub mysha_skn.sub mysha_skt.sub myssa_skt.sub mytha_wpk.sub myvocRR_skt.sub
+    myvocR_skt.sub
+];
+
+@my_class13 = [
+    mybbe_mon mydda myfa_shn myghwa_epk myha_khm myjha myjha_mon mylla mylla.notail mynga_mon mynnya
+    mynnya.notail mynya mynya.notail mynya_khm mynya_shn mynya_shn_dot mypwa_wpk myra myra_atn
+    myra_atn_dot mysha_skn mytta mytta.alt myywa_epk
+];
+
+@my_sub2 = [
+    my_medialLa_mon.sub2 my_medialMa_mon.sub2 my_medialNa_mon.sub2 mya_m.sub2 mya_shn.sub2 myba.sub2
+    myba_shn.sub2 mybba_mon.sub2 mybbe_mon.sub2 mybha.sub2 myca.sub2 myca_shn.sub2 mycha.sub2
+    myda.sub2 myda_shn.sub2 mydda.sub2 myddha.sub2 mydha.sub2 mye_m.sub2 myfa_rpg.sub2 myfa_shn.sub2
+    myga.sub2 myga_khm.sub2 myga_shn.sub2 mygha.sub2 myghwa_epk.sub2 mygreat_sa.sub2 myha.sub2
+    myha_shn.sub2 myja.sub2 myjha_mon.sub2 myka.sub2 myka_shn.sub2 mykha.sub2 mykha_shn.sub2 myla.sub2
+    mylla.sub2 myma.sub2 myna.sub2 myna_shn.sub2 mynga.sub2 mynga_mon.sub2 mynna.sub2 mynna_epk.sub2
+    mynnya.sub2 mynya.sub2 mynya_shn.sub2 mypa.sub2 mypha.sub2 mypha_shn.sub2 mypwa_wpk.sub2 myra.sub2
+    mysa.sub2 mysha_skn.sub2 mysha_skt.sub2 myssa_skt.sub2 myta.sub2 myta_wa.sub2 myta_wa_ovl.sub2
+    mytha.sub2 mytha_shn.sub2 mytha_wpk.sub2 mytta.sub2 myttha.sub2 myvocRR_skt.sub2 myvocR_skt.sub2
+    myya.sub2 myywa_epk.sub2 myza_shn.sub2
+];
+
+@my_class134 = [
+    mydda myjha myjha_mon mynga_mon myra myra.alt myra.alt1 myra_rsbwide150.alt myra_rsbwide220 mytta
+    mytta.alt
+];
+
+@my_class136 = [
+    myfa_shn myfa_tlg myghwa_epk mynya_khm mynya_khm_dot mynya_shn mynya_shn_dot mynya_tlg myywa_epk
+];
+
+@my_class138 = [
+    mybha mybha_shn mybha_tlg myca_khm myca_khm_dot myca_shn myca_shn_dot mycha mycha_shn myda_shn
+    myda_tlg mydda_khm mydda_tlg myddha_khm myddha_tlg mydha_khm mydha_tlg myga_khm myga_khm_dot
+    myga_tlg mygha mygha_tlg mygreat_sa myha myhha_khm myja_khm myja_khm_dot myja_tlg myjha_khm
+    myjha_khm_dot myjha_shn myka myka_dot myla myla_dot mylla_tlg myna_shn mynna mynna_epk mynna_shn
+    mypha_shn mysa mysa_khm mysa_khm_dot mysa_tlg myta myta_dot mytha mytha_dot mytha_shn
+    mytha_shn_dot mytta_khm mytta_khm_dot myttha_khm myxa_khm myya myya_dot myza_khm myza_shn
+];
+
+@my_class144 = [
+    mybbe_mon mye_mon myha_khm myha_shn myi_m myii mylla mylla.notail mynnya mynnya.notail
+    mynya.narrow mynya.notail myo_m mypwa_wpk myra.alt2 myra_rsbwide150.alt2 mysha_skn myttha myu_m
+    myuu
+];
+
+@my_class147 = [
+    myjha.sub mymedial_ya mymedial_ya.alt1 mymedial_ya.alt2 mymedial_ya.alt3 mymedial_ya_ha
+    mymedial_ya_ha.alt mymedial_ya_wa mymedial_ya_wa_ha mymedial_ya_wa_ovl
+];
+
+@my_medial_ra = [
+    mymedial_ra mymedial_ra.w1_5 mymedial_ra.w2 mymedial_ra.w2_5 mymedial_ra.w3 mymedial_ra_bt
+    mymedial_ra_bt.w1_5 mymedial_ra_bt.w2 mymedial_ra_bt.w2_5 mymedial_ra_bt.w3 mymedial_ra_bt2.w1_5
+    mymedial_ra_bt2.w2 mymedial_ra_bt2.w2_5 mymedial_ra_bt2.w3 mymedial_ra_bt3 mymedial_ra_bt3.w2
+    mymedial_ra_tt mymedial_ra_tt.w1_5 mymedial_ra_tt.w2 mymedial_ra_tt.w2_5 mymedial_ra_tt.w3
+    mymedial_ra_tt_bt mymedial_ra_tt_bt.w1_5 mymedial_ra_tt_bt.w2 mymedial_ra_tt_bt.w2_5
+    mymedial_ra_tt_bt.w3 mymedial_ra_tt_bt2.w1_5 mymedial_ra_tt_bt2.w2 mymedial_ra_tt_bt2.w2_5
+    mymedial_ra_tt_bt2.w3 mymedial_ra_tt_bt3 mymedial_ra_tt_bt3.w2 mymedial_ra_wa mymedial_ra_wa.w1_5
+    mymedial_ra_wa.w2 mymedial_ra_wa.w2_5 mymedial_ra_wa.w3 mymedial_ra_wa_ha mymedial_ra_wa_ha.w1_5
+    mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha.w2_5 mymedial_ra_wa_ha.w3 mymedial_ra_wa_ha_ovl
+    mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl.w2 mymedial_ra_wa_ha_ovl.w2_5
+    mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ha_ovl_tt mymedial_ra_wa_ha_ovl_tt.w1_5
+    mymedial_ra_wa_ha_ovl_tt.w2 mymedial_ra_wa_ha_ovl_tt.w2_5 mymedial_ra_wa_ha_ovl_tt.w3
+    mymedial_ra_wa_ha_tt mymedial_ra_wa_ha_tt.w1_5 mymedial_ra_wa_ha_tt.w2 mymedial_ra_wa_ha_tt.w2_5
+    mymedial_ra_wa_ha_tt.w3 mymedial_ra_wa_ovl mymedial_ra_wa_ovl.w1_5 mymedial_ra_wa_ovl.w2
+    mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl.w3 mymedial_ra_wa_ovl_tt mymedial_ra_wa_ovl_tt.w1_5
+    mymedial_ra_wa_ovl_tt.w2 mymedial_ra_wa_ovl_tt.w2_5 mymedial_ra_wa_ovl_tt.w3 mymedial_ra_wa_tt
+    mymedial_ra_wa_tt.w1_5 mymedial_ra_wa_tt.w2 mymedial_ra_wa_tt.w2_5 mymedial_ra_wa_tt.w3
+    mymedial_ya.alt1 mymedial_ya.alt3
+];
+
+@my_class156 = [
+    my_aa my_e my_e_dot my_tall_aa mya_m mya_shn mya_shn_dot myau myba myba_shn myba_tlg mybha
+    mybha_shn mybha_tlg mybig_section myca myca_khm myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm
+    mycha_khm_dot mycha_shn myda myda_shn myda_tlg mydda_khm mydda_tlg myddha myddha_khm myddha_tlg
+    mydha mydha_khm mydha_tlg mye_m mye_shn myeight_m myeight_shn myeight_tlg myfa_khm myfa_khm_dot
+    myfa_rpg myfa_shn myfive_m myfive_shn myfive_tlg myfour_m myfour_shn myfour_tlg myga myga_dot
+    myga_khm myga_khm_dot myga_shn myga_tlg mygha mygha_shn mygha_tlg mygreat_sa myha myha_khm
+    myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha_khm myjha_khm_dot myjha_shn myka myka_dot
+    myka_shn myka_shn_dot mykha mykha_shn myla myla_dot mylittle_section mylla_tlg myma myma_dot
+    mymedial_wa_shn myna_khm myna_khm_dot myna_shn mynga mynga_dot mynine_shn mynine_tlg mynna
+    mynna_epk mynna_shn mynna_tlg myone_atn myone_m myone_shn mypa mypa_dot mypha mypha_shn myra_khm
+    myredup_khm myredup_tlg mysa mysa_khm mysa_khm_dot mysa_tlg mysaw_shn myseven_m myseven_shn
+    mysha_skt mysix_m mysix_shn mysix_tlg myssa_skt myta myta_dot mytha mytha_dot mytha_shn
+    mytha_shn_dot mytha_wpk mythree_m mythree_shn mythree_tlg mytone2_tlg mytone5_tlg mytta_khm
+    mytta_khm_dot myttha_khm mytwo_atn mytwo_m mytwo_shn mytwo_tlg uni25CC myvocLL_skt myvocL_skt
+    myvocRR_skt myvocR_skt mywa mywa_dot myxa_khm myya myya_dot myza_khm myza_shn myzero_m myzero_shn
+    myzero_tlg
+];
+
+@my_class157 = [
+    my_u_dot.alt mya_m.sub mya_shn.sub mya_shn_dot.sub mybha.sub myca_shn.sub myca_shn_dot.sub
+    mycha.sub mydda.sub mygha.sub myha.sub myka.sub myka_dot.sub myka_shn_dot.sub mymedial_wa_ha
+    mymedial_wa_ha_dot myna_shn.sub mynnya.sub mynya.sub mysa.sub myta.sub myta_dot.sub myta_wa.sub
+    myta_wa_ovl.sub mytha.sub mytha_dot.sub mytha_shn.sub mytha_shn_dot.sub myttha.sub myya.sub
+    myya_dot.sub
+];
+
+@my_class160 = [
+    myda_shn.sub myfa_shn.sub myjha_mon.sub myla.sub myla_dot.sub mylla.sub mynya_shn.sub
+    mynya_shn_dot.sub mypha_shn.sub mytta.sub myza_shn.sub
+];
+
+@my_class167 = [
+    my_uu_dot.alt mymedial_ha_dot_obl mymedial_ha_obl_u_dot mymedial_wa_dot_ovl mymedial_wa_ha_dot_ovl
+    mymedial_wa_ha_ovl
+];
+
+@my_class170 = [
+    my_medialLa_mon my_medialMa_mon my_medialNa_mon myaa_shn myaforementioned mybba_mon mybbe_mon
+    mycha_shw mycompleted mydda mydda_dda mydda_ddha myexclam_shn myfa_tlg myghwa_epk myha_shn
+    myhathi_skn myhm_khm myi_gkn myi_m myii myjha myjha_mon mykepho_skn mylla mylla_lla mylocative
+    myna mynga_mon mynine_m mynna_dda mynna_tta mynna_ttha mynnya mynya mynya.narrow mynya_khm
+    mynya_khm_dot mynya_shn mynya_shn_dot mynya_tlg mypwa_wpk myqay_khm myqn_khm myra myra_atn
+    myra_atn_dot mysha_shw mysha_skn mysone_shn myssa_dda myssa_ttha mytone_pak mytta mytta_tta
+    mytta_ttha myttha myu_m myue_wpk myuu myywa_epk
+];
+
+@my_class2 = [
+    mya_m.sub mya_shn.sub mya_shn_dot.sub mybha.sub myca_shn.sub myca_shn_dot.sub mycha.sub
+    myda_shn.sub mydda.sub myfa_shn.sub myga_khm.sub myga_khm_dot.sub mygha.sub myghwa_epk.sub
+    mygreat_sa.sub myha.sub myka.sub myka_dot.sub myla.sub myla_dot.sub mylla.sub myna_shn.sub
+    mynna.sub mynna_epk.sub mynnya.sub mynya.sub mynya_shn.sub mynya_shn_dot.sub mypha_shn.sub
+    mysa.sub myta.sub myta_dot.sub mytha.sub mytha_dot.sub mytha_shn.sub mytha_shn_dot.sub mytta.sub
+    myttha.sub myya.sub myya_dot.sub myywa_epk.sub myza_shn.sub
+];
+
+@my_class214 = [
+    myba_shn myba_tlg mybba_mon mybbe_mon myca mydda mydda_dda mydda_ddha myddha mydha myfa_rpg myga
+    myga_dot myga_shn mygha_shn myha_shn myhathi_skn myja myka_shn myka_shn_dot mykha mykha_shn mylla
+    mylla.notail mylla_lla myma myma_dot myna_khm myna_khm_dot mynga mynga_dot mynga_mon mynna_tlg
+    mynya mynya.narrow mynya.notail mypa mypa_dot mypha mypwa_wpk mysha_skn mysha_skt myssa_skt
+    myssa_ttha mytha_wpk mytta mytta.alt mytta_tta mytta_ttha myttha mywa mywa_dot
+];
+
+@my_class29 = [
+    mya_m mybha mybha_shn mybha_tlg mycha mycha_khm mycha_khm_dot mycha_shn myda_tlg mydda_tlg
+    myddha_tlg mydha_tlg myfa_khm myfa_khm_dot myga_tlg mygha mygha_tlg mygreat_sa myha myi_m myja_tlg
+    myjha_shn myka myka_dot myla myla_dot mylla_tlg mynna mynna_shn myra_khm mysa mysa_tlg myta
+    myta_dot mytha mytha_dot myya myya_dot
+];
+
+@my_class3 = [
+    my_medialLa_mon my_medialMa_mon my_medialNa_mon myba.sub myba_shn.sub mybba_mon.sub mybbe_mon.sub
+    myca.sub myda.sub myddha.sub mydha.sub mye_m.sub myfa_rpg.sub myga.sub myga_dot.sub myga_shn.sub
+    myha_shn.sub myja.sub myjha.sub myjha_mon.sub myka_shn.sub myka_shn_dot.sub mykha.sub
+    mykha_shn.sub myma.sub myma_dot.sub myna.sub mynga.sub mynga_dot.sub mynga_mon.sub mypa.sub
+    mypa_dot.sub mypha.sub mypwa_wpk.sub myra.sub mysha_skn.sub mysha_skt.sub myssa_skt.sub
+    mytha_wpk.sub myvocRR_skt.sub myvocR_skt.sub
+];
+
+@my_class311 = [
+    mybha mybha_shn myca_shn myca_shn_dot mycha mycha_shn myda_tlg mydda_tlg myddha_tlg mydha_tlg
+    myga_tlg mygha myghwa_epk myha myja_tlg myka myka_dot mynnya mynnya.notail mynya_khm mynya_khm_dot
+    mysa myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot myttha_khm myxa_khm myya myya_dot
+    myywa_epk
+];
+
+@my_class313 = [
+    mybha_tlg myca_khm myca_khm_dot myda_shn mydda_khm myddha_khm mydha_khm myfa_shn myga_khm
+    myga_khm_dot mygha_tlg myhha_khm myja_khm myja_khm_dot myjha_khm myjha_khm_dot myjha_shn myla
+    myla_dot mylla_tlg myna_shn mynya_shn mynya_shn_dot mypha_shn mytta_khm mytta_khm_dot myza_shn
+];
+
+@my_class315 = [
+    my_u_spacing my_u_spacing_rsbwide my_uu_spacing my_uu_spacing_rsbwide mybbe_mon mycompleted
+    mydda_dda mydda_ddha mye_mon myexclam_shn myfive_m myha_khm myhm_khm myii myjha_mon mylla
+    mylla_lla mylocative mymedial_ra mymedial_ra.w1_5 mymedial_ra.w2 mymedial_ra.w2_5 mymedial_ra.w3
+    mymedial_ra_bt mymedial_ra_bt.w1_5 mymedial_ra_bt.w2 mymedial_ra_bt.w2_5 mymedial_ra_bt.w3
+    mymedial_ra_bt2.w1_5 mymedial_ra_bt2.w2 mymedial_ra_bt2.w2_5 mymedial_ra_bt2.w3 mymedial_ra_bt3
+    mymedial_ra_bt3.w2 mymedial_ra_tt mymedial_ra_tt.w1_5 mymedial_ra_tt.w2 mymedial_ra_tt.w2_5
+    mymedial_ra_tt.w3 mymedial_ra_tt_bt mymedial_ra_tt_bt.w1_5 mymedial_ra_tt_bt.w2
+    mymedial_ra_tt_bt.w2_5 mymedial_ra_tt_bt.w3 mymedial_ra_tt_bt2.w1_5 mymedial_ra_tt_bt2.w2
+    mymedial_ra_tt_bt2.w2_5 mymedial_ra_tt_bt2.w3 mymedial_ra_tt_bt3 mymedial_ra_tt_bt3.w2
+    mymedial_ra_wa mymedial_ra_wa.w1_5 mymedial_ra_wa.w2 mymedial_ra_wa.w2_5 mymedial_ra_wa.w3
+    mymedial_ra_wa_ha mymedial_ra_wa_ha.w1_5 mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha.w2_5
+    mymedial_ra_wa_ha.w3 mymedial_ra_wa_ha_ovl mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl.w2
+    mymedial_ra_wa_ha_ovl.w2_5 mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ha_ovl_tt
+    mymedial_ra_wa_ha_ovl_tt.w1_5 mymedial_ra_wa_ha_ovl_tt.w2 mymedial_ra_wa_ha_ovl_tt.w2_5
+    mymedial_ra_wa_ha_ovl_tt.w3 mymedial_ra_wa_ha_tt mymedial_ra_wa_ha_tt.w1_5 mymedial_ra_wa_ha_tt.w2
+    mymedial_ra_wa_ha_tt.w2_5 mymedial_ra_wa_ha_tt.w3 mymedial_ra_wa_ovl mymedial_ra_wa_ovl.w1_5
+    mymedial_ra_wa_ovl.w2 mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl.w3 mymedial_ra_wa_ovl_tt
+    mymedial_ra_wa_ovl_tt.w1_5 mymedial_ra_wa_ovl_tt.w2 mymedial_ra_wa_ovl_tt.w2_5
+    mymedial_ra_wa_ovl_tt.w3 mymedial_ra_wa_tt mymedial_ra_wa_tt.w1_5 mymedial_ra_wa_tt.w2
+    mymedial_ra_wa_tt.w2_5 mymedial_ra_wa_tt.w3 mynine_m mynna_dda mynna_tta mynna_ttha mynnya mynya
+    myo_m myra_atn myra_atn_dot myseven_m mysha_skn mysix_m mysone_shn myssa_dda myssa_ttha mythree_m
+    mytta mytta_tta mytta_ttha myttha myu_m myuu
+];
+
+@my_subjoined = [
+    mya_m.sub mya_shn.sub mya_shn_dot.sub mybha.sub myca_shn.sub myca_shn_dot.sub mycha.sub mydda.sub
+    mygha.sub myha.sub myka.sub myka_dot.sub myka_shn_dot.sub myna_shn.sub mynnya.sub mynya.sub
+    mysa.sub myta.sub myta_dot.sub myta_wa.sub myta_wa_ovl.sub mytha.sub mytha_dot.sub mytha_shn.sub
+    mytha_shn_dot.sub myttha.sub myya.sub myya_dot.sub
+];
+
+@my_spacers = [ mysp1 mysp10 mysp11 mysp12 mysp13 mysp2 mysp3 mysp4 mysp5 mysp6 mysp7 mysp8 mysp9 ];
+
+@my_class357 = [
+    myba myba_shn myba_tlg mybha mybha_shn mybha_tlg myca myca_khm myca_khm_dot myca_shn myca_shn_dot
+    mycha mycha_khm mycha_khm_dot mycha_shn myda myda_shn myda_tlg mydda_khm mydda_tlg myddha
+    myddha_khm myddha_tlg mydha mydha_khm mydha_tlg mye_shn myfa_khm myfa_khm_dot myfa_rpg myfa_shn
+    myga myga_dot myga_khm myga_khm_dot myga_shn myga_tlg mygha mygha_shn mygha_tlg myghwa_epk
+    mygreat_sa myha myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha_khm myjha_khm_dot myjha_shn
+    myka myka_dot myka_shn myka_shn_dot mykha mykha_shn myla myla_dot mylla_tlg myma myma_dot myna
+    myna.alt myna_khm myna_khm_dot myna_shn mynga mynga_dot mynna mynna_epk mynna_shn mynna_tlg mypa
+    mypa_dot mypha mypha_shn myra_khm mysa mysa_khm mysa_khm_dot mysa_tlg mysaw_shn mysha_skt
+    myssa_skt myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot mytha_wpk mytta_khm mytta_khm_dot
+    myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa mywa_dot myxa_khm myya myya_dot
+    myywa_epk myza_khm myza_shn
+];
+
+@my_class359 = [
+    my_u_dot.alt my_uu_dot.alt mya_m.sub mya_shn.sub mya_shn_dot.sub myba.sub myba_shn.sub
+    mybba_mon.sub mybbe_mon.sub mybha.sub myca.sub myca_shn.sub myca_shn_dot.sub mycha.sub myda.sub
+    myda_shn.sub mydda.sub myddha.sub mydha.sub mye_m.sub myfa_rpg.sub myfa_shn.sub myga.sub
+    myga_dot.sub myga_khm.sub myga_khm_dot.sub myga_shn.sub mygha.sub mygreat_sa.sub myha.sub
+    myha_shn.sub myja.sub myjha.sub myjha_mon.sub myka.sub myka_dot.sub myka_shn.sub myka_shn_dot.sub
+    mykha.sub mykha_shn.sub myla.sub myla_dot.sub mylla.sub myma.sub myma_dot.sub mymedial_ha_dot_obl
+    mymedial_ha_obl mymedial_ha_obl_u mymedial_ha_obl_uu mymedial_ha_obl_uu_dot mymedial_ha_u
+    mymedial_ha_u_dot mymedial_ha_uu mymedial_ha_uu_dot mymedial_wa mymedial_wa_dot
+    mymedial_wa_dot_ovl mymedial_wa_ha mymedial_wa_ha_dot mymedial_wa_ha_dot_ovl mymedial_wa_ha_ovl
+    mymedial_wa_ovl mymedial_wa_shn myna.sub myna_shn.sub mynga.sub mynga_dot.sub mynga_mon.sub
+    mynna.sub mynnya.sub mynya.sub mynya_shn.sub mynya_shn_dot.sub mypa.sub mypa_dot.sub mypha.sub
+    mypha_shn.sub myra.sub mysa.sub mysha_skt.sub myssa_skt.sub myta.sub myta_dot.sub myta_wa.sub
+    myta_wa_ovl.sub mytha.sub mytha_dot.sub mytha_shn.sub mytha_shn_dot mytta.sub myttha.sub
+    myvocRR_skt.sub myvocR_skt.sub myya.sub myya_dot.sub myza_shn.sub
+];
+
+@my_class43 = [
+    myba myba_shn myba_tlg mybba_mon mybbe_mon mybha mybha_shn mybha_tlg myca myca_khm myca_khm_dot
+    myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn mycha_shw myda myda_shn myda_tlg
+    mydda mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm mydha_tlg myfa_khm
+    myfa_khm_dot myfa_rpg myfa_shn myfa_tlg myga myga_dot myga_khm myga_khm_dot myga_shn myga_tlg
+    mygha mygha_shn mygha_tlg myghwa_epk mygreat_sa myha myha_khm myha_shn myhha_khm myja myja_khm
+    myja_khm_dot myja_tlg myjha myjha_khm myjha_khm_dot myjha_mon myjha_shn myka myka_dot myka_shn
+    myka_shn_dot mykha mykha_shn myla myla_dot mylla mylla_tlg myma myma_dot myna myna_khm
+    myna_khm_dot myna_shn mynga mynga_dot mynga_mon mynna mynna_epk mynna_shn mynna_tlg mynnya mynya
+    mynya_khm mynya_shn mynya_shn_dot mynya_tlg mypa mypa_dot mypha mypha_shn mypwa_wpk myra myra_atn
+    myra_atn_dot myra_khm mysa mysa_khm mysa_khm_dot mysa_tlg mysha_shw mysha_skn mysha_skt myssa_skt
+    myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot mytha_wpk mytta mytta_khm mytta_khm_dot
+    myttha myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa mywa_dot myxa_khm myya
+    myya_dot myywa_epk myza_khm myza_shn
+];
+
+@my_class45 = [
+    mya_m mya_shn mya_shn_dot myba myba_shn myba_tlg mybba_mon mybha mybha_shn mybha_tlg myca myca_khm
+    myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn mycha_shw myda myda_shn
+    myda_tlg mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm mydha_tlg mye_m myfa_khm
+    myfa_khm_dot myfa_rpg myfa_tlg myga myga_dot myga_khm myga_khm_dot myga_shn myga_tlg mygha
+    mygha_shn mygha_tlg mygreat_sa myha myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha_khm
+    myjha_khm_dot myjha_shn myka myka_dot myka_shn myka_shn_dot mykha mykha_shn myla myla_dot
+    mylla_tlg myma myma_dot myna myna_khm myna_khm_dot myna_shn mynga mynga_dot mynna mynna_epk
+    mynna_shn mynna_tlg mynya_tlg mypa mypa_dot mypha mypha_shn myra_khm mysa mysa_khm mysa_khm_dot
+    mysa_tlg mysha_shw mysha_skt myssa_skt myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot
+    mytha_wpk mytta_khm mytta_khm_dot myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa
+    mywa_dot myxa_khm myya myya_dot myza_khm myza_shn
+];
+
+@my_class46 = [
+    my_medialLa_mon my_medialLa_mon.sub2 my_medialMa_mon my_medialMa_mon.sub2 my_medialNa_mon
+    my_medialNa_mon.sub2 mya_m.sub mya_m.sub2 mya_shn.sub mya_shn.sub2 mya_shn_dot.sub myba.sub
+    myba.sub2 myba_shn.sub myba_shn.sub2 mybba_mon.sub mybba_mon.sub2 mybbe_mon.sub mybbe_mon.sub2
+    mybha.sub mybha.sub2 myca.sub myca.sub2 myca_shn.sub myca_shn.sub2 myca_shn_dot.sub mycha.sub
+    mycha.sub2 myda.sub myda.sub2 myda_shn.sub myda_shn.sub2 mydda.sub mydda.sub2 myddha.sub
+    myddha.sub2 mydha.sub mydha.sub2 mye_m.sub mye_m.sub2 myfa_rpg.sub myfa_rpg.sub2 myfa_shn.sub
+    myfa_shn.sub2 myga.sub myga.sub2 myga_dot.sub myga_khm.sub myga_khm.sub2 myga_khm_dot.sub
+    myga_shn.sub myga_shn.sub2 mygha.sub mygha.sub2 myghwa_epk.sub myghwa_epk.sub2 mygreat_sa.sub
+    mygreat_sa.sub2 myha.sub myha.sub2 myha_shn.sub myha_shn.sub2 myja.sub myja.sub2 myjha_mon.sub
+    myjha_mon.sub2 myka.sub myka.sub2 myka_dot.sub myka_shn.sub myka_shn.sub2 myka_shn_dot.sub
+    mykha.sub mykha.sub2 mykha_shn.sub mykha_shn.sub2 myla.sub myla.sub2 myla_dot.sub mylla.sub
+    mylla.sub2 myma.sub myma.sub2 myma_dot.sub myna.sub myna.sub2 myna_shn.sub myna_shn.sub2 mynga.sub
+    mynga.sub2 mynga_dot.sub mynga_mon.sub mynga_mon.sub2 mynna.sub mynna.sub2 mynna_epk.sub
+    mynna_epk.sub2 mynnya.sub mynnya.sub2 mynya.sub mynya.sub2 mynya_shn.sub mynya_shn.sub2
+    mynya_shn_dot.sub mypa.sub mypa.sub2 mypa_dot.sub mypha.sub mypha.sub2 mypha_shn.sub
+    mypha_shn.sub2 mypwa_wpk.sub mypwa_wpk.sub2 myra.sub myra.sub2 mysa.sub mysa.sub2 mysha_skn.sub
+    mysha_skn.sub2 mysha_skt.sub mysha_skt.sub2 myssa_skt.sub myssa_skt.sub2 myta.sub myta.sub2
+    myta_dot.sub myta_wa.sub myta_wa.sub2 myta_wa_ovl.sub myta_wa_ovl.sub2 mytha.sub mytha.sub2
+    mytha_dot.sub mytha_shn.sub mytha_shn.sub2 mytha_shn_dot.sub mytha_wpk.sub mytha_wpk.sub2
+    mytta.sub mytta.sub2 myttha.sub myttha.sub2 myvocRR_skt.sub myvocRR_skt.sub2 myvocR_skt.sub
+    myvocR_skt.sub2 myya.sub myya.sub2 myya_dot.sub myywa_epk.sub myywa_epk.sub2 myza_shn.sub
+    myza_shn.sub2
+];
+
+@my_class47 = [
+    myjha.sub mymedial_wa mymedial_wa_dot mymedial_wa_dot_ovl mymedial_wa_ha mymedial_wa_ha_dot
+    mymedial_wa_ha_dot_ovl mymedial_wa_ha_ovl mymedial_wa_ovl mymedial_ya_ha mymedial_ya_wa
+    mymedial_ya_wa_ha mymedial_ya_wa_ha_ovl mymedial_ya_wa_ovl
+];
+
+@my_class50 = [
+    my_u my_u_dot my_u_dot.alt my_uu my_uu_dot my_uu_dot.alt mydot_below mymedial_ha mymedial_ha_dot
+    mymedial_ha_dot_obl mymedial_ha_obl mymedial_ha_obl_u mymedial_ha_obl_u_dot mymedial_ha_obl_uu
+    mymedial_ha_obl_uu_dot mymedial_ha_u mymedial_ha_u_dot mymedial_ha_uu mymedial_ha_uu_dot
+];
+
+@my_class54 = [
+    myaa_shn myau mybbe_mon mycha_shw mydda mydda_dda mydda_ddha mye_mon myfa_tlg myha_khm myha_shn
+    myhathi_skn myi_m myii myjha myjha_mon mylla mylla.notail mylla_lla myna mynga_mon mynna_dda
+    mynna_ttha mynnya mynnya.notail mynya mynya.narrow mynya.notail mynya_khm mynya_khm_dot mynya_shn
+    mynya_shn_dot mynya_tlg myo_m mypwa_wpk myra myra.alt myra_atn myra_atn_dot mysha_shw mysha_skn
+    myssa_dda myssa_ttha mytta mytta.alt mytta_tta mytta_ttha myttha myu_m myuu
+];
+
+@my_class542 = [
+    mytone1_khm mytone1_wpk mytone2_shn mytone2_tlg mytone2_wpk mytone3_khm mytone3_shn mytone3_wpk
+    mytone4_wpk mytone5_rpg mytone5_shn mytone5_tlg mytone5_wpk mytone6_shn mytone_pak
+];
+
+@my_class577 = [
+    myba_shn myba_tlg mybba_mon mybbe_mon myca myda mydda mydda_dda mydda_ddha myddha mydha mye_m
+    myfa_rpg myga myga_dot myga_shn mygha_shn myha_shn myhathi_skn myja myka_shn myka_shn_dot mykha
+    mykha_shn mylla mylla.notail mylla_lla myma myma_dot myna myna.alt myna_khm myna_khm_dot mynga
+    mynga_dot mynga_mon mynna_tlg mynya mynya.narrow mynya.notail mypa mypa_dot mypha mypwa_wpk myra
+    mysha_skn mysha_skt myssa_skt myssa_ttha mytha_wpk mytta mytta.alt mytta_tta mytta_ttha myttha
+    myu_m uni25CC myvocLL_skt myvocL_skt mywa mywa_dot
+];
+
+@my_class578 = [
+    my_ai my_e_above my_e_above_shn my_f_above_shn my_i my_i_anusvara my_ii my_ii_anusvara my_ii_mon
+    my_o_mon myai_dup myanusvara myasat myasat_anusvara myasat_dup mykinzi mykinzi_ai mykinzi_anusvara
+    myoe_kyh myra_mark mysaw_shn
+];
+
+@my_class580 = [
+    my_i_ai mycha_khm mycha_khm_dot myee_kyh myi_gkn mykinzi_asat mykinzi_i mykinzi_i_anusvara
+    mykinzi_ii mykinzi_ii_anusvara mykinzi_ii_mon myra_asat myra_i myra_ii myu_kyh
+];
+
+@my_class581 = [
+    mymedial_ra mymedial_ra.w1_5 mymedial_ra.w2 mymedial_ra.w2_5 mymedial_ra.w3 mymedial_ra_bt
+    mymedial_ra_bt.w1_5 mymedial_ra_bt.w2 mymedial_ra_bt.w2_5 mymedial_ra_bt.w3 mymedial_ra_bt2.w1_5
+    mymedial_ra_bt2.w2 mymedial_ra_bt2.w2_5 mymedial_ra_bt2.w3 mymedial_ra_bt3 mymedial_ra_bt3.w2
+    mymedial_ra_tt mymedial_ra_tt.w1_5 mymedial_ra_tt.w2 mymedial_ra_tt.w2_5 mymedial_ra_tt.w3
+    mymedial_ra_tt_bt mymedial_ra_tt_bt.w1_5 mymedial_ra_tt_bt.w2 mymedial_ra_tt_bt.w2_5
+    mymedial_ra_tt_bt.w3 mymedial_ra_tt_bt2.w2 mymedial_ra_tt_bt2.w2_5 mymedial_ra_tt_bt2.w3
+    mymedial_ra_tt_bt3 mymedial_ra_tt_bt3.w2 mymedial_ra_wa mymedial_ra_wa.w1_5 mymedial_ra_wa.w2
+    mymedial_ra_wa.w2_5 mymedial_ra_wa.w3 mymedial_ra_wa_ha mymedial_ra_wa_ha.w1_5
+    mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha.w2_5 mymedial_ra_wa_ha.w3 mymedial_ra_wa_ha_ovl
+    mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl.w2 mymedial_ra_wa_ha_ovl.w2_5
+    mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ha_ovl_tt mymedial_ra_wa_ha_ovl_tt.w1_5
+    mymedial_ra_wa_ha_ovl_tt.w2 mymedial_ra_wa_ha_ovl_tt.w2_5 mymedial_ra_wa_ha_ovl_tt.w3
+    mymedial_ra_wa_ha_tt mymedial_ra_wa_ha_tt.w1_5 mymedial_ra_wa_ha_tt.w2 mymedial_ra_wa_ha_tt.w2_5
+    mymedial_ra_wa_ha_tt.w3 mymedial_ra_wa_ovl mymedial_ra_wa_ovl.w1_5 mymedial_ra_wa_ovl.w2
+    mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl.w3 mymedial_ra_wa_ovl_tt mymedial_ra_wa_ovl_tt.w1_5
+    mymedial_ra_wa_ovl_tt.w2 mymedial_ra_wa_ovl_tt.w2_5 mymedial_ra_wa_ovl_tt.w3 mymedial_ra_wa_tt
+    mymedial_ra_wa_tt.w1_5 mymedial_ra_wa_tt.w2 mymedial_ra_wa_tt.w2_5 mymedial_ra_wa_tt.w3 myo_m
+    myra_atn myra_atn_dot myuu
+];
+
+@my_class582 = [
+    mya_m mya_shn mya_shn_dot myba myba_shn myba_tlg mybba_mon mybbe_mon mybha mybha_shn mybha_tlg
+    myca myca_khm myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn mycha_shw
+    myda myda_shn myda_tlg mydda mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm
+    mydha_tlg mye_m myfa_khm myfa_khm_dot myfa_rpg myfa_shn myfa_tlg myga myga_dot myga_khm
+    myga_khm_dot myga_shn myga_tlg mygha mygha_shn mygha_tlg myghwa_epk mygreat_sa myha myha_khm
+    myha_shn myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha myjha_khm myjha_khm_dot myjha_mon
+    myjha_shn myka myka_dot myka_shn myka_shn_dot mykha mykha_shn myla myla_dot mylla mylla.notail
+    mylla_tlg myma myma_dot myna myna.alt myna_khm myna_khm_dot myna_shn mynga mynga_dot mynga_mon
+    mynna mynna_epk mynna_shn mynna_tlg mynnya mynnya.notail mynya mynya.notail mynya_khm mynya_shn
+    mynya_shn_dot mynya_tlg mypa mypa_dot mypha mypha_shn mypwa_wpk myra myra_khm mysa mysa_khm
+    mysa_khm_dot mysa_tlg mysha_shw mysha_skn mysha_skt myssa_skt myta myta_dot mytha mytha_dot
+    mytha_shn mytha_shn_dot mytha_wpk mytta mytta.alt mytta_khm mytta_khm_dot myttha myttha_khm
+    uni25CC myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa mywa_dot myxa_khm myya myya_dot
+    myywa_epk myza_khm myza_shn
+];
+
+@my_class583 = [
+    my_ai my_e_above my_e_above_shn my_f_above_shn my_i my_ii my_ii_mon my_o_mon myai_dup myanusvara
+    myasat myasat_anusvara myasat_dup myee_kyh mykinzi mykinzi_ai myoe_kyh myra_mark mysaw_shn myu_kyh
+];
+
+@my_class585 = [
+    my_i_ai myi_gkn mykinzi_asat mykinzi_i mykinzi_ii mykinzi_ii_mon myra_asat myra_i myra_ii
+];
+
+@my_class587 = [
+    my_i_anusvara my_ii_anusvara my_tall_aa mykinzi_anusvara mykinzi_i_anusvara mykinzi_ii_anusvara
+];
+
+@my_u_uu = [ my_u my_u_dot my_u_dot.alt my_uu my_uu_dot my_uu_dot.alt ];
+
+@my_class66 = [
+    myau mybbe_mon mycha_shw mydda mydda_dda mydda_ddha myfa_shn myfa_tlg myghwa_epk myha_khm myha_shn
+    myi_m myii myjha myjha_mon mylla mylla.notail mylla_lla mynga_mon mynna_dda mynna_tta mynna_ttha
+    mynya.notail mynya_shn mynya_shn_dot mynya_tlg myo_m mypwa_wpk myra_atn myra_atn_dot mysha_shw
+    myssa_dda myssa_ttha mytta mytta.alt mytta_tta mytta_ttha myttha myu_m myuu myywa_epk
+];
+
+@my_class68 = [
+    myjha.sub mymedial_ya mymedial_ya.alt1 mymedial_ya.alt2 mymedial_ya.alt3 mymedial_ya_ha
+    mymedial_ya_wa mymedial_ya_wa_ha mymedial_ya_wa_ha_ovl mymedial_ya_wa_ovl
+];
+
+@my_class70 = [
+    my_u my_u_dot my_u_dot.alt my_u_spacing my_uu my_uu_dot my_uu_dot.alt my_uu_spacing mymedial_ha
+    mymedial_ha_obl mymedial_ha_obl_u mymedial_ha_obl_uu mymedial_ha_u mymedial_ha_uu mymedial_wa
+    mymedial_wa_ha mymedial_wa_ha_ovl mymedial_wa_ovl
+];
+
+@my_class77 = [
+    mya_m mya_shn mya_shn_dot myba myba_shn myba_tlg mybba_mon mybha mybha_shn mybha_tlg myca myca_khm
+    myca_khm_dot myca_shn myca_shn_dot mycha mycha_khm mycha_khm_dot mycha_shn myda myda_shn myda_tlg
+    mydda_khm mydda_tlg myddha myddha_khm myddha_tlg mydha mydha_khm mydha_tlg mye_m mye_mon myfa_khm
+    myfa_khm_dot myfa_rpg myga myga_dot myga_khm myga_khm_dot myga_shn myga_tlg mygha mygha_shn
+    mygha_tlg mygreat_sa myha myhha_khm myja myja_khm myja_khm_dot myja_tlg myjha_khm myjha_khm_dot
+    myjha_shn myka myka_dot myka_shn myka_shn_dot mykha mykha_shn myla myla_dot mylla_tlg myma
+    myma_dot myna_khm myna_khm_dot myna_shn mynga mynga_dot mynna mynna_epk mynna_shn mynna_tlg
+    mynya_khm mypa mypa_dot mypha mypha_shn myra_khm myredup_khm mysa mysa_khm mysa_khm_dot mysa_tlg
+    mysha_skt myssa_skt myta myta_dot mytha mytha_dot mytha_shn mytha_shn_dot mytha_wpk mytta_khm
+    mytta_khm_dot myttha_khm myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa myxa_khm myya myya_dot
+    myza_khm myza_shn
+];
+
+@my_class78 = [
+    myjha.sub mymedial_ha_dot mymedial_ha_dot_obl mymedial_ha_obl_u mymedial_ha_obl_u_dot
+    mymedial_ha_obl_uu mymedial_ha_obl_uu_dot mymedial_ha_u mymedial_ha_u_dot mymedial_ha_uu
+    mymedial_ha_uu_dot mymedial_wa_dot mymedial_wa_dot_ovl mymedial_wa_ha mymedial_wa_ha_dot
+    mymedial_wa_ha_dot_ovl mymedial_wa_ha_ovl mymedial_ya_ha mymedial_ya_wa mymedial_ya_wa_ha
+    mymedial_ya_wa_ha_ovl mymedial_ya_wa_ovl
+];
+
+@my_class91 = [ my_u my_uu mymedial_ha_obl_u mymedial_ha_obl_uu mymedial_ha_u mymedial_ha_uu ];
+
+@my_class92 = [
+    myba myba_shn mybba_mon myca mycha_khm mycha_khm_dot myda myddha mydha mye_m myfa_khm myfa_khm_dot
+    myfa_rpg myga myga_dot myga_shn myha_shn myja myka_shn myka_shn_dot mykha mykha_shn myma myma_dot
+    myna myna.alt myna_khm myna_khm_dot mynga mynga_dot mypa mypa_dot mypha mypwa_wpk myra_khm
+    mysha_skt myssa_skt mytha_wpk uni25CC myvocLL_skt myvocL_skt myvocRR_skt myvocR_skt mywa mywa_dot
+];
+
+@my_class93 = [
+    mya_m.sub mya_shn.sub mya_shn_dot.sub mybha.sub myca_shn.sub myca_shn_dot.sub mycha.sub
+    myda_shn.sub mydda.sub myfa_shn.sub myga_khm.sub myga_khm_dot.sub mygha.sub myghwa_epk.sub
+    mygreat_sa.sub myha.sub myka.sub myka_dot.sub myla.sub myla_dot.sub mylla.sub myna_shn.sub
+    mynna.sub mynna_epk.sub mynnya.sub mynya.sub mynya_shn.sub mynya_shn_dot.sub mypha_shn.sub
+    mysa.sub myta.sub myta_dot.sub myta_wa.sub myta_wa_ovl.sub mytha.sub mytha_dot.sub mytha_shn.sub
+    mytha_shn_dot.sub mytta.sub myttha.sub myya.sub myya_dot.sub myywa_epk.sub myza_shn.sub
+];
+
+@my_class95 = [
+    my_u_dot my_u_dot.alt my_uu_dot my_uu_dot.alt mymedial_ha_obl_u_dot mymedial_ha_obl_uu_dot
+    mymedial_ha_u_dot mymedial_ha_uu_dot
+];
+
+@my_belowmarks = [
+    mymedial_wa my_vocL_skt my_vocLL_skt my_medialNa_mon my_medialMa_mon my_medialLa_mon
+    mymedial_wa_shn myetone_shn mymedial_ha_u mymedial_ha_uu my_u myka.sub myka.sub2 mykha.sub
+    mykha.sub2 myga.sub myga.sub2 mygha.sub mygha.sub2 mynga.sub mynga.sub2 myca.sub myca.sub2
+    mycha.sub mycha.sub2 myja.sub myja.sub2 mynya.sub mynya.sub2 mynnya.sub mynnya.sub2 mytta.sub
+    mytta.sub2 myttha.sub myttha.sub2 mydda.sub mydda.sub2 myddha.sub myddha.sub2 mynna.sub mynna.sub2
+    myta.sub myta.sub2 mytha.sub mytha.sub2 myda.sub myda.sub2 mydha.sub mydha.sub2 myna.sub myna.sub2
+    mypa.sub mypa.sub2 mypha.sub mypha.sub2 myba.sub myba.sub2 mybha.sub mybha.sub2 myma.sub myma.sub2
+    myya.sub myya.sub2 myra.sub myra.sub2 myla.sub myla.sub2 mysa.sub mysa.sub2 myha.sub myha.sub2
+    mylla.sub mylla.sub2 mya_m.sub mya_m.sub2 mya_shn.sub mya_shn.sub2 mye_m.sub mye_m.sub2
+    mygreat_sa.sub mygreat_sa.sub2 mysha_skt.sub mysha_skt.sub2 myssa_skt.sub myssa_skt.sub2
+    myvocR_skt.sub myvocR_skt.sub2 myvocRR_skt.sub myvocRR_skt.sub2 mynga_mon.sub mynga_mon.sub2
+    myjha_mon.sub myjha_mon.sub2 mybba_mon.sub mybba_mon.sub2 mybbe_mon.sub mybbe_mon.sub2
+    my_medialNa_mon.sub2 my_medialMa_mon.sub2 my_medialLa_mon.sub2 mysha_skn.sub mysha_skn.sub2
+    mytha_wpk.sub mytha_wpk.sub2 mypwa_wpk.sub mypwa_wpk.sub2 mynna_epk.sub mynna_epk.sub2
+    myywa_epk.sub myywa_epk.sub2 myghwa_epk.sub myghwa_epk.sub2 myka_shn.sub myka_shn.sub2
+    mykha_shn.sub mykha_shn.sub2 myga_shn.sub myga_shn.sub2 myca_shn.sub myca_shn.sub2 myza_shn.sub
+    myza_shn.sub2 mynya_shn.sub mynya_shn.sub2 myda_shn.sub myda_shn.sub2 myna_shn.sub myna_shn.sub2
+    mypha_shn.sub mypha_shn.sub2 myfa_shn.sub myfa_shn.sub2 myba_shn.sub myba_shn.sub2 mytha_shn.sub
+    mytha_shn.sub2 myha_shn.sub myha_shn.sub2 myfa_rpg.sub myfa_rpg.sub2 myga_khm.sub myga_khm.sub2
+    my_uu mymedial_wa_ha mymedial_ha.sub2 mydot_below mymedial_wa_ovl mymedial_ha mymedial_ha_obl.sub2
+    mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot mymedial_ha_uu_dot mymedial_ha_dot my_uu_dot
+    my_u_dot myta_wa.sub2 myta_wa.sub mydot_below_pr mymedial_wa_dot_ovl mymedial_ha_dot_obl
+    my_uu_dot.alt my_u_dot.alt mymedial_ha_obl mymedial_ha_obl_u mymedial_ha_obl_uu
+    mymedial_ha_obl_u_dot mymedial_ha_obl_uu_dot myta_wa_ovl.sub myta_wa_ovl.sub2 mymedial_wa_ha_ovl
+    mymedial_wa_ha_dot_ovl mydot_below_shift mydot_below.k myka_dot.sub myka_dot.sub2 myga_dot.sub
+    myga_dot.sub2 mynga_dot.sub mynga_dot.sub2 myta_dot.sub myta_dot.sub2 mytha_dot.sub mytha_dot.sub2
+    mypa_dot.sub mypa_dot.sub2 myma_dot.sub myma_dot.sub2 myya_dot.sub myya_dot.sub2 myla_dot.sub
+    myla_dot.sub2 mya_shn_dot.sub mya_shn_dot.sub2 myka_shn_dot.sub myka_shn_dot.sub2 myca_shn_dot.sub
+    myca_shn_dot.sub2 mynya_shn_dot.sub mynya_shn_dot.sub2 mytha_shn_dot.sub mytha_shn_dot.sub2
+    myga_khm_dot.sub myga_khm_dot.sub2
+];
+
+@my_abovemarks = [
+    myi_gkn myoe_kyh myu_kyh myee_kyh my_e_above_shn my_f_above_shn my_ai_atn myasat_anusvara myai_dup
+    myasat_dup my_i_ai my_i_anusvara mykinzi_ai mykinzi_anusvara mykinzi_asat mykinzi_i_anusvara
+    mykinzi_i mykinzi_ii mykinzi_ii_mon mykinzi myra_asat myra_i myra_ii myra_mark my_i my_ii my_ai
+    my_ii_mon my_o_mon my_e_above myanusvara myasat my_ii_anusvara mykinzi_ii_anusvara mytone2_tlg
+    mysaw_shn
+];
+
+@my_marksabove = [
+    my_i_ai my_i_anusvara mykinzi_ai mykinzi_anusvara mykinzi_asat mykinzi_i_anusvara mykinzi_i
+    mykinzi_ii mykinzi_ii_mon myra_asat myra_i myra_ii my_ii_anusvara mykinzi_ii_anusvara
+];
+
+@my_tall = [ my_tall_aa_asat my_tall_aa mytall_aa_anusvara mytall_aa_ai ];
+
+@my_spacing = [
+    mymedial_ra_wa mymedial_ra_wa.w2 mymedial_ra_wa_tt mymedial_ra_wa_tt.w2 mymedial_ra_wa_ha
+    mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha_tt mymedial_ra_wa_ha_tt.w2 mymedial_ra_wa_ovl
+    mymedial_ra_wa_ovl.w2 mymedial_ra_wa_ovl_tt mymedial_ra_wa_ovl_tt.w2 mymedial_wa_ha_ovl
+    mymedial_ra_wa_ha_ovl mymedial_ra_wa_ha_ovl.w2 mymedial_ra_wa_ha_ovl_tt
+    mymedial_ra_wa_ha_ovl_tt.w2 mymedial_ra_wa.w2_5 mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl_tt.w2_5
+    mymedial_ra_wa_ha_ovl.w2_5 mymedial_ra_wa_ha_ovl_tt.w2_5 mymedial_ra_wa_tt.w2_5
+    mymedial_ra_wa_tt.w1_5 mymedial_ra_wa_ha_tt.w2_5 mymedial_ra_wa_ha_tt.w1_5 mymedial_ra_wa_ha.w2_5
+    mymedial_ra_wa.w3 mymedial_ra_wa_ha.w3 mymedial_ra_wa.w1_5 mymedial_ra_wa_ha.w1_5
+    mymedial_ra_wa_ovl.w1_5 mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl_tt.w1_5
+    mymedial_ra_wa_tt.w3 mymedial_ra_wa_ha_tt.w3 mymedial_ra_wa_ovl.w3 mymedial_ra_wa_ovl_tt.w3
+    mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ha_ovl_tt.w3 mymedial_ra_wa_ovl_tt.w1_5
+];
+
+lookup SingleSubstitution29 {
+    lookupflag 0;
+    sub mynya by mynya.narrow;
+    sub mytta by mytta.alt;
+    sub myna by myna.alt;
+    sub myra by myra.alt;
+    sub mynga_mon by mynga;
+    sub mymedial_ya_ha by mymedial_ya_ha.alt;
+    sub mymedial_ya by mymedial_ya.alt1;
+} SingleSubstitution29;
+
+lookup SingleSubstitution16 {
+    lookupflag 0;
+    sub my_medialNa_mon by my_medialNa_mon.sub2;
+    sub my_medialMa_mon by my_medialMa_mon.sub2;
+    sub my_medialLa_mon by my_medialLa_mon.sub2;
+    sub myka.sub by myka.sub2;
+    sub mykha.sub by mykha.sub2;
+    sub myga.sub by myga.sub2;
+    sub mygha.sub by mygha.sub2;
+    sub mynga.sub by mynga.sub2;
+    sub myca.sub by myca.sub2;
+    sub mycha.sub by mycha.sub2;
+    sub myja.sub by myja.sub2;
+    sub mynya.sub by mynya.sub2;
+    sub mynnya.sub by mynnya.sub2;
+    sub mytta.sub by mytta.sub2;
+    sub myttha.sub by myttha.sub2;
+    sub mydda.sub by mydda.sub2;
+    sub myddha.sub by myddha.sub2;
+    sub mynna.sub by mynna.sub2;
+    sub myta.sub by myta.sub2;
+    sub mytha.sub by mytha.sub2;
+    sub myda.sub by myda.sub2;
+    sub mydha.sub by mydha.sub2;
+    sub myna.sub by myna.sub2;
+    sub mypa.sub by mypa.sub2;
+    sub mypha.sub by mypha.sub2;
+    sub myba.sub by myba.sub2;
+    sub mybha.sub by mybha.sub2;
+    sub myma.sub by myma.sub2;
+    sub myya.sub by myya.sub2;
+    sub myra.sub by myra.sub2;
+    sub myla.sub by myla.sub2;
+    sub mysa.sub by mysa.sub2;
+    sub myha.sub by myha.sub2;
+    sub mylla.sub by mylla.sub2;
+    sub mya_m.sub by mya_m.sub2;
+    sub mya_shn.sub by mya_shn.sub2;
+    sub mye_m.sub by mye_m.sub2;
+    sub mygreat_sa.sub by mygreat_sa.sub2;
+    sub mysha_skt.sub by mysha_skt.sub2;
+    sub myssa_skt.sub by myssa_skt.sub2;
+    sub myvocR_skt.sub by myvocR_skt.sub2;
+    sub myvocRR_skt.sub by myvocRR_skt.sub2;
+    sub mynga_mon.sub by mynga_mon.sub2;
+    sub myjha_mon.sub by myjha_mon.sub2;
+    sub mybba_mon.sub by mybba_mon.sub2;
+    sub mybbe_mon.sub by mybbe_mon.sub2;
+    sub mysha_skn.sub by mysha_skn.sub2;
+    sub mytha_wpk.sub by mytha_wpk.sub2;
+    sub mypwa_wpk.sub by mypwa_wpk.sub2;
+    sub mynna_epk.sub by mynna_epk.sub2;
+    sub myywa_epk.sub by myywa_epk.sub2;
+    sub myghwa_epk.sub by myghwa_epk.sub2;
+    sub myka_shn.sub by myka_shn.sub2;
+    sub mykha_shn.sub by mykha_shn.sub2;
+    sub myga_shn.sub by myga_shn.sub2;
+    sub myca_shn.sub by myca_shn.sub2;
+    sub myza_shn.sub by myza_shn.sub2;
+    sub mynya_shn.sub by mynya_shn.sub2;
+    sub myda_shn.sub by myda_shn.sub2;
+    sub myna_shn.sub by myna_shn.sub2;
+    sub mypha_shn.sub by mypha_shn.sub2;
+    sub myfa_shn.sub by myfa_shn.sub2;
+    sub myba_shn.sub by myba_shn.sub2;
+    sub mytha_shn.sub by mytha_shn.sub2;
+    sub myha_shn.sub by myha_shn.sub2;
+    sub myfa_rpg.sub by myfa_rpg.sub2;
+    sub myga_khm.sub by myga_khm.sub2;
+    sub myka_dot.sub by myka_dot.sub2;
+    sub myga_dot.sub by myga_dot.sub2;
+    sub mynga_dot.sub by mynga_dot.sub2;
+    sub myta_dot.sub by myta_dot.sub2;
+    sub mytha_dot.sub by mytha_dot.sub2;
+    sub mypa_dot.sub by mypa_dot.sub2;
+    sub myma_dot.sub by myma_dot.sub2;
+    sub myya_dot.sub by myya_dot.sub2;
+    sub myla_dot.sub by myla_dot.sub2;
+    sub mya_shn_dot.sub by mya_shn_dot.sub2;
+    sub myka_shn_dot.sub by myka_shn_dot.sub2;
+    sub myca_shn_dot.sub by myca_shn_dot.sub2;
+    sub mynya_shn_dot.sub by mynya_shn_dot.sub2;
+    sub mytha_shn_dot.sub by mytha_shn_dot.sub2;
+    sub myga_khm_dot.sub by myga_khm_dot.sub2;
+} SingleSubstitution16;
+
+lookup MultipleSubstitution36 {
+    lookupflag 0;
+    sub mymedial_wa by mydot_below_pr mydummymarkmymr;
+    sub mydot_below by mydot_below_pr mydummymarkmymr;
+    sub mymedial_wa_ovl by mydot_below_pr mydummymarkmymr;
+    sub mymedial_ha by mymedial_ha.sub2 mydummymarkmymr;
+    sub mymedial_wa_ha_dot by mymedial_wa_ha mydot_below_pr;
+    sub mymedial_wa_dot by mymedial_wa mydot_below_pr;
+    sub mymedial_wa_dot_ovl by mymedial_wa_ovl mydot_below_pr;
+    sub mymedial_ha_obl by mymedial_ha_obl.sub2 mydummymarkmymr;
+    sub mymedial_wa_ha_dot_ovl by mymedial_wa_ha_ovl mydot_below_pr;
+} MultipleSubstitution36;
+
+lookup RaWaLigature {
+    lookupflag IgnoreBaseGlyphs MarkAttachmentType @my_belowmarks;
+
+    sub mymedial_ra mymedial_wa by mymedial_ra_wa;
+    sub mymedial_ra mymedial_wa_ha by mymedial_ra_wa_ha;
+    sub mymedial_ra mymedial_wa_ha_ovl by mymedial_ra_wa_ha_ovl;
+    sub mymedial_ra mymedial_wa_ovl by mymedial_ra_wa_ovl;
+} RaWaLigature;
+
+lookup PostU_UU {
+    lookupflag 0;
+    sub mymedial_ha_u by mymedial_ha my_u_spacing;
+    sub mymedial_ha_uu by mymedial_ha my_uu_spacing;
+    sub my_u by my_u_spacing mydummymarkmymr;
+    sub my_uu by my_uu_spacing mydummymarkmymr;
+    sub mydot_below by mydot_below_spacing mydummymarkmymr;
+    sub mymedial_wa_ha_dot by mymedial_wa_ha mydot_below_spacing;
+    sub mymedial_wa_dot by mymedial_wa mydot_below_spacing;
+    sub mymedial_ha_u_dot by mymedial_ha my_u_dot_spacing;
+    sub mymedial_ha_uu_dot by mymedial_ha my_uu_dot_spacing;
+    sub mymedial_ha_dot by mymedial_ha mydot_below_spacing;
+    sub my_uu_dot by my_uu_dot_spacing mydummymarkmymr;
+    sub my_u_dot by my_u_dot_spacing mydummymarkmymr;
+    sub mymedial_wa_dot_ovl by mymedial_wa_ovl mydot_below_spacing;
+    sub mymedial_ha_dot_obl by mymedial_ha_obl mydot_below_spacing;
+    sub my_uu_dot.alt by my_uu_dot_spacing mydummymarkmymr;
+    sub my_u_dot.alt by my_u_dot_spacing mydummymarkmymr;
+    sub mymedial_ha_obl_u by mymedial_ha_obl my_u_spacing;
+    sub mymedial_ha_obl_uu by mymedial_ha_obl my_uu_spacing;
+    sub mymedial_ha_obl_u_dot by mymedial_ha_obl my_u_dot_spacing;
+    sub mymedial_ha_obl_uu_dot by mymedial_ha_obl my_uu_dot_spacing;
+    sub mymedial_wa_ha_dot_ovl by mymedial_wa_ha_ovl mydot_below_spacing;
+} PostU_UU;
+
+lookup MultipleSubstitution39 {
+    lookupflag 0;
+    sub mymedial_ha_u by mymedial_ha my_u_spacing;
+    sub mymedial_ha_uu by mymedial_ha my_uu_spacing;
+    sub mymedial_wa_ha_dot by mymedial_wa_ha mydot_below_pr;
+    sub mymedial_wa_dot by mymedial_wa mydot_below_pr;
+    sub mymedial_ha_u_dot by mymedial_ha my_u_dot_spacing;
+    sub mymedial_ha_uu_dot by mymedial_ha my_uu_dot_spacing;
+    sub mymedial_ha_dot by mymedial_ha mydot_below_pr;
+    sub mymedial_wa_dot_ovl by mymedial_wa_ovl mydot_below_pr;
+    sub mymedial_ha_dot_obl by mymedial_ha_obl mydot_below_pr;
+    sub mymedial_ha_obl_u by mymedial_ha_obl my_u_spacing;
+    sub mymedial_ha_obl_uu by mymedial_ha_obl my_uu_spacing;
+    sub mymedial_ha_obl_u_dot by mymedial_ha_obl my_u_dot_spacing;
+    sub mymedial_ha_obl_uu_dot by mymedial_ha_obl my_uu_dot_spacing;
+    sub mymedial_wa_ha_dot_ovl by mymedial_wa_ha_ovl mydot_below_pr;
+} MultipleSubstitution39;
+
+lookup SingleSubstitution30 {
+    lookupflag 0;
+    sub mynya by mynya.notail;
+    sub mynnya by mynnya.notail;
+    sub myra by myra.alt2;
+    sub mylla by mylla.notail;
+    sub mynya.narrow by mynya.notail;
+    sub mymedial_ya by mymedial_ya.alt2;
+} SingleSubstitution30;
+
+lookup DoNothing {
+    lookupflag 0;
+    sub space by space;
+} DoNothing;
+
+lookup SingleSubstitution31 {
+    lookupflag 0;
+    sub myra by myra_rsbwide220;
+    sub mymedial_ya by mymedial_ya.alt3;
+} SingleSubstitution31;
+
+lookup SingleSubstitution34 {
+    lookupflag 0;
+    sub myra by myra.alt1;
+} SingleSubstitution34;
+
+lookup MultipleSubstitution40 {
+    lookupflag 0;
+    sub mydot_below by mydot_below_spacing mydummymarkmymr;
+    sub mymedial_wa_ha_dot by mymedial_wa_ha mydot_below_spacing;
+    sub mymedial_wa_dot by mymedial_wa mydot_below_spacing;
+    sub mymedial_ha_u_dot by mymedial_ha_u mydot_below_spacing;
+    sub mymedial_ha_uu_dot by mymedial_ha_uu mydot_below_spacing;
+    sub mymedial_ha_dot by mymedial_ha mydot_below_spacing;
+    sub my_uu_dot by my_uu mydot_below_spacing;
+    sub my_u_dot by my_u mydot_below_spacing;
+    sub mymedial_wa_dot_ovl by mymedial_wa_ovl mydot_below_spacing;
+    sub mymedial_ha_dot_obl by mymedial_ha_obl mydot_below_spacing;
+    sub my_uu_dot.alt by my_uu mydot_below_spacing;
+    sub my_u_dot.alt by my_u mydot_below_spacing;
+    sub mymedial_ha_obl_u_dot by mymedial_ha_obl_u mydot_below_spacing;
+    sub mymedial_ha_obl_uu_dot by mymedial_ha_obl_uu mydot_below_spacing;
+    sub mymedial_wa_ha_dot_ovl by mymedial_wa_ha_ovl mydot_below_spacing;
+} MultipleSubstitution40;
+
+lookup MultipleSubstitution41 {
+    lookupflag 0;
+    sub mydot_below by mydot_below_spacing_rsbwide100 mydummymarkmymr;
+    sub mymedial_wa_ha_dot by mymedial_wa_ha mydot_below_spacing_rsbwide100;
+    sub mymedial_wa_dot by mymedial_wa mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_u_dot by mymedial_ha_u mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_uu_dot by mymedial_ha_uu mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_dot by mymedial_ha mydot_below_spacing_rsbwide100;
+    sub my_uu_dot by my_uu mydot_below_spacing_rsbwide100;
+    sub my_u_dot by my_u mydot_below_spacing_rsbwide100;
+    sub mymedial_wa_dot_ovl by mymedial_wa_ovl mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_dot_obl by mymedial_ha_obl mydot_below_spacing_rsbwide100;
+    sub my_uu_dot.alt by my_uu mydot_below_spacing_rsbwide100;
+    sub my_u_dot.alt by my_u mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_obl_u_dot by mymedial_ha_obl_u mydot_below_spacing_rsbwide100;
+    sub mymedial_ha_obl_uu_dot by mymedial_ha_obl_uu mydot_below_spacing_rsbwide100;
+    sub mymedial_wa_ha_dot_ovl by mymedial_wa_ha_ovl mydot_below_spacing_rsbwide100;
+} MultipleSubstitution41;
+
+lookup SingleSubstitution33 {
+    lookupflag 0;
+    sub myra by myra_rsbwide150.alt;
+} SingleSubstitution33;
+
+lookup SingleSubstitution32 {
+    lookupflag 0;
+    sub myra by myra_rsbwide150.alt2;
+} SingleSubstitution32;
+
+lookup SingleSubstitution42 {
+    lookupflag 0;
+    sub my_u_spacing by my_u_spacing_rsbwide;
+    sub my_uu_spacing by my_uu_spacing_rsbwide;
+    sub my_u_dot_spacing by my_u_dot_spacing_rsbwide;
+    sub my_uu_dot_spacing by my_uu_dot_spacing_rsbwide;
+    sub mydot_below_spacing by mydot_below_spacing_rsbwide100;
+} SingleSubstitution42;
+
+lookup SingleSubstitution37 {
+    lookupflag 0;
+    sub mydot_below by mydot_below_shift;
+    sub mymedial_ha by mymedial_ha.sub2;
+    sub mymedial_ha_obl by mymedial_ha_obl.sub2;
+} SingleSubstitution37;
+
+# Medial Ra width
+
+lookup RaWidth3 {
+    sub mymedial_ra by mymedial_ra.w3;
+    sub mymedial_ra_wa by mymedial_ra_wa.w3;
+    sub mymedial_ra_wa_ha by mymedial_ra_wa_ha.w3;
+    sub mymedial_ra_wa_ovl by mymedial_ra_wa_ovl.w3;
+    sub mymedial_ra_wa_ha_ovl by mymedial_ra_wa_ha_ovl.w3;
+} RaWidth3;
+
+lookup RaWidth2_5 {
+    sub mymedial_ra by mymedial_ra.w2_5;
+    sub mymedial_ra_wa by mymedial_ra_wa.w2_5;
+    sub mymedial_ra_wa_ha by mymedial_ra_wa_ha.w2_5;
+    sub mymedial_ra_wa_ovl by mymedial_ra_wa_ovl.w2_5;
+    sub mymedial_ra_wa_ha_ovl by mymedial_ra_wa_ha_ovl.w2_5;
+} RaWidth2_5;
+
+lookup RaWidth2 {
+    sub mymedial_ra by mymedial_ra.w2;
+    sub mymedial_ra_wa by mymedial_ra_wa.w2;
+    sub mymedial_ra_wa_ha by mymedial_ra_wa_ha.w2;
+    sub mymedial_ra_wa_ovl by mymedial_ra_wa_ovl.w2;
+    sub mymedial_ra_wa_ha_ovl by mymedial_ra_wa_ha_ovl.w2;
+} RaWidth2;
+
+lookup RaWidth1_5 {
+    sub mymedial_ra by mymedial_ra.w1_5;
+    sub mymedial_ra_wa by mymedial_ra_wa.w1_5;
+    sub mymedial_ra_wa_ha by mymedial_ra_wa_ha.w1_5;
+    sub mymedial_ra_wa_ovl by mymedial_ra_wa_ovl.w1_5;
+    sub mymedial_ra_wa_ha_ovl by mymedial_ra_wa_ha_ovl.w1_5;
+} RaWidth1_5;
+
+# Medial Ra top trimming
+
+lookup RaTopTrimming {
+    lookupflag 0;
+    sub mymedial_ra by mymedial_ra_tt;
+    sub mymedial_ra_wa by mymedial_ra_wa_tt;
+    sub mymedial_ra_wa.w2 by mymedial_ra_wa_tt.w2;
+    sub mymedial_ra.w2 by mymedial_ra_tt.w2;
+    sub mymedial_ra_wa_ha by mymedial_ra_wa_ha_tt;
+    sub mymedial_ra_wa_ha.w2 by mymedial_ra_wa_ha_tt.w2;
+    sub mymedial_ra.w2_5 by mymedial_ra_tt.w2_5;
+    sub mymedial_ra_wa_ovl by mymedial_ra_wa_ovl_tt;
+    sub mymedial_ra_wa_ovl.w2 by mymedial_ra_wa_ovl_tt.w2;
+    sub mymedial_ra_wa_ha_ovl by mymedial_ra_wa_ha_ovl_tt;
+    sub mymedial_ra_wa_ha_ovl.w2 by mymedial_ra_wa_ha_ovl_tt.w2;
+    sub mymedial_ra_wa.w2_5 by mymedial_ra_wa_tt.w2_5;
+    sub mymedial_ra_wa_ovl.w2_5 by mymedial_ra_wa_ovl_tt.w2_5;
+    sub mymedial_ra_wa_ha_ovl.w2_5 by mymedial_ra_wa_ha_ovl_tt.w2_5;
+    sub mymedial_ra.w3 by mymedial_ra_tt.w3;
+    sub mymedial_ra.w1_5 by mymedial_ra_tt.w1_5;
+    sub mymedial_ra_wa_ha.w2_5 by mymedial_ra_wa_ha_tt.w2_5;
+    sub mymedial_ra_wa.w3 by mymedial_ra_wa_tt.w3;
+    sub mymedial_ra_wa_ha.w3 by mymedial_ra_wa_ha_tt.w3;
+    sub mymedial_ra_wa.w1_5 by mymedial_ra_wa_tt.w1_5;
+    sub mymedial_ra_wa_ha.w1_5 by mymedial_ra_wa_ha_tt.w1_5;
+    sub mymedial_ra_wa_ovl.w1_5 by mymedial_ra_wa_ovl_tt.w1_5;
+    sub mymedial_ra_wa_ha_ovl.w1_5 by mymedial_ra_wa_ha_ovl_tt.w1_5;
+    sub mymedial_ra_wa_ovl.w3 by mymedial_ra_wa_ovl_tt.w3;
+    sub mymedial_ra_wa_ha_ovl.w3 by mymedial_ra_wa_ha_ovl_tt.w3;
+} RaTopTrimming;
+
+# Medial Ra bottom trimming
+
+lookup RaBottomTrimming {
+    lookupflag 0;
+    sub mymedial_ra by mymedial_ra_bt;
+    sub mymedial_ra.w2 by mymedial_ra_bt.w2;
+    sub mymedial_ra_tt by mymedial_ra_tt_bt;
+    sub mymedial_ra_tt.w2 by mymedial_ra_tt_bt.w2;
+    sub mymedial_ra.w2_5 by mymedial_ra_bt.w2_5;
+    sub mymedial_ra_tt.w2_5 by mymedial_ra_tt_bt.w2_5;
+    sub mymedial_ra.w3 by mymedial_ra_bt.w3;
+    sub mymedial_ra_tt.w3 by mymedial_ra_tt_bt.w3;
+    sub mymedial_ra.w1_5 by mymedial_ra_bt.w1_5;
+    sub mymedial_ra_tt.w1_5 by mymedial_ra_tt_bt.w1_5;
+} RaBottomTrimming;
+
+lookup SingleSubstitution50 {
+    lookupflag 0;
+    sub mymedial_ra by mymedial_ra_bt3;
+    sub mymedial_ra.w2 by mymedial_ra_bt3.w2;
+    sub mymedial_ra_tt by mymedial_ra_tt_bt3;
+    sub mymedial_ra_tt.w2 by mymedial_ra_tt_bt3.w2;
+} SingleSubstitution50;
+
+lookup SingleSubstitution49 {
+    lookupflag 0;
+    sub mymedial_ra.w2 by mymedial_ra_bt2.w2;
+    sub mymedial_ra_tt.w2 by mymedial_ra_tt_bt2.w2;
+    sub mymedial_ra.w2_5 by mymedial_ra_bt2.w2_5;
+    sub mymedial_ra_tt.w2_5 by mymedial_ra_tt_bt2.w2_5;
+    sub mymedial_ra.w3 by mymedial_ra_bt2.w3;
+    sub mymedial_ra_tt.w3 by mymedial_ra_tt_bt2.w3;
+    sub mymedial_ra.w1_5 by mymedial_ra_bt2.w1_5;
+    sub mymedial_ra_tt.w1_5 by mymedial_ra_tt_bt2.w1_5;
+} SingleSubstitution49;
+
+@my_spaced = [
+    myka mykha myga mygha mynga myca mycha myja myjha mynya mynnya mytta myttha mydda myddha myta
+    mytha myda mydha myna mypa mypha mybha myma myya myra myla mywa mysa myha mylla myii myu_m myuu
+    mye_mon myo_m mymedial_ra mythree_m myfive_m mysix_m myseven_m mynine_m mylocative mycompleted
+    mysha_skt myssa_skt mynga_mon myjha_mon mybba_mon mybbe_mon mysha_skn myhathi_skn mytha_wpk
+    mypwa_wpk mytone1_wpk mytone2_wpk mytone3_wpk mytone4_wpk mytone5_wpk myywa_epk myghwa_epk
+    myka_shn mykha_shn myga_shn myca_shn myza_shn mynya_shn myda_shn myna_shn mypha_shn myfa_shn
+    myba_shn mytha_shn myha_shn mytone2_shn mytone3_shn mytone5_shn mytone6_shn myfa_rpg mytone5_rpg
+    mytone1_khm mytone3_khm mysone_shn myexclam_shn myga_khm myca_khm mycha_khm myja_khm myjha_khm
+    mynya_khm mytta_khm myttha_khm mydda_khm myddha_khm mydha_khm myna_khm mysa_khm myha_khm myhha_khm
+    myfa_khm myxa_khm myra_khm myqay_khm myhm_khm myra_atn mytone_pak mymedial_ra_wa mymedial_ra_wa.w2
+    mymedial_ra_wa_tt mymedial_ra_wa_tt.w2 mymedial_ra.w2 mymedial_ra_tt mymedial_ra_tt.w2
+    mymedial_ra_bt mymedial_ra_bt.w2 mymedial_ra_bt3.w2 mymedial_ra_bt2.w2 mymedial_ra_tt_bt
+    mymedial_ra_tt_bt.w2 mymedial_ra_tt_bt3 mymedial_ra_tt_bt2.w2 my_u_spacing mynya.narrow
+    mynya.notail mynnya.notail mylla.notail mytta_tta mytta_ttha mytta.alt mydda_dda mydda_ddha
+    myna.alt myra.alt mylla_lla myssa_ttha my_uu_spacing mymedial_ya.alt1 uni25CC my_u_dot_spacing
+    my_uu_dot_spacing mymedial_ra_wa_ha mymedial_ra_wa_ha.w2 mymedial_ra_wa_ha_tt
+    mymedial_ra_wa_ha_tt.w2 myra.alt2 mymedial_ra.w2_5 mymedial_ra_tt.w2_5 mymedial_ra_wa_ovl
+    mymedial_ra_wa_ovl.w2 mymedial_ra_wa_ovl_tt mymedial_ra_wa_ovl_tt.w2 mymedial_ra_wa_ha_ovl
+    mymedial_ra_wa_ha_ovl.w2 mymedial_ra_wa_ha_ovl_tt mymedial_ra_wa_ha_ovl_tt.w2 mymedial_ra_wa.w2_5
+    mymedial_ra_wa_ovl.w2_5 mymedial_ra_wa_ovl_tt.w2_5 mymedial_ra_wa_ha_ovl.w2_5
+    mymedial_ra_wa_ha_ovl_tt.w2_5 mymedial_ra_wa_tt.w2_5 mymedial_ra_wa_tt.w1_5
+    mymedial_ra_wa_ha_tt.w2_5 mymedial_ra_bt.w2_5 mymedial_ra_tt_bt.w2_5 mymedial_ra.w3
+    mymedial_ra_tt.w3 mymedial_ra_bt.w3 mymedial_ra_tt_bt.w3 mymedial_ra.w1_5 mymedial_ra_tt.w1_5
+    mymedial_ra_bt.w1_5 mymedial_ra_tt_bt.w1_5 mymedial_ra_bt3 mymedial_ra_wa_ha_tt.w1_5
+    mymedial_ra_wa_ha.w2_5 mymedial_ra_wa.w3 mymedial_ra_wa_ha.w3 mymedial_ra_bt2.w1_5
+    mymedial_ya.alt3 mymedial_ra_bt2.w2_5 mymedial_ra_tt_bt2.w2_5 mymedial_ra_bt2.w3
+    mymedial_ra_tt_bt2.w3 mymedial_ra_tt_bt2.w1_5 mymedial_ra_wa.w1_5 mymedial_ra_wa_ha.w1_5
+    mymedial_ra_wa_ovl.w1_5 mymedial_ra_wa_ha_ovl.w1_5 mymedial_ra_wa_ha_ovl_tt.w1_5
+    mymedial_ra_wa_tt.w3 mymedial_ra_wa_ha_tt.w3 mymedial_ra_wa_ovl.w3 mymedial_ra_wa_ovl_tt.w3
+    mymedial_ra_wa_ha_ovl.w3 mymedial_ra_wa_ha_ovl_tt.w3 mymedial_ra_wa_ovl_tt.w1_5
+    mymedial_ra_tt_bt3.w2 myra.alt1 mytone2_tlg mytone5_tlg mycha_shw mygha_shn mycha_shn myjha_shn
+    mybha_shn myga_tlg mygha_tlg myja_tlg mysa_tlg mydda_tlg myddha_tlg mynna_tlg mylla_tlg myda_tlg
+    mydha_tlg myba_tlg mybha_tlg myka_dot myga_dot mynga_dot myta_dot mytha_dot mypa_dot myma_dot
+    myya_dot myla_dot mywa_dot myka_shn_dot myca_shn_dot mynya_shn_dot mytha_shn_dot myga_khm_dot
+    myca_khm_dot mycha_khm_dot myja_khm_dot myjha_khm_dot mynya_khm_dot mytta_khm_dot myna_khm_dot
+    mysa_khm_dot myfa_khm_dot myra_atn_dot
+];
+
+# Insert contextual spacers before the original glyph to clear lower marks.
+lookup Sp1 { sub @my_spaced by mysp1 @my_spaced; } Sp1;
+lookup Sp2 { sub @my_spaced by mysp2 @my_spaced; } Sp2;
+lookup Sp3 { sub @my_spaced by mysp3 @my_spaced; } Sp3;
+lookup Sp4 { sub @my_spaced by mysp4 @my_spaced; } Sp4;
+lookup Sp5 { sub @my_spaced by mysp5 @my_spaced; } Sp5;
+lookup Sp6 { sub @my_spaced by mysp6 @my_spaced; } Sp6;
+lookup Sp7 { sub @my_spaced by mysp7 @my_spaced; } Sp7;
+lookup Sp8 { sub @my_spaced by mysp8 @my_spaced; } Sp8;
+lookup Sp9 { sub @my_spaced by mysp9 @my_spaced; } Sp9;
+lookup Sp10 { sub @my_spaced by mysp10 @my_spaced; } Sp10;
+lookup Sp11 { sub @my_spaced by mysp11 @my_spaced; } Sp11;
+lookup Sp12 { sub @my_spaced by mysp12 @my_spaced; } Sp12;
+lookup Sp13 { sub @my_spaced by mysp13 @my_spaced; } Sp13;
+lookup Sp14 { sub @my_spaced by mysp14 @my_spaced; } Sp14;
+
+feature locl {
+    script mym2;
+    language KSW;
+
+    lookup SgawWaHa {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub mymedial_wa by mymedial_wa_ovl;
+        sub mymedial_ha by mymedial_ha_obl;
+    } SgawWaHa;
+
+    lookup ContextualGSUB2 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub myra mydot_below' by mydot_below.k;
+        sub myra mymedial_wa_ovl' mydot_below' by mymedial_wa_dot_ovl;
+        sub myra mymedial_ha_obl' mydot_below' by mymedial_ha_dot_obl;
+    } ContextualGSUB2;
+
+    lookup SgawLeftDot {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub my_u mydot_below by my_u_dot.alt;
+        sub my_uu mydot_below by my_uu_dot.alt;
+    } SgawLeftDot;
+
+    script mym2;
+    language MON;
+    substitute mynnya myvirama mynnya by mygreatNnya-mon;
+} locl;
+
+feature ccmp {
+    script mym2;
+    language dflt;
+    # Use the same independent vowel for ဦ (U+1026) and ဥ + ီ.
+    sub myu_m my_ii by myuu;
+    sub mymedial_ra mymedial_wa by mymedial_ra_wa;
+    sub mymedial_ra mymedial_wa_ha by mymedial_ra_wa_ha;
+    sub mymedial_ra mymedial_wa_ha_ovl by mymedial_ra_wa_ha_ovl;
+    sub mymedial_ra mymedial_wa_ovl by mymedial_ra_wa_ovl;
+    sub mymedial_ra.w2 mymedial_wa by mymedial_ra_wa.w2;
+    sub mymedial_ra.w2_5 mymedial_wa by mymedial_ra_wa.w2_5;
+    sub mymedial_ra' lookup RaTopTrimming mymedial_ha' lookup SingleSubstitution37 @my_class583;
+    sub mymedial_ha.sub2 @my_class583 my_u' lookup PostU_UU;
+    sub mymedial_ra_wa mymedial_ha by mymedial_ra_wa_ha;
+    sub @my_spacing my_e mydot_below' by mydot_below_spacing;
+
+    # Tall AA swaps apply across the Myanmar script. See https://github.com/googlefonts/noto-fonts/issues/1926
+    lookup TallAaSwaps1 {
+        sub my_tall_aa my_ai by mytall_aa_ai;
+        sub my_tall_aa myanusvara by mytall_aa_anusvara;
+    } TallAaSwaps1;
+
+    lookup TallAaSwaps2 {
+        sub mytall_aa_ai by my_ai my_tall_aa;
+        sub mytall_aa_anusvara by myanusvara my_tall_aa;
+    } TallAaSwaps2;
+
+} ccmp;
+
+feature abvs {
+    script mym2;
+    language dflt;
+    lookup KinziReph {
+        sub mynga myasat myvirama by mykinzi;
+        sub myra myasat myvirama by myra_mark;
+        sub mynga_mon myasat myvirama by mykinzi;
+    } KinziReph;
+
+    lookup AbovemarkLigatures {
+        lookupflag MarkAttachmentType @my_abovemarks;
+        sub mykinzi my_i myanusvara by mykinzi_i_anusvara;
+        sub mykinzi my_ii myanusvara by mykinzi_ii_anusvara;
+        sub mykinzi my_ai by mykinzi_ai;
+        sub mykinzi my_i by mykinzi_i;
+        sub mykinzi my_ii by mykinzi_ii;
+        sub mykinzi my_ii_mon by mykinzi_ii_mon;
+        sub mykinzi myanusvara by mykinzi_anusvara;
+        sub mykinzi myasat by mykinzi_asat;
+        sub myra_mark my_i by myra_i;
+        sub myra_mark my_ii by myra_ii;
+        sub myra_mark myasat by myra_asat;
+        sub my_tall_aa myasat by my_tall_aa_asat;
+        sub my_i my_ai by my_i_ai;
+        sub my_i myanusvara by my_i_anusvara;
+        sub my_ii myanusvara by my_ii_anusvara;
+        sub my_ai myredup_khm by myai_dup;
+        sub myasat myanusvara by myasat_anusvara;
+        sub myasat myredup_khm by myasat_dup;
+    } AbovemarkLigatures;
+
+    lookup ContextualGSUB11 {
+        lookupflag MarkAttachmentType @my_abovemarks;
+        sub mynya' myasat by mynya.narrow;
+        sub mynga_mon' myasat by mynga;
+
+    } ContextualGSUB11;
+
+    lookup VariationSelectorDottedForms {
+        lookupflag 0;
+        sub myka uniFE00 by myka_dot;
+        sub myga uniFE00 by myga_dot;
+        sub mynga uniFE00 by mynga_dot;
+        sub myta uniFE00 by myta_dot;
+        sub mytha uniFE00 by mytha_dot;
+        sub mypa uniFE00 by mypa_dot;
+        sub myma uniFE00 by myma_dot;
+        sub myya uniFE00 by myya_dot;
+        sub myla uniFE00 by myla_dot;
+        sub mywa uniFE00 by mywa_dot;
+        sub mya_shn uniFE00 by mya_shn_dot;
+        sub myka_shn uniFE00 by myka_shn_dot;
+        sub myca_shn uniFE00 by myca_shn_dot;
+        sub mynya_shn uniFE00 by mynya_shn_dot;
+        sub mytha_shn uniFE00 by mytha_shn_dot;
+        sub myga_khm uniFE00 by myga_khm_dot;
+        sub myca_khm uniFE00 by myca_khm_dot;
+        sub mycha_khm uniFE00 by mycha_khm_dot;
+        sub myja_khm uniFE00 by myja_khm_dot;
+        sub myjha_khm uniFE00 by myjha_khm_dot;
+        sub mynya_khm uniFE00 by mynya_khm_dot;
+        sub mytta_khm uniFE00 by mytta_khm_dot;
+        sub myna_khm uniFE00 by myna_khm_dot;
+        sub mysa_khm uniFE00 by mysa_khm_dot;
+        sub myfa_khm uniFE00 by myfa_khm_dot;
+        sub myra_atn uniFE00 by myra_atn_dot;
+        sub my_e uniFE00 by my_e_dot;
+    } VariationSelectorDottedForms;
+
+} abvs;
+
+feature blwf {
+    script mym2;
+    language dflt;
+    lookup LigatureSubstitution12 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub mymedial_wa mymedial_ha mydot_below by mymedial_wa_ha_dot;
+        sub mymedial_wa mydot_below by mymedial_wa_dot;
+        sub mymedial_wa mymedial_ha by mymedial_wa_ha;
+        sub my_u mydot_below by my_u_dot;
+        sub my_uu mydot_below by my_uu_dot;
+        sub mymedial_ya mymedial_wa mymedial_ha by mymedial_ya_wa_ha;
+        sub mymedial_ya mymedial_wa_ovl mymedial_ha_obl by mymedial_ya_wa_ha_ovl;
+        sub mymedial_ya mymedial_ha by mymedial_ya_ha;
+        sub mymedial_ya mymedial_ha_obl by mymedial_ya_ha;
+        sub mymedial_ya mymedial_wa by mymedial_ya_wa;
+        sub mymedial_ya mymedial_wa_ovl by mymedial_ya_wa_ovl;
+        sub mymedial_wa_ovl mymedial_ha_obl mydot_below by mymedial_wa_ha_dot_ovl;
+        sub mymedial_wa_ovl mydot_below by mymedial_wa_dot_ovl;
+        sub mymedial_wa_ovl mymedial_ha_obl by mymedial_wa_ha_ovl;
+        sub mymedial_ha my_u mydot_below by mymedial_ha_u_dot;
+        sub mymedial_ha my_uu mydot_below by mymedial_ha_uu_dot;
+        sub mymedial_ha my_u by mymedial_ha_u;
+        sub mymedial_ha my_uu by mymedial_ha_uu;
+        sub mymedial_ha mydot_below by mymedial_ha_dot;
+        sub mymedial_ha_obl my_u by mymedial_ha_obl_u;
+        sub mymedial_ha_obl my_u_dot.alt by mymedial_ha_obl_u_dot;
+        sub mymedial_ha_obl my_uu by mymedial_ha_obl_uu;
+        sub mymedial_ha_obl my_uu_dot.alt by mymedial_ha_obl_uu_dot;
+        sub mymedial_ha_obl mydot_below by mymedial_ha_dot_obl;
+    } LigatureSubstitution12;
+
+} blwf;
+
+feature blws {
+    script mym2;
+    language dflt;
+
+    lookup Subjoined {
+        lookupflag 0;
+        sub myvirama mya_m by mya_m.sub;
+        sub myvirama mya_shn by mya_shn.sub;
+        sub myvirama mya_shn_dot by mya_shn_dot.sub;
+        sub myvirama myba by myba.sub;
+        sub myvirama myba_shn by myba_shn.sub;
+        sub myvirama mybba_mon by mybba_mon.sub;
+        sub myvirama mybbe_mon by mybbe_mon.sub;
+        sub myvirama mybha by mybha.sub;
+        sub myvirama myca by myca.sub;
+        sub myvirama myca_shn by myca_shn.sub;
+        sub myvirama myca_shn_dot by myca_shn_dot.sub;
+        sub myvirama mycha by mycha.sub;
+        sub myvirama myda by myda.sub;
+        sub myvirama myda_shn by myda_shn.sub;
+        sub myvirama mydda by mydda.sub;
+        sub myvirama myddha by myddha.sub;
+        sub myvirama mydha by mydha.sub;
+        sub myvirama mye_m by mye_m.sub;
+        sub myvirama myfa_rpg by myfa_rpg.sub;
+        sub myvirama myfa_shn by myfa_shn.sub;
+        sub myvirama myga by myga.sub;
+        sub myvirama myga_dot by myga_dot.sub;
+        sub myvirama myga_khm by myga_khm.sub;
+        sub myvirama myga_khm_dot by myga_khm_dot.sub;
+        sub myvirama myga_shn by myga_shn.sub;
+        sub myvirama mygha by mygha.sub;
+        sub myvirama myghwa_epk by myghwa_epk.sub;
+        sub myvirama mygreat_sa by mygreat_sa.sub;
+        sub myvirama myha by myha.sub;
+        sub myvirama myha_shn by myha_shn.sub;
+        sub myvirama myja by myja.sub;
+        sub myvirama myjha by myjha.sub;
+        sub myvirama myjha_mon by myjha_mon.sub;
+        sub myvirama myka by myka.sub;
+        sub myvirama myka_dot by myka_dot.sub;
+        sub myvirama myka_shn by myka_shn.sub;
+        sub myvirama myka_shn_dot by myka_shn_dot.sub;
+        sub myvirama mykha by mykha.sub;
+        sub myvirama mykha_shn by mykha_shn.sub;
+        sub myvirama myla by myla.sub;
+        sub myvirama myla_dot by myla_dot.sub;
+        sub myvirama mylla by mylla.sub;
+        sub myvirama myma by myma.sub;
+        sub myvirama myma_dot by myma_dot.sub;
+        sub myvirama myna by myna.sub;
+        sub myvirama myna_shn by myna_shn.sub;
+        sub myvirama mynga by mynga.sub;
+        sub myvirama mynga_dot by mynga_dot.sub;
+        sub myvirama mynga_mon by mynga_mon.sub;
+        sub myvirama mynna by mynna.sub;
+        sub myvirama mynna_epk by mynna_epk.sub;
+        sub myvirama mynnya by mynnya.sub;
+        sub myvirama mynya by mynya.sub;
+        sub myvirama mynya_shn by mynya_shn.sub;
+        sub myvirama mynya_shn_dot by mynya_shn_dot.sub;
+        sub myvirama mypa by mypa.sub;
+        sub myvirama mypa_dot by mypa_dot.sub;
+        sub myvirama mypha by mypha.sub;
+        sub myvirama mypha_shn by mypha_shn.sub;
+        sub myvirama mypwa_wpk by mypwa_wpk.sub;
+        sub myvirama myra by myra.sub;
+        sub myvirama mysa by mysa.sub;
+        sub myvirama mysha_skn by mysha_skn.sub;
+        sub myvirama mysha_skt by mysha_skt.sub;
+        sub myvirama myssa_skt by myssa_skt.sub;
+        sub myvirama myta by myta.sub;
+        sub myvirama myta_dot by myta_dot.sub;
+        sub myvirama mytha by mytha.sub;
+        sub myvirama mytha_dot by mytha_dot.sub;
+        sub myvirama mytha_shn by mytha_shn.sub;
+        sub myvirama mytha_shn_dot by mytha_shn_dot.sub;
+        sub myvirama mytha_wpk by mytha_wpk.sub;
+        sub myvirama mytta by mytta.sub;
+        sub myvirama myttha by myttha.sub;
+        sub myvirama myvocRR_skt by myvocRR_skt.sub;
+        sub myvirama myvocR_skt by myvocR_skt.sub;
+        sub myvirama myya by myya.sub;
+        sub myvirama myya_dot by myya_dot.sub;
+        sub myvirama myywa_epk by myywa_epk.sub;
+        sub myvirama myza_shn by myza_shn.sub;
+    } Subjoined;
+
+    lookup PrecomposedSubjoined {
+        sub mytta mytta.sub by mytta_tta;
+        sub mytta myttha.sub by mytta_ttha;
+        sub mydda mydda.sub by mydda_dda;
+        sub mydda myddha.sub by mydda_ddha;
+        sub mynna mydda.sub by mynna_dda;
+        sub mynna mytta.sub by mynna_tta;
+        sub mynna myttha.sub by mynna_ttha;
+        sub mylla mylla.sub by mylla_lla;
+        sub myssa_skt mydda.sub by myssa_dda;
+        sub myssa_skt myttha.sub by myssa_ttha;
+    } PrecomposedSubjoined;
+
+    lookup ContextualGSUB15 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub @my_class1' @my_class2' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub @my_class1' @my_class3' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class1' @my_class2' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class1' @my_class3' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub @my_class13' @my_class2' lookup SingleSubstitution16;
+        sub @my_class13' @my_class3' lookup SingleSubstitution16;
+        sub @my_class13' @my_class2' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class13' @my_class2' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub @my_class13' @my_class3' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class13' @my_class3' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub @my_class29' @my_class2' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class29' @my_class2' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub @my_class29' @my_class3' lookup SingleSubstitution16 @my_class2' lookup SingleSubstitution16;
+        sub @my_class29' @my_class3' lookup SingleSubstitution16 @my_class3' lookup SingleSubstitution16;
+        sub mymedial_ra' @my_class1' @my_class2' lookup SingleSubstitution16;
+    } ContextualGSUB15;
+
+    lookup ContextualGSUB17 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub mymedial_ra' @my_class43' [mymedial_wa_ha_dot mymedial_wa_dot mymedial_wa_dot_ovl mymedial_wa_ha_dot_ovl]' lookup MultipleSubstitution36;
+        sub mymedial_ra' @my_class43' [mymedial_ha mymedial_ha_obl]' [mymedial_wa_ha_dot mymedial_wa_dot mymedial_wa_dot_ovl mymedial_wa_ha_dot_ovl]' lookup MultipleSubstitution36;
+    } ContextualGSUB17;
+
+    lookup ContextualGSUB18 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub mymedial_ra' lookup RaWaLigature @my_class45' [mymedial_wa mymedial_wa_ha mymedial_wa_ovl mymedial_wa_ha_ovl]';
+    } ContextualGSUB18;
+
+    lookup TwaLigature {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub myta.sub mymedial_wa by myta_wa.sub;
+        sub myta.sub mymedial_wa_ovl by myta_wa_ovl.sub;
+        sub myta.sub2 mymedial_wa by myta_wa.sub2;
+        sub myta.sub2 mymedial_wa_ovl by myta_wa_ovl.sub2;
+    } TwaLigature;
+
+    lookup ChainedContextualGSUB21 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub [myda myvocLL_skt]' mymedial_ya' lookup SingleSubstitution30;
+
+        sub mylla' lookup SingleSubstitution30 @my_class46;
+        sub mylla' lookup SingleSubstitution30 @my_class47;
+        sub mylla' lookup SingleSubstitution30 mymedial_ya' lookup SingleSubstitution29;
+
+        sub [mytta mydda mysha_skn]' lookup SingleSubstitution29 @my_class46;
+        sub [mytta mydda mysha_skn]' lookup SingleSubstitution29 @my_class47;
+        sub [mytta mydda mysha_skn]' lookup SingleSubstitution29 @my_class50;
+        sub [mytta mydda mysha_skn]' mymedial_ya' lookup SingleSubstitution31;
+
+        sub mynya' lookup SingleSubstitution30 @my_class46;
+        sub mynya' lookup SingleSubstitution30 @my_class47;
+        sub mynya' lookup SingleSubstitution29 @my_class50;
+        sub mynya' lookup SingleSubstitution29 @my_class54;
+        sub mynya' lookup SingleSubstitution30 mymedial_ya' lookup SingleSubstitution29;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl] mynya' lookup SingleSubstitution29;
+
+        sub mynnya' lookup SingleSubstitution30 @my_class46;
+        sub mynnya' lookup SingleSubstitution30 @my_class47;
+        sub mynnya' lookup SingleSubstitution30 mymedial_ya';
+
+        sub [myjha myttha myjha_mon mybbe_mon]' mymedial_ya' lookup SingleSubstitution29;
+
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl] myna' lookup SingleSubstitution29;
+        sub myna' lookup DoNothing mydot_below';
+        sub myna' lookup SingleSubstitution29 @my_class46;
+        sub myna' lookup SingleSubstitution29 @my_class47;
+        sub myna' lookup SingleSubstitution29 @my_class50;
+        sub myna' lookup SingleSubstitution29 mymedial_ya' lookup SingleSubstitution30;
+
+        sub mynga_mon' @my_u_uu' lookup PostU_UU;
+        sub mynga_mon' lookup SingleSubstitution29 @my_class47;
+        sub mynga_mon' lookup SingleSubstitution29 @my_class46;
+        sub mynga_mon' lookup SingleSubstitution29 @my_class50;
+
+        sub @my_class46 @my_u_uu' lookup PostU_UU;
+        sub @my_class66 @my_u_uu' lookup PostU_UU;
+        sub @my_class68 @my_u_uu' lookup PostU_UU;
+        sub @my_class70 @my_u_uu' lookup PostU_UU;
+
+        sub myna @my_u_uu' lookup PostU_UU;
+        sub mynya @my_u_uu' lookup PostU_UU;
+        sub mynnya @my_u_uu' lookup PostU_UU;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl] myna.alt @my_u_uu' lookup PostU_UU;
+        sub mynya.narrow @my_u_uu' lookup PostU_UU;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl] @my_class77 @my_u_uu' lookup PostU_UU;
+        sub @my_class66 @my_class78' lookup PostU_UU;
+        sub mynya @my_class78' lookup PostU_UU;
+        sub mynnya @my_class78' lookup PostU_UU;
+        sub myna.alt @my_class78' lookup PostU_UU;
+        sub mynya.narrow @my_class78' lookup PostU_UU;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl] @my_class77 @my_class78' lookup MultipleSubstitution39;
+        sub @my_class46 mymedial_ya' lookup SingleSubstitution29;
+        sub @my_class46 mydot_below' lookup PostU_UU;
+        sub @my_class66 mydot_below' lookup PostU_UU;
+        sub @my_class68 mydot_below' lookup PostU_UU;
+        sub @my_class70 mydot_below' lookup PostU_UU;
+    } ChainedContextualGSUB21;
+
+    lookup ChainedContextualGSUB22 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub myra' lookup SingleSubstitution32 @my_class91' @my_class92 @my_class93;
+        sub myra' lookup SingleSubstitution30 @my_class91';
+        sub myra' lookup SingleSubstitution30 @my_class95' lookup MultipleSubstitution41 @my_class92 @my_class93;
+        sub myra' lookup SingleSubstitution30 @my_class95' lookup MultipleSubstitution40;
+        sub myra' [mydot_below mymedial_wa_ha_dot mymedial_wa_dot]' lookup MultipleSubstitution41 @my_class92 @my_class93;
+        sub myra' [mydot_below mymedial_wa_ha_dot mymedial_wa_dot]' lookup MultipleSubstitution40;
+        sub myra' lookup SingleSubstitution31 [mymedial_wa mymedial_wa_ha mymedial_wa_ovl mymedial_wa_dot_ovl mymedial_wa_ha_dot_ovl]' @my_class92 @my_class93;
+        sub myra' lookup SingleSubstitution33 mymedial_ha' @my_class92 @my_class93;
+        sub myra' lookup SingleSubstitution29 mymedial_ha';
+        sub myra' lookup SingleSubstitution29 mymedial_ha_dot' lookup MultipleSubstitution41 @my_class92 @my_class93;
+        sub myra' lookup SingleSubstitution29 mymedial_ha_dot' lookup MultipleSubstitution40;
+        sub myra' lookup SingleSubstitution34 @my_class107' lookup SingleSubstitution29;
+        sub myra' lookup SingleSubstitution31 @my_class92 @my_class93;
+    } ChainedContextualGSUB22;
+
+    lookup ContextualGSUB23 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub [my_u_spacing my_uu_spacing my_u_dot_spacing my_uu_dot_spacing mydot_below_spacing]' lookup SingleSubstitution42 @my_class110' @my_class93';
+    } ContextualGSUB23;
+
+    lookup ContextualGSUB24 {
+        lookupflag 0;
+        sub mymedial_ra' @my_class112' mydot_below' lookup SingleSubstitution37;
+    } ContextualGSUB24;
+
+    lookup ContextualGSUB25 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ovl]' @my_class113' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ovl]' mynnya' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ovl]' mylla' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ovl]' [mynya mynya.narrow]' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub mynnya' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub mylla' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+        sub [mynya mynya.narrow]' [mymedial_ha mymedial_ha_obl]' lookup MultipleSubstitution36;
+    } ContextualGSUB25;
+
+    lookup SetMedialRaWidth {
+        lookupflag 0;
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl]' lookup RaWidth1_5 @my_w1_5';
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl]' lookup RaWidth2 @my_w2';
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl]' lookup RaWidth2_5 @my_w2_5';
+        sub [mymedial_ra mymedial_ra_wa mymedial_ra_wa_ha mymedial_ra_wa_ovl mymedial_ra_wa_ha_ovl]' lookup RaWidth3 mygreat_sa';
+    } SetMedialRaWidth;
+
+    lookup ContextualGSUB27 {
+        lookupflag MarkAttachmentType @my_abovemarks;
+
+        sub @my_class117' lookup RaTopTrimming @my_class118' @my_class119';
+        sub @my_class117' lookup RaTopTrimming @my_class118' [my_u_spacing my_uu_spacing my_u_dot_spacing my_uu_dot_spacing]' @my_class119';
+        # DirectWrite can retain the zero-width placeholder after short HA.
+        # The same top arm must clear the vowel in ငြှိမ်း and မြှိုက်.
+        sub @my_class117' lookup RaTopTrimming @my_class118' mydummymarkmymr' @my_class119';
+        sub @my_class117' lookup RaTopTrimming @my_class118' mydummymarkmymr' [my_u_spacing my_uu_spacing my_u_dot_spacing my_uu_dot_spacing]' @my_class119';
+        sub @my_class117' lookup RaTopTrimming [myii myuu myo_m]';
+    } ContextualGSUB27;
+
+    lookup ContextualGSUB28 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub @my_class124' lookup RaBottomTrimming @my_class125' @my_class126';
+        sub @my_class124' lookup SingleSubstitution49 @my_class125' @my_class93';
+        sub @my_class124' lookup RaBottomTrimming @my_class125' @my_sub2';
+        sub @my_class124' lookup RaBottomTrimming @my_class134';
+        sub @my_class124' lookup SingleSubstitution49 @my_class136';
+        sub @my_class124' lookup RaBottomTrimming @my_class138' @my_class126';
+        sub @my_class124' lookup SingleSubstitution49 @my_class138' @my_class93';
+        sub @my_class124' lookup SingleSubstitution50 @my_class144';
+        sub @my_class124' lookup RaBottomTrimming @my_class125' @my_class147';
+        sub @my_class124' lookup RaBottomTrimming @my_class125' mymedial_ya_wa_ha_ovl';
+        sub @my_class124' lookup RaBottomTrimming @my_class138' @my_class147';
+        sub @my_class124' lookup RaBottomTrimming @my_class138' mymedial_ya_wa_ha_ovl';
+    } ContextualGSUB28;
+
+    lookup BottomKerning1 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp4 @my_class157;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp5 @my_class160;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp7 mynna.sub;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp8 mygreat_sa.sub;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp8 @my_class167;
+        sub @my_medial_ra @my_class156 [myna uni25CC]' lookup Sp10 mymedial_ha_obl_uu_dot;
+        sub @my_class170 [myna uni25CC]' lookup Sp3 @my_class157;
+        sub @my_class170 [myna uni25CC]' lookup Sp5 @my_class160;
+        sub @my_class170 [myna uni25CC]' lookup Sp6 mynna.sub;
+        sub @my_class170 [myna uni25CC]' lookup Sp8 mygreat_sa.sub;
+        sub @my_class170 [myna uni25CC]' lookup Sp8 @my_class167;
+        sub @my_class170 [myna uni25CC]' lookup Sp9 mymedial_ha_obl_uu_dot;
+        sub @my_class156 [myna uni25CC]' lookup DoNothing;
+        sub [myna uni25CC]' lookup Sp4 @my_class157;
+        sub [myna uni25CC]' lookup Sp5 @my_class160;
+        sub [myna uni25CC]' lookup Sp7 mynna.sub;
+        sub [myna uni25CC]' lookup Sp8 mygreat_sa.sub;
+        sub [myna uni25CC]' lookup Sp8 @my_class167;
+        sub [myna uni25CC]' lookup Sp9 mymedial_ha_obl_uu_dot;
+        sub [myna uni25CC]' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp4 @my_class157;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp5 @my_class160;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp6 mynna.sub;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp8 mygreat_sa.sub;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp8 @my_class167;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp10 mymedial_ha_obl_uu_dot;
+        sub @my_medial_ra @my_class156 [myda myna.alt]' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_class170 [myda myna.alt]' lookup Sp1 @my_class157;
+        sub @my_class170 [myda myna.alt]' lookup Sp3 @my_class160;
+        sub @my_class170 [myda myna.alt]' lookup Sp4 mynna.sub;
+        sub @my_class170 [myda myna.alt]' lookup Sp5 mygreat_sa.sub;
+        sub @my_class170 [myda myna.alt]' lookup Sp5 @my_class167;
+        sub @my_class170 [myda myna.alt]' lookup Sp8 mymedial_ha_obl_uu_dot;
+        sub @my_class170 [myda myna.alt]' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_class156 [myda myna.alt]' lookup DoNothing;
+        sub [myda myna.alt]' lookup Sp4 @my_class157;
+        sub [myda myna.alt]' lookup Sp5 @my_class160;
+        sub [myda myna.alt]' lookup Sp6 mynna.sub;
+        sub [myda myna.alt]' lookup Sp8 mygreat_sa.sub;
+        sub [myda myna.alt]' lookup Sp9 @my_class167;
+        sub [myda myna.alt]' lookup Sp10 mymedial_ha_obl_uu_dot;
+        sub [myda myna.alt]' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp4 @my_class157;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp5 @my_class160;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp6 mynna.sub;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp6 mygreat_sa.sub;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp7 @my_class167;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp10 mymedial_ha_obl_uu_dot;
+        sub @my_medial_ra @my_class156 @my_class214' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_class170 @my_class214' lookup Sp1 @my_class157;
+        sub @my_class170 @my_class214' lookup Sp2 @my_class160;
+        sub @my_class170 @my_class214' lookup Sp4 mynna.sub;
+        sub @my_class170 @my_class214' lookup Sp5 mygreat_sa.sub;
+        sub @my_class170 @my_class214' lookup Sp4 @my_class167;
+        sub @my_class170 @my_class214' lookup Sp7 mymedial_ha_obl_uu_dot;
+        sub @my_class170 @my_class214' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_class156 @my_class214' lookup DoNothing;
+        sub @my_class214' lookup Sp3 @my_class157;
+        sub @my_class214' lookup Sp4 @my_class160;
+        sub @my_class214' lookup Sp6 mynna.sub;
+        sub @my_class214' lookup Sp7 mygreat_sa.sub;
+        sub @my_class214' lookup Sp7 @my_class167;
+        sub @my_class214' lookup Sp10 mymedial_ha_obl_uu_dot;
+        sub @my_class214' lookup Sp1 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_medial_ra @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 @my_class160;
+        sub @my_medial_ra @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mynna.sub;
+        sub @my_medial_ra @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp2 mygreat_sa.sub;
+        sub @my_medial_ra @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 @my_class167;
+        sub @my_medial_ra @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mymedial_ha_obl_uu_dot;
+        sub @my_class170 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 @my_class160;
+        sub @my_class170 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp2 mynna.sub;
+        sub @my_class170 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mygreat_sa.sub;
+        sub @my_class170 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mymedial_ha_obl_uu_dot;
+        sub @my_class156 [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup DoNothing;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 @my_class160;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mynna.sub;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp2 mygreat_sa.sub;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 @my_class167;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot]' lookup Sp1 mymedial_ha_obl_uu_dot;
+        sub @my_medial_ra @my_class156 [myjha myjha_mon myqay_khm mycha_shw]' lookup Sp2 mymedial_ha_obl;
+        sub @my_class170 [myjha myjha_mon myqay_khm mycha_shw]' lookup Sp1 mymedial_ha_obl;
+        sub @my_class156 [myjha myjha_mon myqay_khm mycha_shw]' lookup DoNothing;
+        sub [myjha myjha_mon myqay_khm mycha_shw]' lookup Sp3 mymedial_ha_obl;
+        sub @my_medial_ra @my_class156 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp7 @my_class157;
+        sub @my_medial_ra @my_class156 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp7 @my_class167;
+        sub @my_medial_ra @my_class156 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp6 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_medial_ra @my_class156 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp1 [mymedial_ha_u mymedial_ha_uu];
+        sub @my_class170 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp4 @my_class157;
+        sub @my_class170 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp6 @my_class167;
+        sub @my_class170 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp4 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub @my_class170 [myra myra.alt myra.alt2 myra.alt1]' lookup Sp1 [mymedial_ha_u mymedial_ha_uu];
+        sub @my_class156 [myra myra.alt myra.alt2 myra.alt1]' lookup DoNothing;
+        sub [myra myra.alt myra.alt2 myra.alt1]' lookup Sp7 @my_class157;
+        sub [myra myra.alt myra.alt2 myra.alt1]' lookup Sp9 @my_class167;
+        sub [myra myra.alt myra.alt2 myra.alt1]' lookup Sp6 [mymedial_ha_obl_u mymedial_ha_obl_uu];
+        sub [myra myra.alt myra.alt2 myra.alt1]' lookup Sp3 [mymedial_ha_u mymedial_ha_uu];
+        sub @my_class156 myha_khm' lookup DoNothing;
+        sub @my_class156 @my_class311' lookup DoNothing;
+        sub @my_class156 @my_class313' lookup DoNothing;
+    } BottomKerning1;
+
+    lookup BottomKerning2 {
+        lookupflag MarkAttachmentType @my_belowmarks;
+
+        sub [myna uni25CC] @my_subjoined @my_class315' lookup Sp2;
+        sub [myna uni25CC] @my_class160 @my_class315' lookup Sp2;
+        sub [myna uni25CC] mynna.sub @my_class315' lookup Sp8;
+        sub [myna uni25CC] mygreat_sa.sub @my_class315' lookup Sp9;
+        sub [myda myna.alt] @my_subjoined @my_class315' lookup Sp3;
+        sub [myda myna.alt] @my_class160 @my_class315' lookup Sp3;
+        sub [myda myna.alt] mynna.sub @my_class315' lookup Sp6;
+        sub [myda myna.alt] mygreat_sa.sub @my_class315' lookup Sp8;
+        sub @my_class214 @my_subjoined @my_class315' lookup Sp3;
+        sub @my_class214 @my_class160 @my_class315' lookup Sp2;
+        sub @my_class214 mynna.sub @my_class315' lookup Sp5;
+        sub @my_class214 mygreat_sa.sub @my_class315' lookup Sp8;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mynna.sub @my_class315' lookup Sp1;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub @my_class315' lookup Sp3;
+        sub mymedial_ha_obl_uu_dot @my_class315' lookup Sp1;
+        sub mymedial_ha_obl_uu @my_class315' lookup Sp1;
+        sub [mymedial_ha_dot my_u_dot] @my_class315' lookup Sp4;
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_class315' lookup Sp7;
+        sub mymedial_ha_uu_dot @my_class315' lookup Sp7;
+        sub [myna uni25CC] mydot_below @my_class315' lookup Sp5;
+        sub mymedial_ha_obl_uu_dot @my_spacers @my_class315' lookup Sp1;
+        sub mymedial_ha_obl_uu @my_spacers @my_class315' lookup Sp1;
+        sub [mymedial_ha_dot my_u_dot] @my_spacers @my_class315' lookup Sp4;
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_spacers @my_class315' lookup Sp7;
+        sub mymedial_ha_uu_dot @my_spacers @my_class315' lookup Sp7;
+        sub [myna uni25CC] mydot_below @my_spacers @my_class315' lookup Sp5;
+        sub [myna uni25CC] @my_subjoined @my_class357' lookup Sp2 @my_class359;
+        sub [myna uni25CC] @my_class160 @my_class357' lookup Sp2 @my_class359;
+        sub [myna uni25CC] mynna.sub @my_class357' lookup Sp7 @my_class359;
+        sub [myna uni25CC] mygreat_sa.sub @my_class357' lookup Sp9 @my_class359;
+        sub [myda myna.alt] @my_subjoined @my_class357' lookup Sp1 @my_class359;
+        sub [myda myna.alt] @my_class160 @my_class357' lookup Sp2 @my_class359;
+        sub [myda myna.alt] mynna.sub @my_class357' lookup Sp5 @my_class359;
+        sub [myda myna.alt] mygreat_sa.sub @my_class357' lookup Sp7 @my_class359;
+        sub @my_class214 @my_subjoined @my_class357' lookup Sp2 @my_class359;
+        sub @my_class214 @my_class160 @my_class357' lookup Sp1 @my_class359;
+        sub @my_class214 mynna.sub @my_class357' lookup Sp4 @my_class359;
+        sub @my_class214 mygreat_sa.sub @my_class357' lookup Sp7 @my_class359;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mynna.sub @my_class357' lookup Sp2 @my_class359;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub @my_class357' lookup Sp4 @my_class359;
+        sub @my_class311 mygreat_sa.sub @my_class357' lookup Sp2 @my_class359;
+        sub [myna uni25CC] @my_subjoined @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub [myna uni25CC] @my_class160 @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub [myna uni25CC] mynna.sub @my_spacers @my_class357' lookup Sp7 @my_class359;
+        sub [myna uni25CC] mygreat_sa.sub @my_spacers @my_class357' lookup Sp9 @my_class359;
+        sub [myda myna.alt] @my_subjoined @my_spacers @my_class357' lookup Sp1 @my_class359;
+        sub [myda myna.alt] @my_class160 @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub [myda myna.alt] mynna.sub @my_spacers @my_class357' lookup Sp5 @my_class359;
+        sub [myda myna.alt] mygreat_sa.sub @my_spacers @my_class357' lookup Sp7 @my_class359;
+        sub @my_class214 @my_subjoined @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub @my_class214 @my_class160 @my_spacers @my_class357' lookup Sp1 @my_class359;
+        sub @my_class214 mynna.sub @my_spacers @my_class357' lookup Sp4 @my_class359;
+        sub @my_class214 mygreat_sa.sub @my_spacers @my_class357' lookup Sp7 @my_class359;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mynna.sub @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub @my_spacers @my_class357' lookup Sp3 @my_class359;
+        sub @my_class311 mygreat_sa.sub @my_spacers @my_class357' lookup Sp2 @my_class359;
+        sub mymedial_ha_obl_uu_dot @my_class357' lookup Sp1 @my_class359;
+        sub mymedial_ha_obl_uu @my_class357' lookup Sp1 @my_class359;
+        sub [mymedial_ha_dot my_u_dot] @my_class357' lookup Sp1 @my_class359;
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_class357' lookup Sp6 @my_class359;
+        sub mymedial_ha_uu_dot @my_class357' lookup Sp10 @my_class359;
+        sub [myna uni25CC] mydot_below @my_class357' lookup Sp5 @my_class359;
+        sub mymedial_ha_obl_uu_dot @my_spacers @my_class357' lookup Sp1 @my_class359;
+        sub mymedial_ha_obl_uu @my_spacers @my_class357' lookup Sp1 @my_class359;
+        sub [mymedial_ha_dot my_u_dot] @my_spacers @my_class357' lookup Sp1 @my_class359;
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_spacers @my_class357' lookup Sp6 @my_class359;
+        sub mymedial_ha_uu_dot @my_spacers @my_class357' lookup Sp10 @my_class359;
+        sub [myna uni25CC] mydot_below @my_spacers @my_class357' lookup Sp5 @my_class359;
+        sub [myna uni25CC] [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp3;
+        sub [myna uni25CC] @my_subjoined [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub [myna uni25CC] @my_class160 [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub [myna uni25CC] mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp12;
+        sub [myna uni25CC] mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp13;
+        sub [myna uni25CC] [mymedial_wa_dot_ovl mymedial_ha_dot_obl mymedial_ha_obl_u_dot mymedial_wa_ha_ovl mymedial_wa_ha_dot_ovl] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp14;
+        sub [myda myna.alt] [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp1;
+        sub [myda myna.alt] @my_subjoined [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub [myda myna.alt] @my_class160 [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub [myda myna.alt] mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp12;
+        sub [myda myna.alt] mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp13;
+        sub [myda myna.alt] [mymedial_wa_dot_ovl mymedial_ha_dot_obl mymedial_ha_obl_u_dot mymedial_wa_ha_ovl mymedial_wa_ha_dot_ovl] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp14;
+        sub @my_class214 [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp1;
+        sub @my_class214 @my_subjoined [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub @my_class214 @my_class160 [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp11;
+        sub @my_class214 mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp12;
+        sub @my_class214 mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp13;
+        sub @my_class214 [mymedial_wa_dot_ovl mymedial_ha_dot_obl mymedial_ha_obl_u_dot mymedial_wa_ha_ovl mymedial_wa_ha_dot_ovl] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp14;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp1;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] @my_subjoined [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp2;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] @my_class160 [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp2;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp5;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp6;
+        sub @my_class311 [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp2;
+        sub @my_class311 mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp1;
+        sub @my_class311 mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp3;
+        sub @my_class313 [myja.sub myra.sub] [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp2;
+        sub @my_class313 mynna.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp3;
+        sub @my_class313 mygreat_sa.sub [mymedial_ya.alt1 mymedial_ya.alt3]' lookup Sp4;
+        sub [myna uni25CC] @my_subjoined @my_spacers' @my_class315' lookup Sp2;
+        sub [myna uni25CC] @my_class160 @my_spacers' @my_class315' lookup Sp2;
+        sub [myna uni25CC] mynna.sub @my_spacers' @my_class315' lookup Sp8;
+        sub [myna uni25CC] mygreat_sa.sub @my_spacers' @my_class315' lookup Sp8;
+        sub [myda myna.alt] @my_subjoined @my_spacers' @my_class315' lookup Sp3;
+        sub [myda myna.alt] @my_class160 @my_spacers' @my_class315' lookup Sp3;
+        sub [myda myna.alt] mynna.sub @my_spacers' @my_class315' lookup Sp6;
+        sub [myda myna.alt] mygreat_sa.sub @my_spacers' @my_class315' lookup Sp8;
+        sub @my_class214 @my_subjoined @my_spacers' @my_class315' lookup Sp3;
+        sub @my_class214 @my_class160 @my_spacers' @my_class315' lookup Sp2;
+        sub @my_class214 mynna.sub @my_spacers' @my_class315' lookup Sp5;
+        sub @my_class214 mygreat_sa.sub @my_spacers' @my_class315' lookup Sp8;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mynna.sub @my_spacers' @my_class315' lookup Sp1;
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub @my_spacers' @my_class315' lookup Sp3;
+        sub [mymedial_ha_dot my_u_dot] @my_class542' lookup Sp2 mydot_below';
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_class542' lookup Sp7 mydot_below';
+        sub mymedial_ha_uu_dot @my_class542' lookup Sp10 mydot_below';
+        sub [myna uni25CC] mydot_below @my_class542' lookup Sp2 mydot_below';
+        sub [mymedial_ha_dot my_u_dot] @my_spacers @my_class542' lookup Sp2 mydot_below';
+        sub [mymedial_wa_ha_dot mymedial_wa_dot mymedial_ha_u_dot my_uu_dot] @my_spacers @my_class542' lookup Sp7 mydot_below';
+        sub mymedial_ha_uu_dot @my_spacers @my_class542' lookup Sp10 mydot_below';
+        sub [myna uni25CC] mydot_below @my_spacers @my_class542' lookup Sp2 mydot_below';
+        sub [myna uni25CC] @my_subjoined @my_class542' lookup Sp2 mydot_below';
+        sub [myna uni25CC] @my_class160 @my_class542' lookup Sp1 mydot_below';
+        sub [myna uni25CC] mynna.sub @my_class542' lookup Sp5 mydot_below';
+        sub [myna uni25CC] mygreat_sa.sub @my_class542' lookup Sp7 mydot_below';
+        sub [myda myna.alt] @my_subjoined @my_class542' lookup Sp1 mydot_below';
+        sub [myda myna.alt] @my_class160 @my_class542' lookup Sp1 mydot_below';
+        sub [myda myna.alt] mynna.sub @my_class542' lookup Sp4 mydot_below';
+        sub [myda myna.alt] mygreat_sa.sub @my_class542' lookup Sp7 mydot_below';
+        sub @my_class214 @my_subjoined @my_class542' lookup Sp1 mydot_below';
+        sub @my_class214 @my_class160 @my_class542' lookup Sp1 mydot_below';
+        sub @my_class214 mynna.sub @my_class542' lookup Sp3 mydot_below';
+        sub @my_class214 mygreat_sa.sub @my_class542' lookup Sp5 mydot_below';
+        sub [mycha_khm myfa_khm myra_khm mycha_khm_dot myfa_khm_dot] mygreat_sa.sub @my_class542' lookup Sp2 mydot_below';
+    } BottomKerning2;
+
+    # The upper arm of tall AA with asat extends into the next cell.
+    # Adapt the source's instance-specific kerning to variable spacers,
+    # like the lower-tier lookups above. Only narrow bases place a top
+    # vowel in its path. Skip intervening lower marks, e.g. HA in ရှိ.
+    @my_narrow = [
+        mykha myga mynga myca myja myjha mynya mytta myttha mydda myddha myda mydha
+        myna mypa mypha myba myma myra mywa mylla myu_m mye_m mysha_skt myssa_skt
+        myvocL_skt myvocLL_skt mynga_mon mybba_mon mybbe_mon mysha_skn myhathi_skn
+        mytha_wpk mypwa_wpk myka_shn mykha_shn myga_shn myba_shn myha_shn myfa_rpg
+        myna_khm mynya.narrow mynya.notail mylla.notail mytta_tta mytta_ttha mytta.alt
+        mydda_dda mydda_ddha myna.alt mylla_lla myssa_ttha uni25CC mygha_shn mynna_tlg
+        myba_tlg myga_dot mynga_dot mypa_dot myma_dot mywa_dot myka_shn_dot myna_khm_dot
+        myra.alt myra.alt1 myra.alt2 myra_rsbwide150.alt myra_rsbwide150.alt2
+        myra_rsbwide220
+    ];
+    @my_high_start = [ @my_medial_ra myuu myo_m myra_atn mylocative mysix_m mysix_m.tnum ];
+    @my_wide_above = [
+        mykinzi_i mykinzi_ii mykinzi_ai mykinzi_asat mykinzi_ii_mon mykinzi_i_anusvara
+        mykinzi_ii_anusvara mykinzi_anusvara my_i_ai my_i_anusvara my_ii_anusvara
+        myra_asat myra_i myra_ii
+    ];
+
+    lookup MyAsatClearance {
+        lookupflag MarkAttachmentType @my_abovemarks;
+        sub my_tall_aa_asat' @my_high_start by my_tall_aa_asat myspaceFrame;
+        # A stack can already have received a small lower-tier spacer.
+        sub my_tall_aa_asat' @my_spacers @my_narrow @my_wide_above by my_tall_aa_asat myspaceVowel;
+        sub my_tall_aa_asat' @my_spacers @my_narrow @my_abovemarks by my_tall_aa_asat myspaceDot;
+        # After HA the spacing U carries the upper anchor back over the base.
+        sub my_tall_aa_asat' @my_narrow [my_u_spacing my_uu_spacing] myanusvara by my_tall_aa_asat myspaceVowel;
+        sub my_tall_aa_asat' @my_narrow mydummymarkmymr [my_u_spacing my_uu_spacing] myanusvara by my_tall_aa_asat myspaceVowel;
+        sub my_tall_aa_asat' @my_narrow mydummymarkmymr @my_abovemarks by my_tall_aa_asat myspaceVowel;
+        sub my_tall_aa_asat' @my_narrow @my_wide_above by my_tall_aa_asat myspaceWide;
+        sub my_tall_aa_asat' @my_narrow [myanusvara my_ai] by my_tall_aa_asat myspaceDot;
+        sub my_tall_aa_asat' @my_narrow @my_abovemarks by my_tall_aa_asat myspaceVowel;
+    } MyAsatClearance;
+
+    # The left arm can also reach back into the preceding upper mark.
+    # Shift the whole spacing vowel so the mark stays on its own base.
+    lookup MyTallClearance {
+        lookupflag MarkAttachmentType @my_abovemarks;
+        sub @my_wide_above @my_tall' by myspaceWide @my_tall;
+        sub [mykinzi myanusvara] @my_tall' by myspaceKinzi @my_tall;
+        sub @my_abovemarks @my_tall' by myspaceMark @my_tall;
+        sub @my_medial_ra @my_narrow @my_tall' by myspaceDouble @my_tall;
+    } MyTallClearance;
+} blws;

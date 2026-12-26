@@ -1,0 +1,46 @@
+name: Sora Khmer
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  khmer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: bash sources/build.sh --khmer --output .build/sora-km
+      - name: Check desktop outlines and layout
+        run: |
+          python sources/check_outlines.py --fonts .build/sora-km
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --error-code-on WARN --json "$format.json" .build/sora-km/"$format"/*tf
+          done
+      - name: Verify the extracted release
+        run: |
+          python sources/package_khmer.py --fonts .build/sora-km
+          (cd dist && sha256sum -c Sora-Khmer-SHA256SUMS)
+          unzip -q dist/Sora-Khmer.zip -d .build/khmer-unpacked
+          (cd .build/khmer-unpacked && sha256sum -c SHA256SUMS)
+          diff -qr .build/sora-km .build/khmer-unpacked/fonts
+          python sources/check.py --khmer --fonts .build/khmer-unpacked/fonts
+          python sources/check_khmer.py --fonts .build/khmer-unpacked/fonts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Khmer
+          path: |
+            dist/Sora-Khmer.*
+            dist/Sora-Khmer-SHA256SUMS
+            variable.json
+            ttf.json
+            otf.json

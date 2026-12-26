@@ -1,0 +1,17 @@
+All 32 static desktop fonts and 16 static webfonts match the preceding build exactly.
+fonts/variable/Sora-Italic[wght].ttf changed tables glyf, gvar, head, loca
+ Changed glyph records 12 by Unicode name prefix Counter({'GEORGIAN': 12})
+ Shared variation coordinates equal True
+ Different glyph records within 83 sample characters []
+fonts/variable/Sora[wght].ttf changed tables glyf, gvar, head, loca
+ Changed glyph records 12 by Unicode name prefix Counter({'GEORGIAN': 12})
+ Shared variation coordinates equal True
+ Different glyph records within 83 sample characters []
+fonts/woff2/Sora-Italic[wght].woff2 changed tables glyf, gvar, head, loca
+ Changed glyph records 12 by Unicode name prefix Counter({'GEORGIAN': 12})
+ Shared variation coordinates equal True
+ Different glyph records within 83 sample characters []
+fonts/woff2/Sora[wght].woff2 changed tables glyf, gvar, head, loca
+ Changed glyph records 12 by Unicode name prefix Counter({'GEORGIAN': 12})
+ Shared variation coordinates equal True
+ Different glyph records within 83 sample characters []

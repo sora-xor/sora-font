@@ -1,0 +1,86 @@
+name: Sora core
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install build and QA tools
+        run: python -m pip install -r requirements-googlefonts.txt
+      - name: Compile upright and italic from scratch
+        run: bash sources/build.sh --core --output .build/core --sources .build/core-masters
+      - name: Check every distribution file
+        run: python sources/check.py --fonts .build/core
+      - name: Verify joins and counters between named weights
+        run: |
+          python sources/check_outlines.py --fonts .build/core
+          python sources/check_spacing.py --fonts .build/core
+      - name: Package the fonts, Office styles and review sources
+        run: |
+          python sources/package.py --fonts .build/core --masters .build/core-masters
+          python sources/package_core_web.py --fonts .build/core
+          python sources/package_bashkir.py --fonts .build/core
+      - name: Verify checksums and packaged binaries
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          (cd dist && sha256sum --check Sora-Bashkir-SHA256SUMS)
+          unzip -q dist/Sora-Bashkir.zip -d .build/extracted-ba
+          (cd .build/extracted-ba && sha256sum --check SHA256SUMS)
+          diff -qr .build/core .build/extracted-ba/fonts
+          python sources/check_webfonts.py --fonts .build/extracted-ba/fonts --specimen .build/extracted-ba/docs/fonts
+          for archive in dist/*.zip; do unzip -tq "$archive"; done
+          unzip -q dist/Sora-[0-9]*[0-9].zip -d .build/extracted
+          diff -qr .build/core .build/extracted/fonts
+          python sources/check.py --fonts .build/extracted/fonts
+          unzip -q dist/Sora-*-Web.zip -d .build/extracted-web
+          cmp '.build/core/woff2/Sora[wght].woff2' .build/extracted-web/Sora.woff2
+          cmp '.build/core/woff2/Sora-Italic[wght].woff2' .build/extracted-web/Sora-Italic.woff2
+      - name: Check variable families and desktop releases
+        run: |
+          fontbakery check-universal --error-code-on WARN --loglevel INFO --skip-network --ghmarkdown dist/variable.md .build/core/variable/*.ttf
+          fontbakery check-universal --error-code-on WARN --loglevel INFO --skip-network --ghmarkdown dist/truetype.md .build/core/ttf/*.ttf
+          fontbakery check-universal --error-code-on WARN --loglevel INFO --skip-network --ghmarkdown dist/opentype.md .build/core/otf/*.otf
+          for style in Thin ExtraLight Light Medium; do
+            fontbakery check-universal --error-code-on WARN --loglevel INFO --skip-network \
+              --ghmarkdown "dist/office-$style.md" "dist/Office/Sora $style Office/"*.ttf
+          done
+          python sources/check_googlefonts.py --check-warnings
+      - name: Check alignment, language shaping and soft-dotted letters
+        run: |
+          fontbakery check-googlefonts --error-code-on WARN --loglevel PASS --no-colors \
+            -c outline_alignment_miss -c soft_dotted -c googlefonts/glyphsets/shape_languages \
+            --ghmarkdown dist/languages.md .build/core/variable/*.ttf
+      - name: Review published metadata and hosted fonts
+        if: github.event_name == 'workflow_dispatch'
+        run: python sources/check_googlefonts.py --online --check-warnings --report dist/live.md
+      - name: Save QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sora-QA
+          path: dist/*.md
+          if-no-files-found: ignore
+      - name: Save release archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sora-core
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
+            dist/Sora-Specimen.html
+            dist/Sora-Bashkir.html
+            dist/Sora-Bashkir-SHA256SUMS

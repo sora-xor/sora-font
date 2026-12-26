@@ -1,0 +1,3 @@
+4877 Tibetan-script samples, 1075 stacks, 266 localized forms
+Sora-Italic[wght].ttf 146330 matches t=37.26 s
+Sora[wght].ttf 146330 matches t=65.61 s

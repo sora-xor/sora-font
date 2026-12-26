@@ -1,0 +1,9 @@
+Sora Tibetan · བོད་ཡིག
+
+Both fonts cover weights 100–800, all 1,075 named Tibetan stacks and the localized Dzongkha forms.
+
+On macOS, extract the whole folder and double-click “Sora Tibetan.command” to activate both fonts for this login. Reopen your app and choose Sora. Keep the folder in place while the fonts are active. Run the command again to deactivate them, or log out. The command uses the built-in macOS font manager. It does not install a permanent copy. Use one edition of Sora at a time.
+
+For the web, use the WOFF2 files directly. Set the weight range to 100 800 and use the italic file for font-style italic. Use normal letter spacing and lang="bo" or lang="dz". Leave room for deep signs below the final baseline.
+
+For permanent installation in Font Book, in Windows or in apps that require a TrueType file, use the desktop TTF edition instead. The 1 MB limit applies to each WOFF2 file and each individual desktop download. Extracted TTF files are larger.

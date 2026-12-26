@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sora · Dzongkha</title>
+<style>
+@font-face{font-family:Sora;src:url("fonts/Sora%5Bwght%5D.woff2") format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Sora;src:url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");font-weight:100 800;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#191918;--paper:#faf9f6;--red:#d81f2b;--dim:#61605c;--line:#cecdc9;--pad:4.3vw;background:var(--paper);color:var(--ink);font:500 1.55vw/1.35 Sora,sans-serif;font-synthesis:none}
+body{margin:0}
+header{background:var(--red);color:var(--paper);padding:2.1vw var(--pad) 1.75vw}
+nav, h1,.figures{display:flex;align-items:baseline;justify-content:space-between}
+nav{font-size:1.68vw;font-weight:560}
+nav b{font-size:2.5vw;letter-spacing:-.045em}
+h1{font-weight:650;margin:2vw 0 .75vw;font-size:9.3vw;line-height:1.08;letter-spacing:-.035em}
+h1 [lang=dz]{font-size:12.75vw;letter-spacing:normal;line-height:1.07}
+main{padding:1.7vw var(--pad) 1.65vw}
+.row{display:grid;grid-template-columns:18.5vw 35vw auto;border-bottom:1px solid var(--line);align-items:center;line-height:1.64;font-size:4.3vw}
+label,.caption{font-size:max(11px,1.62vw);color:var(--dim);font-weight:575;font-style:normal}
+.caption b{color:var(--red);font-weight:625;display:inline-block;width:4.8vw}
+.row [lang=dz]{font-size:4.85vw;line-height:1.57}
+.row [lang=en]{letter-spacing:-.035em}
+.figures{padding-top:1.6vw;align-items:center;display:grid;grid-template-columns:18.5vw 35vw 1fr;font:500 3.75vw/1.25 Sora;font-variant-numeric:tabular-nums}
+.figures span{letter-spacing:.16em}
+aside{padding:1.5vw var(--pad) 4vw;color:var(--dim);font-size:clamp(15px,1.4vw,24px)}
+aside p{margin:0 0 .75em}
+input,button,select{font:inherit;color:var(--ink);accent-color:var(--red)}
+button,select{border:1px solid var(--line);background:transparent;padding:.26em .7em;cursor:pointer}
+input[type=range]{width:30vw;vertical-align:middle}
+textarea{display:block;font:400 max(5vw,34px)/1.8 Sora,sans-serif;font-synthesis:none;background:none;width:100%;color:var(--ink);border:1px solid var(--line);margin:1em 0 .45em;padding:.28em .5em;resize:vertical}
+.controls{display:flex;align-items:center;gap:1.1em;flex-wrap:wrap}
+.controls label{font-size:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+output{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.row{font-size:5.5vw;grid-template-columns:19vw 36vw auto;padding:1.2vw 0}.row [lang=dz]{font-size:6.3vw}.row .caption,.figures .caption{font-size:max(10px,2.5vw)}.row .caption b{display:block}nav{font-size:max(10px,3vw)}nav b{font-size:4vw}.figures{padding:3vw 0}.controls{gap:.7em}}
+@media print{aside{display:none}header{color:var(--ink);background:none}}
+</style>
+</head>
+<body>
+<article>
+<header>
+<nav><b>Sora</b><span>100–800 &nbsp; / &nbsp; Upright &amp; Italic</span></nav>
+<h1><span lang="dz">རྫོང་ཁ</span><span>Dzongkha</span></h1>
+</header>
+<main>
+<div class="row" style="font-weight:100"><span class="caption"><b>100</b>Thin</span><span lang="dz">ཐིམ་ཕུག</span><span lang="en">Thimphu</span></div>
+<div class="row" style="font-weight:400"><span class="caption"><b>400</b>Regular</span><span lang="dz">འབྲུག</span><span lang="en">Bhutan</span></div>
+<div class="row" style="font-weight:560;font-style:italic"><span class="caption"><b>560</b>Italic</span><span lang="dz">སྤྱི་ལོ་༢༠༢༦</span><span lang="en">Year 2026</span></div>
+<div class="row" style="font-weight:800"><span class="caption"><b>800</b>ExtraBold</span><span lang="dz">ནངས་པ་</span><span lang="en">Tomorrow</span></div>
+<div class="figures"><span class="caption">Tabular figures</span><span lang="dz">༠༡༢༣༤༥༦༧༨༩</span><span>0123456789</span></div>
+</main>
+</article>
+<aside>
+<p>Type below and switch languages to compare the letterforms. In your own documents, select Dzongkha to match the examples above.</p>
+<div class="controls">
+<label>Language <select id="language"><option value="dz">Dzongkha</option><option value="bo">Tibetan</option></select></label>
+<label>Weight <input type="range" min="100" max="800" value="400" id="weight"></label>
+<output id="value" for="weight" aria-label="Current weight">400</output>
+<label><input type="checkbox" id="slant"> Italic</label>
+<button id="reset" type="button">Reset</button>
+</div>
+<textarea id="tester" rows="3" spellcheck="false" lang="dz" aria-label="Sample text">Sora  རྫོང་ཁ།  འབྲུག་ཡུལ།</textarea>
+</aside>
+<script>
+const weight = document.querySelector("#weight");
+const slant = document.querySelector("#slant");
+const tester = document.querySelector("#tester");
+const language = document.querySelector("#language");
+function update() {
+  tester.lang = language.value;
+  tester.style.fontWeight = weight.value;
+  tester.style.fontStyle = slant.checked ? "italic" : "normal";
+  document.querySelector("#value").value = weight.value;
+}
+weight.oninput = slant.onchange = language.onchange = update;
+document.querySelector("#reset").onclick = () => {
+  language.value = "dz";
+  weight.value = 400;
+  slant.checked = false;
+  tester.value = tester.defaultValue;
+  update();
+};
+update();
+</script>
+</body>
+</html>

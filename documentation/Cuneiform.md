@@ -1,6 +1,6 @@
 # Cuneiform in Sora
 
-Install [Sora Variable](../fonts/variable/Sora%5Bwght%5D.ttf) and [Sora Italic Variable](../fonts/variable/Sora-Italic%5Bwght%5D.ttf), or choose a static weight. All eight weights of Sora include the same signs in upright and italic.
+Install [Sora Variable](../fonts/variable/Sora%5Bwght%5D.ttf) and [Sora Italic Variable](../fonts/variable/Sora-Italic%5Bwght%5D.ttf), or choose a static weight. All eight weights of Sora include the same signs in upright and italic. The smaller Google Fonts review build (`--core`) and Sora JP are separate builds.
 
 For a release with Latin, Cyrillic and cuneiform, use **Sora-Cuneiform-Variable.zip** for desktop apps with variable font support. **Sora-Cuneiform.zip** also includes static TTFs, OTFs, WOFF2s and the offline tester. The core and cuneiform editions share the Sora family name. Remove a previous installation before switching editions.
 
@@ -48,12 +48,9 @@ The compound drawings and stroke layouts adapt the [Noto Sans Cuneiform](https:/
 
 ## Build and test
 
-Use Python 3.12 and the [pinned dependencies](../requirements.txt). From the repository root, run the following commands.
+With the [build dependencies](Building.md) installed, run these commands at the repository root.
 
 ```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
 python sources/test_cuneiform_repro.py
 bash sources/build.sh --cuneiform --output .build/cuneiform-release
 python sources/check.py --cuneiform --fonts .build/cuneiform-release
@@ -66,7 +63,7 @@ For a quicker preview, add `--variable-only` to the build, `check.py` and packag
 
 The checks cover shaping, bounds, variation data and source credits. They catch collapsed contours in TrueType and CFF and duplicate on-curve points in hinted TrueType. Packaging checks six revised details, the sign index, the specimen character set and the exact contents of both archives. It rejects the general multilingual build, which has different script coverage.
 
-The archives, checksums, interactive tester and single-file Gilgamesh reader go to `dist/`. To check the packaged tester and regenerate the PDF and PNG from the full release, use Node.js 22, Chromium and WebKit.
+The archives, checksums, interactive tester and single-file Gilgamesh reader go to `dist/`. To check the packaged tester and regenerate the PDF and PNG from the full release, use Node.js 22 and Chromium.
 
 ```sh
 npm install --prefix .build/browser --no-save playwright@1.66.1

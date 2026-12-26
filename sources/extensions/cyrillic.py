@@ -229,7 +229,8 @@ class _Forms:
                       (center + 6, mid + b * 1.05), (center - 6, mid + b * 1.05),
                       (l + cap, h), (l, h))
             self.new("В", self.val(548, 574, 606), right="o")
-            t = self.val(28, 72, 116)
+            # Keep the smaller upper counter open at reading sizes.
+            t = self.val(28, 72, 104)
             self.box(l, 0, l + v, h)
             self.bowl(l + .65 * v, self.g.width - self.round, 0, h / 2 + t * .51, t)
             self.bowl(l + .65 * v, self.g.width - self.round - 23, h / 2 - t * .32, h, t)
@@ -323,6 +324,10 @@ class _Forms:
             fold = ch == "Д"
             lead = self.clear
             run = self.val(138, 158, 176) if self.caps else self.val(100, 116, 122)
+            if fold and not self.caps:
+                # The crossbar closes the space between the legs of д.
+                # Bring its shoulder left without moving either foot.
+                run = self.val(100, 116, 50)
             r = self.width - l
             start = lead + (110 if fold else 56)
             x = start + run
@@ -333,7 +338,7 @@ class _Forms:
                 r += 22
             self.new(ch, r + l + extra + (self.val(32, 48, 82) if fold else 0), "A" if self.caps else "x",
                      self.o if ch == "Љ" else self.stem)
-            shoulder = v * .95
+            shoulder = 145 if fold and not self.caps and self.index == 2 else v * .95
             self.draw((start - 32, 0), (start + 12, 0),
                       (x + shoulder - 44, 0, x + shoulder - 30, h * .25, x + shoulder - 18, h * .46),
                       (x + shoulder, h - b), (r - v * .62, h - b),
@@ -439,8 +444,10 @@ class _Forms:
             self.box(edge, h / 2 - b * .43, reach, h / 2 + b * .43)
         self.new("Ө", ow, self.o, self.o)
         self.copy(self.o)
-        self.box(self.round + v * .55, h / 2 - b * .42,
-                 ow - self.round - v * .55, h / 2 + b * .42)
+        # Lowercase ө has two very shallow counters in ExtraBold.
+        half = 48 if not self.caps and self.index == 2 else b * .42
+        self.box(self.round + v * .55, h / 2 - half,
+                 ow - self.round - v * .55, h / 2 + half)
         if self.caps:
             self.new("Ә", ww + 12, "S", "O")
             # Capital schwa. Draw its lower bowl separately, as the
@@ -668,3 +675,22 @@ def extend(masters, italic):
             if caps:
                 forms.symbols()
         font.glyphOrder = font.glyphOrder + sorted(set(font.keys()) - before)
+        if italic:
+            # A preceding dash can touch the left end of Ғ's crossbar.
+            # Commas and semicolons also need room for the leftward lean
+            # at the baseline. Keep the inherited classes for other pairs.
+            for left in ("endash", "emdash", "endash.case", "emdash.case"):
+                font.kerning[left, _name("Ғ")] = forms.val(0, 8, 36)
+            font.kerning["semicolon", _name("Ғ")] = forms.val(0, 4, 28)
+            for left in ("comma", "semicolon"):
+                font.kerning[left, _name("Д")] = forms.val(0, 4, 36)
+            for right in "ЗҘ":
+                font.kerning["comma", _name(right)] = forms.val(-22, -16, 20)
+            font.kerning["comma", _name("У")] = forms.val(-68, -58, -36)
+            for right, values in (("Д", (54, 60, 66)), ("д", (36, 44, 52)), ("у", (-34, 20, -8))):
+                font.kerning["underscore", _name(right)] = forms.val(*values)
+            # Keep a comma below clear of the right-hand descender.
+            for letter in "дцң":
+                for anchor in font[_name(letter)].anchors:
+                    if anchor.name == "bottom":
+                        anchor.x -= forms.val(0, 16, 66)

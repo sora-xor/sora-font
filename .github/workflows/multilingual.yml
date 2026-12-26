@@ -1,0 +1,207 @@
+name: Sora multilingual
+
+on:
+  pull_request:
+    paths:
+      - "sources/**"
+      - "requirements.txt"
+      - ".github/workflows/multilingual.yml"
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      FONTS: .build/multilingual
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build the multilingual family
+        run: bash sources/build.sh --output "$FONTS"
+      - name: Compare Armenian drawings and shaping in both variable editions
+        run: |
+          bash sources/build.sh --armenian --variable-only --output .build/armenian-reference
+          python sources/check_armenian.py --fonts "$FONTS" --variable-only --reference .build/armenian-reference --all-weights
+      - name: Compare Divehi with the compact edition in every format
+        run: |
+          bash sources/build.sh --thaana --output .build/divehi-reference
+          python sources/check_thaana.py --fonts "$FONTS" --reference .build/divehi-reference --extended
+      - name: Check all scripts and distribution formats
+        run: |
+          python sources/check.py --fonts "$FONTS" --amharic --arabic --armenian --bengali --burmese --cuneiform \
+            --devanagari --dzongkha --georgian --hebrew --khmer --mongolian --thaana --thai --tibetan --urdu
+          python sources/check_georgian.py --fonts "$FONTS"
+          python sources/check_bengali.py --fonts "$FONTS" --sentences
+          python sources/check_devanagari.py --fonts "$FONTS" --variable-only
+          python sources/check_cyrillic.py --fonts "$FONTS"
+          python sources/check_bashkir.py --fonts "$FONTS"
+          python sources/check_webfonts.py --fonts "$FONTS"
+          python sources/check_multilingual_marks.py --fonts "$FONTS" --static --dotted-circle
+          python sources/check_outlines.py --fonts "$FONTS"
+          python sources/check_spacing.py --fonts "$FONTS"
+          python sources/check_multilingual_spacing.py --fonts "$FONTS"
+          python sources/check_armenian.py --fonts "$FONTS"
+          python sources/check_hebrew.py --fonts "$FONTS"
+          python sources/check_tibetan.py --fonts "$FONTS" --extended
+          python sources/check_khmer.py --fonts "$FONTS"
+          python sources/check_thai.py --fonts "$FONTS" --variable-only --extended
+          python sources/check_burmese.py --fonts "$FONTS"
+      - name: Validate each desktop format separately
+        run: |
+          python sources/check_multilingual_fontbakery.py --fonts "$FONTS" --reports .build --record-inputs
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --full-lists --error-code-on FAIL \
+              --loglevel INFO --ghmarkdown ".build/$format.md" --json ".build/$format.json" "$FONTS/$format/"*
+          done
+          python sources/check_multilingual_fontbakery.py --fonts "$FONTS" --reports .build --require-manifest
+          python sources/check_multilingual_contours.py --fonts "$FONTS"
+      - name: Run the complete Sora profile and compare it with stock Universal
+        run: |
+          reports=.build/sora-release
+          python sources/check_multilingual_fontbakery.py --fonts "$FONTS" --reports "$reports" --record-inputs
+          for format in variable ttf otf; do
+            fontbakery check-profile sources/fontbakery_sora_release.py --skip-network --full-lists \
+              --error-code-on WARN --loglevel INFO --json "$reports/$format.json" "$FONTS/$format/"*
+          done
+          python sources/check_sora_release.py --fonts "$FONTS" --universal .build --release "$reports"
+      - name: Package and compare every font with the tested files
+        run: |
+          python sources/package.py --fonts "$FONTS"
+          (cd dist && sha256sum --check Sora-Multilingual-SHA256SUMS)
+          python sources/check_multilingual_delivery.py --fonts "$FONTS" --report .build/web-sizes.json
+          for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
+            unzip -q "dist/$edition.zip" -d ".build/$edition"
+            (cd ".build/$edition" && sha256sum --check SHA256SUMS)
+          done
+          diff -qr "$FONTS" .build/Sora-Multilingual/fonts
+          (cd .build/Sora-Multilingual && sha256sum --check ../fonts.sha256)
+      - name: Verify the main Sora desktop fonts and their stock Universal reports
+        run: |
+          (cd dist && sha256sum --check Sora-Multilingual-Desktop-SHA256SUMS)
+          unzip -q dist/Sora-Multilingual-Desktop.zip -d .build/desktop
+          (cd .build/desktop && sha256sum --check SHA256SUMS)
+          mkdir -p .build/desktop-reports
+          cp .build/desktop/sizes.json .build/desktop-reports/
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --full-lists --error-code-on FAIL \
+              --loglevel INFO --json ".build/desktop-reports/$format.json" ".build/desktop/fonts/$format/"*
+          done
+          python sources/check_sora_desktop.py --fonts "$FONTS" --desktop .build/desktop --reports .build/desktop-reports
+      - name: Test the offline specimens in Chromium
+        run: |
+          npm install --no-save --prefix .build/browser playwright@1.66.1
+          .build/browser/node_modules/.bin/playwright install --with-deps chromium
+          export NODE_PATH="$PWD/.build/browser/node_modules"
+          for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
+            node sources/check_multilingual_browser.cjs "dist/$edition.zip"
+          done
+          node sources/check_multilingual_web_spacing.cjs dist/Sora-Multilingual-Web.zip "$FONTS"
+      - name: Check the nine-script Sora package against stock Universal limits
+        run: |
+          python sources/package_multilingual_compact.py --fonts "$FONTS"
+          unzip -q dist/Sora-Multilingual-Compact.zip -d .build/compact
+          (cd .build/compact && sha256sum --check SHA256SUMS)
+          compact=.build/compact/fonts
+          python sources/check_armenian.py --fonts "$compact" --reference "$FONTS" --all-weights
+          reports=.build/compact-reports
+          python sources/check_multilingual_fontbakery.py --fonts "$compact" --reports "$reports" --record-inputs
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --full-lists --error-code-on WARN \
+              --loglevel INFO --json "$reports/$format.json" "$compact/$format/"*
+          done
+          python sources/check_multilingual_fontbakery.py --fonts "$compact" --reports "$reports" --require-manifest
+      - name: Verify all 19 scripts in the lightweight edition
+        run: |
+          python sources/package_multilingual_lightweight.py --fonts "$FONTS"
+          (cd dist && sha256sum --check Sora-Multilingual-Lightweight-SHA256SUMS)
+          unzip -q dist/Sora-Multilingual-Lightweight.zip -d .build/lightweight
+          (cd .build/lightweight && sha256sum --check SHA256SUMS)
+          for family in SoraText SoraInnerAsia; do
+            fontbakery check-universal --skip-network --full-lists --error-code-on WARN \
+              --loglevel INFO --json ".build/$family.json" ".build/lightweight/fonts/otf/$family/"*.otf
+          done
+          NODE_PATH="$PWD/.build/browser/node_modules" node sources/check_multilingual_browser.cjs dist/Sora-Multilingual-Lightweight.zip
+      - name: Check full Sora coverage and stock file size in all 16 static webfonts
+        run: |
+          python sources/package_multilingual_static_web.py --fonts "$FONTS" --reuse .build/lightweight/fonts/woff2
+          unzip -q dist/Sora-Multilingual-Static-Web.zip -d .build/static-web
+          (cd .build/static-web && sha256sum --check SHA256SUMS)
+          for web in .build/static-web/fonts/*.woff2; do
+            name=$(basename "$web" .woff2)
+            python sources/check_armenian.py --fonts "$web" --reference "$FONTS/otf/$name.otf"
+          done
+          NODE_PATH="$PWD/.build/browser/node_modules" node sources/check_multilingual_browser.cjs dist/Sora-Multilingual-Static-Web.zip
+      - name: Save FontBakery reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Multilingual-QA
+          path: |
+            .build/*.md
+            .build/*.json
+            .build/fonts.sha256
+            .build/sora-release/
+            .build/compact-reports/
+            .build/desktop-reports/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Multilingual
+          path: |
+            dist/Sora-Multilingual*.zip
+            dist/Sora-Multilingual-SHA256SUMS
+            dist/Sora-Multilingual-Desktop-SHA256SUMS
+            dist/Sora-Multilingual-Lightweight-SHA256SUMS
+            dist/Sora-Multilingual-Static-Web.json
+          if-no-files-found: error
+
+  divehi-windows:
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sora-Multilingual
+          path: .build/packages
+      - name: Test Divehi in the packaged multilingual family
+        shell: pwsh
+        run: |
+          python -m pip install fonttools==4.69.1 uharfbuzz==0.57.0 skia-pathops==0.9.2
+          if ($LASTEXITCODE) { throw 'Could not install test dependencies' }
+          $archive = '.build/packages/Sora-Multilingual.zip'
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sums = Get-Content -LiteralPath '.build/packages/Sora-Multilingual-SHA256SUMS'
+          if ($sums -notcontains "$digest  Sora-Multilingual.zip") { throw 'Release archive mismatch' }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          & .\sources\qa\thaana\windows\test-release.cmd $archive .build\divehi-windows
+          if ($LASTEXITCODE) { throw 'Divehi Windows check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sora-Multilingual-Divehi-Windows
+          path: |
+            .build/divehi-windows/*.txt
+            .build/divehi-windows/*.bmp
+            .build/divehi-windows/*.tsv
+            .build/divehi-windows/release.sha256
+            .build/divehi-windows/SHA256SUMS
+          include-hidden-files: true
+          if-no-files-found: warn

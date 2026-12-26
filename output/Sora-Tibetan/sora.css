@@ -1,0 +1,20 @@
+/* Keep this stylesheet beside woff2/. Tag Dzongkha text with lang="dz". */
+@font-face {
+  font-family: "Sora";
+  src: url("woff2/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("woff2/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:where(:lang(dz), :lang(bo)) {
+  font-family: "Sora", sans-serif;
+  line-height: 1.8;
+  letter-spacing: normal;
+}

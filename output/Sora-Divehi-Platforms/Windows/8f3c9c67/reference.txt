@@ -1,0 +1,6 @@
+Sat Dec 26 21:21:21 JST 2026
+All 52 ZIP files match the fonts tree.
+Passed Thaana coverage, shaping and reference checks for 52 fonts.
+Sat Dec 26 21:28:08 JST 2026
+Passed Thaana coverage, shaping and reference checks for 52 fonts.
+Sat Dec 26 21:37:49 JST 2026

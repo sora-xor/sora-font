@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Manchu script — Sora type specimen</title>
+  <link rel="icon" href="sora.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="specimen.css">
+  <style>
+    header { display: flex; justify-content: space-between; }
+    header a:last-child { display: inline-flex; align-items: center; gap: .6em; font-size: .875rem; }
+    header a:hover, button:hover { color: var(--red); }
+    .pair {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      align-items: center;
+      background: var(--red);
+      color: white;
+      padding: 3vw var(--gutter);
+      font-weight: var(--weight, 500);
+      font-style: var(--style, normal);
+    }
+    h1 {
+      font-weight: inherit;
+      font-size: min(11.2vw, 16rem);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    :lang(mnc) { writing-mode: vertical-lr; text-orientation: sideways; }
+    .field {
+      display: grid;
+      place-items: center;
+      height: min(39vw, 56rem);
+    }
+    textarea, .measure {
+      white-space: pre-wrap;
+      overflow-wrap: normal;
+      font: inherit;
+      line-height: 1.6;
+    }
+    .measure { position: fixed; top: 0; left: 0; height: max-content; visibility: hidden; font-size: 100px; }
+    textarea {
+      margin: 0;
+      border: 0;
+      padding: .1em .3em .1em .14em;
+      resize: none;
+      background: transparent;
+      color: inherit;
+      font-size: min(13vw, 18rem);
+      width: min(100%, 3em);
+      height: 100%;
+      text-align: center;
+    }
+    textarea:focus { outline: 1px dashed white; outline-offset: .06em; }
+    textarea::selection { background: var(--ink); }
+    form {
+      padding: 1.2rem var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+      font-size: .875rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+      --accent: white;
+    }
+    .axis { flex: 1; }
+    .actions { display: flex; gap: var(--gap); padding-left: var(--gap); border-left: 1px solid var(--line); }
+    .chapter { padding-block: clamp(3rem, 5vw, 7rem); }
+    .scale { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .scale div {
+      display: grid;
+      justify-items: center;
+      gap: 1.5rem;
+      padding-block: 1.5rem;
+      border-block: 1px solid var(--line);
+      font-weight: var(--w);
+      font-style: var(--style, normal);
+      font-size: 1.85vw;
+      letter-spacing: -.025em;
+    }
+    .scale div + div { border-left: 1px solid var(--line); }
+    .scale [lang=mnc] { font-size: 6.8vw; line-height: 1.3; letter-spacing: normal; }
+    .scale small { color: var(--muted); font: 500 .875rem Sora, sans-serif; font-variant-numeric: tabular-nums; }
+    .positions { display: flex; flex-wrap: wrap; gap: 1.4em; margin-bottom: 1.4em; font-size: .9rem; }
+    .positions label { cursor: pointer; padding-block: .5rem; border-bottom: 2px solid transparent; }
+    .positions label:has(:checked) { color: var(--red); border-color: currentColor; }
+    .positions label:focus-within { outline: 2px solid var(--ink); outline-offset: .3em; }
+    #alphabet {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    #alphabet div { display: grid; place-items: center; gap: .375rem; padding: 1rem 0; background: var(--paper); }
+    #alphabet span {
+      height: 1.9em;
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      font-weight: var(--weight, 500);
+      font-style: var(--style, normal);
+      line-height: 1.32;
+      white-space: nowrap;
+      text-align: center;
+    }
+    #alphabet small { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+    #alphabet .punctuation span { color: var(--red); }
+    .comparisons {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      border-block: 1px solid var(--line);
+    }
+    .comparisons div {
+      display: grid;
+      justify-items: center;
+      grid-template-rows: 1fr auto;
+      padding-block: 1.5rem;
+      gap: 1.5rem;
+    }
+    .comparisons div:nth-child(2n+3) { border-left: 1px solid var(--line); }
+    .comparisons span {
+      font-size: clamp(2.75rem, 7vw, 8rem);
+      font-weight: var(--weight, 500);
+      font-style: var(--style, normal);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .comparisons small { color: var(--red); font-size: 1rem; }
+    .readings small { font-size: clamp(.75rem, 1.6vw, 1rem); }
+    .passages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    .passages figure {
+      margin: 0;
+      border-top: 1px solid var(--line);
+      container-type: inline-size;
+    }
+    .passages figcaption {
+      display: grid;
+      gap: .35rem;
+      margin-block: 1rem 1.4rem;
+      font-size: .93rem;
+      font-weight: 560;
+    }
+    .passages small { color: var(--red); font-size: .8rem; font-weight: 480; }
+    .passages p {
+      height: 15em;
+      font-size: clamp(22px, 11.5cqw, 46px);
+      font-weight: var(--weight, 500);
+      font-style: var(--style, normal);
+      line-height: 1.6;
+      letter-spacing: normal;
+      text-align: start;
+    }
+    .facsimile {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    .facsimile figure { margin: 0; border-top: 1px solid var(--line); }
+    .facsimile figcaption { margin-block: 1rem; font-size: .9rem; font-weight: 550; }
+    .facsimile small { color: var(--red); font-size: .8rem; }
+    .source-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 2.1em);
+      align-items: start;
+      justify-items: center;
+      justify-content: center;
+      gap: .75rem .6em;
+      font-size: clamp(1.6rem, 4.2vw, 2.55rem);
+    }
+    .source-pair img { width: 100%; height: auto; }
+    .source-pair span {
+      font-weight: var(--weight, 500);
+      font-style: var(--style, normal);
+      line-height: 1.6;
+      white-space: nowrap;
+      letter-spacing: normal;
+    }
+    .facsimile.edition { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2rem; }
+    .edition figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+    .edition small { font-weight: 450; }
+    .edition .source-pair { font-size: clamp(1.75rem, 3vw, 2.4rem); }
+    @media (max-width: 61rem) {
+      .facsimile.edition { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 30rem) {
+      .facsimile.edition { grid-template-columns: minmax(0, 1fr); }
+      .edition .source-pair { font-size: 2.2rem; }
+    }
+    .facsimile.primer {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2rem calc(var(--gap) * .6);
+    }
+    .primer figure { container-type: inline-size; }
+    .primer figcaption { display: flex; justify-content: space-between; align-items: baseline; }
+    .primer small { font-weight: 450; }
+    .primer .source-pair {
+      grid-template-columns: 1.8em 1.6em;
+      column-gap: .4em;
+      font-size: min(25cqw, 3.5rem);
+    }
+    @media (max-width: 65rem) {
+      .facsimile.primer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 34rem) {
+      .facsimile.primer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .source-credit { margin-top: 2rem; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    @media (max-width: 35rem) {
+      .facsimile { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .source-pair { font-size: 2.25rem; }
+    }
+    @media (max-width: 68rem) {
+      .passages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 35rem) {
+      .passages { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 76rem) {
+      #alphabet { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    }
+    @media (max-width: 54rem) {
+      #alphabet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    @media (max-width: 42rem) {
+      .pair { grid-template-columns: 1fr; gap: 5vw; padding-block: 8vw 5vw; }
+      h1 { font-size: 11vw; text-align: center; }
+      h1 br { display: none; }
+      .field { height: min(82vw, 40svh); }
+      textarea { font-size: min(27vw, 12svh); }
+      form { flex-wrap: wrap; gap: .3rem 2rem; padding-block: 1rem .5rem; }
+      .actions { width: 100%; justify-content: space-between; border: 0; padding: 0; }
+      .scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .scale div { font-size: 3.9vw; gap: 1rem; }
+      .scale div:nth-child(5) { border-left: 0; }
+      .scale div:nth-child(n+5) { border-top: 0; }
+      .scale [lang=mnc] { font-size: 14vw; }
+      .comparisons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .comparisons div:nth-child(5) { border-left: 0; }
+      .comparisons div:nth-child(n+5) { border-top: 1px solid var(--line); }
+      .comparisons span { font-size: 14vw; }
+      .positions { justify-content: space-between; gap: .5rem; font-size: .8rem; }
+      #alphabet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="sora.svg" width="32" height="32" alt="">Sora</a>
+    <a href="index.html">Full specimen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8"/></svg></a>
+  </header>
+  <main>
+    <section aria-labelledby="title">
+      <div class="pair">
+        <h1 id="title">Manchu <br>script</h1>
+        <div class="field">
+          <textarea id="sample" lang="mnc" aria-label="Editable Manchu sample" aria-describedby="help" spellcheck="false">ᠮᠠᠨᠵᡠ
+ᡥᡝᡵᡤᡝᠨ</textarea>
+          <span class="measure" lang="mnc" aria-hidden="true"></span>
+        </div>
+        <span id="help" class="sr">Press Enter to start a new column to the right.</span>
+      </div>
+      <form id="settings" aria-label="Typography controls">
+        <div class="axis">
+          <div class="slider-caption"><label for="weight">Weight</label><output for="weight">500</output></div>
+          <input id="weight" type="range" min="100" max="800" value="500">
+        </div>
+        <label class="switch"><i>Italic</i><input id="italic" type="checkbox"></label>
+        <div class="actions">
+          <button type="button" id="edit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l5-1L21 7l-4-4L4 16Z M14 6l4 4"/></svg>Edit Manchu</button>
+          <button type="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8a8.4 8.4 0 1 1-.7 7M5 2v6h6"/></svg>Reset</button>
+        </div>
+      </form>
+      <noscript>Enable JavaScript to change the weight and explore the alphabet.</noscript>
+    </section>
+    <section class="chapter" aria-labelledby="weights-title">
+      <div class="chapter-intro">
+        <h2 id="weights-title">Weights</h2>
+        <p>Read Manchu from top to bottom, moving from left to right across columns. As the strokes get heavier, compare the space inside the last loop with the counter in the English “a”.</p>
+      </div>
+      <div class="scale">
+        <div style="--w:100"><small>100</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:200"><small>200</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:300"><small>300</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:400"><small>400</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:500"><small>500</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:600"><small>600</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:700"><small>700</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+        <div style="--w:800"><small>800</small><span lang="mnc">ᠮᠠᠨᠵᡠ</span>Manchu</div>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="letters-title">
+      <div class="chapter-intro">
+        <h2 id="letters-title">Alphabet</h2>
+        <p>The short lines show how letters join in four positions. Some positions are rare or absent in ordinary spelling. The red signs are the Manchu comma and full stop.</p>
+      </div>
+      <fieldset class="positions" aria-label="Letter position">
+        <label><input class="sr" form="settings" type="radio" name="position" value="isol" checked>Isolated</label>
+        <label><input class="sr" form="settings" type="radio" name="position" value="init">Initial</label>
+        <label><input class="sr" form="settings" type="radio" name="position" value="medi">Medial</label>
+        <label><input class="sr" form="settings" type="radio" name="position" value="fina">Final</label>
+      </fieldset>
+      <div id="alphabet"></div>
+    </section>
+    <section class="chapter" aria-labelledby="joins-title">
+      <div class="chapter-intro">
+        <h2 id="joins-title">Joined forms</h2>
+        <p>Compare the endings of <i>ek</i> and <i>eke</i>, then the stroke above the loop in <i>ata</i> and <i>ate</i>. A dot distinguishes <i>bu</i> from <i>bo</i>. In <i>hu</i>, an open circle takes the place of the dot in <i>gu</i>.</p>
+      </div>
+      <div class="comparisons joined-forms">
+        <div><span lang="mnc">ᡝᡴ</span><small>ek</small></div>
+        <div><span lang="mnc">ᡝᡴᡝ</span><small>eke</small></div>
+        <div><span lang="mnc">ᠠᡨᠠ</span><small>ata</small></div>
+        <div><span lang="mnc">ᠠᡨᡝ</span><small>ate</small></div>
+        <div><span lang="mnc">ᠪᠣ</span><small>bo</small></div>
+        <div><span lang="mnc">ᠪᡠ</span><small>bu</small></div>
+        <div><span lang="mnc">ᡤᡠ</span><small>gu</small></div>
+        <div><span lang="mnc">ᡥᡠ</span><small>hu</small></div>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="reading-title">
+      <div class="chapter-intro">
+        <h2 id="reading-title">In context</h2>
+        <p>Follow the columns from left to right. Look for the small ring in <i>ling zhi</i>, the short ending in <i>Mengzi</i> and the extra stroke in the name <i>Gaiping</i>. Compare the single point after <i>oci</i> with the two points after <i>bume</i>.</p>
+      </div>
+      <div class="passages">
+        <figure>
+          <figcaption><small>01 &nbsp; Loanwords · 1712 print</small>Lingzhi Path</figcaption>
+          <p lang="mnc">ᠠᡵᠪᡠᠨ᠈ ᠯᡳᠩ ᡷᡳ ᡳ ᡴᡡᡨᡥᡡᡵᡳ ᠠᡩᠠᠯᡳ᠈ ᡨᡠᡤᡳ ᡳ ᠪᠠᡴᠰᠠᠯᠠᡥᠠ ᠠᡩᠠᠯᡳ᠈ ᡤᡝᠯᡳ ᡰᡠ ᡳ ᡳ ᠠᡩᠠᠯᡳ᠉</p>
+        </figure>
+        <figure>
+          <figcaption><small>02 &nbsp; Personal name · 1832 print</small>Three Character Classic</figcaption>
+          <p lang="mnc">ᠰᡝᡳᠪᡝᠨᡳ ᠮᡝᠩᡯᡳ ᡳ ᡝᠮᡝ᠈ ᠠᡩᠠᡴᡳ ᠪᡝ ᠰᠣᠨᠵᠣᠮᡝ ᡨᡝᡥᡝᠪᡳ᠈ ᠵᡠᡳ ᡨᠠᠴᡳᡵᠠᡴᡡ ᠣᠴᡳ᠈ ᡨᡝᡥᡝ ᡳ ᠰᡳᡵᡤᡝ ᠪᡝ ᠯᠠᠰᡥᠠᠯᠠᡥᠠᠪᡳ᠈</p>
+        </figure>
+        <figure>
+          <figcaption><small>03 &nbsp; Place names · 1828 print</small>Ode to Mukden</figcaption>
+          <p lang="mnc">ᡥᠠᡳ ᠴᡝᠩ ᡥᡳᠶᠠᠨ ᠪᡝ ᡧᡠᡵᡩᡝᠮᡝ᠈ ᡬᠠᡳ ᡦᡳᠩ ᡥᡳᠶᠠᠨ ᡩᡝ ᠨᡳᡴᡝᠨᡝᠮᡝ᠈ ᠯᡳᠶᠣᠣ ᠶᠠᠩ ᠵᡝᠣ ᠪᡝ ᡩᠠᠪᠠᠮᡝ᠈</p>
+        </figure>
+        <figure>
+          <figcaption><small>04 &nbsp; Variant forms · 1889 print</small>Treaty of Nerchinsk</figcaption>
+          <p lang="mnc">ᡝᠮᡠ ᡥᠠᠴᡳᠨ᠈ ᡩᠣᡵᠣ ᠠᠴᠠᠮᡝ ᡤᠠᠰᡥᡡᡥᠠ ᡳᠨᡝᠩᡤᡳᠴᡳ ᠠᠮᠠᠰᡳ ᡠᡴᠠᠨᠵᡠ ᡠᡴᠠᠴᡳ᠈ ᠠᡳᠨᠠᡥᠠ ᠰᡝᠮᡝ ᠰᡳᠩᡤᡝᠪᡠᡵᠠᡴᡡ᠈ ᠵᠠᡶᠠᡶ᠋ᡳ ᠠᠮᠠᠰᡳ ᠪᡠᠮᡝ᠉</p>
+        </figure>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="print-title">
+      <div class="chapter-intro">
+        <h2 id="print-title">Reading the prints</h2>
+        <p>Compare the bend in <i>y</i> with the fork in <i>r</i>. In the 1832 print, the particle <i>i</i> stands apart after both <i>Mengzi</i> and <i>tehe</i>. The 1889 treaty printing shows two diagonals in <i>ainaha</i>. In the Wikisource transcription, a variation selector (FVS2) replaces the first diagonal with a horizontal tooth.</p>
+      </div>
+      <div class="comparisons readings">
+        <div><span lang="mnc">ᡝᠶᡝ</span><small>eye</small></div>
+        <div><span lang="mnc">ᡝᡵᡝ</span><small>ere</small></div>
+        <div><span lang="mnc">ᠮᡝᠩᡯᡳ ᡳ</span><small>Mengzi i</small></div>
+        <div><span lang="mnc">ᡨᡝᡥᡝ ᡳ</span><small>tehe i</small></div>
+        <div><span lang="mnc">ᠠᡳᠨᠠᡥᠠ</span><small>1889</small></div>
+        <div><span lang="mnc">ᠠᡳ᠌ᠨᠠᡥᠠ</span><small>FVS2</small></div>
+        <div><span lang="mnc">ᠣᠴᡳ᠈</span><small>oci</small></div>
+        <div><span lang="mnc">ᠪᡠᠮᡝ᠉</span><small>bume</small></div>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="lingzhi-title">
+      <div class="chapter-intro">
+        <h2 id="lingzhi-title">Lingzhi Path</h2>
+        <p>Read each printed column beside Sora. Look for the ring on <i>zhi</i> in the first pair and the two dots on <i>k</i> in <i>baksalaha</i> in the second. After the page turn, compare the full <i>i</i> in <i>ru yi</i> with the smaller particle <i>i</i> that follows.</p>
+      </div>
+      <div class="facsimile">
+        <figure>
+          <figcaption>Scan 13 · Column 5</figcaption>
+          <div class="source-pair">
+            <small>1712</small><small>Sora</small>
+            <img src="manchu/lingzhi-1.jpg" width="154" height="887" alt="Arbun through kūthūri, including the ring on zhi">
+            <span lang="mnc"></span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Scan 13 · Column 6</figcaption>
+          <div class="source-pair">
+            <small>1712</small><small>Sora</small>
+            <img src="manchu/lingzhi-2.jpg" width="154" height="1225" alt="Adali through geli, including the paired dots on k">
+            <span lang="mnc"></span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Scan 14 · Column 1</figcaption>
+          <div class="source-pair">
+            <small>1712</small><small>Sora</small>
+            <img src="manchu/lingzhi-3.jpg" width="138" height="395" alt="Ru yi, the detached i and adali with two points">
+            <span lang="mnc"></span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">National Library of China · Imperial poems on the Mountain Resort, volume 1 · Manchu woodblock printing, 1712 · NLC033-010031378-538</p>
+    </section>
+    <section class="chapter" aria-labelledby="edition-title">
+      <div class="chapter-intro">
+        <h2 id="edition-title">Across both volumes</h2>
+        <p>Compare the woodblock on the left with live type on the right. Follow the fork of <i>š</i> into the middle of a word, then look for the crossed initial in <i>Gai</i> and <i>Kan</i>. The two forms of <i>Go</i> occur on consecutive scans.</p>
+      </div>
+      <div class="facsimile edition">
+        <figure>
+          <figcaption>ši i<small>Vol. 1 · 8R1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-shi.jpg" width="164" height="252" style="width: 1.25em" alt="The joined upper strokes of initial š">
+            <span lang="mnc">ᡧᡳ ᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>gūlišambi<small>Vol. 1 · 60L3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-medial.jpg" width="208" height="404" style="width: 2.1em" alt="The same fork in the middle of a word">
+            <span lang="mnc">ᡤᡡᠯᡳᡧᠠᠮᠪᡳ᠈</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>niyengniyeri<small>Vol. 1 · 11R2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-spring.jpg" width="212" height="552" style="width: 1.8em" alt="The dot on n just below the bow of ng">
+            <span lang="mnc">ᠨᡳᠶᡝᠩᠨᡳᠶᡝᡵᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>anfulambihe<small>Vol. 1 · 12L4</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-an.jpg" width="208" height="564" style="width: 2.06em" alt="The left dot before f and the final ring">
+            <span lang="mnc">ᠠᠨ᠋ᡶᡠᠯᠠᠮᠪᡳᡥᡝ᠈</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>nan Gai<small>Vol. 1 · 28R3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-gai.jpg" width="180" height="332" style="width: 1.77em" alt="Crossed G with its dot to the right">
+            <span lang="mnc">ᠨᠠᠨ ᡬᠠᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Kan i<small>Vol. 1 · 39L5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-kan.jpg" width="196" height="232" style="width: 1.96em" alt="Crossed K without a dot">
+            <span lang="mnc">ᠺᠠᠨ ᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>di Go<small>Vol. 1 · 63R4</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-go.jpg" width="136" height="240" style="width: 1.66em" alt="Pointed d and the compact final o in Go">
+            <span lang="mnc">ᡩ᠋ᡳ ᡬᠣ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Go fung<small>Vol. 1 · 64L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-long.jpg" width="232" height="460" style="width: 2.04em" alt="Extended final o in Go across the page turn">
+            <span lang="mnc">ᡬᠣ᠌ ᡶᡠᠩ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>sy nung be<small>Vol. 1 · 16L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-sy.jpg" width="204" height="432" style="width: 2.1em" alt="Two arms on sy and the raised dot of be">
+            <span lang="mnc">ᠰᡟ ᠨᡠᠩ ᠪᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>sy, yun chi<small>Vol. 2 · 11R2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-chi.jpg" width="223" height="433" style="width: 2.1em" alt="Open fork on sy and high ring on chi">
+            <span lang="mnc">ᠰᡟ᠈ ᠶᡠᠨ ᡱᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>tugi pun<small>Vol. 2 · 21R1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-pun.jpg" width="223" height="427" style="width: 2.04em" alt="The two lobes of p and the dot beside u">
+            <span lang="mnc">ᡨᡠᡤᡳ ᡦᡠᠨ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>u ing diyan i<small>Vol. 2 · 62L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-diyan.jpg" width="242" height="696" style="width: 2.1em" alt="The pointed initial of diyan and detached particle i">
+            <span lang="mnc">ᡠ ᡳᠩ ᡩ᠋ᡳᠶᠠᠨ ᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>že ho i ba<small>Vol. 1 · 10R2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-rehe.jpg" width="216" height="540" style="width: 1.96em" alt="Flat top on že and a single point after ba">
+            <span lang="mnc">ᡰᡝ ᡥᠣ ᡳ ᠪᠠ᠈</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ru yi<small>Vol. 2 · 33R2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-ru.jpg" width="195" height="283" style="width: 1.57em" alt="Flat top on ru followed by full i">
+            <span lang="mnc">ᡰᡠ ᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ju ing, dzi to<small>Vol. 2 · 11L6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-dzi.jpg" width="227" height="658" style="width: 2.08em" alt="The projecting left arm in dzi">
+            <span lang="mnc">ᠵᡠ ᡳᠩ᠈ ᡯᡳ ᡨᠣ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>dzi<small>Vol. 2 · 40L5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1712-short.jpg" width="204" height="160" style="width: 1.25em" alt="Short arm returning to the stem in dzi">
+            <span lang="mnc">ᡯ᠋ᡳ</span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">National Library of China · 御製避暑山莊詩 · 1712 · NLC033-010031378-538 and 539. Each reference gives the volume, scan, left or right page and column counted from the left. The live examples use modern Unicode selectors for the printed forms.</p>
+    </section>
+    <section class="chapter" aria-labelledby="primer-title">
+      <div class="chapter-intro">
+        <h2 id="primer-title">Loanword&nbsp;<i>h</i></h2>
+        <p>In the 1732 primer, three initials share a crossed head. Look to the right of the curve. <i>K</i> has no mark, <i>G</i> has a dot and <i>H</i> has a hollow ring. Compare the printed syllable on the left with Sora on the right, then change the weight to check the opening.</p>
+      </div>
+      <div class="facsimile primer">
+        <figure>
+          <figcaption>Ka<small>Scan 16</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-ka.jpg" width="86" height="73" style="width: 1.53em" alt="Printed Ka without a mark">
+            <span lang="mnc">ᠺᠠ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Ga<small>Scan 16</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-ga.jpg" width="98" height="73" style="width: 1.75em" alt="Printed Ga with a dot">
+            <span lang="mnc">ᡬᠠ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Ha<small>Scan 16</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-ha.jpg" width="101" height="73" style="width: 1.8em" alt="Printed Ha with a hollow ring beside the curve">
+            <span lang="mnc">ᡭᠠ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Ko<small>Scan 17</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-ko.jpg" width="90" height="61" style="width: 1.65em" alt="Printed Ko without a mark">
+            <span lang="mnc">ᠺᠣ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Go<small>Scan 17</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-go.jpg" width="92" height="61" style="width: 1.69em" alt="Printed Go with a dot">
+            <span lang="mnc">ᡬᠣ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Ho<small>Scan 17</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-ho.jpg" width="92" height="61" style="width: 1.69em" alt="Printed Ho with a ring beside the vowel loop">
+            <span lang="mnc">ᡭᠣ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Hai<small>Scan 21</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-hai.jpg" width="89" height="85" style="width: 1.8em" alt="Printed Hai ending in i">
+            <span lang="mnc">ᡭᠠᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Hoi<small>Scan 21</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-hoi.jpg" width="76" height="88" style="width: 1.68em" alt="Printed Hoi ending in i">
+            <span lang="mnc">ᡭᠣᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Har<small>Scan 23</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-har.jpg" width="84" height="101" style="width: 1.75em" alt="Printed Har ending in r">
+            <span lang="mnc">ᡭᠠᡵ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Hor<small>Scan 23</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-hor.jpg" width="86" height="105" style="width: 1.73em" alt="Printed Hor ending in r">
+            <span lang="mnc">ᡭᠣᡵ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Han<small>Scan 24</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-han.jpg" width="66" height="72" style="width: 1.59em" alt="Printed Han ending in n">
+            <span lang="mnc">ᡭᠠᠨ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Hon<small>Scan 24</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/1732-hon.jpg" width="70" height="78" style="width: 1.56em" alt="Printed Hon ending in n">
+            <span lang="mnc">ᡭᠣᠨ</span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">National Archives of Japan · Qingwen qimeng, volume 1 · 1732 · 278-0142. Capitals distinguish the loanword initials. The first two groups appear on opposite sides of leaf 9. The details show the syllables without their Chinese glosses or closing points.</p>
+    </section>
+    <section class="chapter" aria-labelledby="qimeng-title">
+      <div class="chapter-intro">
+        <h2 id="qimeng-title">The syllabary</h2>
+        <p>Read the 1732 print on the left and Sora on the right. The arm of <i>ts</i> crosses the upright where <i>dz</i> stops. Follow the fork of <i>sy</i>, the rings of <i>chi</i> and <i>zhi</i>, and the high dot of <i>pe</i>. The second row shows six different endings.</p>
+      </div>
+      <div class="facsimile primer">
+        <figure>
+          <figcaption>tse<small>I.18 R1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-tse.jpg" width="109" height="103" style="width: 1.51em" alt="Printed tse in Qingwen qimeng">
+            <span lang="mnc">ᡮᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>dze<small>I.18 R6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-dze.jpg" width="120" height="110" style="width: 1.62em" alt="Printed dze in Qingwen qimeng">
+            <span lang="mnc">ᡯᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>sy<small>I.19 R3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-sy.jpg" width="115" height="105" style="width: 1.56em" alt="Printed sy in Qingwen qimeng">
+            <span lang="mnc">ᠰᡟ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>chi<small>I.19 R4</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-chi.jpg" width="96" height="157" style="width: 1.13em" alt="Printed chi in Qingwen qimeng">
+            <span lang="mnc">ᡱᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>zhi<small>I.19 R5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-zhi.jpg" width="97" height="139" style="width: 1.19em" alt="Printed zhi in Qingwen qimeng">
+            <span lang="mnc">ᡷᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>pe<small>I.11 L5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-pe.jpg" width="132" height="105" style="width: 1.67em" alt="Printed pe in Qingwen qimeng">
+            <span lang="mnc">ᡦᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ar<small>I.22 L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-ar.jpg" width="101" height="137" style="width: 1.13em" alt="Printed ar in Qingwen qimeng">
+            <span lang="mnc">ᠠᡵ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>sang<small>I.26 L3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-sang.jpg" width="103" height="156" style="width: 1.36em" alt="Printed sang in Qingwen qimeng">
+            <span lang="mnc">ᠰᠠᠩ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ak<small>I.27 R5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-ak.jpg" width="129" height="137" style="width: 1.53em" alt="Printed ak in Qingwen qimeng">
+            <span lang="mnc">ᠠᡴ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ab<small>I.33 L6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-ab.jpg" width="108" height="123" style="width: 1.53em" alt="Printed ab in Qingwen qimeng">
+            <span lang="mnc">ᠠᠪ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>al<small>I.37 L2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-al.jpg" width="96" height="113" style="width: 1.24em" alt="Printed al in Qingwen qimeng">
+            <span lang="mnc">ᠠᠯ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>nam<small>I.39 L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-nam.jpg" width="110" height="115" style="width: 1.51em" alt="Printed nam in Qingwen qimeng">
+            <span lang="mnc">ᠨᠠᠮ</span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">Qingwen qimeng, volume 1. The labels give the volume and scan, followed by the page side and column. Count from the left on each page. The small closing points after groups of syllables are omitted.</p>
+    </section>
+    <section class="chapter" aria-labelledby="readings-title">
+      <div class="chapter-intro">
+        <h2 id="readings-title">In the later volumes</h2>
+        <p>Each row comes from a different volume. Start with the dialogues, then compare the short genitive <i>i</i> with <i>ni</i> after <i>gung</i>. In the dictionary, look for the vowel loop in <i>fungse</i> and the different heads of <i>ton</i> and <i>tun</i>.</p>
+      </div>
+      <div class="facsimile edition">
+        <figure>
+          <figcaption>bithe<small>II.2 R3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-bithe.jpg" width="237" height="368" style="width: 1.68em" alt="Printed bithe in Qingwen qimeng">
+            <span lang="mnc">ᠪᡳᡨᡥᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>jiderahū<small>II.3 R6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-jiderahu.jpg" width="186" height="466" style="width: 1.64em" alt="Printed jiderahū in Qingwen qimeng">
+            <span lang="mnc">ᠵᡳᡩᡝᡵᠠᡥᡡ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>boigon<small>II.62 L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-boigon.jpg" width="214" height="388" style="width: 1.84em" alt="Printed boigon in Qingwen qimeng">
+            <span lang="mnc">ᠪᠣᡳᡤᠣᠨ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ombi<small>II.62 L2</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-ombi.jpg" width="185" height="476" style="width: 1.36em" alt="Printed ombi in Qingwen qimeng">
+            <span lang="mnc">ᠣᠮᠪᡳ᠉</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fi<small>III.3 L6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-fi.jpg" width="57" height="69" style="width: 1.34em" alt="Printed fi in Qingwen qimeng">
+            <span lang="mnc">ᡶᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>i<small>III.8 R5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-i.jpg" width="54" height="49" style="width: 1.14em" alt="Printed i in Qingwen qimeng">
+            <span lang="mnc">ᡳ᠋</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>jeo gung ni<small>III.10 L1</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-jeo.jpg" width="95" height="226" style="width: 2.01em" alt="Printed jeo gung ni in Qingwen qimeng">
+            <span lang="mnc">ᠵᡝᠣ ᡤᡠᠩ ᠨᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>suweni<small>III.10 L6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-suweni.jpg" width="67" height="146" style="width: 1.46em" alt="Printed suweni in Qingwen qimeng">
+            <span lang="mnc">ᠰᡠᠸᡝᠨᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fengse<small>IV.5 L3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-fengse.jpg" width="81" height="135" style="width: 1.9em" alt="Printed fengse in Qingwen qimeng">
+            <span lang="mnc">ᡶᡝᠩᠰᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fungse<small>IV.5 L3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-fungse.jpg" width="84" height="146" style="width: 1.9em" alt="Printed fungse in Qingwen qimeng">
+            <span lang="mnc">ᡶᡠᠩᠰᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>ton<small>IV.8 L4</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-ton.jpg" width="86" height="100" style="width: 1.49em" alt="Printed ton in Qingwen qimeng">
+            <span lang="mnc">ᡨᠣᠨ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>tun<small>IV.8 L4</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/qm-tun.jpg" width="86" height="118" style="width: 1.49em" alt="Printed tun in Qingwen qimeng">
+            <span lang="mnc">ᡨᡠᠨ</span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">National Archives of Japan, 278-0142, volumes 2–4. The Chinese loans <i>fengse</i> (basin) and <i>fungse</i> (powder) both have sloping strokes. In <i>fengse</i> the stroke extends farther to the right. The first variation selector requests the short isolated <i>i</i> above.</p>
+    </section>
+    <section class="chapter" aria-labelledby="fengse-title">
+      <div class="chapter-intro">
+        <h2 id="fengse-title">The first stroke of <i>fengse</i></h2>
+        <p>Where does the stroke begin? In <i>fe</i> it crosses the stem from the right. In <i>fi</i> it starts on the stem. Both printings of <i>fengse</i> (basin) show the longer stroke. Follow its inward turn at the left, then compare <i>fengseku</i> (small basin) with <i>fileku</i> (brazier).</p>
+      </div>
+      <div class="facsimile primer">
+        <figure>
+          <figcaption>fe<small>I.16 R5</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-fe.jpg" width="84" height="69" style="width: 1.65em" alt="Printed fe in the Sanhuaitang printing">
+            <span lang="mnc">ᡶᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fi<small>I.16 R6</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-fi.jpg" width="67" height="82" style="width: 1.05em" alt="Printed fi in the Sanhuaitang printing">
+            <span lang="mnc">ᡶᡳ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fengse<small>IV.5 L3</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-basin.jpg" width="85" height="140" style="width: 1.72em" alt="Printed fengse in the Sanhuaitang printing">
+            <span lang="mnc">ᡶᡝᠩᠰᡝ</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fengse<small>36.20</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-pot.jpg" width="104" height="239" style="width: 1.43em" alt="Printed fengse in the imperial dictionary">
+            <span lang="mnc">ᡶᡝᠩᠰᡝ᠈</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fengseku<small>36.20</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-small.jpg" width="90" height="289" style="width: 1.23em" alt="Printed fengseku in the imperial dictionary">
+            <span lang="mnc">ᡶᡝᠩᠰᡝᡴᡠ᠈</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>fileku<small>36.20</small></figcaption>
+          <div class="source-pair">
+            <img src="manchu/f-fire.jpg" width="92" height="204" style="width: 1.49em" alt="Printed fileku in the imperial dictionary">
+            <span lang="mnc">ᡶᡳᠯᡝᡴᡠ᠈</span>
+          </div>
+        </figure>
+      </div>
+      <p class="source-credit">The first three details come from the Sanhuaitang printing of <i>Qingwen qimeng</i>, volumes I and IV. The last three come from the imperial dictionary <i>Yuzhi zengding Qingwen jian</i>, book 36, scan 20, left page. Its single points follow the headwords. Both examples of <i>fengse</i> use ordinary Manchu spelling.</p>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const sample = document.querySelector("#sample");
+    const field = document.querySelector(".field");
+    const measure = document.querySelector(".measure");
+    const weight = document.querySelector("#weight");
+    const italic = document.querySelector("#italic");
+    const alphabet = document.querySelector("#alphabet");
+    const letters = "ᠠᡝᡳᡟᠣᡠᡡᠨᠩᡴᡤᡥᠪᡦᠰᡧᡨᡩᠯᠮᠴᠵᠶᡵᡶᠸᠺᡬᡭᡮᡯᡰᡱᡷ";
+
+    function showLetters() {
+      const position = form.elements.position.value;
+      const before = position === "medi" || position === "fina" ? "᠊" : "";
+      const after = position === "medi" || position === "init" ? "᠊" : "";
+      alphabet.replaceChildren();
+      for (const letter of letters + "᠈᠉") {
+        const cell = document.createElement("div");
+        const glyph = document.createElement("span");
+        const code = document.createElement("small");
+        glyph.lang = "mnc";
+        const punctuation = !letters.includes(letter);
+        if (punctuation) cell.className = "punctuation";
+        glyph.textContent = punctuation ? letter : before + letter + after;
+        code.textContent = "U+" + letter.codePointAt(0).toString(16).toUpperCase();
+        cell.append(glyph, code);
+        alphabet.append(cell);
+      }
+    }
+    document.querySelector(".positions").addEventListener("change", showLetters);
+    showLetters();
+
+    // Preserve the three narrow spaces before genitive i when restoring
+    // the printed column breaks. Only an ordinary space separates groups.
+    const lingzhi = document.querySelector(".passages p").textContent.split(" ");
+    const breaks = [0, 4, 9, lingzhi.length];
+    document.querySelectorAll('[aria-labelledby="lingzhi-title"] .source-pair span').forEach((column, i) => {
+      column.textContent = lingzhi.slice(breaks[i], breaks[i + 1]).join(" ");
+    });
+
+    function fit() {
+      // Measure shaped words, including a blank column after a final newline.
+      measure.textContent = sample.value + "\u200B";
+      const ink = measure.getBoundingClientRect();
+      const width = ink.width / 100 + .44;
+      const height = Math.max(3, ink.height / 100 + .2);
+      const size = Math.min(field.clientWidth / width, field.clientHeight / height);
+      // Let longer passages flow into new columns at word boundaries.
+      const minimum = sample.value.includes(" ") ? 24 : 16;
+      sample.style.fontSize = Math.max(minimum, Math.floor(size)) + "px";
+      sample.style.width = "min(100%, " + width + "em)";
+      if (size < minimum) sample.style.width = Math.min(field.clientWidth, sample.scrollWidth + 1) + "px";
+    }
+
+    function update() {
+      const style = document.body.style;
+      style.setProperty("--weight", weight.value);
+      style.setProperty("--style", italic.checked ? "italic" : "normal");
+      weight.style.setProperty("--fill", (weight.value - weight.min) / (weight.max - weight.min) * 100 + "%");
+      document.querySelector("output").value = weight.value;
+      fit();
+    }
+    document.querySelector("#edit").addEventListener("click", () => {
+      sample.focus();
+      sample.select();
+    });
+    sample.addEventListener("input", fit);
+    new ResizeObserver(fit).observe(field);
+    document.fonts.addEventListener("loadingdone", fit);
+    form.addEventListener("input", update);
+    form.addEventListener("reset", () => {
+      sample.value = sample.defaultValue;
+      sample.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        showLetters();
+        update();
+      });
+    });
+    update();
+  </script>
+</body>
+</html>

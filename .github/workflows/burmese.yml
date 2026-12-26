@@ -1,0 +1,145 @@
+name: Sora Burmese
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build both styles and all desktop and web formats
+        run: bash sources/build.sh --burmese --output .build/burmese
+      - name: Check every face and package the Burmese edition
+        run: |
+          python sources/check.py --fonts .build/burmese --burmese
+          python sources/check_spacing.py --fonts .build/burmese
+          python sources/package_burmese.py --fonts .build/burmese
+          python sources/package_burmese.py --fonts .build/burmese --variable-only
+          unzip -q dist/Sora-Burmese.zip -d .build/unpacked
+          (cd .build/unpacked && sha256sum -c SHA256SUMS)
+          unzip -q dist/Sora-Burmese-Variable.zip -d .build/variable-package
+          (cd .build/variable-package && sha256sum -c SHA256SUMS)
+          diff -qr .build/unpacked/variable .build/variable-package/variable
+          for file in .build/variable-package/woff2/*; do
+            cmp "$file" ".build/unpacked/woff2/$(basename "$file")"
+          done
+          for format in variable ttf otf woff2; do
+            diff -qr ".build/burmese/$format" ".build/unpacked/$format"
+          done
+          cmp dist/Sora-Burmese.html .build/unpacked/Sora-Burmese.html
+          grep -F 'notofonts/myanmar' .build/unpacked/OFL.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Burmese
+          path: |
+            dist/Sora-Burmese.zip
+            dist/Sora-Burmese-Variable.zip
+            dist/Sora-Burmese.html
+          if-no-files-found: error
+
+  macos:
+    needs: package
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sora-Burmese
+          path: .build/download
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare the packaged faces in Core Text and HarfBuzz
+        run: |
+          python -m pip install "$(grep '^uharfbuzz==' requirements.txt)"
+          unzip -q .build/download/Sora-Burmese.zip -d .build/unpacked
+          python sources/check_burmese_macos.py --fonts .build/unpacked
+
+  windows:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sora-Burmese
+          path: .build/download
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract the checked package
+        id: unpack
+        shell: pwsh
+        run: Expand-Archive -LiteralPath .build/download/Sora-Burmese.zip -DestinationPath .build/unpacked
+      - name: Install the pinned DirectWrite comparison dependencies
+        shell: pwsh
+        run: |
+          $packages = Get-Content requirements.txt | Where-Object { $_ -match '^(uharfbuzz|skia-pathops|fonttools\[woff\])==' }
+          python -m pip install @packages
+      - name: Identify the checked-in Sora edition
+        id: fonts
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          from fontTools.ttLib import TTFont
+
+          # The checkout can contain a different Sora edition. If any desktop
+          # face includes Burmese, require the entire multilingual set to pass.
+          files = (Path("fonts") / fmt / face.name for fmt in ("variable", "otf", "ttf")
+                   for face in Path(".build/unpacked", fmt).iterdir())
+          for path in files:
+              if not path.is_file():
+                  continue
+              with TTFont(path, lazy=True) as font:
+                  if 0x1000 in font.getBestCmap():
+                      with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                          print("shared=true", file=output)
+                      break
+          else:
+              print("::notice::Checked-in Sora has no Burmese. Testing the Sora Burmese package only.")
+      - name: Compile the native Windows DirectWrite probe with MSVC
+        id: probe
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          cl /nologo /utf-8 /std:c++17 /EHsc /O2 /MT /Fo.build\Burmese.obj /Fe.build\Burmese.exe sources\qa\burmese\windows\directwrite.cpp
+      - name: Check Sora Burmese in system DirectWrite
+        run: python sources/check_burmese_directwrite.py --fonts .build/unpacked --exe .build/Burmese.exe
+      - name: Check multilingual Sora in system DirectWrite
+        if: "!cancelled() && steps.probe.outcome == 'success' && steps.fonts.outputs.shared == 'true'"
+        run: python sources/check_burmese_directwrite.py --fonts fonts --exe .build/Burmese.exe
+      - name: Render the Sora Burmese package in WPF without installing it
+        if: "!cancelled() && steps.unpack.outcome == 'success'"
+        shell: powershell
+        run: |
+          .\sources\check_burmese_windows.ps1 -FamilyName 'Sora Burmese' -Fonts .build/unpacked -OutputDirectory dist/Burmese-Windows
+      - name: Render multilingual Sora in WPF without installing it
+        if: "!cancelled() && steps.fonts.outputs.shared == 'true'"
+        shell: powershell
+        run: |
+          .\sources\check_burmese_windows.ps1 -FamilyName Sora -Fonts fonts -OutputDirectory dist/Burmese-Windows
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sora-Burmese-Windows
+          path: dist/Burmese-Windows/*.png
+          if-no-files-found: warn

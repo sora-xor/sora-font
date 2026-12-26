@@ -1,0 +1,5 @@
+-r requirements.txt
+fontbakery[googlefonts]==1.1.0
+shaperglot==1.2.0
+gfsubsets==2025.11.4
+glyphsets==1.1.0

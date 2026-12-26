@@ -1,0 +1,88 @@
+name: Sora Tibetan
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/tibetan.yml"
+      - "sources/extensions/tibetan*"
+      - "sources/extensions/dzongkha*.py"
+      - "sources/optimize_dzongkha.py"
+      - "sources/extensions/spacing.py"
+      - "sources/*tibetan.py"
+      - "sources/tibetan/**"
+      - "docs/sora-tibetan.png"
+
+permissions:
+  contents: read
+
+jobs:
+  tibetan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FONTS: .build/sora-tibetan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: bash sources/build.sh --tibetan --output "$FONTS"
+      - name: Check outlines, spacing and desktop metadata
+        run: |
+          python sources/check_outlines.py --fonts "$FONTS"
+          python sources/check_spacing.py --fonts "$FONTS"
+          for format in ttf otf; do
+            fontbakery check-universal --skip-network --error-code-on WARN \
+              --loglevel WARN --json ".build/$format.json" "$FONTS/$format/"*tf
+          done
+          fontbakery check-universal --skip-network --error-code-on FAIL \
+            --loglevel WARN --json .build/variable.json "$FONTS/variable/"*.ttf
+      - name: Check every export and verify the extracted package
+        run: |
+          python sources/package_tibetan.py --fonts "$FONTS" --include-otf
+          for kit in Sora-Tibetan Sora-Tibetan-Variable; do
+            unzip -q "dist/$kit.zip" -d .build/unpacked
+            (cd ".build/unpacked/$kit" && sha256sum --check SHA256SUMS)
+          done
+          release=.build/unpacked/Sora-Tibetan
+          cmp dist/Sora-Tibetan.html "$release/Try Sora.html"
+          diff -qr "$FONTS/variable" .build/unpacked/Sora-Tibetan-Variable/variable
+          for format in ttf otf woff2; do
+            diff -qr "$FONTS/$format" "$release/$format"
+          done
+      - name: Verify compact variable fonts against the original drawings
+        run: |
+          python sources/compact_tibetan.py --fonts "$FONTS"
+          unzip -q dist/Sora-Tibetan-Compact.zip -d .build/unpacked
+          (cd .build/unpacked/Sora-Tibetan-Compact && sha256sum --check SHA256SUMS && test -x "Sora Tibetan.command")
+          for style in Upright Italic; do
+            tar -xJf "dist/Sora-Tibetan-$style.tar.xz" -C .build/unpacked
+            (cd ".build/unpacked/Sora-Tibetan-$style" && sha256sum --check SHA256SUMS)
+          done
+          fontbakery check-universal --skip-network --error-code-on FAIL \
+            --loglevel WARN --json .build/compact.json .build/unpacked/Sora-Tibetan-{Upright,Italic}/*.ttf
+      - name: Verify standalone TrueType fonts and their variation data
+        run: |
+          python sources/ttf_tibetan.py --fonts "$FONTS"
+          (cd dist/Sora-Tibetan-TTF && sha256sum --check SHA256SUMS)
+          mkdir -p .build/standalone/variable
+          cp dist/Sora-Tibetan-TTF/*.ttf .build/standalone/variable/
+          python sources/check_spacing.py --fonts .build/standalone
+          fontbakery check-universal --skip-network --error-code-on FAIL \
+            --loglevel WARN --json .build/standalone.json dist/Sora-Tibetan-TTF/*.ttf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Tibetan
+          path: |
+            dist/Sora-Tibetan.zip
+            dist/Sora-Tibetan-Variable.zip
+            dist/Sora-Tibetan-Compact.zip
+            dist/Sora-Tibetan-Upright.tar.xz
+            dist/Sora-Tibetan-Italic.tar.xz
+            dist/Sora-Tibetan-TTF/
+            dist/Sora-Tibetan.html
+            .build/*.json
+          include-hidden-files: true

@@ -1,0 +1,152 @@
+FONTLOG for Sora
+
+Sora KR 2.101
+
+* Adjusted the spacing of historical initials and finals to prevent
+  collisions in dense blocks. Added outline clearance tests.
+* Added half-width Hangul, full-width forms, enclosed letters, Korean
+  punctuation and unit signs. Updated the average advance and preserved
+  PostScript glyph names for printing.
+* Added a separate web package that loads Hanja ranges on demand.
+
+2.100 — release candidate
+
+Core family
+
+* Adjusted Latin spacing for K and A, narrow accented vowels, and
+  Slovak and Czech carons. Added tests for pair and accent collisions.
+* Improved Cyrillic stress marks and lower accents, including ң.
+* Added a complete self-hosted web package and Windows Office tests.
+* Added 36 Cyrillic and 24 Latin and modifier characters, including
+  Ӕ, Ҥ, Ѣ, Ĳ, Ʒ and Ǿ, in all weights and both styles.
+* Positioned combining marks on the new letters and corrected dot
+  removal under accents in į, ĳ, Ukrainian і and Cyrillic ј.
+* Raised Cyrillic stress marks over б, ф, ђ, ћ, Ґ and ґ and adjusted
+  their spacing over a macron or dieresis. Restored lower attachments
+  on А, а, Ӑ and ӑ and moved commas below central descenders.
+* Replaced the two-S placeholder with a single capital sharp S. Joined
+  the asterisk arms and retained the original split design in ss01.
+* Corrected the italic ogonek anchors and aligned terminals in the
+  Regular master. Rebuilt the comparison signs without overlap seams.
+* Removed the encoded soft hyphen so text layout engines can handle
+  discretionary breaks. Kept the hyphen and its uppercase alternate.
+* Added a Google Fonts article, multilingual specimen and subset review.
+* Restored the italic Glyphs source using Simon Cozens' correction in
+  https://github.com/sora-xor/sora-font/pull/23 and fixed style linking,
+  accent positioning and weight mapping.
+* Added the upright Medium instance, consistent line metrics, matching
+  variable font menus and static Thin through ExtraBold in both styles.
+* Added Cyrillic drawings, including Ukrainian and Kazakh letters, the
+  numero sign, a lowercase counterpart for Ǻ and isolated accent forms.
+* Completed the Bashkir alphabet with Ҙҙ, Ҡҡ and Ҫҫ. The drawings reuse
+  the K/k diagonals and adapt the Latin ogonek for the lower hooks.
+* Adjusted italic punctuation around Ғ, Ҙ and related Cyrillic forms.
+  Kept the combining comma below clear of right-hand descenders.
+* Added Turkish lira, ruble, tenge, tugrik, hryvnia, Indian rupee, won and bitcoin
+  signs in proportional and tabular widths, plus the OpenType zero feature.
+* Restored letter kerning in italics, reviewed diagonal pairs and added
+  Cyrillic class kerning.
+* Matched mathematical operator widths across all weights and removed
+  collapsed points in the interpolated static TrueType outlines.
+* Added webfonts, a local interactive specimen, automated checks, source
+  exports, and optional Windows Office families with real bold faces.
+
+Additional scripts in separate builds
+
+* Adapted the Noto Sans Mongolian outlines and shaping rules for Sora.
+  Drew new O/U loops and punctuation, matched the figures to the Latin
+  masters and added vertical and Cyrillic proofs. See documentation/Mongolian.md.
+* Drew Manchu positional forms, syllables and punctuation for both styles.
+  Corrected final k and ng, the two dots on marked k, and the joined
+  vowel loops. Separated the flags in niyalma and the medial t and d
+  forms before a and e. Added joined forms to the vertical specimen.
+  See documentation/Manchu.md for the shared Mongolian source and credits.
+
+* Added Sora Egyptian with 5,067 signs, simple vertical pairs and
+  standalone mirroring. See documentation/Egyptian.md for original
+  drawings, UniHieroglyphica credits and layout limits.
+* Drew all 50 Thaana characters for Divehi in both styles. Added
+  above and below anchors, a bilingual specimen and checks for all
+  429 combinations of letters with vowel signs and sukun.
+* Added original Arabic drawings, contextual joining, lam–alef ligatures,
+  vowel positioning and Arabic-Indic figures with tabular alternates.
+  Added a bilingual proof and tests for joins and counters across weights.
+  Adjusted lam–alef sidebearings, the spacing of initial yeh and the
+  placement of vowels on zay and yeh with hamza. Added checks for
+  touching marks, separate dots on teh marbuta and clipping in heavy text.
+* Included Arabic and Thaana in all main static TTF, OTF and WOFF2
+  styles. Reserved space for the tallest Thaana vowel at each master
+  so marks above dotted consonants fit within the existing line height.
+
+* Added Urdu joining forms, retroflex letters, vowel marks, punctuation
+  and proportional and tabular Urdu numerals to both styles. Urdu now
+  uses Nastaliq-inspired bowls and tails with descending cursive joins.
+  The Urdu edition uses these forms by default. See documentation/Urdu.md.
+* Added Unicode Burmese, including stacked consonants, kinzi and
+  tabular figures. Adapted the Myanmar outlines and shaping rules from
+  Noto Sans Myanmar 2.107. See documentation/Burmese.md for credits.
+* Added contextual spacing after tall AA with asat, cleared marks in
+  heavy weights and preserved spacing vowel advances. Fonts with Burmese
+  use 1.7 em default line spacing. The compact desktop edition now has
+  its own family name, Sora Burmese.
+
+* Added Khmer and Khmer Symbols across all weights and italics. Adapted
+  Noto Sans Khmer 2.004 with Sora's arch and zero curves, mark positioning
+  and tabular figures. See documentation/Khmer.md for sources and credits.
+* Joined Khmer vowel strokes across the weight range. Separated the low
+  vowels in ទ្រួ and ទ្រូ and adjacent signs in សេរីនៃ and វិរិយៈ.
+  Added an advance for the unsplit vowel ើ in glyph palettes.
+
+* Added 266 original Dzongkha forms for letters, stacked consonants,
+  lower vowels, figures and punctuation. Added a Dzongkha specimen
+  and tests for language selection, shaping and weight variation.
+* Adapted Noto Serif Tibetan for Sora, including stacked consonants,
+  vowels and marks. Drew new Tibetan decimal figures, tsheg and shad.
+  Adjusted punctuation spacing after lower vowels and the positioning
+  of nasal signs. Restored contextual ra forms in extended stacks.
+  Increased vertical metrics to leave room for stacked syllables.
+  See documentation/Tibetan.md for sources and credits.
+
+* Added Sora KR with original Hangul drawings for all 11,172 modern
+  syllables, historical Hangul composition, tone marks, standalone jamo
+  and 30,289 Hanja code points. Adapted historical forms, layout rules
+  and Korean ideographs from Noto Sans CJK KR 2.004. Added upright and
+  italic variable fonts, a Korean specimen and composition checks.
+* Added original Hebrew letters and final forms, vowel points, cantillation,
+  punctuation, Yiddish digraphs and the shekel sign in both widths.
+  Added a right-to-left Hebrew specimen and mark positioning checks.
+  Adjusted meteg, holam and cantillation spacing, including contextual
+  vowel placement under qof. Replaced the reflected nun component with
+  an outline and added collision checks across the weight range.
+* Added 1,638 cuneiform characters to Sora across all weights and italics,
+  including Early Dynastic signs, archaic numerals, Ugaritic and Old Persian.
+  Revised 268 drawings after comparing the six sets with reference charts.
+  Added a sign index, an Akkadian and English reading proof and tests for
+  revised stroke details and collapsed contours in static fonts.
+  See documentation/Cuneiform.md in the repository for sources and credits.
+* Added Sora JP with original full- and half-width hiragana and katakana.
+  Drew small, voiced, historical and vertical kana across three masters.
+  Adapted kanji from Noto Sans CJK JP 2.004. Added width features,
+  ideographic variants and Japanese specimen and shaping tests.
+* Packaged Sora JP with an offline kana chart and web stylesheet. Fixed
+  voicing pairs, vertical punctuation, two-cell iteration marks, and
+  Windows clipping. Added desktop and web outline comparisons.
+* Added Sora SC with 34,184 Han characters, including all 8,105 standard
+  Chinese characters, and Pinyin in both styles. Drew geometric Hanzi,
+  adapted Source Han Sans SC and Plangothic, and added a specimen and
+  coverage checks. See documentation/SimplifiedChinese.md for credits.
+* Corrected Sora SC tone placement on M and spacing in Tǐyù and Xī’ān.
+  Kept full-width text on its grid, fixed vertical repeat signs, and
+  separated radical glyph IDs for PDF text search. Removed stray strokes
+  in three rare Hanzi and preserved gaps in dense ExtraBold forms.
+* Added Sora TC and Sora TC Ext with 65,905 Han characters across two
+  variable families. Drew geometric forms and centered punctuation,
+  adapted Source Han Sans TC and Plangothic, and added Zhuyin, regional
+  forms and vertical layout. See documentation/TraditionalChinese.md.
+* Corrected Traditional Chinese full-width ligatures, vertical tone
+  placement, two-cell dashes and repeat marks. Repaired thin strokes in
+  16 rare characters and restored PostScript glyph names. Packaging now
+  checks desktop and web outlines together and writes a ZIP checksum.
+* Separated Han characters from dictionary radicals for searchable PDFs.
+  Added nine phonetic capitals and a separate Sora TC web package that
+  loads character ranges on demand.

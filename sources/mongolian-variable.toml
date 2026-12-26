@@ -1,0 +1,4 @@
+# The desktop variable TTFs carry five optical masters and matching positioning.
+# The release workflow checks the compressed webfonts separately.
+[file_size]
+WARN_SIZE = 2202009  # 2.1 MiB

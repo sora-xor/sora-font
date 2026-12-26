@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font android:font="@font/sora_urdu_thin" android:fontStyle="normal" android:fontWeight="100" />
+    <font android:font="@font/sora_urdu_thin_italic" android:fontStyle="italic" android:fontWeight="100" />
+    <font android:font="@font/sora_urdu_extralight" android:fontStyle="normal" android:fontWeight="200" />
+    <font android:font="@font/sora_urdu_extralight_italic" android:fontStyle="italic" android:fontWeight="200" />
+    <font android:font="@font/sora_urdu_light" android:fontStyle="normal" android:fontWeight="300" />
+    <font android:font="@font/sora_urdu_light_italic" android:fontStyle="italic" android:fontWeight="300" />
+    <font android:font="@font/sora_urdu_regular" android:fontStyle="normal" android:fontWeight="400" />
+    <font android:font="@font/sora_urdu_italic" android:fontStyle="italic" android:fontWeight="400" />
+    <font android:font="@font/sora_urdu_medium" android:fontStyle="normal" android:fontWeight="500" />
+    <font android:font="@font/sora_urdu_medium_italic" android:fontStyle="italic" android:fontWeight="500" />
+    <font android:font="@font/sora_urdu_semibold" android:fontStyle="normal" android:fontWeight="600" />
+    <font android:font="@font/sora_urdu_semibold_italic" android:fontStyle="italic" android:fontWeight="600" />
+    <font android:font="@font/sora_urdu_bold" android:fontStyle="normal" android:fontWeight="700" />
+    <font android:font="@font/sora_urdu_bold_italic" android:fontStyle="italic" android:fontWeight="700" />
+    <font android:font="@font/sora_urdu_extrabold" android:fontStyle="normal" android:fontWeight="800" />
+    <font android:font="@font/sora_urdu_extrabold_italic" android:fontStyle="italic" android:fontWeight="800" />
+</font-family>

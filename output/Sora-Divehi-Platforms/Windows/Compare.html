@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora · Divehi in Windows text fields</title>
+<style>
+@font-face{font-family:Sora;src:url("../../../docs/fonts/Sora[wght].woff2");font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}
+body{color:#1b2529;background:#f6f5f0;font:400 15px/1.6 Sora,system-ui,sans-serif;margin:0}
+main{max-width:1080px;padding:clamp(18px,4vw,46px);margin:auto}
+header,section,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #bed0cd;padding-bottom:16px}
+header b{font-size:21px;letter-spacing:-.04em}header b span{color:#bc402c}
+.small{letter-spacing:.09em;font-size:11px;font-weight:600;text-transform:uppercase;color:#48605f}
+h1{font-size:clamp(26px,4.4vw,46px);font-weight:600;line-height:1.2;letter-spacing:-.048em;margin:.85em 0 .3em}
+p{margin:0;max-width:77ch}
+section{margin:28px 0 16px;align-items:end;justify-content:flex-start}
+label{display:grid;gap:6px}
+select,button{font:inherit;color:inherit;background:#fff;border:1px solid #bbc6c4;border-radius:7px;padding:10px 14px;min-height:46px;cursor:pointer}
+button{margin-left:auto}button[aria-pressed=true]{color:#005c50;background:#e0f2ec;border-color:#69a999}
+article{border:1px solid #d3d9d6;border-radius:10px;margin:14px 0;overflow:hidden;background:#fff}
+.row{padding:12px 20px;gap:2px 10px;font-size:14px;border-bottom:1px solid #edf0ed}
+.row span{color:#56706a;font-size:13px}.before .row b{color:#983020}.after .row b{color:#006352}
+.viewport{display:block;width:100%;height:auto;overflow:hidden}
+aside{display:flex;gap:14px;align-items:baseline;margin-top:15px;padding:10px 0 20px;font-size:14px}
+#delta{font-weight:600;color:#006352}
+footer{border-top:1px solid #bed0cd;margin-top:8px;padding-top:17px;font-size:12px;color:#455c5a}
+a{color:#006352;text-underline-offset:3px}
+.tone{color:#56706a;font-size:13px}
+@media(max-width:700px){header{gap:5px}section{gap:10px}button{margin:0}article .row{padding:10px 13px}aside{display:block}label,select,button{width:100%}footer{align-items:start}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Sora <span>·</span> Divehi</b><span class="small">Win32 EDIT &nbsp; / &nbsp; ARM64 &nbsp; / &nbsp; 42 px</span></header>
+<h1>Lower vowels in Windows text fields</h1>
+<p>At 42 px, the original field clipped the lower strokes of <bdi lang="dv" dir="rtl">ތި ތީ ހި</bdi>. The revised field uses the height Windows measured for Sora, plus 8 px of padding. All 12 lines matched the tall reference exactly.</p>
+<section aria-label="Compare native images">
+<label><span class="small">Style</span><select id="face"><option>Regular</option><option>Italic</option><option>Bold</option><option>Bold Italic</option></select></label>
+<label><span class="small">Sample</span><select id="sample"><option>Divehi and English</option><option selected>Ten vowels and sukun</option><option>Letters and punctuation</option></select></label>
+<button id="zoom" aria-pressed="true">Show whole line</button>
+</section>
+<article class="before">
+<div class="row"><b>Fixed height · 88 px</b><span>80 px of usable space</span></div>
+<svg class="viewport" id="short" role="img" aria-label="Original Windows capture with clipped lower vowels" viewBox="750 20 210 68">
+<rect x="0" y="0" width="960" height="88" fill="white"/>
+<image width="960" height="1056" href="EDIT-88.png" y="-88"/>
+</svg>
+</article>
+<article class="after">
+<div class="row"><b>Measured height · 122 px</b><span>114 px of usable space</span></div>
+<svg class="viewport" id="tall" role="img" aria-label="Windows reference with complete lower vowels" viewBox="750 20 210 68">
+<image width="960" height="1920" href="EDIT.png" y="-160"/>
+</svg>
+</article>
+<aside><div id="delta" aria-live="polite"></div><div class="tone">Both panels use the same font file. Magnification scales the captured Windows pixels.</div></aside>
+<footer><span>Microsoft Windows Validation OS 10.0.26100.10068 · Sora 2.100</span><a href="ARM64/EDIT/edit.txt">Windows measurements</a><a href="EDIT.png">Original reference image</a></footer>
+</main>
+<script>
+const choose=id=>document.getElementById(id);
+const face=choose("face"),sample=choose("sample"),zoom=choose("zoom");
+const missing=[84,56,142,92,57,146,116,76,191,116,76,191];
+function refresh(){
+ const row=3*face.selectedIndex+sample.selectedIndex;
+ const close=zoom.getAttribute("aria-pressed")==="true";
+ zoom.textContent=close?"Show whole line":"Zoom in on lower vowels";
+ const box=close?["750 20 210 68","750 20 210 68","375 20 210 68"][sample.selectedIndex]:"305 12 655 76";
+ for(const [id,height] of [["short",88],["tall",160]]){
+   const svg=choose(id);
+   svg.setAttribute("viewBox",box);
+   svg.querySelector("image").setAttribute("y",-height*row);
+ }
+ choose("delta").textContent=missing[row]+" pixels restored in this line";
+}
+face.addEventListener("change",refresh);
+sample.addEventListener("change",refresh);
+zoom.addEventListener("click",()=>{zoom.setAttribute("aria-pressed",zoom.getAttribute("aria-pressed")==="false");refresh()});
+refresh();
+</script>
+</body>
+</html>

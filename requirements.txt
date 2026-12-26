@@ -9,5 +9,7 @@ brotli==1.2.1
 ttfautohint-py==0.6.1
 cffsubr==0.4.0
 uharfbuzz==0.57.0
+freetype-py==2.3.0
+pillow==13.0.0
 opentype-sanitizer==9.2.0
 fontbakery==1.1.0

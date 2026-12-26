@@ -1,0 +1,34 @@
+Sora SC Validation OS 
+
+Microsoft Windows [Version 10.0.26100.10068]
+C:\windows ARM64 
+ Volume in drive C is CORESYSTEM
+ Volume Serial Number is EA56-69AE
+
+ Directory of C:\windows\System32
+
+11/11/2026  05:51 AM         4,730,368 DWrite.dll
+               1 File(s)      4,730,368 bytes
+               0 Dir(s)  31,037,870,080 bytes free
+ Volume in drive C is CORESYSTEM
+ Volume Serial Number is EA56-69AE
+
+ Directory of C:\windows\Fonts
+
+12/26/2026  02:04 AM    <DIR>          ..
+11/11/2026  05:51 AM           111,108 lucon.ttf
+               1 File(s)        111,108 bytes
+               1 Dir(s)  31,037,870,080 bytes free
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    EditionID    REG_SZ    WinVOS
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    BuildLabEx    REG_SZ    26100.10068.arm64fre.ge_release_svc_prod3.261110-2249
+
+        1 file(s) copied.
+        1 file(s) copied.
+Launcher returned 0 
+Second run code 0 
+Exiting 

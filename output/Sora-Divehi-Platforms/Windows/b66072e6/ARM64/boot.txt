@@ -1,0 +1,39 @@
+
+Microsoft Windows [Version 10.0.26100.10068]
+Native Windows platform ARM64 
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    EditionID    REG_SZ    WinVOS
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    BuildLabEx    REG_SZ    26100.10068.arm64fre.ge_release_svc_prod3.261110-2249
+
+ Volume in drive C is CORESYSTEM
+ Volume Serial Number is EA56-69AE
+
+ Directory of C:\windows\System32
+
+11/11/2026  05:51 AM         4,730,368 DWrite.dll
+               1 File(s)      4,730,368 bytes
+               0 Dir(s)  29,317,447,680 bytes free
+Kit exit 0 
+
+Microsoft Windows [Version 10.0.26100.10068]
+Architecture ARM64 
+Using DWriteCreateFactory
+Shaped 23976 runs, rasterized 71928 samples
+Matched 23976 runs.
+PASS - DirectWrite matched all reference positions and rasterized every sample. 
+Repeat exit 0 
+Using DWriteCreateFactory
+Shaped 23976 runs, rasterized 71928 samples
+Isolated exit 0 
+Using DWriteCreateFactory
+Shaped 1188 runs, rasterized 3564 samples
+Raster exit 0 
+Using DWriteCreateFactory
+Shaped 25596 runs, rasterized 102384 samples
+Edit exit 0 
+Paragraph exit 0 
+DONE 

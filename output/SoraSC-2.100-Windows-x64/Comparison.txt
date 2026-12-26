@@ -1,0 +1,25 @@
+Sora SC 2.100 Windows x64 and ARM64
+
+The two x64 runs produced identical probe output.
+Both current variable TTFs match the release ZIP and the files in the guest.
+ARM64 probe output SHA-256  2346f573e456d44ce6adcf96c30de34128c29d1df7475e5e8179df3204e5af62
+x64 probe output SHA-256    2346f573e456d44ce6adcf96c30de34128c29d1df7475e5e8179df3204e5af62
+Probe outputs match byte for byte
+
+Style   Weight    x64 ink    ARM64 ink    x64 rare    ARM64 rare
+Upright    100      16624        16624        6118          6118
+Upright    200      24937        24937        8329          8329
+Upright    300      32303        32303       10213         10213
+Upright    400      40302        40302       12556         12556
+Upright    500      45952        45952       13833         13833
+Upright    600      52631        52631       15216         15216
+Upright    700      57377        57377       16346         16346
+Upright    800      63548        63548       17562         17562
+Italic     100      16622        16622        6145          6145
+Italic     200      24752        24752        8259          8259
+Italic     300      32418        32418       10182         10182
+Italic     400      40226        40226       12615         12615
+Italic     500      46282        46282       13858         13858
+Italic     600      52363        52363       15139         15139
+Italic     700      57589        57589       16261         16261
+Italic     800      63278        63278       17486         17486

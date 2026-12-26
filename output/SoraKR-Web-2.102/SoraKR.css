@@ -1,0 +1,561 @@
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-Hangul.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-2E7F, U+2FE0-33FF, U+A000-F8FF, U+FB00-FFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-Radicals.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3400-37FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3800-3BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3C00-3FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4000-43FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4400-47FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4800-4BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4C00-4FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+5000-53FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+5400-57FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+5800-5BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+5C00-5FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+6000-63FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+6400-67FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+6800-6BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+6C00-6FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+7000-73FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+7400-77FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+7800-7BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+7C00-7FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+8000-83FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+8400-87FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+8800-8BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+8C00-8FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+9000-93FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9400.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+9400-97FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9800.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+9800-9BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9C00.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+9C00-9FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-F900.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+F900-FAFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-20000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20000-23FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-24000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+24000-27FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-28000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+28000-2BFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-2C000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2C000-2FFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-30000.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+30000-33FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-Hangul-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-2E7F, U+2FE0-33FF, U+A000-F8FF, U+FB00-FFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-Radicals-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3400-37FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3800-3BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-3C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3C00-3FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+4000-43FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+4400-47FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+4800-4BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-4C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+4C00-4FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+5000-53FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+5400-57FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+5800-5BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-5C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+5C00-5FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+6000-63FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+6400-67FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+6800-6BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-6C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+6C00-6FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+7000-73FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+7400-77FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+7800-7BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-7C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+7C00-7FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+8000-83FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+8400-87FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+8800-8BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-8C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+8C00-8FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+9000-93FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9400-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+9400-97FF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9800-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+9800-9BFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-9C00-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+9C00-9FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-F900-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+F900-FAFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-20000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20000-23FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-24000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+24000-27FFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-28000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+28000-2BFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-2C000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+2C000-2FFFF;
+}
+@font-face {
+  font-family: "Sora KR";
+  src: url("SoraKR-30000-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+30000-33FFF;
+}
+:lang(ko) { font-family: "Sora KR", sans-serif; }

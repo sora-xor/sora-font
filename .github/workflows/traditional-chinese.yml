@@ -1,0 +1,94 @@
+name: Sora Traditional Chinese
+
+on:
+  push:
+    paths:
+      - 'sources/**'
+      - 'docs/sora-tc.*'
+      - 'docs/fonts/sora-tc.css'
+      - 'OFL.txt'
+      - 'requirements.txt'
+      - '.github/workflows/traditional-chinese.yml'
+  pull_request:
+    paths:
+      - 'sources/**'
+      - 'docs/sora-tc.*'
+      - 'docs/fonts/sora-tc.css'
+      - 'OFL.txt'
+      - 'requirements.txt'
+      - '.github/workflows/traditional-chinese.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  variable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: sources/build.sh --traditional-chinese --serial --output .build/check-tc
+      - name: Validate the desktop and web families and verify the release archive
+        run: |
+          python sources/package_traditional_chinese.py --fonts .build/check-tc \
+            --unihan .build/tc/Unihan.zip --output .build/check-tc/dist
+          python sources/package_tc_web.py --fonts .build/check-tc --output .build/check-tc/dist
+          python sources/package_tc_windows.py --fonts .build/check-tc --compact \
+            --unihan .build/tc/Unihan.zip --output .build/check-tc/dist
+          cd .build/check-tc/dist
+          sha256sum --check SoraTC-*.zip.sha256
+      - name: Stage the desktop files from the checked packages
+        run: |
+          cd .build/check-tc/dist
+          unzip -q SoraTC-*-Windows.zip 'Desktop/*.ttf' OFL.txt
+          unzip -q SoraTC-*-Compact.zip 'Desktop/*.ttf' -d Compact
+          unzip -q SoraTC-*[0-9].zip 'Desktop/*.ttf' -d Variable
+          sha256sum Desktop/*.ttf Compact/Desktop/*.ttf Variable/Desktop/*.ttf > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TC-desktop
+          retention-days: 1
+          include-hidden-files: true
+          path: |
+            .build/check-tc/dist/Desktop/*.ttf
+            .build/check-tc/dist/Compact/Desktop/*.ttf
+            .build/check-tc/dist/Variable/Desktop/*.ttf
+            .build/check-tc/dist/OFL.txt
+            .build/check-tc/dist/SHA256SUMS
+          if-no-files-found: error
+
+  windows:
+    needs: variable
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: TC-desktop
+          path: release
+      - name: Verify desktop binaries
+        shell: pwsh
+        working-directory: release
+        run: |
+          Get-Content SHA256SUMS | ForEach-Object {
+            $digest,$path = $_ -split '  ',2
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $digest) { throw "Mismatched $path" }
+          }
+      - name: Check DirectWrite selection, shaping and rasterization
+        shell: powershell
+        run: .\sources\windows\check_tc_windows.ps1 -StaticDir release\Desktop -VariableDir release\Variable\Desktop -CompactDir release\Compact\Desktop
+      - name: Check GDI private registration and style linking
+        if: success() || failure()
+        shell: powershell
+        run: .\sources\windows\check_tc_gdi.ps1 -StaticDir release\Desktop -CompactDir release\Compact\Desktop
+      - name: Print and reopen an XPS document
+        if: success() || failure()
+        shell: powershell
+        run: .\sources\windows\check_tc_print.ps1 -StaticDir release\Desktop

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-sample="sux">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Try Sora in cuneiform, Latin and Cyrillic with eight weights, italics, tabular figures and a slashed zero.">
-  <title>Sora — Cuneiform</title>
+  <meta name="description" content="Try Sora, Sora JP, Sora KR, Sora SC and Sora TC, open-source variable typefaces for screens. Explore weights, italics, OpenType features, Latin, Cyrillic, Armenian, Georgian, Mongolian, Manchu, Amharic, Arabic, Hebrew, Divehi, Urdu, Devanagari, Bengali, Burmese, Thai, Tibetan, Dzongkha, Khmer, cuneiform, Simplified and Traditional Chinese, kanji, kana, modern and historical Hangul, and Hanja.">
+  <title>Sora — Interactive type specimen</title>
   <link rel="icon" href="sora.svg" type="image/svg+xml">
   <link rel="stylesheet" href="specimen.css">
   <script defer src="specimen.js"></script>
@@ -40,7 +40,7 @@
         <div class="poster-tools">
           <div class="samples">
             <button class="icon" id="previous" type="button" aria-label="Previous sample"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <span id="counter">08 / 09</span>
+            <span id="counter">01 / 57</span>
             <button class="icon" id="next" type="button" aria-label="Next sample"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <span class="sr" id="announcement" role="status" dir="auto"></span>
           </div>
@@ -56,7 +56,7 @@
             <span class="x-height">x-height</span>
             <span class="baseline">Baseline</span>
           </div>
-          <input id="text" dir="auto" type="text" aria-label="Editable specimen text" aria-describedby="editing-help" lang="sux" value="𒀭𒂗𒆠" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <input id="text" dir="auto" type="text" aria-label="Editable specimen text" aria-describedby="editing-help" value="Sora" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off">
           <span class="sr" id="editing-help">Edit the text or use the sample arrows. The text shrinks as you type, down to 12 pixels.</span>
           <span id="measure" dir="auto" aria-hidden="true"></span>
         </div>
@@ -100,7 +100,7 @@
     <section id="styles" class="chapter">
       <div class="chapter-intro">
         <h2>Styles</h2>
-        <p>Sora covers 1,638 cuneiform characters. Use the arrow keys to browse signs in the glyph grid. Try any of the eight weights in upright or italic.</p>
+        <p>Sora means sky in Japanese. Its open counters and tall lowercase letters keep text clear at small sizes. Try any of the eight weights in upright or italic.<!-- additional-scripts --> <a href="manchu.html">Compare Manchu and English side by side</a>.<!-- /additional-scripts --></p>
       </div>
       <div id="weights"></div>
     </section>
@@ -133,7 +133,104 @@
             <option>Cyrillic</option>
             <option>Figures &amp; symbols</option>
             <option>Punctuation</option>
-
+<!-- additional-scripts -->
+<!-- amharic -->
+            <optgroup label="Ethiopic">
+              <option data-lang="am" data-ranges="1200-1206 1208-120E 1210-1216 1218-121E 1220-1226 1228-122E 1230-1236 1238-123E 1240-1246 1260-1266 1268-126E 1270-1276 1278-127E 1280-1286 1290-1296 1298-129E 12A0-12A6 12A8-12AE 12B8-12BE 12C8-12CE 12D0-12D6 12D8-12DE 12E0-12E6 12E8-12EE 12F0-12F6 1300-1306 1308-130E 1320-1326 1328-132E 1330-1336 1338-133E 1340-1346 1348-134E 1350-1356">Amharic syllables</option>
+              <option data-lang="und-Ethi" data-ranges="1207 120F 1217 121F 1227 122F 1237 123F 1247-1248 124A-124D 1250-1256 1258 125A-125D 1267 126F 1277 127F 1287-1288 128A-128D 1297 129F 12A7 12AF-12B0 12B2-12B5 12C0 12C2-12C5 12CF 12DF 12E7 12EF 12F7-12FF 1307 130F-1310 1312-1315 1318-131F 1327 132F 1337 133F 1347 134F 1357-135A">Other syllables</option>
+              <option data-lang="am" data-ranges="135D-1368">Marks &amp; punctuation</option>
+              <option data-lang="am" data-ranges="1369-137C">Ethiopic numerals</option>
+              <option data-lang="und-Ethi" data-ranges="1380-1399">Ethiopic Supplement</option>
+              <option data-lang="und-Ethi" data-ranges="2D80-2D96 2DA0-2DA6 2DA8-2DAE 2DB0-2DB6 2DB8-2DBE 2DC0-2DC6 2DC8-2DCE 2DD0-2DD6 2DD8-2DDE">Ethiopic Extended</option>
+              <option data-lang="und-Ethi" data-ranges="AB01-AB06 AB09-AB0E AB11-AB16 AB20-AB26 AB28-AB2E">Ethiopic Extended-A</option>
+              <option data-lang="und-Ethi" data-ranges="1E7E0-1E7E6 1E7E8-1E7EB 1E7ED-1E7EE 1E7F0-1E7FE">Ethiopic Extended-B</option>
+            </optgroup>
+<!-- /amharic -->
+<!-- armenian -->
+            <option data-lang="hy" data-ranges="0531-0556 0561-0587 0560 0588 0558-055F 0589-058F FB13-FB17">Armenian</option>
+<!-- /armenian -->
+<!-- urdu -->
+            <option data-lang="ar" data-dir="rtl">Arabic</option>
+<!-- /urdu -->
+            <option data-lang="he" data-dir="rtl" data-ranges="05D0-05EA 05EF-05F4 05B0-05C9 20AA">Hebrew</option>
+            <option data-lang="he" data-dir="rtl" data-ranges="0591-05AF">Hebrew cantillation</option>
+<!-- thaana -->
+            <option data-lang="dv" data-dir="rtl" data-ranges="0780-07B1">Thaana (Divehi)</option>
+            <option data-lang="dv" data-dir="rtl" data-ranges="0660-066D 060C 061B 061F">Divehi figures &amp; punctuation</option>
+<!-- /thaana -->
+<!-- urdu -->
+            <option data-lang="ur" data-dir="rtl">Urdu</option>
+<!-- /urdu -->
+<!-- devanagari -->
+            <optgroup label="Devanagari">
+              <option data-lang="hi" data-ranges="0915-0939 0904-0914 0958-0961 0971-097F">Devanagari letters</option>
+              <option data-lang="hi" data-ranges="093E-094F 0900-0903 093A-093C 0951-0957 0962-0963">Devanagari marks</option>
+              <option data-lang="hi">Devanagari conjuncts</option>
+              <option data-lang="hi" data-ranges="0966-096F 0964-0965 0970 093D 0950 20B9 A830-A839">Devanagari figures &amp; signs</option>
+              <option data-lang="hi" data-ranges="A8E0-A8FF 11B00-11B09">Devanagari Extended</option>
+              <option data-lang="hi" data-ranges="1CD0-1CF6 1CF8-1CF9">Vedic signs</option>
+            </optgroup>
+<!-- /devanagari -->
+<!-- bengali -->
+            <optgroup label="Bengali">
+              <option data-lang="bn" data-ranges="0985-098C 098F-0990 0993-09A8 09AA-09B0 09B2 09B6-09B9 09DC-09DD 09DF 09CE 09E0-09E1 09F0-09F1">Bengali letters</option>
+              <option data-lang="bn" data-ranges="09BE-09C4 09C7-09C8 09CB-09CD 0981-0983 09BC 09D7 09E2-09E3 09FE">Vowel signs &amp; marks</option>
+              <option data-lang="bn">Bengali conjuncts</option>
+              <option data-lang="bn" data-ranges="09E6-09EF 09F2-09FD 0980 09BD 0964-0965">Digits &amp; symbols</option>
+            </optgroup>
+<!-- /bengali -->
+<!-- georgian -->
+            <option data-lang="ka" data-ranges="10D0-10F0 1C90-1CB0 10FB 20BE">Georgian</option>
+<!-- /georgian -->
+<!-- burmese -->
+            <option data-ranges="1000-1021 1023-1027 1029-1032 1036-104F" data-lang="my">Burmese</option>
+<!-- /burmese -->
+<!-- thai -->
+            <option data-ranges="0E01-0E3A 0E3F-0E5B" data-lang="th">Thai</option>
+<!-- /thai -->
+<!-- tibetan -->
+            <option data-lang="bo" data-ranges="0F40-0F47 0F49-0F6C 0F71-0F97 0F99-0FBC 0F00-0F3F 0FBE-0FCC 0FCE-0FDA">Tibetan</option>
+            <option data-lang="dz">Dzongkha</option>
+<!-- /tibetan -->
+<!-- mongolian -->
+            <option data-lang="mnc" data-ranges="1820 185D 1873 185F 1823 1860-1861 1828-1829 1874 1864-1865 182A 1866 1830 1867-1869 182F 182E 1834-1836 1875-1876 1838 183A 186C-1871 1877 1807-180A">Manchu</option>
+            <optgroup label="Mongolian">
+              <option data-lang="mn" data-ranges="0410-0415 0401 0416-041E 04E8 041F-0423 04AE 0424-042F 0430-0435 0451 0436-043E 04E9 043F-0443 04AF 0444-044F 20AE">Mongolian Cyrillic</option>
+              <option data-lang="mn-Mong" data-ranges="1820-1842 1810-1819 1800-180A 3001-3002 3008-300F FF01 FF08-FF09 FF0C FF1A-FF1B FF1F FF3B FF3D 2219 FE35-FE36">Traditional Mongolian</option>
+            </optgroup>
+<!-- /mongolian -->
+            <optgroup label="Japanese">
+              <option>Kanji selection</option>
+              <option>Hiragana</option>
+              <option>Katakana</option>
+              <option>Half-width kana</option>
+              <option data-ranges="1B000-1B001 1B11F-1B128 1B132 1B150-1B152 1B155 1B164-1B167">Small and historical kana</option>
+            </optgroup>
+<!-- korean -->
+            <optgroup label="Korean">
+              <option data-lang="ko">Hangul syllables</option>
+              <option data-lang="ko" data-ranges="3131-3163">Hangul jamo</option>
+              <option data-lang="ko">Historical Hangul</option>
+              <option data-lang="ko" data-ranges="3165-318E">Historical jamo</option>
+              <option data-lang="ko">Hanja</option>
+            </optgroup>
+<!-- /korean -->
+            <optgroup label="Simplified Chinese">
+              <option data-lang="zh-CN">Hanzi selection</option>
+              <option data-lang="zh-CN">Pinyin vowels</option>
+              <option data-lang="zh-CN">Punctuation &amp; digits</option>
+            </optgroup>
+            <optgroup label="Traditional Chinese">
+              <option data-lang="zh-Hant">Taiwan Han</option>
+              <option data-lang="zh-Hant">Rare Taiwan Han</option>
+              <option data-lang="zh-Hant" data-ranges="3105-312F 02C9 02CA 02C7 02CB 02D9 31A0-31BF">Bopomofo</option>
+              <option data-lang="zh-HK">Hong Kong Han</option>
+            </optgroup>
+            <optgroup label="Egyptian hieroglyphs">
+              <option data-ranges="13000-1342F" data-lang="egy">Egyptian hieroglyphs</option>
+              <option data-ranges="13460-143FA" data-lang="egy">Egyptian Extended-A</option>
+            </optgroup>
+<!-- cuneiform -->
             <optgroup label="Cuneiform">
               <option data-ranges="12000-12399" data-lang="akk">Sumero-Akkadian</option>
               <option data-ranges="12400-1247F" data-lang="und-Xsux">Numbers &amp; punctuation</option>
@@ -142,7 +239,17 @@
               <option data-ranges="10380-1039D 1039F" data-lang="uga">Ugaritic</option>
               <option data-ranges="103A0-103C3 103C8-103D5" data-lang="peo">Old Persian</option>
             </optgroup>
-
+<!-- /cuneiform -->
+<!-- khmer -->
+            <optgroup label="Khmer">
+              <option data-ranges="1780-17A2" data-lang="km">Khmer consonants</option>
+              <option data-ranges="17A3-17B3" data-lang="km">Independent vowels</option>
+              <option data-ranges="17B6-17D3 17DD" data-lang="km">Vowel signs &amp; marks</option>
+              <option data-ranges="17E0-17E9 17F0-17F9 17D4-17DC" data-lang="km">Digits &amp; punctuation</option>
+              <option data-ranges="19E0-19FF" data-lang="km">Lunar symbols</option>
+            </optgroup>
+<!-- /khmer -->
+<!-- /additional-scripts -->
           </select>
           <svg aria-hidden="true"><use href="#chevron"/></svg>
         </label>
@@ -159,13 +266,40 @@
     <section id="download" class="chapter">
       <div>
         <h2>Download</h2>
-        <p>Use Sora in personal and commercial projects under the SIL Open Font License. The desktop fonts are in the Sora Cuneiform archives.</p>
+        <p>Use Sora in personal and commercial projects under the <a href="https://github.com/sora-xor/sora-font/blob/master/OFL.txt">SIL Open Font License</a>.<!-- additional-scripts --> The two Sora variable files include <a href="?lang=am">Amharic</a>, <a href="?lang=hy">Armenian</a>, English and <a href="?lang=ka">Georgian</a>. Try the upright and italic samples in <a href="?lang=my">Burmese</a>, <a href="?lang=dv">Divehi</a>, Khmer and <a href="?lang=th">Thai</a>. The main Sora fonts include Devanagari for <a href="?lang=hi">Hindi</a>, <a href="?lang=mr">Marathi</a> and <a href="?lang=ne">Nepali</a>. Try <a href="?lang=bn">Bengali</a> in Sora or download the smaller Sora Bengali edition. Choose <a href="?lang=ko">Sora KR</a> for Hangul, including historical forms, and Hanja. Choose Sora SC for Simplified Chinese and Sora TC for Traditional Chinese. Add Sora TC Ext alongside Sora TC for rare Taiwanese characters.<!-- /additional-scripts --></p>
       </div>
       <div class="downloads">
         <a download href="fonts/Sora%5Bwght%5D.woff2">Sora Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
         <a download href="fonts/Sora-Italic%5Bwght%5D.woff2">Sora Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
-
-        <a download="OFL.txt" href="../OFL.txt">Font license <span>TXT</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+<!-- additional-scripts -->
+        <a download href="fonts/SoraAmharic%5Bwght%5D.woff2">Sora Amharic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraAmharic-Italic%5Bwght%5D.woff2">Sora Amharic Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraBengali%5Bwght%5D.woff2">Sora Bengali Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraBengali-Italic%5Bwght%5D.woff2">Sora Bengali Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraBurmese%5Bwght%5D.woff2">Sora Burmese Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraBurmese-Italic%5Bwght%5D.woff2">Sora Burmese Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora[wght].woff2" href="fonts/SoraKhmer%5Bwght%5D.woff2">Khmer Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora-Italic[wght].woff2" href="fonts/SoraKhmer-Italic%5Bwght%5D.woff2">Khmer Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora[wght].woff2" href="fonts/SoraMongolian%5Bwght%5D.woff2">Mongolian <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora-Italic[wght].woff2" href="fonts/SoraMongolian-Italic%5Bwght%5D.woff2">Mongolian Italic <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora[wght].woff2" href="fonts/SoraManchu%5Bwght%5D.woff2">Manchu <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download="Sora-Italic[wght].woff2" href="fonts/SoraManchu-Italic%5Bwght%5D.woff2">Manchu Italic <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraEgyptianCore%5Bwght%5D.woff2">Sora Egyptian Core Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraEgyptianCore-Italic%5Bwght%5D.woff2">Sora Egyptian Core Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraEgyptian%5Bwght%5D.woff2">Sora Egyptian Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraEgyptian-Italic%5Bwght%5D.woff2">Sora Egyptian Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraJP%5Bwght%5D.woff2">Sora JP Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraJP-Italic%5Bwght%5D.woff2">Sora JP Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraSC%5Bwght%5D.woff2">Sora SC Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraSC-Italic%5Bwght%5D.woff2">Sora SC Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraTC%5Bwght%5D.woff2">Sora TC Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraTC-Italic%5Bwght%5D.woff2">Sora TC Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraTCExt%5Bwght%5D.woff2">Sora TC Ext Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraTCExt-Italic%5Bwght%5D.woff2">Sora TC Ext Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraKR%5Bwght%5D.woff2">Sora KR Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/SoraKR-Italic%5Bwght%5D.woff2">Sora KR Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+<!-- /additional-scripts -->
+        <a href="https://github.com/sora-xor/sora-font/tree/master/fonts">All formats <span>GitHub</span><svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
   </main>

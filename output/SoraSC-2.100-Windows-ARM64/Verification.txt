@@ -1,0 +1,10 @@
+Verified ARM64 Windows NT 10.0.26100, system DirectWrite 10.0.26100.10068
+PASS 16 faces, 736 sample rasters, 11 Pinyin normalization pairs and 5 nasal marks per face
+34,184 Han rasterized at Regular in each style
+Report SHA-256 5b3de8062e7d98e727335900149cfeab14ab787b774ec2acf7a6a7e05f596981
+Repeat run identical, both exit codes zero
+f5ea95f6c1f275dab31730269c3f3b42f2bd10145a42b9007640b571bab53d58 launch-arm64.exe
+01aec0efc97586b2d015fd2fc7fb9e9bf23fba6e42ba6098a5b21e3b9a446ae4 sc-aarch64.exe
+0f64a40304d4cdbabd1e892d01a68372b2a63e86ea27ed2a74148bd22716ac27 Desktop/SoraSC[wght].ttf
+558713ed87cf4e450d444c0c977e42ec627cfb14dcb0fa889905c120dbb19a82 Desktop/SoraSC-Italic[wght].ttf
+174dc97f6cc75d4197ff98c24e0350f387fdc691cd1a49e316f3765194404212 Windows/System32/DWrite.dll

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ce1928">
+<title>Sora · Bengali reading proof</title>
+<link rel="icon" type="image/svg+xml" href="sora.svg">
+<link rel="stylesheet" href="sora-bilingual.css">
+<style>
+@font-face {
+  font-family: "Sora";
+  src: url("fonts/Sora%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("fonts/Sora-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+:root {
+  --paper: #faf9f6;
+  --ink: #191918;
+  --red: #ce1928;
+  --rule: 1px solid #d6d3cf;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 100%/1.5 "Sora", sans-serif;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+body, h1, h2, p, input { margin: 0; }
+.shell { width: min(90%, 68rem); margin-inline: auto; }
+header { background: var(--red); color: var(--paper); }
+nav, h1, footer, .controls, label, button, a {
+  display: flex;
+  align-items: center;
+}
+nav, h1, footer { justify-content: space-between; }
+nav, footer, .controls { font-size: .9rem; }
+nav { gap: .5rem; padding-block: .85rem; border-bottom: 1px solid #ffffff70; }
+nav span { text-align: center; }
+nav a { white-space: nowrap; }
+.brand { font-size: clamp(1.2rem, 5.7vw, 1.6rem); font-weight: 710; letter-spacing: -.055em; }
+a { gap: .5em; color: inherit; text-decoration: none; }
+a:hover, button:hover { text-decoration: underline; text-underline-offset: .25em; }
+svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+h1 { padding-block: .35em .42em; font-size: min(6.6vw, 5rem); line-height: 1.35; font-weight: 640; }
+h1 [lang="en"] { letter-spacing: -.04em; }
+form { background: var(--paper); position: sticky; top: 0; z-index: 1; }
+.controls { gap: clamp(1rem, 3vw, 2.5rem); padding-block: .95rem; border-bottom: 2px solid; }
+label, input, button { cursor: pointer; }
+label, .weight { gap: .65rem; min-height: 2.5rem; }
+input { appearance: none; color: inherit; font: inherit; }
+.language {
+  display: flex;
+  flex: none;
+  border: 1px solid #cccac6;
+  border-radius: 2rem;
+  padding: .2rem;
+}
+.language label {
+  position: relative;
+  flex: 1 0 auto;
+  justify-content: center;
+  min-height: 2.1rem;
+  padding-inline: 1em;
+  border-radius: inherit;
+}
+.language input { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.language label:has(:checked) { color: var(--paper); background: var(--ink); }
+.language input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+input[type="range"] {
+  width: 100%;
+  min-width: 4rem;
+  height: 2rem;
+  background: linear-gradient(to right, var(--red) var(--fill), #cccac6 var(--fill)) center / 100% 2px no-repeat;
+}
+input::-webkit-slider-thumb { appearance: none; width: 1rem; height: 1rem; border-radius: 50%; background: var(--red); }
+input::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: 50%; background: var(--red); border: 0; }
+input[type="checkbox"] {
+  flex: none;
+  display: grid;
+  align-items: center;
+  width: 2.4em;
+  height: 1.4em;
+  padding-inline: .2em;
+  box-shadow: inset 0 0 0 1px;
+  border-radius: 2em;
+}
+input[type="checkbox"]::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background: currentColor; }
+input[type="checkbox"]:checked { background: var(--red); color: var(--red); }
+input[type="checkbox"]:checked::before { transform: translateX(1em); background: var(--paper); }
+.weight { display: flex; align-items: center; flex: 1; max-width: 25rem; margin-right: auto; }
+output { color: var(--red); font-variant-numeric: tabular-nums; font-weight: 650; }
+button { background: none; border: none; font: inherit; color: inherit; padding: .6rem 0; gap: .4em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
+section {
+  display: grid;
+  grid-template-columns: 12% 1fr;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-bottom: var(--rule);
+}
+h2 { color: var(--red); font-size: .95rem; font-weight: 630; font-variant-numeric: tabular-nums; }
+section p {
+  max-width: 40em;
+  font-size: var(--size);
+  font-weight: var(--sora-weight, 400);
+  font-style: var(--style, normal);
+  line-height: 1.7;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+section:nth-of-type(-n+3) p { text-wrap: balance; }
+#pair { padding-block: .8rem; font-size: .86rem; border-bottom: var(--rule); color: #605f5c; }
+#pair output { color: var(--ink); }
+footer { padding-block: 1.5rem; color: #605f5c; }
+#font-error { padding-block: 1rem; color: var(--red); }
+@media (max-width: 61rem) {
+  .controls { display: grid; grid-template-columns: 1fr auto auto auto; gap: 0 1.6rem; padding-block: .4rem; }
+  .language { grid-column: 1 / -1; justify-self: center; }
+  .weight { width: 100%; max-width: none; }
+  label, .weight { gap: .4rem; }
+}
+@media (max-width: 45rem) {
+  nav, footer, .controls { font-size: clamp(.75rem, 3.4vw, .9rem); }
+  section { grid-template-columns: 1fr; gap: .4rem; padding-block: 1rem; }
+  h2 { font-size: .8rem; }
+}
+@media (max-width: 42rem) {
+  .controls { grid-template-columns: auto auto auto; justify-content: space-between; gap: 0 .6rem; }
+  .weight { grid-column: 1 / -1; }
+  .language { justify-self: stretch; }
+}
+@media (max-height: 28rem) { form { position: static; } }
+@media (forced-colors: active) {
+  input { appearance: auto; }
+  input[type="checkbox"]::before { content: none; }
+  .language input { position: static; width: auto; height: auto; }
+}
+@media print {
+  :root, header { background: white; color: black; }
+  .shell { width: 100%; }
+  nav { border-bottom: 1px solid; }
+  nav a, form, footer { display: none; }
+  h1 { font-size: 2.5rem; }
+  section { padding-block: .35rem; break-inside: avoid; }
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="shell">
+    <nav>
+      <a class="brand" href="index.html">Sora</a>
+      <span>Bengali reading proof</span>
+      <a href="index.html?lang=bn">Type tester <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+    <h1 lang="bn"><span>কাগজের নৌকা</span><span lang="en">Paper boats</span></h1>
+  </div>
+</header>
+<form aria-label="Reading settings">
+  <div class="shell controls">
+    <div class="language" role="radiogroup" aria-label="Sample language">
+      <label><input id="bengali" type="radio" name="language" value="bn" checked>Bengali only</label>
+      <label><input id="mixed" type="radio" name="language" value="mixed">Mixed text</label>
+    </div>
+    <div class="weight">
+      <label for="weight">Weight</label>
+      <output id="value" for="weight">400</output>
+      <input id="weight" type="range" min="100" max="800" value="400">
+    </div>
+    <label><input id="italic" type="checkbox" role="switch"><i>Italic</i></label>
+    <label><input id="repeat" type="checkbox" role="switch">Same sentence</label>
+    <button type="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/></svg>Reset</button>
+  </div>
+</form>
+<main class="shell">
+  <p id="pair" hidden>English <output id="en-weight" for="weight">400</output> · <span lang="bn">বাংলা</span> <output id="bn-weight" for="weight">400</output></p>
+  <p id="font-error" role="alert" hidden>Sora couldn’t load. Check the two variable webfonts in the fonts folder beside this page.</p>
+  <section>
+    <h2>48 px</h2>
+    <p lang="bn" style="--size:48px">রাতভর বৃষ্টি হয়েছে।</p>
+  </section>
+  <section>
+    <h2>36 px</h2>
+    <p lang="bn" style="--size:36px">ভোরে জানালা খুলতেই দেখি, উঠোনে জল।</p>
+  </section>
+  <section>
+    <h2>24 px</h2>
+    <p lang="bn" style="--size:24px">বারান্দার ঠিক নিচে একটা শালিক ভেজা ডানা ঝাড়ছে।</p>
+  </section>
+  <section>
+    <h2>20 px</h2>
+    <p lang="bn" style="--size:20px">কাল রাতে ঘুমোতে যাওয়ার আগে ছোট বোনকে কথা দিয়েছিলাম, সকালে ওকে নৌকা বানাতে শেখাব। ভোরেই দরজায় টোকা দিয়ে ও ডাকল, “তুমি কি আসবে?”</p>
+  </section>
+  <section>
+    <h2>18 px</h2>
+    <p lang="bn" style="--size:18px">দরজা খুলতেই ওর পরের প্রশ্ন, “কাগজ কোথায়?” বইয়ের তাক থেকে পুরোনো একটা খাতা নামালাম। শেষের দিকে কয়েকটা সাদা পাতা ছিল।</p>
+  </section>
+  <section>
+    <h2>16 px</h2>
+    <p lang="bn" style="--size:16px">পাতাটা মাঝখান থেকে ভাঁজ করে দুটো কোণ মেলাতেই ও হেসে উঠল। “এ তো টুপি!” মাথায় দিয়ে দেখল, তারপর ফেরত দিয়ে বলল, “এবার নৌকা বানাও।”</p>
+  </section>
+  <section>
+    <h2>14 px</h2>
+    <p lang="bn" style="--size:14px">প্রথম নৌকাটা জলে নামতেই কাত হয়ে গেল। দ্বিতীয়বার নিলাম পাশের দোকানের খাবারের তালিকা (মেনু)। কাগজটা বেশ শক্ত। ছোট বোন লাল পেনসিল দিয়ে এক পাশে লিখল ‘মেঘ’, আর অন্য পাশে আঁকল একটা সূর্য।</p>
+  </section>
+  <section>
+    <h2>12 px</h2>
+    <p lang="bn" style="--size:12px">সকাল ৮টা ১৫ মিনিটে ‘মেঘ’ যাত্রা শুরু করল। গন্তব্য আমগাছের গোড়া। দূরত্ব মাত্র ১২ হাত। পথে একটা কাঁঠালপাতায় আটকে না গেলে হয়তো ২ মিনিটেই পৌঁছে যেত।</p>
+  </section>
+</main>
+<template id="bilingual">
+  <p lang="bn">মেঘলা ডাকল, <span lang="en">“Ready?”</span></p>
+  <p lang="en"><span lang="bn">“কিসের জন্য?” </span>I asked my little sister.</p>
+  <p lang="bn">ও বলল, <span lang="en">“We’re going to make paper boats!”</span></p>
+  <p lang="en">It had rained all night. From the window we could see water covering the courtyard. <span lang="bn">“দেখো, আমাদের নিজের নদী!” </span>she said.</p>
+  <p lang="bn">বইয়ের তাক থেকে পুরোনো একটা খাতা নামালাম। মলাটে <span lang="en">Science Club </span>লেখা। শেষ পাতায় নীল কালিতে আঁকা একটা তিমি।</p>
+  <p lang="en">I showed <span lang="bn">মেঘলা </span>how to fold the paper. She put it on her head. <span lang="bn">“এ তো টুপি!” </span>I pulled the corners apart and handed it back. “Now it’s a boat.”</p>
+  <p lang="bn">প্রথম নৌকাটা জলে নামতেই কাত হয়ে গেল। এবার মেঘলা পাশের দোকানের মেনুটা এনে দিল। কাগজটা বেশ শক্ত। ভাঁজ করার পরও এক পাশে পড়া যাচ্ছিল, “<span lang="en">Fish &amp; Chips</span> (৳২৫০)”।</p>
+  <p lang="en">At 8:15 a.m., <span lang="bn">মেঘ </span>(Cloud) set sail. <span lang="bn">“দুটো টিকিট কত?” </span>I asked. <span lang="bn">“৳২০,” </span>Meghla said, then glanced up at the tree. “Or two mango leaves.”</p>
+</template>
+<footer class="shell">
+  <span>Sora</span>
+  <a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+<script>
+const form = document.querySelector("form");
+const main = document.querySelector("main");
+const weight = document.querySelector("#weight");
+const italic = document.querySelector("#italic");
+const repeat = document.querySelector("#repeat");
+const mixed = document.querySelector("#mixed");
+const startMixed = new URLSearchParams(location.search).get("mixed") === "1";
+document.querySelector("#bengali").defaultChecked = !startMixed;
+mixed.defaultChecked = startMixed;
+const samples = [...main.querySelectorAll("section p")];
+const story = samples.map(p => p.cloneNode(true));
+const bilingual = document.querySelector("#bilingual").content.children;
+function updateStory() {
+  const lines = mixed.checked ? bilingual : story;
+  main.toggleAttribute("data-mixed", mixed.checked);
+  document.querySelector("#pair").hidden = !mixed.checked;
+  samples.forEach((p, i) => {
+    const line = lines[repeat.checked ? 0 : i].cloneNode(true);
+    p.classList.toggle("sora-bilingual", mixed.checked);
+    p.lang = line.lang;
+    p.replaceChildren(...line.childNodes);
+  });
+}
+function update() {
+  const position = (weight.value - weight.min) / (weight.max - weight.min);
+  weight.style.setProperty("--fill", position * 100 + "%");
+  main.style.setProperty("--sora-weight", weight.value);
+  main.style.setProperty("--style", italic.checked ? "italic" : "normal");
+  document.querySelector("#value").value = weight.value;
+  document.querySelector("#en-weight").value = weight.value;
+  if (mixed.checked) {
+    const bn = main.querySelector("section [lang=bn]");
+    document.querySelector("#bn-weight").value = Math.round(getComputedStyle(bn).fontWeight);
+  }
+}
+form.addEventListener("input", update);
+form.addEventListener("change", event => {
+  if (event.target.name === "language" || event.target === repeat) {
+    updateStory();
+    update();
+  }
+});
+form.addEventListener("reset", () => requestAnimationFrame(() => {
+  updateStory();
+  update();
+}));
+document.fonts.addEventListener("loadingerror", () => { document.querySelector("#font-error").hidden = false; });
+updateStory();
+update();
+</script>
+</body>
+</html>

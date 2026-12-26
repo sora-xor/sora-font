@@ -1,0 +1,10 @@
+Verified x64 Windows NT 10.0.26100, system DirectWrite 10.0.26100.10068
+PASS 16 faces, 736 sample rasters, 11 Pinyin normalization pairs and 5 nasal marks per face
+34,184 Han rasterized at Regular in each style
+Report SHA-256 cff3e022f4391db7fad627d81457469729404cdb05f12367bd0c3ab3aa1e3ca1
+Repeat run identical, both exit codes zero
+25ec41db3a37d9d6eaf0fd800ecd62093a7b78accdc5982e438c67e1b528b05e launch-x64.exe
+289dbb46d917b7d69b02adf493ef87926d572d67d3022378103d352e3940379b sc-x86_64.exe
+0f64a40304d4cdbabd1e892d01a68372b2a63e86ea27ed2a74148bd22716ac27 Desktop/SoraSC[wght].ttf
+558713ed87cf4e450d444c0c977e42ec627cfb14dcb0fa889905c120dbb19a82 Desktop/SoraSC-Italic[wght].ttf
+bf3e5504d79258626d147b8b635d1d1cdac0d7d874335ee295bf74ad0635df75 Windows/System32/DWrite.dll

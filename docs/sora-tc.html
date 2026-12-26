@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora TC · 繁體中文</title>
+<link rel="stylesheet" href="fonts/sora-tc.css">
+<style>
+* { box-sizing:border-box }
+:root { --ink:#191918; --paper:#faf9f6; --red:#da1f2b; --edge:clamp(20px,5vw,90px); color:var(--ink); background:var(--paper) }
+body { margin:0; line-height:1.5 }
+header, .toolbar, .controls, label, footer { display:flex; align-items:center; gap:1em; flex-wrap:wrap }
+header, .toolbar, footer { justify-content:space-between }
+header, footer, .controls { margin:0 var(--edge); padding:22px 0 }
+h1 { font-size:clamp(24px,2.5vw,42px); font-weight:650; letter-spacing:-.035em; line-height:1; margin:0 }
+header span { font-weight:450; letter-spacing:.13em }
+main { --weight:500; --size:clamp(46px,8.6vw,174px); --style:normal }
+.hero { background:var(--red); color:white; padding:24px var(--edge) }
+.toolbar { font-size:clamp(13px,1.3vw,20px) }
+button, input, select { font:inherit; color:inherit; cursor:pointer; accent-color:var(--red) }
+button { background:none; padding:0; border:0; border-bottom:1px solid currentColor }
+#sample { position:relative; display:block; width:100%; margin:4vw 0; background:none; font:inherit; font-size:var(--size); font-style:var(--style);
+  font-weight:var(--weight); line-height:1.45; color:inherit; overflow-wrap:anywhere; text-wrap:balance; min-height:1.45em; text-align:center; caret-color:white }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+#sample::selection { background:var(--paper); color:var(--ink) }
+#sample[data-blank]::before { content:attr(aria-placeholder); position:absolute; inset:0; display:grid; place-items:center;
+  pointer-events:none; font-size:min(1em,15vw); opacity:.85 }
+.controls { justify-content:space-between; gap:24px; font-size:15px; font-weight:520 }
+label { gap:.55rem }
+input[type=range] { width:clamp(100px,13vw,245px) }
+input[type=checkbox] { width:18px; height:18px; margin:0 }
+.value { font-variant-numeric:tabular-nums; min-width:3ch }
+select { background:none; border:0; padding:6px 0 }
+section { margin:0 var(--edge); border-bottom:1px solid #cbc9c6 }
+.row { display:grid; grid-template-columns:minmax(160px,24%) 1fr; align-items:center; gap:8px; border-top:1px solid #cbc9c6; padding:14px 0 }
+.row b { font-size:clamp(13px,1.2vw,21px); color:#625e59; font-weight:470 }
+.row span { font-size:clamp(24px,3.6vw,72px); line-height:1.35; font-weight:var(--weight); font-style:var(--style) }
+footer { font-size:14px; color:#625e59 }
+a { color:inherit }
+@media(max-width:680px) {
+  .row { grid-template-columns:1fr }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:12px 5vw; font-size:clamp(13px,4vw,15px) }
+  .controls label { justify-content:start; gap:7px }
+  input[type=range] { order:3; width:100%; margin:0 }
+  #sample { margin:12vw 0 }
+  header span { font-size:14px }
+  footer { gap:.5em }
+}
+</style>
+<header><h1>Sora TC</h1><span>繁體中文</span></header>
+<main>
+  <div class="hero">
+    <div class="toolbar"><span>點選文字編輯　Edit text below</span><button id="reset">重設　Reset</button></div>
+    <div id="sample" lang="zh-Hant" contenteditable="plaintext-only" role="textbox" aria-multiline="true"
+      aria-label="試排文字 · Sample text" aria-placeholder="輸入文字" spellcheck="false" dir="auto">Sora 山海之間</div>
+  </div>
+  <div class="controls">
+    <label for="weight">字重 Weight <span class="value" id="weightOut" aria-hidden="true">500</span><input id="weight" type="range" min="100" max="800" value="500"></label>
+    <label for="size">字級 Size <span class="value" id="sizeOut" aria-hidden="true"></span><input id="size" type="range" min="14" max="204"></label>
+    <label><input type="checkbox" id="italic">斜體 Italic</label>
+    <select id="locale" aria-label="地區字形 · Regional forms">
+      <option value="zh-Hant">臺灣 Taiwan</option><option value="zh-HK">香港 Hong Kong</option><option value="zh-MO">澳門 Macao</option>
+    </select>
+  </div>
+  <section aria-label="字形比較">
+    <div class="row"><b>臺灣　Taiwan</b><span lang="zh-TW">香骨直返邊茶　「雨停了。」</span></div>
+    <div class="row"><b>香港　Hong Kong</b><span lang="zh-HK">香骨直返邊茶　「雨停了。」</span></div>
+    <div class="row"><b>注音　Zhuyin</b><span>臺灣　ㄊㄞˊ ㄨㄢ</span></div>
+    <div class="row"><b>罕用字　Sora TC Ext</b><span>𠀀𠇐𠦌𢅏𥐘𧶶𨅛𪚥</span></div>
+  </section>
+</main>
+<footer><span>Sora TC &amp; Sora TC Ext　100–800</span><a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License 1.1</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const main = document.querySelector('main'), sample = get('sample'), original = sample.textContent;
+function update() {
+  main.style.setProperty('--weight',get('weight').value);
+  main.style.setProperty('--style',get('italic').checked?'italic':'normal');
+  sample.lang = get('locale').value;
+  get('weightOut').textContent = get('weight').value;
+  get('sizeOut').textContent = get('size').value;
+  get('size').setAttribute('aria-valuetext', get('size').value + ' px');
+}
+function reset() {
+  main.style.removeProperty('--size');
+  get('size').value = Math.round(parseFloat(getComputedStyle(sample).fontSize));
+  get('weight').value = 500;
+  get('italic').checked = false;
+  get('locale').value = 'zh-Hant';
+  sample.textContent = original;
+  sample.removeAttribute('data-blank');
+  update();
+}
+// Clearing a contenteditable field can leave a line break in the DOM.
+sample.oninput = () => sample.toggleAttribute('data-blank', !sample.textContent);
+get('size').oninput = () => main.style.setProperty('--size',get('size').value+'px');
+document.querySelector('.controls').oninput = update;
+get('reset').onclick = reset;
+window.onresize = () => {
+  if(!main.style.getPropertyValue('--size')) {
+    get('size').value = Math.round(parseFloat(getComputedStyle(sample).fontSize));
+    update();
+  }
+};
+reset();
+</script>
+</html>

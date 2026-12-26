@@ -1,0 +1,23 @@
+/* Load after the font stylesheet. With the split Web kit, also load
+   sora-marks.css for script-local punctuation.
+   <p class="sora-bilingual" lang="en">
+     Read <span lang="bn">বাংলা </span>and English together.
+   </p> */
+.sora-bilingual {
+  font-weight: var(--sora-weight, inherit);
+  line-height: 1.7;
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+.sora-bilingual:lang(en),
+.sora-bilingual [lang]:lang(en) {
+  font-family: "Sora Mark latin-cyrillic", "Sora", sans-serif;
+  /* A browser can shape an English opening quote or space with the
+     preceding Bengali run. Keep Bengali punctuation offsets local. */
+  font-feature-settings: "dist" off;
+}
+.sora-bilingual:lang(bn),
+.sora-bilingual [lang]:lang(bn) {
+  font-family: "Sora Mark indic", "Sora", sans-serif;
+  font-feature-settings: normal;
+}

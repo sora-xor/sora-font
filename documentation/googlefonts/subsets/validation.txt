@@ -1,0 +1,26 @@
+Sora-Italic[wght].ttf 4283fa104c1b1831bc67680f63f9d615610bbcfcdb7b3d06d15946ed45dae42b
+Sora[wght].ttf d098be65546f5e06c6c80924212edef07678940e10ea12618cffcf45c9a7fdf5
+Code points in each reference file 587
+base both generated files reproduced byte for byte
+base uncovered 29 including Latin Core 12
+  U+02D8, U+02D9, U+02DB, U+0302, U+0306, U+0307, U+030A, U+030B, U+030C, U+0312, U+0326, U+0327, U+0328, U+0335, U+0336, U+17DB, U+1EBC, U+1EBD, U+2007, U+2021, U+202F, U+2030, U+2074, U+2264, U+2265, U+25CC, U+E000, U+FB01, U+FB02
+base upstream test_overlaps FAIL 15 flagged
+New or expanded reports none
+Patch 01 applies cleanly
+01 both generated files reproduced byte for byte
+Added to latin U+0302, U+0306, U+0307, U+030B, U+030C, U+0328, U+25CC
+Added to latin-ext U+0335, U+0336, U+FB01, U+FB02
+01 uncovered 18 including Latin Core 6
+  U+02D8, U+02D9, U+02DB, U+030A, U+0312, U+0326, U+0327, U+17DB, U+1EBC, U+1EBD, U+2007, U+2021, U+202F, U+2030, U+2074, U+2264, U+2265, U+E000
+01 upstream test_overlaps FAIL 15 flagged
+New or expanded reports none
+Patch 02 applies cleanly
+02 both generated files reproduced byte for byte
+Added to latin U+030A, U+0326, U+0327, U+2007, U+202F, U+2030, U+2074, U+2264, U+2265
+Added to latin-ext U+02D8, U+02D9, U+02DB, U+0312, U+17DB, U+1EBC, U+1EBD, U+2021
+02 uncovered 1 including Latin Core 0
+  U+E000
+02 upstream test_overlaps FAIL 30 flagged
+New or expanded reports U+02D8, U+02D9, U+02DB, U+030A, U+0312, U+0326, U+0327, U+17DB, U+1EBC, U+1EBD, U+2007, U+2021, U+202F, U+2030, U+2074, U+2264, U+2265
+Both patches are additive. No upstream overlap tests were altered.
+This comparison is not an upstream passing test or evidence of hosted delivery.

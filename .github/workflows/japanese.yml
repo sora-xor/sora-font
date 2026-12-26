@@ -1,0 +1,68 @@
+name: Sora Japanese
+
+on:
+  push:
+    paths:
+      - 'sources/**'
+      - 'requirements.txt'
+      - 'OFL.txt'
+      - 'docs/kana.html'
+      - 'docs/sora-jp*.png'
+      - 'docs/fonts/sora-jp.css'
+      - '.github/workflows/japanese.yml'
+  pull_request:
+    paths:
+      - 'sources/**'
+      - 'requirements.txt'
+      - 'OFL.txt'
+      - 'docs/kana.html'
+      - 'docs/sora-jp*.png'
+      - 'docs/fonts/sora-jp.css'
+      - '.github/workflows/japanese.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .build/jp/NotoSansCJKjp-VF.ttf
+          key: noto-cjk-jp-${{ hashFiles('sources/build_japanese.py') }}
+      - name: Build both Japanese variable fonts
+        run: bash sources/build.sh --japanese --serial --output .build/check-jp
+      - name: Check Japanese OpenType metadata with FontBakery
+        run: |
+          fontbakery check-universal --skip-network --succinct --error-code-on WARN \
+            -c opentype/code_pages -c opentype/fsselection -c opentype/fvar/ \
+            -c opentype/gdef_mark_chars -c opentype/gdef_non_mark_chars \
+            -c opentype/gdef_spacing_marks -c opentype/postscript_name \
+            -c opentype/weight_class_fvar -c opentype/xavgcharwidth \
+            .build/check-jp/variable/SoraJP*.ttf
+      - name: Check layout, outlines and metadata and package the release
+        run: python sources/package_japanese.py --fonts .build/check-jp --output .build/jp-dist
+      - name: Verify checksums and extracted fonts
+        run: |
+          (cd .build/jp-dist && sha256sum --check SoraJP-*.zip.sha256)
+          unzip -q .build/jp-dist/SoraJP-*.zip -d .build/jp-unpacked
+          (cd .build/jp-unpacked && sha256sum --check SHA256SUMS)
+          diff -qr .build/check-jp/variable .build/jp-unpacked/Desktop
+          for font in .build/check-jp/woff2/*.woff2; do
+            cmp "$font" ".build/jp-unpacked/Web/$(basename "$font")"
+          done
+      - name: Build and verify the on-demand Japanese webfonts
+        run: |
+          python sources/package_japanese_web.py --fonts .build/check-jp --output .build/jp-web
+          (cd .build/jp-web && sha256sum --check SoraJP-*-Web.zip.sha256)
+          unzip -q .build/jp-web/SoraJP-*-Web.zip -d .build/jp-web-unpacked
+          (cd .build/jp-web-unpacked && sha256sum --check SHA256SUMS)

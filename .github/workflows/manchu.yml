@@ -1,0 +1,56 @@
+name: Sora Manchu
+
+on:
+  push:
+    paths:
+      - 'sources/**'
+      - 'docs/manchu.html'
+      - 'docs/manchu/**'
+      - 'docs/specimen.css'
+      - 'requirements.txt'
+      - '.github/workflows/manchu.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  variable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the reference cases for the shared Mongolian source
+        uses: actions/checkout@v4
+        with:
+          repository: notofonts/mongolian
+          ref: 2262a36d355c7a1585f5ea2ed7a1a9ee8352b5e4
+          path: .build/reference
+          sparse-checkout: qa/shaping_tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: sources/build.sh --manchu --variable-only --output .build/manchu
+      - name: Verify joins, visible distinctions, selectors and weight interpolation
+        run: |
+          python sources/check.py --fonts .build/manchu --manchu --variable-only
+          python sources/check_outlines.py --fonts .build/manchu
+          python sources/check_manchu.py --reference .build/reference/qa/shaping_tests .build/manchu/variable/*.ttf .build/manchu/woff2/*.woff2
+          python sources/check_mongolian.py --reference .build/reference/qa/shaping_tests .build/manchu/variable/*.ttf .build/manchu/woff2/*.woff2
+      - name: Check both desktop styles
+        run: |
+          mkdir -p dist
+          fontbakery check-universal --skip-network --error-code-on WARN --json dist/Sora-Manchu-FontBakery.json .build/manchu/variable/*.ttf
+      - name: Check the webfonts against the desktop fonts and verify the archive
+        run: |
+          python sources/package_manchu.py .build/manchu
+          cd dist
+          sha256sum --check Sora-Manchu-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Manchu
+          path: dist/Sora-Manchu*
+          if-no-files-found: error

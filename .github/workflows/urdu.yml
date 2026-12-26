@@ -1,0 +1,84 @@
+name: Sora Urdu
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FONTS: .build/urdu-fonts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build compact fonts with Urdu joins by default
+        run: sources/build.sh --urdu --output "$FONTS"
+      - name: Check cursive joins, outlines and spacing
+        run: |
+          python sources/check_urdu_joins.py --fonts "$FONTS"
+          python sources/check_outlines.py --fonts "$FONTS"
+          python sources/check_spacing.py --fonts "$FONTS"
+      - name: Check desktop fonts with FontBakery
+        run: |
+          # The line box fits Urdu vowels. The linear weight axis omits avar
+          # for Android 8. Report these two recommendations separately.
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --error-code-on WARN -x caps_vertically_centered -x mandatory_avar_table "$FONTS/$format"/*
+            fontbakery check-universal --skip-network --error-code-on FAIL -c caps_vertically_centered -c mandatory_avar_table "$FONTS/$format"/*
+          done
+      - name: Validate every face and verify the distribution
+        run: |
+          python sources/package_urdu.py --fonts "$FONTS"
+          cd dist
+          sha256sum -c Sora-Urdu-SHA256SUMS
+          unzip -q Sora-Urdu-Android.zip -d android
+          (cd android && sha256sum -c SHA256SUMS)
+          test "$(find android/res/font -name '*.ttf' | wc -l)" -eq 16
+          test -f android/res/font/sora_urdu.xml
+          unzip -q Sora-Urdu.zip -d extracted
+          cmp Sora-Urdu.html extracted/Sora-Urdu.html
+          cd extracted
+          sha256sum -c SHA256SUMS
+          for dir in variable ttf otf woff2; do
+            diff -qr "$dir" "$GITHUB_WORKSPACE/$FONTS/$dir"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Urdu
+          path: dist/Sora-Urdu*
+          if-no-files-found: error
+
+  windows-directwrite:
+    runs-on: windows-latest
+    needs: release
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sora-Urdu
+          path: dist
+      - name: Extract the checked distribution
+        shell: pwsh
+        run: |
+          $zip = 'dist/Sora-Urdu.zip'
+          $expected = (Select-String -Pattern '  Sora-Urdu\.zip$' -Path dist/Sora-Urdu-SHA256SUMS).Line.Split(' ')[0]
+          if ((Get-FileHash -Algorithm SHA256 $zip).Hash -ne $expected) { throw 'Archive mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath release
+      - name: Check shaping with the Windows DirectWrite engine
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          cl /nologo /utf-8 /std:c++17 /EHsc /O2 /MT /FeSoraUrduCheck.exe sources\qa\urdu\windows\directwrite.cpp || exit /b 1
+          SoraUrduCheck.exe --proof release

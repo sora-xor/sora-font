@@ -1,0 +1,58 @@
+[
+  {
+    "Family": "Sora TC",
+    "Style": "Regular",
+    "Text": "Sora 123 臺灣香港 香骨直返邊茶 ㄊㄞˊ",
+    "Language": 1028,
+    "File": "SoraTC-Regular.ttf"
+  },
+  {
+    "Family": "Sora TC",
+    "Style": "Bold",
+    "Text": "Sora 123 臺灣香港 香骨直返邊茶 ㄊㄞˊ",
+    "Language": 1028,
+    "File": "SoraTC-Bold.ttf"
+  },
+  {
+    "Family": "Sora TC",
+    "Style": "Italic",
+    "Text": "Sora 123 臺灣香港 香骨直返邊茶 ㄊㄞˊ",
+    "Language": 1028,
+    "File": "SoraTC-Italic.ttf"
+  },
+  {
+    "Family": "Sora TC",
+    "Style": "Bold Italic",
+    "Text": "Sora 123 臺灣香港 香骨直返邊茶 ㄊㄞˊ",
+    "Language": 1028,
+    "File": "SoraTC-BoldItalic.ttf"
+  },
+  {
+    "Family": "Sora TC Ext",
+    "Style": "Regular",
+    "Text": "Sora 123 𠀀𪚥𥲏𧆑𢒈𱧻",
+    "Language": 1028,
+    "File": "SoraTCExt-Regular.ttf"
+  },
+  {
+    "Family": "Sora TC Ext",
+    "Style": "Bold",
+    "Text": "Sora 123 𠀀𪚥𥲏𧆑𢒈𱧻",
+    "Language": 1028,
+    "File": "SoraTCExt-Bold.ttf"
+  },
+  {
+    "Family": "Sora TC Ext",
+    "Style": "Italic",
+    "Text": "Sora 123 𠀀𪚥𥲏𧆑𢒈𱧻",
+    "Language": 1028,
+    "File": "SoraTCExt-Italic.ttf"
+  },
+  {
+    "Family": "Sora TC Ext",
+    "Style": "Bold Italic",
+    "Text": "Sora 123 𠀀𪚥𥲏𧆑𢒈𱧻",
+    "Language": 1028,
+    "File": "SoraTCExt-BoldItalic.ttf"
+  }
+]

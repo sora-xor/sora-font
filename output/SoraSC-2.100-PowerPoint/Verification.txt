@@ -1,0 +1,12 @@
+SoraSC-PowerPoint.pptx b11a2104b1964d0b77bedfa92b89964453fce81d60b99802f5fe40ac298fb638
+PowerPoint-original.pdf 4242a9c22a924c54db8a8bc15312ac5285ea55ed2fbcf39a650917cbe1c0cbb9
+All non-whitespace text matched the requested faces {'SoraSC-Bold': 28, 'SoraSC-Regular': 103, 'SoraSC-Italic': 18, 'SoraSC-BoldItalic': 18}
+Original pypdf lines with spacing changes [2, 3, 4, 5, 6, 7]
+Original PDFium lines with spacing changes [6]
+Copy pypdf lines with spacing changes []
+Copy PDFium lines with spacing changes []
+Identical PDFium render at 72 dpi
+Identical PDFium render at 144 dpi
+Identical PDFium render at 288 dpi
+PASS all seven copy lines and four printed faces
+Identical Poppler render at 110 dpi

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora Urdu · Platform proofs</title>
+<style>
+@font-face{font-family:Sora;src:url("../../output/Sora-Urdu/woff2/Sora%5Bwght%5D.woff2");font-weight:100 800}
+*{box-sizing:border-box}
+body{background:#faf9f6;color:#191919;font:16px/1.65 Sora,system-ui,sans-serif;margin:0}
+main{max-width:1024px;padding:clamp(20px,5vw,60px);margin:auto}
+header,section{padding:2.25rem 0;border-top:1px solid #c8c8c4}
+header{border-top:5px solid #df1e27}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(42px,9vw,88px);line-height:1.1;letter-spacing:-.06em;font-weight:650}
+h2{font-size:clamp(22px,3.6vw,36px);line-height:1.25;letter-spacing:-.03em;font-weight:600}
+p{margin-top:.8rem;max-width:68ch}
+small,figcaption{display:block;font-size:14px;margin:.5rem 0}
+small{font-weight:600;color:#ac1720}
+a{color:inherit;text-underline-offset:.21em}
+a:hover{color:#b31720}
+a:focus-visible{outline:3px solid #b31720}
+img{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.crop img{aspect-ratio:1.31;object-fit:cover;object-position:center 14%}
+.phones{grid-template-columns:1.25fr 1fr;max-width:765px;gap:clamp(12px,4vw,48px)}
+.phones img{border:1px solid #e3e1dc}
+.readouts{gap:clamp(12px,3vw,32px)}
+.readouts figure{min-width:0}
+.readouts label{display:block;font-weight:600;color:#186760}
+.readouts select{display:block;width:100%;margin:.35rem 0 .7rem;padding:.6rem .35rem;background:#fff;color:#191919;border:1px solid #b9c8c1;border-radius:4px;font:inherit}
+.readouts select:focus-visible{outline:3px solid #b31720;outline-offset:2px}
+.readouts img{border:1px solid #e3e1dc}
+.proof{margin-top:1.4rem}
+@media(max-width:560px){body{font-size:15px}.pair{gap:8px}figcaption{font-size:12px}.phones{grid-template-columns:1fr}.phones figure{max-width:360px}}
+</style>
+<main>
+<header>
+<small>Sora Urdu 2.102 / Platform proofs</small>
+<h1>Sora Urdu</h1>
+<p>Compare how each text engine draws the joins, dots and vowel marks. Select a sample to open the full image.</p>
+</header>
+<section id="android-variable">
+<h2>Android 9 through 16 · variable fonts</h2>
+<p>Choose two Android releases to compare the same Urdu text at seven weights. Each image comes from Android’s native text layout on an emulator using only the <a href="../../output/Sora-Urdu/variable/">two variable TTFs</a>. Open either image to inspect the full-size rendering.</p>
+<div class="pair readouts">
+<figure>
+<figcaption><label>First sample
+<select>
+<option value="android-api28.png" selected>Android 9 · API 28</option>
+<option value="android-api29.png">Android 10 · API 29</option>
+<option value="android-api30.png">Android 11 · API 30</option>
+<option value="android-api31.png">Android 12 · API 31</option>
+<option value="android-api32.png">Android 12L · API 32</option>
+<option value="android-api33.png">Android 13 · API 33</option>
+<option value="android-api34.png">Android 14 · API 34</option>
+<option value="android-api35.png">Android 15 · API 35</option>
+<option value="android-api36.png">Android 16 · API 36</option>
+</select>
+</label></figcaption>
+<a href="android-api28.png"><img width="1080" height="2280" src="android-api28.png" alt="Urdu sentences, vowel marks and numerals drawn by Android 9 · API 28"></a>
+</figure>
+<figure>
+<figcaption><label>Second sample
+<select>
+<option value="android-api28.png">Android 9 · API 28</option>
+<option value="android-api29.png">Android 10 · API 29</option>
+<option value="android-api30.png">Android 11 · API 30</option>
+<option value="android-api31.png">Android 12 · API 31</option>
+<option value="android-api32.png">Android 12L · API 32</option>
+<option value="android-api33.png">Android 13 · API 33</option>
+<option value="android-api34.png">Android 14 · API 34</option>
+<option value="android-api35.png">Android 15 · API 35</option>
+<option value="android-api36.png" selected>Android 16 · API 36</option>
+</select>
+</label></figcaption>
+<a href="android-api36.png"><img width="1080" height="2280" src="android-api36.png" alt="Urdu sentences, vowel marks and numerals drawn by Android 16 · API 36"></a>
+</figure>
+</div>
+<p>Android 16’s AOSP and Google APIs emulators produced the same image and identical measurements. <a href="../Urdu-QA.md#android-16-google-apis">See the Google APIs results</a>.</p>
+<script>
+for (const panel of document.querySelectorAll('.readouts figure')) {
+    const select = panel.querySelector('select');
+    function showSample() {
+        panel.querySelector('a').href = select.value;
+        const image = panel.querySelector('img');
+        image.src = select.value;
+        image.alt = 'Urdu sentences, vowel marks and numerals drawn by ' + select.selectedOptions[0].text;
+    }
+    select.addEventListener('change', showSample);
+    showSample();
+}
+</script>
+</section>
+<section>
+<h2>Android 8 · variable fonts</h2>
+<p>Look at the right edge of <span lang="ur" dir="rtl">پٍ</span> in Thin and the connections in <span lang="ur" dir="rtl">مسلسل</span> in Medium. Both columns use a standard Android TextView with the same size, baseline and weight. The <a href="../../output/Sora-Urdu/variable/">updated variable TTFs</a> work directly on Android 8.0 and 8.1.</p>
+<figure class="proof"><a href="android8-variable.png"><img src="android8-variable.png" alt="Android 8.0 draws Thin, Medium, Bold Italic and Bold with Sora Urdu 2.101 on the left and 2.102 on the right"></a><figcaption>Android 8.0 emulator · Variable 2.101 on the left and 2.102 on the right · Reading samples for <a href="android8-variable-sample.png">8.0</a> and <a href="android81-variable-sample.png">8.1</a></figcaption></figure>
+</section>
+<section>
+<h2>Android 16 · earlier clipping fix</h2>
+<p>These are Android’s default text views. Each pair uses the same text, size and baseline. The shaded area is the height Android measured for that font. In 2.101 the top vowels, lower strokes and slanted edges fit inside the view.</p>
+<figure class="proof"><a href="android-clipping.png"><img src="android-clipping.png" alt="Earlier and updated Sora Urdu drawn by Android. The new font shows the full damma, shadda and kasratan."></a><figcaption>Android 16 emulator · 2.100 on the left and 2.101 on the right</figcaption></figure>
+</section>
+<section>
+<h2>Vowel marks in the iOS tester</h2>
+<p>At weight 800, the editing field cropped the vowel above the first letter and the stroke below the three dots. The revised tester fits each word to the available height. These are captures from WKWebView on an iPhone Air simulator.</p>
+<div class="pair crop">
+<figure><figcaption>Before · 116 px</figcaption><a href="ios-Tall-before.png"><img src="ios-Tall-before.png" alt="Upper damma cut off above gaf"></a></figure>
+<figure><figcaption>Fixed · 70 px</figcaption><a href="ios-Tall-after.png"><img src="ios-Tall-after.png" alt="Full damma above gaf"></a></figure>
+<figure><figcaption>Before · 110 px</figcaption><a href="ios-Low-before.png"><img src="ios-Low-before.png" alt="Only a sliver of the kasra is visible beneath peh"></a></figure>
+<figure><figcaption>Fixed · 87 px</figcaption><a href="ios-Low-after.png"><img src="ios-Low-after.png" alt="The full kasra is visible beneath peh"></a></figure>
+</div>
+</section>
+<section>
+<h2>Native mobile text</h2>
+<div class="pair phones">
+<figure><figcaption>iOS 27.2 · Simulator · UIKit</figcaption><a href="ios-uikit.png"><img src="ios-uikit.png" alt="UIKit reading sample with upright and italic Urdu, digits and mixed English text"></a></figure>
+<figure><figcaption>Android 16 · Emulator · StaticLayout</figcaption><a href="android.png"><img src="android.png" alt="Android text layout with variable, TrueType and OpenType Urdu samples"></a></figure>
+</div>
+<p>In earlier Android WebView captures from 2.100, inspect the <a href="android-tall.png">upper vowel</a> and the <a href="android-low.png">lower vowel</a> in the offline tester.</p>
+</section>
+<section>
+<h2>Microsoft DirectWriteCore · 2.100</h2>
+<p>Compare the descending Urdu version of the same word with the level Arabic version in the next column. The rightmost columns show vowels above and below the line. The Windows test program ran locally under Wine. Native Windows applications still need a separate check.</p>
+<figure class="proof"><a href="directwrite-variable.png"><img src="directwrite-variable.png" alt="Variable font proof at 18, 24, 36 and 48 pixels in upright and italic"></a><figcaption>Variable TTF · 18–48 px &nbsp; / &nbsp; Static proofs in <a href="directwrite-ttf.png">TTF</a> and <a href="directwrite-otf.png">OTF</a></figcaption></figure>
+</section>
+<footer><a href="../../output/Sora-Urdu/Sora-Urdu.html">Try Sora Urdu</a> &nbsp; / &nbsp; <a href="../Urdu-QA.md">Read the test results</a></footer>
+</main>
+</html>

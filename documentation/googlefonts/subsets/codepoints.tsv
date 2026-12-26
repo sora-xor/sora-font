@@ -1,0 +1,30 @@
+Code point	Unicode name	GF Latin Core	Proposed stage	Proposed subset	Existing raw memberships
+U+02D8	BREVE	yes	02	latin-ext	canadian-aboriginal, yi
+U+02D9	DOT ABOVE	yes	02	latin-ext	canadian-aboriginal, yi
+U+02DB	OGONEK	yes	02	latin-ext	canadian-aboriginal, yi
+U+0302	COMBINING CIRCUMFLEX ACCENT	yes	01	latin	cherokee, coptic, math, tifinagh
+U+0306	COMBINING BREVE	yes	01	latin	old-permic, tifinagh
+U+0307	COMBINING DOT ABOVE	yes	01	latin	beria-erfe, canadian-aboriginal, coptic, duployan, hebrew, malayalam, math, old-permic, syriac, tai-le, tifinagh, todhri
+U+030A	COMBINING RING ABOVE	yes	02	latin	duployan, syriac
+U+030B	COMBINING DOUBLE ACUTE ACCENT	yes	01	latin	cherokee, osage
+U+030C	COMBINING CARON	yes	01	latin	cherokee, tai-le
+U+0312	COMBINING TURNED COMMA ABOVE	no	02	latin-ext	math
+U+0326	COMBINING COMMA BELOW	yes	02	latin	math
+U+0327	COMBINING CEDILLA	yes	02	latin	math
+U+0328	COMBINING OGONEK	yes	01	latin	none
+U+0335	COMBINING SHORT STROKE OVERLAY	no	01	latin-ext	none
+U+0336	COMBINING LONG STROKE OVERLAY	no	01	latin-ext	none
+U+17DB	KHMER CURRENCY SYMBOL RIEL	no	02	latin-ext	khmer
+U+1EBC	LATIN CAPITAL LETTER E WITH TILDE	no	02	latin-ext	vietnamese
+U+1EBD	LATIN SMALL LETTER E WITH TILDE	no	02	latin-ext	vietnamese
+U+2007	FIGURE SPACE	no	02	latin	symbols2
+U+2021	DOUBLE DAGGER	no	02	latin-ext	adlam
+U+202F	NARROW NO-BREAK SPACE	no	02	latin	mongolian, phags-pa, yi
+U+2030	PER MILLE SIGN	no	02	latin	adlam
+U+2074	SUPERSCRIPT FOUR	no	02	latin	math
+U+2264	LESS-THAN OR EQUAL TO	no	02	latin	math
+U+2265	GREATER-THAN OR EQUAL TO	no	02	latin	math
+U+25CC	DOTTED CIRCLE	no	01	latin	adlam, ahom, armenian, balinese, bassa-vah, batak, bengali, bhaiksuki, brahmi, buginese, buhid, canadian-aboriginal, caucasian-albanian, chakma, cham, coptic, devanagari, dogra, duployan, elbasan, grantha, gujarati, gunjala-gondi, gurmukhi, hanifi-rohingya, hanunoo, hebrew, javanese, kaithi, kannada, kayah-li, kharoshthi, khmer, khojki, khudawadi, lao, lepcha, limbu, mahajani, malayalam, mandaic, manichaean, marchen, masaram-gondi, math, meetei-mayek, mende-kikakui, miao, modi, mongolian, music, myanmar, new-tai-lue, newa, nko, old-permic, oriya, osage, pahawh-hmong, phags-pa, psalter-pahlavi, rejang, saurashtra, sharada, siddham, sinhala, sogdian, soyombo, sundanese, syloti-nagri, symbols, syriac, tagalog, tagbanwa, tai-le, tai-tham, tai-viet, takri, tamil, telugu, thaana, thai, tibetan, tifinagh, tirhuta, wancho, warang-citi, yi, zanabazar-square
+U+E000	Private-use Sora sign	no	excluded	none	none
+U+FB01	LATIN SMALL LIGATURE FI	no	01	latin-ext	none
+U+FB02	LATIN SMALL LIGATURE FL	no	01	latin-ext	none

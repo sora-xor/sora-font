@@ -1,0 +1,7 @@
+
+Microsoft Windows [Version 10.0.26100.10068]
+Architecture ARM64 
+Using DWriteCreateFactory
+Shaped 23976 runs, rasterized 71928 samples
+Matched 23976 runs.
+PASS - DirectWrite matched all reference positions and rasterized every sample. 

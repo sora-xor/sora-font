@@ -1,0 +1,94 @@
+# Qingwen qimeng, National Archives of Japan 278-0142, 1732
+# Volume.scan and page | image key (- for text only) | reading | glyphs expected once
+# Columns counted from the left on each page. Spaces between drill syllables are editorial.
+I.18 R1	tse	ᡮᡝ	u186E.Cs.init
+I.18 R6	dze	ᡯᡝ	u186F.Zs.init
+I.19 R3	sy	ᠰᡟ	u185F.Ai.fina
+I.19 R4	chi	ᡱᡳ	u1871.Cc.init
+I.19 R5	zhi	ᡷᡳ	u1877.Ic.init
+I.11 L5	pe	ᡦᡝ	u1866_u185D.PbAt.isol
+I.22 L1	ar	ᠠᡵ	u1875.R2.fina
+I.26 L3	sang	ᠰᠠᠩ	u1829.AG.fina
+I.27 R5	ak	ᠠᡴ	u1874.Hx2.fina
+I.33 L6	ab	ᠠᠪ	u182A.B.fina
+I.37 L2	al	ᠠᠯ	u182F.L.fina
+I.39 L1	nam	ᠨᠠᠮ	u182E.M3.fina
+II.2 R3	bithe	ᠪᡳᡨᡥᡝ	u1868.Dd.medi u1865_u185D.GcAa.fina
+II.3 R6	jiderahu	ᠵᡳᡩᡝᡵᠠᡥᡡ	u1869.Dt.medi u1865.Hc.medi u1861.Ue.fina
+II.62 L1	boigon	ᠪᠣᡳᡤᠣᠨ	u1873.II.medi u1864.Hh.medi
+II.62 L2	ombi	ᠣᠮᠪᡳ᠉	u182A_u1873.BI.fina u1809
+III.3 L6	fi	ᡶᡳ	u1876.W.init
+III.8 R5	i	ᡳ᠋	u1873.I.isol
+III.10 L1	jeo	ᠵᡝᠣ ᡤᡠᠩ ᠨᡳ	u1829.AG.fina u1828.N.init
+III.10 L6	suweni	ᠰᡠᠸᡝᠨᡳ	u1838.W.medi
+IV.5 L3	fengse	ᡶᡝᠩᠰᡝ	u1876.V.init u185D.Ah.medi
+IV.5 L3	fungse	ᡶᡠᠩᠰᡝ	u1876.W.init u1860.Oh.medi
+IV.8 L4	ton	ᡨᠣᠨ	u1868.T.init u1823.O.medi
+IV.8 L4	tun	ᡨᡠᠨ	u1868.Tb.init u1860.O.medi
+# Selected syllable groups from the twelve series.
+I.9 L	-	ᠠ ᡝ ᡳ ᠣ ᡠ ᡡ	-
+I.9 R	-	ᠨᠠ ᠨᡝ ᠨᡳ ᠨᠣ ᠨᡠ ᠨᡡ	-
+I.10 L	-	ᡴᠠ ᡤᠠ ᡥᠠ ᡴᠣ ᡤᠣ ᡥᠣ	-
+I.10 R	-	ᡴᡡ ᡤᡡ ᡥᡡ ᠪᠠ ᠪᡝ ᠪᡳ	-
+I.11 L	-	ᠪᠣ ᠪᡠ ᠪᡡ ᡦᠠ ᡦᡝ ᡦᡳ	-
+I.11 R	-	ᡦᠣ ᡦᡠ ᡦᡡ ᠰᠠ ᠰᡝ ᠰᡳ	-
+I.12 L	-	ᠰᠣ ᠰᡠ ᠰᡡ ᡧᠠ ᡧᡝ ᡧᡳ	-
+I.12 R	-	ᡧᠣ ᡧᡠ ᡧᡡ ᡨᠠ ᡩᠠ ᡨᡝ	-
+I.13 L	-	ᡩᡝ ᡨᡳ ᡩᡳ ᡨᠣ ᡩᠣ ᡨᡠ	-
+I.14 R	-	ᠮᡡ ᠴᠠ ᠴᡝ ᠴᡳ ᠴᠣ ᠴᡠ	-
+I.15 L	-	ᠴᡡ ᠵᠠ ᠵᡝ ᠵᡳ ᠵᠣ ᠵᡠ	-
+I.16 L	-	ᡴᡝ ᡤᡝ ᡥᡝ ᡴᡳ ᡤᡳ ᡥᡳ	-
+I.16 R	-	ᡴᡠ ᡤᡠ ᡥᡠ ᠺᠠ ᡬᠠ ᡭᠠ	-
+I.17 L	-	ᠺᠣ ᡬᠣ ᡭᠣ ᡵᠠ ᡵᡝ ᡵᡳ	-
+I.18 L	-	ᡶᠣ ᡶᡠ ᡶᡡ ᠸᠠ ᠸᡝ ᡮᠠ	-
+I.18 R	-	ᡮᡝ ᡮᡟ ᡮᠣ ᡮᡠ ᡯᠠ ᡯᡝ	-
+I.19 L	-	ᡯᡳ ᡯᠣ ᡯᡠ ᡰᠠ ᡰᡝ ᡰᡳ	-
+I.19 R	-	ᡰᠣ ᡰᡠ ᠰᡟ ᡱᡳ ᡷᡳ	-
+I.20 L	-	ᠠᡳ ᡝᡳ ᡳᡳ	-
+I.22 L	-	ᠠᡵ ᡝᡵ ᡳᡵ	-
+I.25 L1	-	ᡮᠠᠨ ᡮᡝᠨ ᡮᠣᠨ ᡮᡠᠨ	-
+I.25 L	-	ᡯᠠᠨ ᡯᡝᠨ ᡯᠣᠨ ᡯᡠᠨ	-
+I.26 L	-	ᠰᠠᠩ ᠰᡝᠩ ᠰᡳᠩ	-
+I.27 R	-	ᠠᡴ ᡝᡴ ᡳᡴ ᠣᡴ ᡠᡴ ᡡᡴ	-
+I.29 R	-	ᠠᠰ ᡝᠰ ᡳᠰ ᠣᠰ ᡠᠰ ᡡᠰ	-
+I.31 R2	-	ᠠᡨ ᡝᡨ ᡳᡨ ᠣᡨ ᡠᡨ	-
+I.33 L	-	ᠠᠪ ᡝᠪ ᡳᠪ ᠣᠪ ᡠᠪ ᡡᠪ	-
+I.35 L6	-	ᠪᠠᠣ	-
+I.37 L	-	ᠠᠯ ᡝᠯ ᡳᠯ ᠣᠯ ᡠᠯ ᡡᠯ	-
+I.39 L	-	ᠨᠠᠮ ᠨᡝᠮ ᠨᡳᠮ	-
+# Complete forms in the stroke-order examples. Omit the interrupted strokes.
+I.61 L1	-	ᡧᠠ	u1867.Sp.init
+I.61 R4	-	ᠺᠠ ᠺᠣ	u183A_u1820.K2Aa.isol u183A_u1823.K2O.isol
+I.62 L2	-	ᡮᠠ	u186E.Cs.init
+I.62 L3	-	ᡰᠠ	u1870.Rr.init
+I.62 L4	-	ᡷᡳ	u1877.Ic.init
+I.62 R2	-	ᠠᡴ	u1874.Hx2.fina
+I.62 R3	-	ᠠᠰ	u1830.S.fina
+# Dialogue, grammar and dictionary excerpts.
+II.2 R3	-	ᠮᠠᠨᠵᡠ ᠪᡳᡨᡥᡝ ᡥᡡᠯᠠᡵᠠ ᠨᡳᠶᠠᠯᠮᠠ᠈	-
+II.3 R6	-	ᠪᡳ ᡩᠠᠮᡠ ᠠᡤᡝ ᠰᡳ ᠵᡳᡩᡝᡵᠠᡥᡡ	-
+II.61 R4	-	ᠰᡳ ᠮᡳᠨᡳ ᡤᡳᠰᡠᠨ ᠪᡝ	-
+II.62 L1	-	ᠪᠣᠣ ᠪᠣᡳᡤᠣᠨ ᠪᡝ	-
+III.3 R1	-	ᠠᠪᡴᠠ ᡩᡝ	-
+III.3 R1	-	ᠨᠠ ᡩᡝ	-
+III.3 R6	-	ᡩᡝ᠈ ᠪᡝ᠈ ᡳ᠋᠈ ᠨᡳ᠈	-
+III.3 L3	-	ᡤᡝᠨᡝᠮᠪᡳ	-
+III.3 L6	-	ᠪᡝᡥᡝ	-
+III.5 L3	-	ᠠᠮᠠ ᠪᡳᠰᡳᡵᡝᡩᡝ᠈	-
+III.10 L1	-	ᠵᡝᠣ ᡤᡠᠩ ᠨᡳ ᡩᠣᡵᠣᠯᠣᠨ	-
+III.10 L4	-	ᠰᡳᠨᡳ	-
+III.10 L4	-	ᠮᡳᠨᡳ	-
+III.10 L5	-	ᡳᠨᡳ	-
+III.10 L6	-	ᠴᡝᠨᡳ	-
+III.14 R2	-	ᠪᡳᡴᡳ	-
+III.14 R3	-	ᠵᡝᡴᡳ	-
+III.14 R4	-	ᠣᠮᡳᡴᡳ	-
+III.52 R5	-	ᡤᡳᠰᡠᡵᡝᠪᡠᠮᠪᡳ	-
+IV.2 R5	-	ᠠᡤᠠ ᠠᡥᠠ	-
+IV.3 L1	-	ᡥᠠᡥᠠ	-
+IV.3 L3	-	ᡨᠠᠰᡥᠠ	u1830.S.medi u1865.Hc.medi
+IV.3 R4	-	ᠮᡝᠩᡤᡠᠨ	-
+IV.12 L2	-	ᡩᡠᡴᠠ	-
+IV.28 L1	-	ᠨᠠ ᠪᠠ	-
+IV.28 L2	-	ᡠᠰᡳᠨ	-
+IV.28 R5	-	ᠵᡠᡤᡡᠨ	-

@@ -1,0 +1,109 @@
+name: Sora Arabic
+
+on:
+  pull_request:
+    paths:
+      - "sources/**"
+      - "docs/**"
+      - "requirements.txt"
+      - ".github/workflows/arabic.yml"
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Sora-Arabic
+            build: --arabic
+            package: ""
+          - edition: Sora-Arabic-Thaana
+            build: --arabic-thaana
+            package: --thaana
+    env:
+      FONTS: .build/arabic-fonts
+      EDITION: ${{ matrix.edition }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Build Arabic in both styles and all formats
+        run: bash sources/build.sh ${{ matrix.build }} --output "$FONTS"
+      - name: Check all Thaana vowels across the weight axis
+        if: matrix.edition == 'Sora-Arabic-Thaana'
+        run: python sources/check_thaana.py --fonts "$FONTS" --extended
+      - name: Check outlines and spacing
+        run: |
+          python sources/check_outlines.py --fonts "$FONTS"
+          python sources/check_spacing.py --fonts "$FONTS"
+      - name: Check each desktop format
+        run: |
+          for format in variable ttf otf; do
+            fontbakery check-universal --skip-network --error-code-on WARN \
+              --loglevel WARN "$FONTS/$format/"*
+          done
+      - name: Validate shaping and package the tested files
+        run: |
+          python sources/package_arabic.py --fonts "$FONTS" ${{ matrix.package }}
+          unzip -q "dist/$EDITION.zip" -d .build/extracted
+          cmp "dist/$EDITION.html" ".build/extracted/$EDITION.html"
+          (cd .build/extracted && sha256sum -c SHA256SUMS)
+          for format in variable ttf otf woff2; do
+            diff -qr "$FONTS/$format" ".build/extracted/$format"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.edition }}
+          path: |
+            dist/${{ matrix.edition }}.zip
+            dist/${{ matrix.edition }}.html
+          if-no-files-found: error
+
+  directwrite:
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [Sora-Arabic, Sora-Arabic-Thaana]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.edition }}
+          path: .build/packages
+      - name: Test the packaged fonts with system DirectWrite
+        shell: pwsh
+        run: |
+          python -m pip install fonttools==4.69.1 uharfbuzz==0.57.0 skia-pathops==0.9.2
+          if ($LASTEXITCODE) { throw 'Could not install test dependencies' }
+          Expand-Archive -LiteralPath ".build/packages/${{ matrix.edition }}.zip" -DestinationPath .build/test
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          ./sources/qa/arabic/windows/run.ps1 -Fonts .build/test -OutputDirectory .build/directwrite
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.edition }}-DirectWrite
+          path: |
+            .build/directwrite/*.txt
+            .build/directwrite/runs.tsv
+            .build/directwrite/images
+          include-hidden-files: true

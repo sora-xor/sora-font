@@ -1,0 +1,260 @@
+/* Optional companion to sora.css. Use <span class="sora-mark" lang="he">◌ַ</span>
+   to demonstrate a combining mark, or <span class="sora-run" lang="hi">(हूँ)</span>
+   for script-specific punctuation spacing. Both classes also accept inherited
+   language tags. Each rule reuses the original webfont URL. */
+
+@font-face {
+  font-family: "Sora Mark latin-cyrillic";
+  src: url("fonts/Sora-latin-cyrillic-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark latin-cyrillic";
+  src: url("fonts/Sora-latin-cyrillic-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(en),
+.sora-mark:lang(pl),
+.sora-mark:lang(ro),
+.sora-mark:lang(tr),
+.sora-mark:lang(uk),
+.sora-mark:lang(ru),
+.sora-mark:lang(kk),
+.sora-mark:lang(ba),
+.sora-mark:lang(sr),
+.sora-mark:lang(bg),
+.sora-mark:lang(be),
+.sora-mark:lang(mn-Cyrl),
+.sora-run:lang(en),
+.sora-run:lang(pl),
+.sora-run:lang(ro),
+.sora-run:lang(tr),
+.sora-run:lang(uk),
+.sora-run:lang(ru),
+.sora-run:lang(kk),
+.sora-run:lang(ba),
+.sora-run:lang(sr),
+.sora-run:lang(bg),
+.sora-run:lang(be),
+.sora-run:lang(mn-Cyrl) {
+  font-family: "Sora Mark latin-cyrillic", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark hebrew";
+  src: url("fonts/Sora-hebrew-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark hebrew";
+  src: url("fonts/Sora-hebrew-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(he),
+.sora-mark:lang(yi),
+.sora-run:lang(he),
+.sora-run:lang(yi) {
+  font-family: "Sora Mark hebrew", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark arabic-thaana";
+  src: url("fonts/Sora-arabic-thaana-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark arabic-thaana";
+  src: url("fonts/Sora-arabic-thaana-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(ar),
+.sora-mark:lang(ur),
+.sora-mark:lang(dv),
+.sora-mark:lang(fa),
+.sora-run:lang(ar),
+.sora-run:lang(ur),
+.sora-run:lang(dv),
+.sora-run:lang(fa) {
+  font-family: "Sora Mark arabic-thaana", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark indic";
+  src: url("fonts/Sora-indic-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark indic";
+  src: url("fonts/Sora-indic-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(hi),
+.sora-mark:lang(mr),
+.sora-mark:lang(ne),
+.sora-mark:lang(sa),
+.sora-mark:lang(bn),
+.sora-mark:lang(as),
+.sora-run:lang(hi),
+.sora-run:lang(mr),
+.sora-run:lang(ne),
+.sora-run:lang(sa),
+.sora-run:lang(bn),
+.sora-run:lang(as) {
+  font-family: "Sora Mark indic", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark thai";
+  src: url("fonts/Sora-thai-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark thai";
+  src: url("fonts/Sora-thai-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(th),
+.sora-run:lang(th) {
+  font-family: "Sora Mark thai", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark tibetan";
+  src: url("fonts/Sora-tibetan-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark tibetan";
+  src: url("fonts/Sora-tibetan-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(bo),
+.sora-mark:lang(dz),
+.sora-run:lang(bo),
+.sora-run:lang(dz) {
+  font-family: "Sora Mark tibetan", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark myanmar";
+  src: url("fonts/Sora-myanmar-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark myanmar";
+  src: url("fonts/Sora-myanmar-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(my),
+.sora-run:lang(my) {
+  font-family: "Sora Mark myanmar", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark khmer";
+  src: url("fonts/Sora-khmer-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark khmer";
+  src: url("fonts/Sora-khmer-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(km),
+.sora-run:lang(km) {
+  font-family: "Sora Mark khmer", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark mongolian";
+  src: url("fonts/Sora-mongolian-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark mongolian";
+  src: url("fonts/Sora-mongolian-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(mn-Mong),
+.sora-mark:lang(mnc),
+.sora-run:lang(mn-Mong),
+.sora-run:lang(mnc) {
+  font-family: "Sora Mark mongolian", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark ethiopic";
+  src: url("fonts/Sora-ethiopic-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark ethiopic";
+  src: url("fonts/Sora-ethiopic-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(am),
+.sora-mark:lang(ti),
+.sora-run:lang(am),
+.sora-run:lang(ti) {
+  font-family: "Sora Mark ethiopic", "Sora", sans-serif;
+}

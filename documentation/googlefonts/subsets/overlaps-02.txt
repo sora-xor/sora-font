@@ -1,0 +1,30 @@
+Codepoint U+02D7 is in multiple subsets: latin-ext, thai
+Codepoint U+02D8 is in multiple subsets: canadian-aboriginal, latin-ext
+Codepoint U+02D9 is in multiple subsets: canadian-aboriginal, latin-ext
+Codepoint U+02DB is in multiple subsets: canadian-aboriginal, latin-ext
+Codepoint U+030A is in multiple subsets: duployan, latin, syriac
+Codepoint U+0310 is in multiple subsets: math, sunuwar
+Codepoint U+0311 is in multiple subsets: coptic, todhri
+Codepoint U+0312 is in multiple subsets: latin-ext, math
+Codepoint U+0313 is in multiple subsets: old-permic, todhri
+Codepoint U+0326 is in multiple subsets: latin, math
+Codepoint U+0327 is in multiple subsets: latin, math
+Codepoint U+032D is in multiple subsets: sunuwar, syriac
+Codepoint U+035E is in multiple subsets: caucasian-albanian, coptic, todhri
+Codepoint U+0B83 is in multiple subsets: kannada, malayalam, tamil, telugu
+Codepoint U+10FB is in multiple subsets: georgian, glagolitic
+Codepoint U+17DB is in multiple subsets: khmer, latin-ext
+Codepoint U+1CE2 is in multiple subsets: devanagari, newa, tirhuta
+Codepoint U+1CEB is in multiple subsets: devanagari, newa
+Codepoint U+1EBC is in multiple subsets: latin-ext, vietnamese
+Codepoint U+1EBD is in multiple subsets: latin-ext, vietnamese
+Codepoint U+2007 is in multiple subsets: latin, symbols2
+Codepoint U+2021 is in multiple subsets: adlam, latin-ext
+Codepoint U+202F is in multiple subsets: latin, mongolian, phags-pa
+Codepoint U+2030 is in multiple subsets: adlam, latin
+Codepoint U+205D is in multiple subsets: carian, meroitic-hieroglyphs, old-hungarian
+Codepoint U+2074 is in multiple subsets: latin, math
+Codepoint U+20C2 is in multiple subsets: latin-ext, thaana
+Codepoint U+2264 is in multiple subsets: latin, math
+Codepoint U+2265 is in multiple subsets: latin, math
+Codepoint U+2E30 is in multiple subsets: avestan, old-turkic

@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.sora.qa.urdu">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+    <application android:label="Sora Urdu QA" android:allowBackup="false" android:debuggable="true"
+                 android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name=".Specimen" android:exported="true"/>
+    </application>
+    <instrumentation android:name=".Check" android:targetPackage="org.sora.qa.urdu"/>
+</manifest>

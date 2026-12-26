@@ -1,0 +1,3 @@
+Android 16 API 36 google/sdk_gphone64_arm64/emu64a:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+PASS 54 instances, 69498 marked bitmaps, 162 mixed paragraphs
+Compared 54324 glyphs in 24354 RTL runs. Maximum position difference 0.05075, advance difference 0.047 design units.
