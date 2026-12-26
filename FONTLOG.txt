@@ -5,3 +5,12 @@ Sora JP 2.100
   characters, half-width forms and support for variation sequences.
 * Included upright and italic variable fonts, a kana chart, and
   an optional web package that loads additional kanji on demand.
+
+Sora Cuneiform 2.100
+
+* Added 1,638 cuneiform characters to Sora across all weights and italics,
+  including Early Dynastic signs, archaic numerals, Ugaritic and Old Persian.
+  Revised 268 drawings after comparing the six sets with reference charts.
+  Added a sign index, an Akkadian and English reading proof and tests for
+  revised stroke details and collapsed contours in static fonts.
+  See documentation/Cuneiform.md in the repository for sources and credits.

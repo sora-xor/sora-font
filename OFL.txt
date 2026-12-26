@@ -1,5 +1,8 @@
 Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-persian)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ugaritic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

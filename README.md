@@ -1,6 +1,6 @@
 # SORA typeface
 
-[Sora JP 2.100 ・ 日本語の見本とダウンロード](#sora-jp-2100)
+[Sora JP 2.100 ・ 日本語の見本とダウンロード](#sora-jp-2100) · [Sora Cuneiform 2.100 ・ Specimen and downloads](#sora-cuneiform-2100)
 
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample.png)
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample-italic-2.png)
@@ -23,6 +23,23 @@ Sora JP pairs Sora’s Latin and Cyrillic with original full-width and half-widt
 デスクトップ版は、`Desktop` フォルダー内のフォントを両方インストールしてください。`Kana.html` を開くと、全角と半角の字形を比較できます。
 
 [Japanese guide](documentation/Japanese.md) · [Full and half-width kana chart](docs/sora-jp-kana.png) · [Release notes and checksums](https://github.com/sora-xor/sora-font/releases/tag/jp-v2.100)
+
+## Sora Cuneiform 2.100
+
+Sora Cuneiform includes 1,638 cuneiform characters in every weight from Thin to ExtraBold, in upright and italic. The family also supports Latin and Cyrillic.
+
+[**Download variable fonts**](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform-Variable.zip) · [**Download all formats**](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform.zip) · [Release notes](https://github.com/sora-xor/sora-font/releases/tag/cuneiform-v2.100)
+
+Choose the two variable TTFs for most desktop apps. The full package also includes static TTF and OTF files, WOFF2 webfonts and an offline tester. These fonts use the Sora family name. Remove older Sora installations first and install one format at a time.
+
+![Sora’s cuneiform specimen](docs/sora-cuneiform.png)
+
+- [Read the opening eight lines of Gilgamesh in Akkadian and English](output/pdf/Gilgamesh-Sora.pdf) or [download the standalone reader](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Gilgamesh-Sora.html).
+- [Download the offline tester](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform.html) and open it in a browser to browse the signs or try your own text.
+- [Explore the sign index](documentation/CuneiformIndex.tsv) and [review the 268 revised drawings](documentation/CuneiformReview.md).
+- [Build and test this edition](documentation/Cuneiform.md#build-and-test) or [read the release checks](documentation/Release-QA.md).
+
+The [SIL Open Font License 1.1](OFL.txt) covers the fonts. The [design notes](documentation/Cuneiform.md#design-and-sources) credit the source drawings. The older beta files under `fonts/ttf/v2.1beta/` are archival and excluded from the downloads.
 
 ## Currently available styles
 
