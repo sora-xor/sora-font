@@ -1,8 +1,11 @@
 Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-persian)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ugaritic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
-
-This license is copied below, and is also available with a FAQ at: https://scripts.sil.org/OFL
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
 
 
 -----------------------------------------------------------

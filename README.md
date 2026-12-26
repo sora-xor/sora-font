@@ -1,7 +1,24 @@
-# SORA typeface
+# Sora Cuneiform 2.100
 
-![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample.png)
-![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample-italic-2.png)
+Sora Cuneiform includes 1,638 cuneiform characters in every weight from Thin to ExtraBold, in upright and italic. The family also supports Latin and Cyrillic.
+
+[**Download variable fonts**](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform-Variable.zip) · [**Download all formats**](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform.zip) · [Release notes](https://github.com/sora-xor/sora-font/releases/tag/cuneiform-v2.100)
+
+Choose the two variable TTFs for most desktop apps. The full package also includes static TTF and OTF files, WOFF2 webfonts and an offline tester. These fonts use the Sora family name. Remove older Sora installations first and install one format at a time.
+
+![Sora’s cuneiform specimen](docs/sora-cuneiform.png)
+
+- [Read the opening eight lines of Gilgamesh in Akkadian and English](output/pdf/Gilgamesh-Sora.pdf) or [download the standalone reader](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Gilgamesh-Sora.html).
+- [Download the offline tester](https://github.com/sora-xor/sora-font/releases/download/cuneiform-v2.100/Sora-Cuneiform.html) and open it in a browser to browse the signs or try your own text.
+- [Explore the sign index](documentation/CuneiformIndex.tsv) and [review the 268 revised drawings](documentation/CuneiformReview.md).
+- [Build and test this edition](documentation/Cuneiform.md#build-and-test) or [read the release checks](documentation/Release-QA.md).
+
+The [SIL Open Font License 1.1](OFL.txt) covers the fonts. The [design notes](documentation/Cuneiform.md#design-and-sources) credit the source drawings. The older beta files under `fonts/ttf/v2.1beta/` are archival and excluded from the downloads.
+
+## About the SORA typeface
+
+![Sample](docs/sample.png)
+![Sample](docs/sample-italic-2.png)
 
 SORA is a typeface family commissioned for the [SORA](https://sora.org/) decentralized autonomous economy as a custom solution for branding and interface design. SORA, meaning sky in Japanese, is focused on empowering projects that benefit society by delivering new goods and services. The SORA typeface was designed to capture the spirit and heritage of SORA and is highly optimized for user interfaces. The outcome is a type family with cues of low-resolution aesthetics and early screen typography but without nostalgia, as every decision was considered towards the crisp digital environment of today. The particularly big x-height combined with evidently generous counters turns the family into a convenient tool for app and web interfaces, where clarity and effectiveness at any size is an imperative. Therefore giving us a neutral, yet distinctive, sans serif typeface with excellent legibility across various mediums.
 

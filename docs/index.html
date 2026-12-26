@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-sample="sux">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Try Sora in cuneiform, Latin and Cyrillic with eight weights, italics, tabular figures and a slashed zero.">
+  <title>Sora — Cuneiform</title>
+  <link rel="icon" href="sora.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="specimen.css">
+  <script defer src="specimen.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8"/></symbol>
+    <symbol id="download-arrow" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 5-1 13-13-4-4L4 16Z M14 6l4 4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M5 8a8.4 8.4 0 1 1-.7 7M5 2v6h6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <a href="#tester" class="skip">Skip to type tester</a>
+  <header>
+    <a class="brand" href="#tester" aria-label="Sora home"><img src="sora.svg" alt="" width="32" height="32">Sora</a>
+    <nav id="nav" aria-label="Sections">
+      <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#features">OpenType</a><a href="#glyphs">Glyphs</a>
+    </nav>
+    <a class="download-link" href="#download">Download <svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+    <button id="menu" class="icon" type="button" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu-icon"/></svg></button>
+  </header>
+
+  <main>
+    <section id="tester" tabindex="-1" aria-labelledby="title">
+      <h1 class="sr" id="title">Sora variable type tester</h1>
+      <div id="poster" data-theme="red">
+        <div class="poster-tools">
+          <div class="samples">
+            <button class="icon" id="previous" type="button" aria-label="Previous sample"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="counter">08 / 09</span>
+            <button class="icon" id="next" type="button" aria-label="Next sample"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="sr" id="announcement" role="status" dir="auto"></span>
+          </div>
+          <fieldset class="palette" aria-label="Specimen background">
+            <label><input type="radio" name="theme" value="red" aria-label="Red" checked></label>
+            <label><input type="radio" name="theme" value="paper" aria-label="Paper"></label>
+            <label><input type="radio" name="theme" value="ink" aria-label="Ink"></label>
+          </fieldset>
+        </div>
+        <div id="stage">
+          <div id="guides" aria-hidden="true">
+            <span class="cap">Cap height</span>
+            <span class="x-height">x-height</span>
+            <span class="baseline">Baseline</span>
+          </div>
+          <input id="text" dir="auto" type="text" aria-label="Editable specimen text" aria-describedby="editing-help" lang="sux" value="𒀭𒂗𒆠" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off">
+          <span class="sr" id="editing-help">Edit the text or use the sample arrows. The text shrinks as you type, down to 12 pixels.</span>
+          <span id="measure" dir="auto" aria-hidden="true"></span>
+        </div>
+        <div class="poster-tools">
+          <button type="button" id="edit-text"><svg aria-hidden="true"><use href="#edit"/></svg>Edit text</button>
+          <div class="display-tools">
+            <label class="switch">Guides<input id="show-guides" type="checkbox" checked></label>
+            <button type="button" class="icon" id="expand-tester" aria-label="Expand tester" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form id="controls" aria-label="Typography controls">
+        <div class="toolbar">
+          <div class="slider">
+            <div class="slider-caption"><label for="weight">Weight</label><output aria-hidden="true" for="weight" id="weight-value">650</output></div>
+            <input id="weight" type="range" min="100" max="800" value="650">
+          </div>
+          <div class="slider">
+            <div class="slider-caption"><label for="size">Size</label><output aria-hidden="true" for="size" id="size-value"></output></div>
+            <input id="size" type="range" min="12" max="540" value="300">
+          </div>
+          <div class="slider">
+            <div class="slider-caption"><label for="tracking">Tracking</label><output aria-hidden="true" for="tracking" id="tracking-value">−2%</output></div>
+            <input id="tracking" type="range" min="-10" max="20" value="-2">
+          </div>
+          <div class="options">
+            <label class="switch"><i>Italic</i><input type="checkbox" id="italic"></label>
+            <button type="button" id="more" aria-expanded="false" aria-controls="extras">Features <svg aria-hidden="true"><use href="#plus"/></svg></button>
+            <button type="button" id="reset-tester" class="icon" title="Reset type tester" aria-label="Reset type tester"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button>
+          </div>
+        </div>
+        <fieldset id="extras" aria-label="OpenType features" hidden></fieldset>
+      </form>
+      <noscript>Enable JavaScript to change the type settings and browse glyphs.</noscript>
+      <p role="alert" id="font-error" hidden>The specimen fonts couldn’t load. Check the WOFF2 files in the fonts folder beside this page.</p>
+    </section>
+
+    <section id="styles" class="chapter">
+      <div class="chapter-intro">
+        <h2>Styles</h2>
+        <p>Sora covers 1,638 cuneiform characters. Use the arrow keys to browse signs in the glyph grid. Try any of the eight weights in upright or italic.</p>
+      </div>
+      <div id="weights"></div>
+    </section>
+
+    <section id="features" class="chapter">
+      <div class="chapter-intro">
+        <h2>OpenType</h2>
+        <p>Compare letterforms, line up a column of figures or set a fraction. Switch a feature on and off to see which characters change.</p>
+      </div>
+      <div class="comparison">
+        <div id="feature-list" role="group" aria-label="Feature examples"></div>
+        <div class="demo">
+          <div>
+            <span id="demo-title"></span>
+            <label class="switch"><span id="demo-state">On</span><input id="demo-toggle" type="checkbox" aria-label="Apply example feature" checked></label>
+          </div>
+          <p id="demo-text"></p>
+          <button type="button" id="try-feature">Try in tester <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="glyphs" class="chapter">
+      <div class="chapter-intro">
+        <h2>Glyphs</h2>
+        <label class="select">Character set
+          <select id="script">
+            <option>Latin</option>
+            <option>Extended Latin</option>
+            <option>Cyrillic</option>
+            <option>Figures &amp; symbols</option>
+            <option>Punctuation</option>
+
+            <optgroup label="Cuneiform">
+              <option data-ranges="12000-12399" data-lang="akk">Sumero-Akkadian</option>
+              <option data-ranges="12400-1247F" data-lang="und-Xsux">Numbers &amp; punctuation</option>
+              <option data-ranges="12480-12543" data-lang="sux">Early Dynastic</option>
+              <option data-ranges="12550-12686" data-lang="und">Archaic numerals</option>
+              <option data-ranges="10380-1039D 1039F" data-lang="uga">Ugaritic</option>
+              <option data-ranges="103A0-103C3 103C8-103D5" data-lang="peo">Old Persian</option>
+            </optgroup>
+
+          </select>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+      <div class="atlas">
+        <div class="glyph-preview">
+          <span id="glyph-code"></span>
+          <span id="glyph" aria-hidden="true"></span>
+          <button type="button" id="try-glyph">Try in tester <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div id="characters" role="group" aria-label="Characters. Use arrow keys to browse."></div>
+      </div>
+    </section>
+    <section id="download" class="chapter">
+      <div>
+        <h2>Download</h2>
+        <p>Use Sora in personal and commercial projects under the SIL Open Font License. The desktop fonts are in the Sora Cuneiform archives.</p>
+      </div>
+      <div class="downloads">
+        <a download href="fonts/Sora%5Bwght%5D.woff2">Sora Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+        <a download href="fonts/Sora-Italic%5Bwght%5D.woff2">Sora Italic Variable <span>WOFF2</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+
+        <a download="OFL.txt" href="../OFL.txt">Font license <span>TXT</span><svg aria-hidden="true"><use href="#download-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Designed by Jonathan Barnbrook and Julián Moncada for <a href="https://sora.org/">SORA</a>.</p>
+    <a href="#tester">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

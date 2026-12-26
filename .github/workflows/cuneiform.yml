@@ -1,0 +1,52 @@
+name: Sora cuneiform
+
+on:
+  push:
+    tags-ignore: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cuneiform-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the compiler and browser
+        run: |
+          python -m pip install -r requirements.txt pypdf==6.21.4
+          npm install --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium webkit
+      - name: Build and test all desktop and web formats
+        run: |
+          bash sources/build.sh --cuneiform --output .build/cuneiform-release
+          python sources/check.py --cuneiform --fonts .build/cuneiform-release
+          python sources/check_outlines.py --fonts .build/cuneiform-release
+          mkdir -p dist
+          fontbakery check-universal --skip-network --ghmarkdown dist/Sora-Cuneiform-FontBakery.md .build/cuneiform-release/variable/*.ttf
+      - name: Verify the archives and print the bilingual specimen
+        run: |
+          python sources/package_cuneiform.py
+          (cd dist && sha256sum -c Sora-Cuneiform-SHA256SUMS)
+          unzip -q dist/Sora-Cuneiform.zip -d .build/cuneiform-extracted
+          diff -qr .build/cuneiform-release .build/cuneiform-extracted/fonts
+          CUNEIFORM_EXTRACTED=.build/cuneiform-extracted CHECK_WEBKIT=1 node sources/proof_cuneiform.cjs
+          python sources/check_cuneiform_pdf.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sora-Cuneiform
+          path: |
+            dist/Sora-Cuneiform*
+            dist/Gilgamesh-Sora.html
+            output/pdf/Gilgamesh-Sora.*
+          if-no-files-found: error
