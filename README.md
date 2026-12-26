@@ -13,7 +13,7 @@ The SORA typeface is an open-source project and available for download and use f
 
 [**Interactive specimen ・ 試し書き**](https://sora-xor.github.io/sora-font/jp.html) · [**Kana chart ・ かな一覧**](https://sora-xor.github.io/sora-font/kana.html)
 
-[![Sora JP specimen showing English, kanji, hiragana and katakana at different weights and in both widths](docs/sora-jp.png)](https://sora-xor.github.io/sora-font/jp.html)
+[![Sora JP specimen showing English, kanji, hiragana and katakana at different weights and in both widths](docs/sora-jp-social.png)](https://sora-xor.github.io/sora-font/jp.html)
 
 Sora JP pairs Sora’s Latin and Cyrillic with original full-width and half-width kana and 30,290 Han characters. Both upright and italic support weights from 100 to 800.
 
