@@ -34,6 +34,7 @@ The round shapes of **Օօ** use the same drawings as **Oo**. The two cups of **
 The family covers 99 Armenian characters. These include the letters, punctuation, modifiers, both eternity signs, the dram and the five presentation ligatures. The repertoire follows the Unicode charts for [Armenian](https://www.unicode.org/charts/PDF/U0530.pdf) and [Alphabetic Presentation Forms](https://www.unicode.org/charts/PDF/UFB00.pdf).
 
 - Type Armenian punctuation in its normal position, as in **Որտե՞ղ ես։** Kerning brings the question mark close to the vowel.
+- Keep kerning enabled for **է՞**, **մի՛ գնա** and **մե՞կ**. The raised signs ՛ ՜ ՞ ՟ also follow the final vowel when ﬕ or ﬔ is typed directly or formed by the discretionary ligature feature.
 - Use **tnum** to give ֏ the same 676-unit advance as the tabular digits.
 - The pairs մն, մե, մի, վն and մխ stay separate by default. Enable discretionary ligatures (`font-variant-ligatures: discretionary-ligatures`) to see ﬓ, ﬔ, ﬕ, ﬖ and ﬗ. The single character **և** is available in either setting.
 

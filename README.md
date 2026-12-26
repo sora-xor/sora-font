@@ -6,6 +6,8 @@ Soramitsu commissioned Barnbrook to design Sora for the [SORA](https://sora.org/
 
 **Sora Multilingual 2.100 is the main production release.** The family covers 4,349 Unicode characters across [19 scripts](documentation/Building.md#multilingual-release), with eight weights, matching italics and two variable fonts. Try Khmer, [Georgian](docs/index.html?lang=ka), Ukrainian, Kazakh and [Bashkir](docs/index.html?lang=ba) in the same fonts.
 
+The current release corrects Khmer and Bengali spacing at punctuation, Latin accents, Armenian raised signs and Arabic and Devanagari vowel placement. It also restores localized forms and keeps surrounding numbers unchanged when fractions are enabled. Replace older copies of Sora 2.100 before installing these fonts.
+
 ## Try Sora
 
 Use the [two-page reading proof](docs/proof.html) to compare weights, review Ukrainian, Kazakh and Bashkir text, and check financial figures. It prints on A4 paper without installing the family.

@@ -111,13 +111,19 @@ done
 node sources/check_multilingual_web_spacing.cjs dist/Sora-Multilingual-Web.zip "$fonts"
 ```
 
+The main family checks include mixed-script punctuation. Keep the parentheses in an English run for `See (মেনু)`, then compare that result with the same phrase in a single Bengali run. The browser test also exercises Khmer `(រ៉្វា)`, `(រួ)` and `ហឺរីរ៉ូ`. On macOS, run the following command from the repository root with the full ZIP extracted in a clean directory and `fonts` set to its `fonts/` folder. The test compares the position of each vowel relative to its base across punctuation contexts.
+
+```sh
+swift sources/check_khmer_macos.swift "$fonts"/variable/*.ttf "$fonts"/ttf/*.ttf "$fonts"/otf/*.otf
+```
+
 For Cyrillic stress, enter a combining acute (U+0301) after the vowel, as in **Ки́їв**, **Украї́на** or **молоко́**. The Cyrillic check covers acute, grave and comma below on all supported Cyrillic letters in every file. It also tests intermediate variable weights, equivalent Unicode spellings and the soft dots of і and ј.
 
 ### Sora desktop
 
 The standard multilingual packaging command also builds `dist/Sora-Multilingual-Desktop.zip`. Install one format at a time. All 34 files use the **Sora** menu name and include all 4,349 characters across 19 scripts. The desktop package shares names with the original fonts in the combined desktop and web package.
 
-* The 16 static TTFs have new text forms for ः ख छ ख़ १ ॿ ฐ ๏ ๕. These include a two-dot visarga, an open top on १ and loops on the Thai forms. The two tabular digits and the contextual form of ฐ follow the same design. These 12 glyphs per style omit the original point hints. The build repacks other glyph programs without changing their instructions.
+* The 16 static TTFs have new text forms for ः ख छ ख़ १ ॿ ฐ ๏ ๕. These include a two-dot visarga, an open top on १ and loops on the Thai forms. Two tabular digits, the contextual form of ฐ and 19 additional Devanagari forms including ख्र and छ्य follow the same design. These 31 glyphs per style omit the original point hints. The build repacks other glyph programs without changing their instructions.
 * The 16 static OTFs keep the original outlines and the names of every encoded character. Some unencoded alternates have shorter internal CFF names. Their mapping through the Adobe Glyph List stays the same.
 * The two variable TTFs use compact encodings of the same variation deltas. They cover weights 100 through 800, upright and italic.
 

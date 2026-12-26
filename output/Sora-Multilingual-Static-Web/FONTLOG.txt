@@ -1,5 +1,16 @@
 FONTLOG for Sora
 
+Sora KR 2.103
+
+* Kept historical clusters together when a modern syllable forms inside
+  the typed letters. Initials now use their contextual shapes above araea.
+* Attached both tone marks to multi-letter vowels and finals without
+  inserting a dotted circle. Tested all 121 cluster rules in both styles.
+* Centered the heavy master of 绎 so its upright outline fits inside
+  the same 1,000-unit cell at every weight.
+* Preserved distinct spellings in a single printed document, including
+  한ᆫ, 한ᆫ and 한ᆫ. Updated the offline print helper and selectable proof.
+
 Sora KR 2.102
 
 * Rounded half-width jamo outlines at each master so all points stay
@@ -21,6 +32,12 @@ Sora KR 2.102
 * Preserved consecutive blank lines in Chrome’s built-in Save as PDF from
   the offline editor. Added tagged and untagged native print tests for
   historical Hangul, tone marks, Latin text and Hanja across page breaks.
+* Preserved indentation, repeated spaces and leading and trailing blank
+  lines when copying the whole document in Chrome’s PDF viewer. Added
+  direct selection tests for the built-in Save as PDF workflow.
+* Added Other PDF readers mode to keep ordinary spaces and line feeds
+  without zero-width separators. Downloads in this mode include the full
+  passage in a first-page note for readers that trim page selections.
 
 Sora KR 2.101
 
@@ -30,6 +47,17 @@ Sora KR 2.101
   punctuation and unit signs. Updated the average advance and preserved
   PostScript glyph names for printing.
 * Added a separate web package that loads Hanja ranges on demand.
+
+Sora Urdu 2.103
+
+* Added U+2011 nonbreaking hyphen and declared Arabic script in the
+  design languages of every compact Sora Urdu font.
+* Cleared combining madda on Arabic heh and kaf, and shortened the
+  madda on final alef when the preceding letter carries a mark.
+* Fitted shadda, fatha and superscript alef above joined feh and qaf
+  within the existing line height. Kept the original glyph advances.
+* Drew back the exposed tip of initial Arabic kaf in italic to prevent
+  a one-pixel crop on Android 8 at 16 px.
 
 Sora Urdu 2.102
 
@@ -56,14 +84,58 @@ Sora TC 2.101
 * Repaired Thin outlines in 15 more Han characters and added horizontal
   and vertical contextual punctuation spacing in Sora TC.
 
+Sora Multilingual 2.100 — Shaping and metadata corrections
+
+* Kept Khmer subscripts clear of opening brackets and separated
+  upper marks in ហឺរីរ៉ូ. Preserved vowel placement in both styles.
+* Kept the Bengali vowel in See (মেনু) clear of English punctuation
+  even when the word and brackets are shaped separately.
+* Attached upper accents to the remaining Latin letters including B,
+  M, b and f. Restored the Latin language substitutions for Romanian,
+  Azerbaijani, Crimean Tatar, Kazakh and Tatar.
+* Added punctuation clearance for Devanagari vowels and Arabic vowel
+  marks while keeping the original outlines and nominal advances.
+* Recalculated the average widths in the Light Italic and SemiBold
+  Italic static OpenType files.
+* Positioned four raised Armenian signs after է, ﬔ and ﬕ in both
+  Sora and Sora Armenian. The same spacing applies when discretionary
+  ligatures form from ordinary letters.
+* Limited fraction substitutions to adjacent digits, preserving
+  surrounding numbers with proportional and tabular figures.
+* Extended the revised Devanagari bowls in the desktop TrueTypes to
+  19 related forms, including conjuncts.
+
 Sora Multilingual — Georgian outline update
 
+* Reviewed both cases of the full modern alphabet. Smoothed the joins
+  in გ, თ, მ, ნ, ჟ, უ, ფ, ქ, ყ, შ, ც, ძ, წ, ჭ, ხ and ჰ and their
+  capitals. Opened the lower gap and counter of Ჭ in heavier weights.
+  Removed one-unit steps introduced by static TrueType rounding,
+  including ones on ო and რ. Kept all original advances.
 * Smoothed the joins in დ and ჩ and the italic arches in ლ and ღ.
   Extended the lower bars of დ, ლ and ღ to keep their tips visible
   at heavy weights. Applied the same corrections to the capitals in
   both styles and preserved the advance widths.
 
+Sora Multilingual — Variable font packing
+
+* Shared repeated positioning records and compressed the existing weight
+  adjustments in the upright and italic variable TrueTypes. Both styles
+  retain the original glyphs, spacing, language features and weight range.
+* Used the WOFF2 horizontal metrics transform for both complete variable
+  webfonts. The desktop and web files decode to the same advances.
+
 Sora Multilingual — Bengali spacing update
+
+* Balanced Bengali with English in the main Sora variable fonts and
+  static styles. Regular uses the earlier Bengali 360 drawings with
+  Latin 400. The adjustment tapers to zero at Thin and ExtraBold.
+* Updated the bilingual stylesheet to use a common font weight for
+  both scripts while keeping their own punctuation spacing.
+
+* Added left clearance to the initial vowel sign in English/দৈনিক,
+  AI/তৈরি and similar combinations. Added an optional bilingual web
+  style and a mixed reading proof at eight sizes.
 
 * Applied weight-dependent word spacing and punctuation positioning in
   the main Bengali script runs. Preserved the headline joins and kept
@@ -178,6 +250,20 @@ Additional scripts in separate builds
   displays. Strengthened Thin, opened ExtraBold Cyrillic counters and
   separated traditional dots in both styles. Added four Sora Micro
   faces at optical size 8 and extended the reading proof to 7 px.
+* Tuned Mongolian Thin and ExtraBold for 5–6 px labels on 1× screens.
+  Improved Cyrillic stroke coverage, letter spacing and word breaks.
+  Separated traditional letter dots and punctuation in both styles.
+  Added four Sora Mini faces at optical size 5.5 and a 5 px proof.
+* Extended Mongolian optical sizing to 3 px in upright and italic.
+  Strengthened Thin stems, opened ExtraBold Cyrillic spacing and
+  repositioned traditional joining strokes and dots on 1× screens.
+  Added four Sora Tiny faces at optical size 3.5 for 3–4 px labels.
+  The reading proof now starts at 3 px. Corrected the spacing of
+  accented Cyrillic і and ј in the optical cuts.
+* Corrected the small-size weight progression of Cyrillic в, ь, ъ and п
+  in Sora Mongolian. Aligned localized Manchu joins with the shared
+  spine, cleared the upper Ali Gali marks and refreshed the shared
+  Manchu forms. Kept the Mongolian font active during specimen edits.
 * Drew Manchu positional forms, syllables and punctuation for both styles.
   Corrected final k and ng, the two dots on marked k, and the joined
   vowel loops. Separated the flags in niyalma and the medial t and d
@@ -199,6 +285,20 @@ Additional scripts in separate builds
   Verified initial U+186D against the 1732 Qingwen qimeng. Adjusted
   ring spacing across weights and opened the bow of Ho in heavy
   weights. Added comparisons and checks for twelve printed syllables.
+  Reviewed all four volumes of the 1732 printing. Revised the crossing
+  of ts, the dot in pe, sloping f and w, and final r, ng, k and b.
+  Added 24 print comparisons and 88 tests including Chinese loans,
+  particles and uncommon forms.
+  Compared fengse with the Sanhuaitang printing and imperial dictionary.
+  Redrew long initial f with a diagonal crossing and inward hook. Removed
+  the short-form selector from the primer reading. Added six comparisons.
+  Surveyed all four Sanhuaitang volumes. Restored the slope and inward
+  turn of long medial f in jafafi and hafan. Added 24 printed details
+  and 124 checks for the syllabary, dialogues, grammar and dictionary.
+  Confirmed both medial forms of f in three impressions of jafafi on
+  leaf 42a of the imperial dictionary, juan 8. Raised the stem above
+  the pointed loop in initial tu and du, preserving advance widths.
+  Added eight print details and four readings in context.
   See documentation/Manchu.md for the shared Mongolian source and credits.
 
 * Added Sora Egyptian with 5,067 signs, 146 standardized variants,

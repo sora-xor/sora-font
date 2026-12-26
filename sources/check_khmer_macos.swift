@@ -1,5 +1,5 @@
 // Check that adding clearance at a Khmer text boundary never moves the
-// upper mark relative to its own base. Run directly on the built fonts.
+// mark relative to its own base. Run directly on the built fonts.
 import CoreText
 import Foundation
 
@@ -39,7 +39,7 @@ for path in paths {
         fatalError("Cannot open \(path)")
     }
     let font = CTFontCreateWithGraphicsFont(face, 1000, nil, nil)
-    for syllable in ["រិ", "រី", "រឹ", "រឺ", "វិ", "វី", "វឹ", "វឺ", "រ៊", "រ៏"] {
+    for syllable in ["រិ", "រី", "រឹ", "រឺ", "វិ", "វី", "វឹ", "វឺ", "រ៊", "រ៏", "រួ"] {
         let inside = shape("ក" + syllable + "ក", font)
         precondition(inside.count == 4, "Unexpected cluster in \(path) for \(syllable)")
         for (left, right) in [("", ""), ("(", ")"), ("{", "}"), ("“", "”")] {
@@ -54,7 +54,7 @@ for path in paths {
             let dy = run[i+1].origin.y - run[i].origin.y
             if abs(dx - (inside[2].origin.x - inside[1].origin.x)) > 1 ||
                abs(dy - (inside[2].origin.y - inside[1].origin.y)) > 1 {
-                print("Upper mark moved in \(path) for \(sample)")
+                print("Mark moved in \(path) for \(sample)")
                 exit(1)
             }
             checks += 1

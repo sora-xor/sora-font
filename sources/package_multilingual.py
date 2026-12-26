@@ -114,6 +114,9 @@ def check_face(font, rel, italic, weight):
             and names.getDebugName(6) == static_name(w, italic), f"Wrong family or style in {rel}")
     require(os2.usWeightClass == w and bool(os2.fsSelection & 1) == italic
             and font["head"].macStyle == (2 * italic + (w == 700)), f"Wrong style flags in {rel}")
+    stored = os2.xAvgCharWidth
+    expected = os2.recalcAvgCharWidth(font)
+    require(stored == expected, f"Stale OS/2.xAvgCharWidth in {rel}: stored {stored}, expected {expected}")
     require(("fvar" in font) == (weight is None) and ("CFF " in font) == (rel.suffix == ".otf")
             and font.flavor == ("woff2" if rel.suffix == ".woff2" else None), f"Wrong format in {rel}")
     if weight is None:

@@ -179,6 +179,18 @@ def check_ink(font, *, all_pairs=False):
             raise ValueError(f"Unwanted spacing inside Khmer text in {text!r}")
 
     samples = list(PROBES)
+    if font.get_nominal_glyph(0x12000):  # Main multilingual edition
+        # Exercise both joined RO + AA and unjoined RO. The opening or
+        # closing parenthesis may be shaped in a separate run, so also
+        # check the advance of the isolated syllable without punctuation.
+        for text in ("រ៉្វា", "រ្វា", "រ្វ", "រួ", "ហឺរីរ៉ូ"):
+            on, off = positions(text, True), positions(text, False)
+            if sum(p[2] for p in on) <= sum(p[2] for p in off):
+                raise ValueError(f"Missing Khmer contextual spacing in {text!r}")
+            samples.append("(" + text + ")")
+        for text in ("ករ៉្វាក", "ករ្វក", "ករួក"):
+            if positions(text, True) != positions(text, False):
+                raise ValueError(f"Unexpected Khmer boundary spacing in {text!r}")
     if all_pairs:
         letters = [chr(cp) for cp in range(0x1780, 0x17A3)]
         samples.extend(a + "្" + b for a in letters for b in letters)

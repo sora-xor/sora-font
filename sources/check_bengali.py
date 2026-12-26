@@ -219,8 +219,35 @@ def check_sentences(font):
     for word in ("তৈরি", "দৈনিক", "বৈঠক"):
         check_boundaries("/" + word, slash + shape(font, word))
 
+    # In English text, the Latin run can own both brackets in See (মেনু).
+    # Check the real outline gap with and without that run boundary. Only
+    # the final pen advance may differ, never the position of the vowel.
+    multilingual = font.get_nominal_glyph(0x12000) is not None
+    if multilingual:
+        for word in ("মেনু", "জাদু", "বাবু", "লেবু", "শুধু", "আলু"):
+            terminal = shape(font, word)
+            gid, advance, dx, dy = terminal[-1]
+            if font.get_glyph_h_advance(gid) or advance <= 0:
+                raise ValueError(f"Expected an end bearing on the attached vowel of {word!r}")
+            for left, right in ("()", "[]", "{}"):
+                text = left + word + right
+                start = shape(font, left, script="Latn", language="en")
+                end = shape(font, right, script="Latn", language="en")
+                check_boundaries(text, start + terminal + end)
+                check_boundaries(text, shape(font, text))
+            # The internal vowel and the attached mark before punctuation
+            # must keep the same origin without extra tracking.
+            for suffix in ("ক", "?", " "):
+                run = shape(font, word + suffix)
+                expected = terminal[:-1] + [(gid, 0, dx, dy)]
+                if run[:len(terminal)] != expected:
+                    raise ValueError(f"Unexpected internal vowel position in {word + suffix!r}")
+
     # A base adjustment through nukta can displace the dot in Core Text.
-    for word in ("শেখায়", "আলু", "সূর্য"):
+    # আলু in the main family is covered above, including the end bearing.
+    for word in ("শেখায়", "সূর্য", "আলু"):
+        if multilingual and word == "আলু":
+            continue
         if shape(font, word + "?")[:-1] != shape(font, word):
             raise ValueError(f"Question mark changed an attached Bengali mark in {word!r}")
     buf = hb.Buffer()

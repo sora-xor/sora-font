@@ -130,6 +130,44 @@ def check_accents(font):
                 f"dot retained after mark reordering in {letter}")
 
 
+def check_main_latin(font):
+    """Probe mark attachment and Latin language systems in the full family."""
+    for letter in "BFMPVXbfpqvxÆæ":
+        for accent in ("\u0307", "\u0301"):
+            text = letter + accent
+            run = list(glyph_positions(font, text, language="ga"))
+            if len(run) == 1:
+                require(run[0][0].codepoint, f"missing composed glyph for {text!r}")
+                continue
+            require(len(run) == 2, f"unexpected shaping for {text!r}")
+            (base, pen), (mark, pos) = run
+            a = font.get_glyph_extents(base.codepoint)
+            b = font.get_glyph_extents(mark.codepoint)
+            center = pen.x_advance + pos.x_offset + b.x_bearing + b.width / 2
+            left = pen.x_offset + a.x_bearing
+            require(mark.codepoint and pos.x_advance == 0 and left < center < left + a.width,
+                    f"unattached Latin accent in {text!r}")
+    romanian = shape(font, "ȘșȚț", language="ro")
+    for lang in ("ro", "mo"):
+        require(shape(font, "ŞşŢţ", language=lang) == romanian,
+                f"missing comma-below substitutions for {lang}")
+    turkish = shape(font, "fi", language="tr")
+    require(len(turkish) == 2, "missing Turkish dotted i")
+    for lang in ("az", "crh", "kk", "tt"):
+        require(shape(font, "fi", language=lang) == turkish,
+                f"missing dotted i substitution for {lang}")
+    # Applications often enable fractions for an entire paragraph. Check
+    # both sides of the fraction and an ordinary slash outside its span.
+    def ids(text, **features):
+        return [gid for gid, _ in shape(font, text, **features)]
+
+    for tabular in (False, True):
+        expected = (ids("2026 ", tnum=tabular) + ids("12", numr=True)
+                    + ids("⁄") + ids("345", dnom=True) + ids(" A/2", tnum=tabular))
+        require(ids("2026 12/345 A/2", frac=True, tnum=tabular) == expected,
+                f"fraction shaping changed adjacent text with tnum={tabular}")
+
+
 def check_shaping(font, weight):
     if weight:
         font.set_variations({"wght": weight})
@@ -465,6 +503,8 @@ def check_font(path, italic, weight, cmap, *, desktop_forms=False):
     urdu = 0x0679 in actual  # Urdu tteh
     for test_weight in [None] if weight else [*WEIGHTS, 375, 625]:
         check_shaping(hb_font, test_weight)
+        if {0x12000, 0x1000, 0x1780, 0x0915} <= actual:
+            check_main_latin(hb_font)
         if armenian:
             check_armenian(hb_font)
         if arabic:

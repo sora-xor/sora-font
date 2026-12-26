@@ -18,6 +18,7 @@ SAMPLES = (
     "Հայերեն", "ՀԱՅԱՍՏԱՆ", "Երևան", "Բարե՛վ, աշխարհ։", "Ինչպե՞ս ես։",
     "Հրա՜շք", "«Հայոց այբուբեն»", "Գինը՝ 1 500 ֏", "հայ֊անգլերեն",
     "Երկինք և երկիր", "մն մե մի վն մխ", "ﬓ ﬔ ﬕ ﬖ ﬗ", "Սորա / Sora",
+    "Սա ի՞նչ է։", "է՞", "մի՛ գնա", "մե՞կ", "ﬕ՛ գնա", "ﬔ՞կ",
 )
 LETTERS = "".join(map(chr, (*range(0x0531, 0x0557), *range(0x0560, 0x0589))))
 KERN_PAIRS = ("ա՞", "ե՛", "ի՞", "ո՜", "ւ՟", "Հա", "ԼՈ", "Րօ", "Բյ", "ղյ")
@@ -53,6 +54,24 @@ def left_stem(path):
     left, right = sorted(x for x, y in path.points if y == bottom)[:2]
     end = min(x for x, y in path.points if y == top)
     return right - left, (end - left) / (top - bottom)
+
+
+def check_raised_signs(font):
+    """Check placement after GSUB and when the user types a presentation form."""
+    def adjustment(pair):
+        plain = shape(font, pair, kern=False)
+        positioned = shape(font, pair)
+        if len(plain) != 2 or len(positioned) != 2:
+            raise ValueError(f"Expected two glyphs for {pair}")
+        return positioned[0][1] - plain[0][1]
+
+    for mark in "՛՜՞՟":
+        for target, source, spelling in (("է", "ե", None), ("ﬔ", "ե", "մե"), ("ﬕ", "ի", "մի")):
+            expected = adjustment(source + mark)
+            if expected >= 0 or adjustment(target + mark) != expected:
+                raise ValueError(f"Raised sign in {target + mark} must match {source + mark}")
+            if spelling and shape(font, spelling + mark, dlig=True) != shape(font, target + mark):
+                raise ValueError(f"Armenian dlig changed the position of {mark} in {spelling + mark}")
 
 
 def check_armenian(font):
@@ -121,6 +140,7 @@ def check_armenian(font):
     for pair in KERN_PAIRS:
         if shape(font, pair) == shape(font, pair, kern=False):
             raise ValueError(f"Missing Armenian kerning in {pair}")
+    check_raised_signs(font)
     for script in (None, "Armn"):
         figures = shape(font, "0123456789֏", script=script, tnum=True)
         if ({width for _, width in figures} != {676} or len({gid for gid, _ in figures}) != 11
@@ -162,7 +182,7 @@ def compare_armenian(font, reference):
         for kern in (False, True):
             if positions(font, pair, kern=kern) != positions(reference, pair, kern=kern):
                 raise ValueError(f"Armenian positioning differs in {pair} with kern={kern}")
-    for text, features in (("մն մե մի վն մխ", {"dlig": True}), ("0123456789֏", {"tnum": True})):
+    for text, features in (("մն մե մի վն մխ մի՛ գնա մե՞կ է՞", {"dlig": True}), ("0123456789֏", {"tnum": True})):
         if positions(font, text, **features) != positions(reference, text, **features):
             raise ValueError(f"Armenian shaping differs in {text} with {features}")
     dram = shape(font, "֏", tnum=True)[0][0]

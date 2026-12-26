@@ -17,6 +17,7 @@ from check_multilingual_spacing import SAMPLES, EXTENDED, MONGOLIAN_JOINS
 from multilingual_web import GROUPS, RUN_SAMPLES
 samples = [(lang, text) for _, lang, _, *texts in SAMPLES + EXTENDED for text in texts]
 samples += [('mn', text) for text in MONGOLIAN_JOINS]
+samples += [('km', text) for text in ('ហឺរីរ៉ូ', '(រ៉្វា)', '(រួ)')]
 samples += [pair for _, words in GROUPS.values() for pair in words]
 samples += [pair for words in RUN_SAMPLES.values() for pair in words if pair not in samples]
 print(json.dumps([('mn-Mong' if lang == 'mn' else lang, text) for lang, text in samples]))
@@ -37,6 +38,8 @@ async function verifyBilingual(page, styles) {
       <section>
         <p lang="en">Read <span lang="bn">বাংলা </span>now.</p>
         <p lang="en">Read <span lang="bn">বাংলা</span> now.</p>
+        <p lang="en">See (<span lang="bn">মেনু</span>)</p>
+        <p lang="en">See <span lang="bn">(লেবু)</span></p>
         <p lang="en">“<span lang="bn">তুমি কি আসবে?</span>” she asked.</p>
         <p lang="bn">মেঘলা ডাকল, <span lang="en">“Ready?”</span></p>
         <p lang="bn">বৈঠকের আগে <span lang="en">Save </span>চাপুন।</p>

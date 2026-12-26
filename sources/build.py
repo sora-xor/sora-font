@@ -100,6 +100,7 @@ def output(font, path):
         add_burmese_anchors(font)
     multilingual = {0x12000, 0x1000, 0x1780} <= font.getBestCmap().keys()
     if multilingual:
+        from extensions.main_layout import apply as finish_main_layout
         from extensions.multilingual_spacing import apply as add_multilingual_spacing
         add_multilingual_spacing(font)
         # The two largest italic CFF styles can reuse the name substrings
@@ -114,6 +115,8 @@ def output(font, path):
         from extensions.bengali_spacing import apply as add_bengali_spacing
         add_bengali_spacing(font)
     if "fvar" not in font:
+        if multilingual:
+            finish_main_layout(font)
         # Apply static STAT values after the hinter has finished rewriting tables.
         if "fpgm" in font:
             font["head"].flags |= 1 << 3  # Integer ppem for hinted TrueType outlines.
@@ -138,6 +141,10 @@ def output(font, path):
         data.seek(0)
         with TTFont(data, lazy=True, recalcBBoxes=False, recalcTimestamp=False) as variable:
             inset_variable_joins(variable)
+            if multilingual:
+                # The live VF is also used to generate the statics. Keep these
+                # final adjustments local to each exported font.
+                finish_main_layout(variable)
             # With a lazy in-memory reader, save to a stream so fontTools
             # never needs a source filename for its overwrite check.
             with path.open("wb") as stream:
@@ -148,6 +155,11 @@ def output(font, path):
         # Pack only the finished export, after language-specific refinements.
         # The in-memory design still supplies the independent static builds.
         from extensions.variable_packing import repack
+        repack(path, path)
+    elif multilingual:
+        # Share identical layout data in large statics after all spacing
+        # rules have been added, before encoding the corresponding webfont.
+        from extensions.compact_layout import repack
         repack(path, path)
     if path.suffix == ".ttf":
         # Only compress completed binaries. Don't read older releases from fonts/.

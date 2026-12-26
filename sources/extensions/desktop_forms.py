@@ -10,6 +10,21 @@ import pathops
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
+_KHA_HALF = ("khdeva", "khhdeva", "kh_rdeva", "khh_rdeva")
+_BBA_HALF = ("bbdeva", "bb_rdeva")
+_CHA = ("chdeva", "ch_nuktadeva", "ch_rdeva", "ch_r_nuktadeva", "ch_yadeva", "c_chadeva")
+_CHA_STACK = ("chadeva.alt", "ch_vadeva", "c_ch_vadeva")
+_RAKAR = ("kh_radeva", "khh_radeva", "bb_radeva")
+
+
+def revised_names(font):
+    """The complete set of glyphs redrawn in a desktop static TrueType."""
+    cmap = font.getBestCmap()
+    return {cmap[ord(c)] for c in "ःखछख़१ॿฐ๏๕"} | {
+        "onedeva.tnum", "uni0E10.less", "uni0E55.tnum", "ng_khadeva",
+        *_KHA_HALF, *_BBA_HALF, *_CHA, *_CHA_STACK, *_RAKAR,
+    }
+
 
 def _path(first, *segments):
     p = pathops.Path()
@@ -63,7 +78,10 @@ class _Alternates:
         return regular + (heavy - regular) * (w - 400) / 400
 
     def source(self, ch, suffix=""):
-        self.name = self.cmap[ord(ch)] + suffix
+        return self.by_name(self.cmap[ord(ch)] + suffix)
+
+    def by_name(self, name):
+        self.name = name
         glyph = self.glyf[self.name]
         p = pathops.Path()
         glyph.draw(p.getPen(), self.glyf)
@@ -115,9 +133,15 @@ class _Alternates:
         # Complete the arc of the inner bowl into the stem in kha and khha,
         # and into the upper right of the crossed bowl in bba.
         v = self.val
-        for ch in "खख़ॿ":
-            p = self.source(ch)
-            if ch != "ॿ":
+        for name in ("khadeva", "khhadeva", "bbadeva", *_RAKAR, "ng_khadeva"):
+            p = self.by_name(name)
+            if name == "ng_khadeva":
+                # The lower kha in ङ्ख shares its right stem with nga.
+                x, y = v(312, 338, 363), v(94, 72, 76)
+                stem = v(376, 402, 426)
+                inside = v(69, 21, 13)
+                drop = v(10, 7, 4)
+            elif not name.startswith("bb"):
                 x, y = v(519, 559, 589), v(478, 467, 458)
                 stem = v(634, 676, 692)
                 inside = v(449, 393, 343)
@@ -136,6 +160,41 @@ class _Alternates:
                 (x, y),
             )
             self.install(_union(p, bowl))
+
+    def half_bowls(self):
+        # Half kha has no stem. Close the freestanding bowl within the
+        # original overhang, leaving room for the following consonant.
+        v = self.val
+        for name in _KHA_HALF:
+            p = self.by_name(name)
+            contours = sorted(p.contours, key=lambda c: c.bounds[0])
+            loop = contours.pop()
+            l, bottom, right, top = loop.bounds
+            right = v(576, 612, 680)
+            bowl = _oval((l + right) / 2, (bottom + top) / 2, (right - l) / 2, (top - bottom) / 2)
+            hole = _oval(v(461, 494, 562), v(330, 316, 314), v(81, 48, 33), v(119, 77, 30))
+            body = _remove(bowl, hole)
+            for part in contours:
+                body.addPath(part)
+            self.install(body)
+        for name in _BBA_HALF:
+            p = self.by_name(name)
+            # Join the two ends of the diagonal bowl without adding a
+            # headline stem, which would turn it into the full consonant.
+            x, y = v(320, 342, 340), v(479, 471, 449)
+            r, l = v(394, 438, 458), v(363, 363, 371)
+            low = v(224, 222, 226)
+            join = _path((x, y), (r, y - 3, r, y - 75), (r, low), (l, low),
+                         (l, y - 89), (l, y - v(31, 75, 112), x, y - v(31, 75, 112)), (x, y))
+            joined = _union(p, join)
+            # The half letter loses the upright on its right. Draw the
+            # closed bowl within its advance, keeping both bars full width.
+            body = pathops.Path()
+            for part in joined.contours:
+                if 100 < part.bounds[3] < 500:
+                    part = part.transform(0.80, 0, 0, 1, 6, 0)
+                body.addPath(part)
+            self.install(body)
 
     def cha(self):
         # The descending stroke curls through a teardrop eye into the
@@ -165,13 +224,59 @@ class _Alternates:
         pen.qCurveTo((l, y1 - (y1 - m) * 0.16), (x1, y1))
         for op, pts in segs[upper:]:
             getattr(pen, op)(*pts)
+        self.install(_remove(body, self.cha_counter()))
+
+    def cha_counter(self):
         # The counter has a rounded upper side and narrows to the join.
+        v = self.val
         x, y = v(492, 520, 576), v(458, 406, 344)
         l, r = v(393, 453, 534), v(607, 601, 625)
         low = v(232, 251, 252)
         m = v(368, 345, 308)
-        hole = _path((x, y), (r, y, r, m - 18), (r, low + 36, r - 12, low), (l, low + 14, l, m), (l, y, x, y))
-        self.install(_remove(body, hole))
+        return _path((x, y), (r, y, r, m - 18), (r, low + 36, r - 12, low), (l, low + 14, l, m), (l, y, x, y))
+
+    def conjunct_cha(self):
+        # In छ्य and half forms the same descending curl is baked into
+        # a larger outline. Preserve the consonant on either side of it.
+        v = self.val
+        for name in (*_CHA, *_CHA_STACK):
+            p = self.by_name(name)
+            stack = name in _CHA_STACK
+            shift = v(385, 390, 425) if name.startswith("c_") else 0
+            parts = list(p.contours)
+            segs = list(parts.pop(0).segments)
+            cut = next(i for i, (op, pts) in enumerate(segs) if op == "lineTo"
+                       and abs(pts[0][0] - (shift + 520)) < 35 and 150 < pts[0][1] < 310)
+            # The original curl runs from the base of the inner bowl
+            # through the eye to the exposed diagonal terminal.
+            # Adjacent quadratic runs can be stored as one curve, depending
+            # on which implied points survive rounding at this weight.
+            x_base = v(303, 332, 356)
+            y_base = v(145, 170, 203) if stack else v(30, 75, 119)
+            lower = next(
+                i for i in range(cut - 1, -1, -1)
+                if abs(segs[i][1][-1][0] - shift - x_base) < 30 and abs(segs[i][1][-1][1] - y_base) < 12
+            )
+            x0, y0 = segs[lower][1][-1]
+            x1, y1 = segs[cut][1][0]
+            dx = x0 - x_base
+            # The raised form above va has a shallower bowl.
+            scale = v(0.81, 0.80, 0.74) if stack else 1
+            dy = y0 - scale * v(30, 75, 119)
+            r = dx + v(587, 567, 554)
+            z = dy + scale * v(202, 178, 170)
+            body = pathops.Path()
+            pen = body.getPen()
+            for op, pts in segs[:lower + 1]:
+                getattr(pen, op)(*pts)
+            pen.qCurveTo((r - (r - x0) * 0.31, y0), (r, z))
+            pen.lineTo((x1, y1))
+            for op, pts in segs[cut + 1:]:
+                getattr(pen, op)(*pts)
+            for part in parts:
+                body.addPath(part)
+            hole = self.cha_counter().transform(1, 0, 0, scale, dx, dy)
+            self.install(_remove(body, hole))
 
     def one(self, suffix):
         # Keep the lower turn and flat foot. The top enters as an open
@@ -310,7 +415,9 @@ def apply(font):
     a = _Alternates(font)
     a.visarga()
     a.bowls()
+    a.half_bowls()
     a.cha()
+    a.conjunct_cha()
     a.fongman()
     for suffix in ("", ".tnum"):
         a.one(suffix)

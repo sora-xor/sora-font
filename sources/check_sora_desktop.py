@@ -7,12 +7,15 @@ from collections import Counter
 from pathlib import Path
 
 import uharfbuzz as hb
+import pathops
 from fontTools.agl import toUnicode
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 from check import ROOT, check_font, files, require
 from check_multilingual_fontbakery import validate
+from check_devanagari import shape as shape_devanagari
+from extensions.desktop_forms import revised_names
 from package_multilingual import check_face
 
 
@@ -20,6 +23,31 @@ def drawing(font, gid):
     pen = RecordingPen()
     font.draw_glyph_with_pen(gid, pen)
     return pen.value
+
+
+def check_conjuncts(before, after, font, forms, rel):
+    """Check the visible counter in both independent letters and conjuncts."""
+    for text, expected in (("ख्र", "kh_radeva"), ("ख़्र", "khh_radeva"),
+                           ("ख्य", "khdeva"), ("ख़्य", "khhdeva"),
+                           ("छ्य", "ch_yadeva"), ("च्छ", "c_chadeva"),
+                           ("छ्व", "ch_vadeva"), ("ङ्ख", "ng_khadeva"),
+                           ("ॿ्य", "bbdeva"), ("ॿ्र", "bb_radeva")):
+        run = shape_devanagari(after, text)
+        require(run == shape_devanagari(before, text) and font.getGlyphID(expected) in {g[0] for g in run},
+                f"Unexpected conjunct or mark placement in {rel} {text}")
+
+    def counters(face, gid):
+        ink = pathops.Path()
+        face.draw_glyph_with_pen(gid, ink.getPen())
+        ink.simplify(clockwise=True)
+        return sum(not c.clockwise for c in ink.contours)
+
+    for name in forms:
+        if "deva" not in name or name.startswith(("visarga", "one")):
+            continue
+        gid = font.getGlyphID(name)
+        require(counters(after, gid) == counters(before, gid) + 1,
+                f"Missing revised bowl in {rel} {name}")
 
 
 def compare(source, desktop, record, rel, italic, weight):
@@ -43,10 +71,10 @@ def compare(source, desktop, record, rel, italic, weight):
                 for a, b in zip(ref.getGlyphOrder(), font.getGlyphOrder(), strict=True):
                     require(a == b or toUnicode(a) == toUnicode(b), f"AGL mapping changed for {a} in {rel}")
         if static_ttf:
-            cmap = font.getBestCmap()
-            forms = {cmap[ord(c)] for c in "ःखछख़१ॿฐ๏๕"} | {"onedeva.tnum", "uni0E10.less", "uni0E55.tnum"}
+            forms = revised_names(font)
             changes = {font.getGlyphID(name) for name in forms}
-            require(len(changes) == 12, f"Missing text forms in {rel}")
+            require(len(changes) == 31, f"Missing text forms in {rel}")
+            check_conjuncts(old, new, font, forms, rel)
             for name in forms:
                 require(not font["glyf"][name].program, f"Stale hints in {rel} {name}")
     for gid in range(old.face.glyph_count):

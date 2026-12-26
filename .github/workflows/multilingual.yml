@@ -51,6 +51,7 @@ jobs:
           python sources/check_spacing.py --fonts "$FONTS"
           python sources/check_multilingual_spacing.py --fonts "$FONTS"
           python sources/check_armenian.py --fonts "$FONTS"
+          python sources/check_latin_attachment.py --fonts "$FONTS"
           python sources/check_hebrew.py --fonts "$FONTS"
           python sources/check_tibetan.py --fonts "$FONTS" --extended
           python sources/check_khmer.py --fonts "$FONTS"

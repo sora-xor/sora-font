@@ -62,6 +62,27 @@ Sora TC 2.101
 * Repaired Thin outlines in 15 more Han characters and added horizontal
   and vertical contextual punctuation spacing in Sora TC.
 
+Sora Multilingual 2.100 — Shaping and metadata corrections
+
+* Kept Khmer subscripts clear of opening brackets and separated
+  upper marks in ហឺរីរ៉ូ. Preserved vowel placement in both styles.
+* Kept the Bengali vowel in See (মেনু) clear of English punctuation
+  even when the word and brackets are shaped separately.
+* Attached upper accents to the remaining Latin letters including B,
+  M, b and f. Restored the Latin language substitutions for Romanian,
+  Azerbaijani, Crimean Tatar, Kazakh and Tatar.
+* Added punctuation clearance for Devanagari vowels and Arabic vowel
+  marks while keeping the original outlines and nominal advances.
+* Recalculated the average widths in the Light Italic and SemiBold
+  Italic static OpenType files.
+* Positioned four raised Armenian signs after է, ﬔ and ﬕ in both
+  Sora and Sora Armenian. The same spacing applies when discretionary
+  ligatures form from ordinary letters.
+* Limited fraction substitutions to adjacent digits, preserving
+  surrounding numbers with proportional and tabular figures.
+* Extended the revised Devanagari bowls in the desktop TrueTypes to
+  19 related forms, including conjuncts.
+
 Sora Multilingual — Georgian outline update
 
 * Reviewed both cases of the full modern alphabet. Smoothed the joins

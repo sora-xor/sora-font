@@ -2,7 +2,7 @@
 
 # These are language tags, including script-specific subtags for Mongolian.
 MARK_FAMILIES = {
-    'latin-cyrillic': 'en pl ro tr uk ru kk ba sr bg be mn-Cyrl',
+    'latin-cyrillic': 'en pl ga ro mo tr az crh tt uk ru kk ba sr bg be mn-Cyrl',
     'hebrew': 'he yi',
     'arabic-thaana': 'ar ur dv fa',
     'indic': 'hi mr ne sa bn as',

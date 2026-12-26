@@ -649,7 +649,9 @@ class _Armenian(_Forms):
         # edge of the vowel. The Armenian comma keeps its own space.
         for ch, values in [('՛', (150, 184, 240)), ('՜', (200, 228, 260)),
                            ('՞', (230, 258, 294)), ('՟', (235, 266, 302))]:
-            for vowel in 'աեըիոօւ':
+            # ﬔ ends in ե and ﬕ ends in ի. Both can be typed directly
+            # or substituted by dlig before the kern lookup runs.
+            for vowel in 'աեէըիոօւﬔﬕ':
                 self.font.kerning[_name(vowel), _name(ch)] = -self.val(*values)
         for first, second, values in [
                 ('Հ', 'աեսմն', (-38, -34, -16)),
