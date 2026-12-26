@@ -5,7 +5,7 @@ MARK_FAMILIES = {
     'latin-cyrillic': 'en pl ro tr uk ru kk ba sr bg be mn-Cyrl',
     'hebrew': 'he yi',
     'arabic-thaana': 'ar ur dv fa',
-    'indic': 'hi mr ne sa bn',
+    'indic': 'hi mr ne sa bn as',
     'thai': 'th',
     'tibetan': 'bo dz',
     'myanmar': 'my',
@@ -17,8 +17,9 @@ MARK_FAMILIES = {
 
 def mark_stylesheet():
     rules = ['''/* Optional companion to sora.css. Use <span class="sora-mark" lang="he">◌ַ</span>
-   to demonstrate a combining mark on a dotted circle. The class also accepts
-   inherited language tags. Each rule reuses the original webfont URL. */''']
+   to demonstrate a combining mark, or <span class="sora-run" lang="hi">(हूँ)</span>
+   for script-specific punctuation spacing. Both classes also accept inherited
+   language tags. Each rule reuses the original webfont URL. */''']
     for name, languages in MARK_FAMILIES.items():
         family = f"Sora Mark {name}"
         for style in ('normal', 'italic'):
@@ -29,7 +30,8 @@ def mark_stylesheet():
   font-weight: 100 800;
   font-display: swap;
 }}''')
-        selectors = ',\n'.join(f'.sora-mark:lang({lang})' for lang in languages.split())
+        selectors = ',\n'.join(f'.{cls}:lang({lang})'
+                                 for cls in ('sora-mark', 'sora-run') for lang in languages.split())
         rules.append(selectors + ' {\n  font-family: "' + family + '", "Sora", sans-serif;\n}')
     return ('\n\n'.join(rules) + '\n').encode()
 
@@ -43,17 +45,23 @@ def add_mark_styles(contents):
                 raise ValueError(f"Missing font for combining marks: {path}")
     contents["sora-marks.css"] = mark_stylesheet()
     contents["README.txt"] += """
-Combining marks and joiners
+Punctuation, combining marks and joiners
 
-Use sora.css alone for ordinary paragraphs. For teaching examples with
-dotted circles, explicit joiners or variation selectors, load this optional
-companion after sora.css. It reuses the same webfonts.
+Use sora.css alone for ordinary mixed-script text. To keep script-specific
+spacing around punctuation, or show a mark with a dotted circle, load this
+optional companion after sora.css. It reuses the same webfonts.
 
     <link rel="stylesheet" href="sora-marks.css">
 
-Wrap only the example in a span and specify its language. The browser
-then uses one script font for the whole sequence, even when the example
-starts with a dotted circle.
+Use sora-run on a passage in one language. Include the punctuation in
+the same element as the letters. This keeps punctuation and neighbouring
+marks in one webfont so that the browser applies their spacing together.
+
+    <span class="sora-run" lang="hi">(मैं यहाँ हूँ)</span>
+    <span class="sora-run" lang="my">(ပေါ်)</span>
+    <span class="sora-run" lang="he" dir="rtl">(וַ֚)</span>
+
+Use sora-mark for a dotted circle, explicit joiner or variation selector.
 
     <span class="sora-mark" lang="he" dir="rtl">◌ַ</span>
     <span class="sora-mark" lang="hi">◌ि</span>

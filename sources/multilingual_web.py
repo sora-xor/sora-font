@@ -53,6 +53,32 @@ BLOCKS = [(0x600, 0x6FF, "Arab"), (0x900, 0x9FF, "Deva"), (0x1CD0, 0x1CFF, "Deva
 SHARED = {0x20, 0xA0, 0x200B, 0x200C, 0x200D, 0x202F, 0x25CC, 0xFE00}
 MONGOLIAN_PUNCTUATION = {0x2219, 0xFE35, 0xFE36}
 
+# Pair positioning and mark-sensitive spacing cannot cross a webfont
+# boundary. Retain the punctuation used by extensions.multilingual_spacing
+# in each affected webfont, including the other half of mirrored pairs.
+# The CSS ranges still assign punctuation to Latin for ordinary prose.
+# sora-marks.css selects these extra copies in language-tagged passages.
+RUN_PUNCTUATION = {
+    "hebrew": ",;()[]{}.:!…–—«»/",
+    "arabic-thaana": "!?–—«»,;()",
+    "indic": """()%/[]{}!?,;:.-–—'"«»“”‘’""",
+    "thai": "()",
+    "tibetan": """!-();,%"'?:/.[]{}«»“”‘’""",
+    "myanmar": """%!"',;?()[]{}/“”‘’""",
+    "mongolian": "()",
+}
+RUN_SAMPLES = {
+    "hebrew": [("he", "(וַ֚)"), ("he", "יְבָרֶכְךָ֥,")],
+    "arabic-thaana": [("ar", "?تعرف"), ("ar", ",لِآثَارِ"), ("ur", "ئ—")],
+    "indic": [("hi", "हूँ)"), ("hi", "में)"), ("hi", "ब्राह्मी[दिखाएँ]"),
+              ("mr", "(मराठी)"), ("ne", "नेपाली?"), ("bn", "(ট)"), ("bn", "“বাংলা,” — ভাষা;"),
+              ("as", "অসমীয়া?")],
+    "thai": [("th", "โ)"), ("th", "ไ)")],
+    "tibetan": [("bo", "(རྡོ)"), ("bo", "འུ,")],
+    "myanmar": [("my", "ပေါ်)"), ("my", "ခေါ်”")],
+    "mongolian": [("mn", "(ᠬᠡᠯᠡ)"), ("mnc", "(ᠮᠠᠨᠵᡠ)")],
+}
+
 
 def partition(codes):
     keys = {tag: name for name, (tags, _) in GROUPS.items() for tag in tags.split()}
@@ -116,7 +142,8 @@ def languages(face, scripts):
 
 
 def subset(face, codes, name):
-    samples = GROUPS[name][1]
+    samples = GROUPS[name][1] + RUN_SAMPLES.get(name, [])
+    codes = codes | set(map(ord, RUN_PUNCTUATION.get(name, "")))
     if name == "mongolian" and MONGOLIAN_PUNCTUATION.issubset(face.unicodes):
         codes = codes | MONGOLIAN_PUNCTUATION
         samples = samples + [("mn", "ᠨ ∙ ᠤᠴᠠᠷᠠᠯ ︵ᠮᠣᠩᠭᠣᠯ︶"), ("mnc", "︵ᠮᠠᠨᠵᡠ︶ ∙ ᡥᡝᡵᡤᡝᠨ")]
@@ -148,6 +175,11 @@ def subset(face, codes, name):
         font["OS/2"].recalcAvgCharWidth(font)
         font["OS/2"].recalcUnicodeRanges(font)
         font["OS/2"].recalcCodePageRanges(font)
+        # HarfBuzz can leave the parent font's extrema after removing its
+        # widest glyphs. Recompute horizontal metrics and outline bounds
+        # from the retained glyphs, keeping the family's line metrics.
+        font["hhea"].recalc(font)
+        font["maxp"].recalc(font)
         font.flavor = "woff2"
         stream = BytesIO()
         font.save(stream)

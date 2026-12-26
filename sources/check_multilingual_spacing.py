@@ -19,6 +19,7 @@ from extensions.multilingual_pairs import LETTER_PAIRS
 # Shape in the requested language. Check whole words for independent letters,
 # only cluster edges for joined text, and only punctuation for connected scripts.
 # These samples remain independent of the generated pair groups.
+HEBREW_PARENTHESIS = ('Hebr', 'he', 'letters', '(וַ֚)')
 SAMPLES = (
     ('Latn', 'sk', 'letters', 'veľký', 'choď!', "loď'", 'ďř', 'ľĺ', 'ď1'),
     ('Latn', 'ro', 'letters', 'ț]', 'ț}', 'ț,', 'ț;', '«î»'),
@@ -27,7 +28,8 @@ SAMPLES = (
     ('Cyrl', 'uk', 'letters', 'Київ', 'Україна'),
     ('Cyrl', 'ba', 'letters', 'Башҡорт', 'Ҡала'),
     ('Cyrl', 'kk', 'letters', 'Қазақстан'),
-    ('Hebr', 'he', 'letters', 'עִבְרִית,', 'שלום;', 'ןֱ', 'ץֳ', '(וַ֚)', 'יְבָרֶכְךָ֥,', 'שֹּׁ}'),
+    ('Hebr', 'he', 'letters', 'עִבְרִית,', 'שלום;', 'ןֱ', 'ץֳ', 'יְבָרֶכְךָ֥,', 'שֹּׁ}'),
+    HEBREW_PARENTHESIS,
     ('Arab', 'ar', 'edge', 'ئ–', '?تعرف', ',لِآثَارِ', 'مرحبا!'),
     ('Arab', 'ur', 'edge', 'ئ—', '(پاکستان)', 'اردو؟'),
     ('Thaa', 'dv', 'letters', 'ދިވެހި', 'ޤޫ', 'ތާ', 'ޱް'),
@@ -45,6 +47,7 @@ SAMPLES = (
     ('Xpeo', 'peo', 'letters', '𐎠𐎡𐎢'),
 )
 EXTENDED = (
+    ('Mymr', 'my', 'clusters', 'ခေါ်’', 'ပေါ်"', "ပေါ်'", 'ပေါ်!', 'ပေါ်/', 'ပေါ်?', 'ပေါ်]'),
     ('Armn', 'hy', 'letters', 'Հայերեն', 'Բարև։'),
     ('Geor', 'ka', 'letters', 'ქართული', 'ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ'),
     ('Ethi', 'am', 'letters', 'አማርኛ', 'ሰማይ።'),
@@ -64,7 +67,7 @@ MONGOLIAN_JOINS = (
 )
 
 
-def inspect(font, weight, *, extended, all_pairs=False):
+def inspect(font, weight, *, extended, all_pairs=False, samples=SAMPLES):
     if font.face.axis_infos:
         font.set_variations({'wght': weight})
 
@@ -99,14 +102,26 @@ def inspect(font, weight, *, extended, all_pairs=False):
             p, (l, b, r, t) = ink(g)
             q, (u, v, w, z) = ink(h)
             dx, dy = x2 - x1, y2 - y1
-            if r <= u + dx or l >= w + dx or t <= v + dy or b >= z + dy:
+            # The high end of tall AA with asat can appear to join a quote
+            # at text sizes even when the two outlines barely miss each other.
+            margin = 24 if (extended and script == 'Mymr' and c2 == len(text) - 1
+                            and text[:-1].endswith('ေါ်')) else 0
+            if (r + margin <= u + dx or l - margin >= w + dx or
+                    t + margin <= v + dy or b - margin >= z + dy):
                 continue
-            overlap = pathops.op(p, q.transform(translateX=dx, translateY=dy), pathops.PathOp.INTERSECTION)
+            placed = q.transform(translateX=dx, translateY=dy)
+            overlap = pathops.op(p, placed, pathops.PathOp.INTERSECTION)
             if abs(overlap.area) > 0.01:
                 raise ValueError(f'Weight {weight} overlapping ink in {text!r} at {overlap.bounds}')
+            if margin:
+                placed.stroke(2 * margin, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 1)
+                # Round joins create conics, which pathops.area cannot integrate.
+                placed.convertConicsToQuads(0.05)
+                if abs(pathops.op(p, placed, pathops.PathOp.INTERSECTION).area) > 0.01:
+                    raise ValueError(f'Weight {weight} less than {margin} units of clearance in {text!r}')
 
     count = 0
-    for script, language, mode, *texts in SAMPLES + (EXTENDED if extended else ()):
+    for script, language, mode, *texts in samples + (EXTENDED if extended else ()):
         for text in texts:
             check(text, script, language, mode)
             count += 1
@@ -136,7 +151,14 @@ def check_file(path, weight, *, extended=None, quick=False):
         extended = len(font.face.unicodes) != 3231
     weights = (weight,) if weight else ((100, 400, 800) if quick else range(100, 801, 25))
     try:
-        return sum(inspect(font, w, extended=extended, all_pairs=not quick) for w in weights)
+        count = sum(inspect(font, w, extended=extended, all_pairs=not quick) for w in weights)
+        # The closest approach of yetiv to the parenthesis in the italic
+        # is between named weights. Cover every integer on the weight axis.
+        if extended and weight is None and not quick:
+            for w in range(100, 801):
+                if w not in weights:
+                    count += inspect(font, w, extended=False, samples=(HEBREW_PARENTHESIS,))
+        return count
     except ValueError as error:
         raise ValueError(f'{path} {error}') from error
 

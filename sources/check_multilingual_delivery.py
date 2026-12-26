@@ -16,6 +16,7 @@ from fontTools.ttLib import TTFont
 from check import load_font
 from check_bashkir import check_web_subset
 from metadata import VENDOR_ID
+from multilingual_web import RUN_PUNCTUATION
 from multilingual_web_marks import MARK_FAMILIES, mark_stylesheet
 
 # The dotted circle, join controls and variation selector may have to
@@ -112,6 +113,11 @@ def check_web(archive, fonts):
                     require(os2.xAvgCharWidth == os2.recalcAvgCharWidth(font),
                             f"Stale average advance in {name}")
                     widths = advances(font)
+                    required = set(map(ord, RUN_PUNCTUATION.get(group, "")))
+                    require(required <= widths.keys(), f"Missing punctuation for {name}")
+                    maximum = max(width for width, _ in font["hmtx"].metrics.values())
+                    require(font["hhea"].advanceWidthMax == maximum,
+                            f"Stale maximum advance in {name}")
                     # Joiners, spaces and some punctuation occur in multiple
                     # files for shaping, but only one CSS rule may own them.
                     require(codes <= widths.keys() <= reference.keys(), f"CSS coverage mismatch in {name}")

@@ -6,6 +6,12 @@ Sora multilingual 2.100
   Adjusted meteg, holam and cantillation spacing, including contextual
   vowel placement under qof. Replaced the reflected nun component with
   an outline and added collision checks across the weight range.
+* Gave the Hebrew yetiv accent room beside a parenthesis in (וַ֚).
+  The multilingual spacing test covers all 701 integer weights in both
+  styles. The on-demand web kit keeps punctuation with the Hebrew text
+  when the passage uses the sora-run class and a Hebrew language tag.
+* Increased clearance between Burmese tall AA with asat and the following
+  punctuation, including the closing quote in ခေါ်” at light weights.
 * Positioned combining marks on the new letters and corrected dot
   removal under accents in į, ĳ, Ukrainian і and Cyrillic ј.
 * Raised Cyrillic stress marks over б, ф, ђ, ћ, Ґ and ґ and adjusted

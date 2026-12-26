@@ -61,11 +61,12 @@ The additional [Sora desktop profile](../sources/fontbakery_sora.py) runs alongs
 
 For a site that uses only some scripts on each page, extract `dist/Sora-Multilingual-Web.zip` and deploy `sora.css`, `fonts/` and `OFL.txt` together. Its CSS uses `unicode-range` to request variable WOFF2 files as needed. The packager verifies the character maps and compares HarfBuzz shaping against the full family after sanitizing each compressed file. Every individual web subset must be smaller than 1 MiB. The [delivery check](../sources/check_multilingual_delivery.py) runs FontBakery’s default file size check on each compressed download in the ZIP. It also checks CSS ranges against the two desktop character maps and verifies advances and variation axes.
 
-Safari and Firefox can separate a dotted circle from its mark across CSS ranges. In the on-demand kit, link `sora-marks.css` after `sora.css` for examples with dotted circles or explicit joining controls. Set the language on the example or its parent. The class selects a single script font and uses the same URLs as the main stylesheet.
+In the on-demand kit, load `sora-marks.css` after `sora.css`. Use `sora-run` on a single-language passage to keep punctuation with its letters for contextual spacing. Use `sora-mark` for examples with dotted circles or explicit joining controls. Set the language on the example or its parent. Both classes reuse the same webfonts as the main stylesheet. The full fonts already contain these rules in a single face.
 
 ```html
 <link rel="stylesheet" href="sora.css">
 <link rel="stylesheet" href="sora-marks.css">
+<span class="sora-run" lang="he" dir="rtl">(וַ֚)</span>
 <span class="sora-mark" lang="he" dir="rtl">◌ַ</span>
 <span class="sora-mark" lang="hi">◌ि</span>
 <span class="sora-mark" lang="my">က‌ျ</span>
@@ -82,6 +83,7 @@ export NODE_PATH="$PWD/.build/browser/node_modules"
 for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
   node sources/check_multilingual_browser.cjs "dist/$edition.zip"
 done
+node sources/check_multilingual_web_spacing.cjs dist/Sora-Multilingual-Web.zip "$fonts"
 ```
 
 For Cyrillic stress, enter a combining acute (U+0301) after the vowel, as in **Ки́їв**, **Украї́на** or **молоко́**. The Cyrillic check covers acute, grave and comma below on all supported Cyrillic letters in every file. It also tests intermediate variable weights, equivalent Unicode spellings and the soft dots of і and ј.

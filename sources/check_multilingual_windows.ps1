@@ -25,6 +25,18 @@ $code = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'check_multilingual_wi
 Add-Type -ReferencedAssemblies $references -TypeDefinition $code
 
 $root = (Get-Item -LiteralPath $Fonts).FullName
+# A checkout with a mix of builds can have the right filename and family name.
+# Explicit -Fonts paths are independent builds and have their own hashes.
+$expected = @{}
+if (-not $PSBoundParameters.ContainsKey('Fonts')) {
+    $manifest = Join-Path $root '..\documentation\Multilingual.sha256'
+    foreach ($line in (Get-Content -LiteralPath $manifest -Encoding UTF8)) {
+        if ($line -match '^([0-9a-f]{64})  fonts/((?:ttf|otf|variable)/.+)$') {
+            $expected.Add($Matches[2], $Matches[1])
+        }
+    }
+    if ($expected.Count -ne 34) { throw 'Expected 34 desktop fonts in Multilingual.sha256.' }
+}
 $folder = [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory))
 [SoraWindows]::SampleRows() | Set-Content -LiteralPath (Join-Path $folder.FullName 'samples.txt') -Encoding UTF8
 $weights = 'Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'
@@ -46,6 +58,9 @@ $results = foreach ($format in 'variable', 'ttf', 'otf') {
                 $detail = ''
                 try {
                     $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
+                    if ($expected.Count -and $expected["$format/$name"] -ne $hash) {
+                        throw "Checksum mismatch for $format/$name. Check the font and manifest revisions."
+                    }
                     if ($app -eq 'WPF') { [SoraWindows]::Wpf($file, $png, $weight, $italic) }
                     else { [SoraWindows]::Win32($file, $png, $weight, $italic, $legacy) }
                     Write-Host "PASS $app $format $style"

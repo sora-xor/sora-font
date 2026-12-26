@@ -86,6 +86,7 @@ jobs:
           for edition in Sora-Multilingual Sora-Multilingual-Variable Sora-Multilingual-Web; do
             node sources/check_multilingual_browser.cjs "dist/$edition.zip"
           done
+          node sources/check_multilingual_web_spacing.cjs dist/Sora-Multilingual-Web.zip "$FONTS"
       - name: Save FontBakery reports
         if: always()
         uses: actions/upload-artifact@v4
