@@ -1,5 +1,18 @@
 # Sora release TODO
 
+## Word and PowerPoint on Windows
+
+For [issue #17](https://github.com/sora-xor/sora-font/issues/17), use the **[Sora Office Windows test kit](https://github.com/sora-xor/sora-font/actions/runs/51935326919/artifacts/17906882191)**. Sign in to GitHub to download the ZIP. It contains four Office families with their own names. The multilingual fonts below are for a separate test.
+
+- [x] [Windows GDI matched all 16 fonts](https://github.com/sora-xor/sora-font/actions/runs/51935326919/job/160573596133) from `8018f5e`, including the real Bold and Bold Italic faces. Desktop app checks remain open.
+- [ ] Extract the ZIP to a writable folder on your Windows PC. Save your work, close both desktop apps and run `Test-Sora-Office.cmd`. Keep its window open while reviewing the files in the new results folder. If scripts are blocked, use the [manual test](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#manual-test-if-scripts-are-unavailable) in `Office.md`.
+- [ ] **Word** — Open `Sora-Word.docx`. On pages 1, 5, 9 and 13, select the 12 pt and 48 pt examples and toggle **Ctrl+B** on and off. Check that the joins in **w** and stems and dots in **i** stay intact at 100% zoom. Compare with pages 3, 7, 11 and 15.
+- [ ] **PowerPoint** — Open `Sora-PowerPoint.pptx`. Select the text inside the boxes and repeat on slides 1, 5, 9 and 13. Compare with slides 3, 7, 11 and 15. The four families are Sora Thin Office, Sora ExtraLight Office, Sora Light Office and Sora Medium Office.
+- [ ] Save and reopen a copy in each app. Confirm the weight and italic settings persist. Close both apps and record each result at the prompts. Share `Results.txt` and both original exported PDFs privately for review. Include Windows scaling and a cropped screenshot of any missing strokes.
+- [ ] **Maintainer** — Check both original PDFs with the [PDF checker](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/sources/check_office_pdf.py) included in the ZIP. Close #17 only after both desktop apps pass the visual checks and the fix is available to users.
+
+GitHub lists the download until March 26, 2027. The [build instructions](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#build-and-check) reproduce the kit from the Office branch at `8018f5e`.
+
 ## Native Windows testing for the full multilingual family
 
 **Pending on Windows 10 or 11.** Use the 4,349-code-point release of Sora 2.100. The desktop set contains two variable TTFs, 16 static TTFs and 16 static OTFs. Test the files from the same build together. Keep the separate CJK, Egyptian and single-script families out of this check.
