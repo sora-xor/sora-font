@@ -36,6 +36,9 @@ LEFT = set(map(ord, "[⸢⟨{⟦⟪"))
 RIGHT = set(map(ord, "]⸣⟩}⟧⟫"))
 CELL = 800
 GAP = 70
+HORIZONTAL = ("left", "right")
+VERTICAL = ("top", "bottom")
+ALL_EDGES = frozenset(HORIZONTAL + VERTICAL)
 
 
 @dataclass(frozen=True)
@@ -51,7 +54,8 @@ class Box:
     width: float
     height: float
     parts: tuple[Part, ...] = ()
-    expanded: bool = False
+    # Edges where a VS1 lost sign requests continuous shading.
+    expanded: frozenset[str] = frozenset()
 
     def placed(self, x, y, scale=1):
         matrix = Identity.translate(x, y).scale(scale)
@@ -65,9 +69,10 @@ class Box:
 
     def reflected(self):
         matrix = Identity.translate(self.width, 0).scale(-1, 1)
+        swap = {"left": "right", "right": "left"}
         return Box(self.width, self.height, tuple(
             Part(p.outline, matrix.transform(p.matrix), p.code, p.shaded) for p in self.parts
-        ), self.expanded)
+        ), frozenset(swap.get(edge, edge) for edge in self.expanded))
 
 
 def rectangle(x, y, width, height, shaded=False):
@@ -84,11 +89,17 @@ def join(boxes, vertical=False, gap=GAP):
     """Align to the optical center of a row or column, preserving proportions."""
     if len(boxes) == 1:
         return boxes[0]
+    first, last = VERTICAL if vertical else HORIZONTAL
+    # Only the outer members can carry shading onto the next group.
+    # Across the join, keep the gap if any member needs ordinary spacing.
+    expanded = (boxes[0].expanded & {first}) | (boxes[-1].expanded & {last})
+    expanded |= frozenset(edge for edge in (HORIZONTAL if vertical else VERTICAL)
+                          if all(edge in b.expanded for b in boxes))
     cross = max(b.width if vertical else b.height for b in boxes)
     length = 0
     parts = []
     for i, box in enumerate(boxes):
-        if i and not (box.expanded or boxes[i - 1].expanded):
+        if i and first not in box.expanded and last not in boxes[i - 1].expanded:
             length += gap
         if vertical:
             parts.extend(box.placed((cross - box.width) / 2, length))
@@ -96,7 +107,8 @@ def join(boxes, vertical=False, gap=GAP):
         else:
             parts.extend(box.placed(length, (cross - box.height) / 2))
             length += box.width
-    return Box(cross, length, tuple(parts)) if vertical else Box(length, cross, tuple(parts))
+    width, height = (cross, length) if vertical else (length, cross)
+    return Box(width, height, tuple(parts), expanded)
 
 
 def overlay(boxes):
@@ -380,7 +392,7 @@ class Line:
             w = CELL / 2 if cp in (0x13442, 0x13444, 0x13445) else CELL
             h = CELL / 2 if cp in (0x13442, 0x13444, 0x13446) else CELL
             ink = (rectangle(0, 0, w, h, True),) if cp >= 0x13443 else ()
-            box = Box(w, h, ink, expanded)
+            box = Box(w, h, ink, ALL_EDGES if expanded else frozenset())
         elif 0x13000 <= cp <= 0x1342F or 0x13460 <= cp <= 0x143FA:
             box = self.face.glyph(cp, self.take() if 0xFE00 <= self.peek() <= 0xFE0F else None)
         else:
@@ -393,7 +405,7 @@ class Line:
             w, h = box.width/2, box.height/2
             damage = tuple(rectangle(i//2*w, i%2*h, w, h, True)
                            for i in range(4) if mask & (1 << i))
-            box = Box(box.width, box.height, box.parts + damage)
+            box = Box(box.width, box.height, box.parts + damage, box.expanded)
         after = []
         while self.peek() in RIGHT:
             after.append(self.face.glyph(self.take()))

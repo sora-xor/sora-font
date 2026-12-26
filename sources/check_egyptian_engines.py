@@ -43,6 +43,13 @@ def check_engines(path):
     blanks = [chr(cp) + "𓐰𓀀" for cp in (0x13441, 0x13442)]
     sample = " ".join([sample, "𓈖𓐰𓈖", *grids, *insertions, *pairs, *blanks])
     for direction in ("ltr", "rtl"):
+        # CoreText can emit a mark before its base in RTL. Compare the
+        # multiset of absolute placements for these short editorial runs.
+        for marked in ("𓀀𓑇𓐰𓉐 𓀀𓐰𓉐𓑕 𓉐𓏤𓑕𓉐", "𓀀𓑀𓑇𓐱𓉐 𓑃︀𓐱𓑃︀ 𓑃︀𓐰𓑃︀"):
+            ot, width = placed(path, font, "ot", direction, marked)
+            ct, ct_width = placed(path, font, "coretext", direction, marked)
+            if not ot or sorted(ot) != sorted(ct) or width != ct_width:
+                raise ValueError(f"Different {direction} editorial placements: {ot} vs {ct}")
         ot, width = placed(path, font, "ot", direction, sample)
         ct, ct_width = placed(path, font, "coretext", direction, sample)
         if not ot or len(ot) != len(ct) or abs(width - ct_width) > 1:

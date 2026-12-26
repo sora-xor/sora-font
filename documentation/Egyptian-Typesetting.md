@@ -2,6 +2,8 @@
 
 The exporter reads Egyptian Unicode text and draws the supplied Sora Egyptian outlines into a standalone SVG. The SVG retains the original inscription in its title. The visible signs are paths, so readers can view and print them without installing the font.
 
+On macOS, proof long runs of rotated and mirrored signs with damage marks. CoreText can switch fonts partway through a densely annotated group. For example, this can happen in a three-by-three grid of `𓂑︀𓑀𓑇`. Export the group to SVG to keep all nine signs and their hatching together.
+
 ## Run from the extracted font package
 
 Use Python 3.12 with [fontTools](https://fonttools.readthedocs.io/). The exporter uses the two TrueType fonts in `Variable` and works offline once fontTools is installed.

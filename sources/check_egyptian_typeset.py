@@ -31,12 +31,12 @@ def bounds(part):
     return pen.bounds
 
 
-def svg_boxes(svg):
+def svg_boxes(svg, skew=0):
     """Measure the final SVG independently of the layout tree."""
     boxes = []
     for path in ElementTree.fromstring(svg).findall("{*}path"):
         pen = BoundsPen(None)
-        parse_path(path.attrib["d"], pen)
+        parse_path(path.attrib["d"], TransformPen(pen, (1, 0, skew, 1, 0, 0)))
         boxes.append(pen.bounds)
     return boxes
 
@@ -70,6 +70,21 @@ class LayoutChecks(unittest.TestCase):
         rows = [bounds(p) for p in self.layout("𓈖𓐰𓈖𓐰𓈖").parts]
         self.assertEqual(len(rows), 3)
         self.assertTrue(rows[0][3] < rows[1][1] < rows[1][3] < rows[2][1])
+
+    def test_dense_rotated_and_mirrored_damage(self):
+        # A long run with selectors and two marks per base can switch to
+        # fallback fonts on macOS. The outline exporter must keep all nine.
+        row = "𓐱".join(["𓂑︀𓑀𓑇"] * 3)
+        text = "𓐰".join([row] * 3)
+        for rtl in (False, True):
+            # Undo the final shear before measuring the quarters.
+            parts = svg_boxes(typeset(text, self.font, rtl=rtl), self.face.skew)
+            self.assertEqual(len(parts), 18)
+            for (x0, y0, x1, y1), hatch in zip(parts[::2], parts[1::2]):
+                mid = (x0 + x1) / 2
+                expected = (mid if rtl else x0, y0, x1 if rtl else mid, (y0 + y1) / 2)
+                for actual, target in zip(hatch, expected):
+                    self.assertAlmostEqual(actual, target, places=3)
 
     def test_joins_and_precedence(self):
         a, b, c, d = [bounds(p) for p in self.layout("𓇓𓐱𓆤𓐰𓏏𓐱𓏏").parts]
@@ -112,6 +127,53 @@ class LayoutChecks(unittest.TestCase):
                           round(bounds(p)[1]*2/damage.height))
                     for p in damage.parts if p.shaded]
             self.assertEqual(sum(bits), mask)
+
+    def test_continuous_loss_across_compound_groups(self):
+        for cp in range(0x13443, 0x13447):
+            lost = chr(cp) + "\ufe00"
+            column = lost + "𓐰" + lost
+            row = lost + "𓐱" + lost
+            for text in (column * 2, "𓐷" + column + "𓐸𓐱𓐷" + column + "𓐸", row + "𓐰" + row):
+                with self.subTest(text=text):
+                    box = self.layout(text)
+                    self.assertEqual(len(box.parts), 4)
+                    # Rectangles in a continuous 2×2 loss tile the whole group.
+                    left, right = (0, box.width / 2), (box.width / 2, box.width)
+                    top, bottom = (0, box.height / 2), (box.height / 2, box.height)
+                    quadrants = sorted((l, t, r, b) for l, r in (left, right) for t, b in (top, bottom))
+                    for actual, expected in zip(sorted(map(bounds, box.parts)), quadrants):
+                        for a, e in zip(actual, expected):
+                            self.assertAlmostEqual(a, e)
+
+        # Compare the final SVG coordinates after direction and italic skew.
+        text = "𓑃\ufe00𓐰𓑃\ufe00" * 2
+        for rtl in (False, True):
+            a, b, c, d = svg_boxes(typeset(text, self.font, rtl=rtl))
+            self.assertAlmostEqual(a[3], b[1])
+            self.assertAlmostEqual(c[3], d[1])
+            self.assertEqual(a[0] > c[0], rtl)
+            self.assertAlmostEqual(abs(a[0] - c[0]), CELL / 2, places=3)
+
+    def test_ordinary_spacing_at_mixed_group_edges(self):
+        ordinary = "𓑃"
+        expanded = ordinary + "\ufe00"
+        row = "𓐷" + expanded + "𓐱" + ordinary + "𓐸"
+        for reflected in (False, True):
+            group = row + ("𓑀" if reflected else "")
+            parts = self.layout(ordinary + group + ordinary).parts
+            a, b, c, d = sorted(map(bounds, parts))
+            self.assertEqual((b[0] - a[2], d[0] - c[2]), (120, 0) if reflected else (0, 120))
+        column = "𓐷" + ordinary + "𓐰" + expanded + "𓐸"
+        a, b, c, d = map(bounds, self.layout(ordinary + "𓐰" + column + "𓐰" + ordinary).parts)
+        self.assertGreater(b[1], a[3])
+        self.assertAlmostEqual(c[3], d[1])
+        # A mixed column still needs a gap on either side of its ordinary row.
+        a, b, c, d = map(bounds, self.layout(ordinary + column + ordinary).parts)
+        self.assertEqual((b[0] - a[2], d[0] - c[2]), (120, 120))
+        # An interior expanded loss must not erase either ordinary outer gap.
+        row = f"{ordinary}𓐱{expanded}𓐱{ordinary}"
+        a, b, _, c, d = map(bounds, self.layout(ordinary + row + ordinary).parts)
+        self.assertEqual((b[0] - a[2], d[0] - c[2]), (120, 120))
 
     def test_caps_and_open_enclosures(self):
         weights = (100, 400, 700, 800) if "fvar" in self.font else (None,)

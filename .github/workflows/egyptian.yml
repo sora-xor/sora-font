@@ -7,6 +7,9 @@ on:
       - '.github/workflows/egyptian.yml'
       - 'requirements.txt'
       - 'sources/*egyptian*.py'
+      - 'sources/check_egyptian_specimen.cjs'
+      - 'docs/specimen.js'
+      - 'docs/specimen.css'
       - 'sources/extensions/egyptian*'
       - 'sources/build.py'
       - 'sources/metadata.py'
@@ -45,6 +48,7 @@ jobs:
           desktop=("$FONTS"/{static,variable}/*.ttf)
           python sources/check_egyptian_cover.py "$FONTS"/static/*.ttf
           python sources/check_egyptian.py "${desktop[@]}" "$FONTS"/woff2/*.woff2
+          python sources/check_egyptian_editorial.py "${desktop[@]}" "$FONTS"/woff2/*.woff2
           python sources/check_egyptian_ink.py "$FONTS"/variable/*.ttf
           python sources/check_egyptian_freetype.py "${desktop[@]}" --sizes 16 32 64 128 256 512
           python sources/check_egyptian_freetype.py "${desktop[@]}" --default-hinting --sizes 16 32 64 128 256 512
@@ -63,6 +67,7 @@ jobs:
         run: |
           python sources/package_egyptian_text.py --source "$FONTS" --output "$SMALL"
           python sources/package_egyptian_text.py --source "$FONTS" --output "$SMALL" --ranges
+          python sources/check_egyptian_editorial.py "$SMALL"/{static,variable}/*.ttf
           python sources/check_egyptian_text.py --source "$FONTS" --output "$SMALL"
           fontbakery check-universal --skip-network --error-code-on WARN \
             -c file_size -c contour_count -c interpolation_issues -c math_signs_width \
@@ -83,10 +88,17 @@ jobs:
         run: |
           python sources/package_egyptian.py --source "$FONTS" --output dist --web-root .build/web
           python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
+          python sources/check_egyptian_editorial.py .build/web/docs/fonts/SoraEgyptianCore*.woff2
           unzip -q dist/Sora-Egyptian.zip -d .build/unpacked
           cd ".build/unpacked/Sora Egyptian"
           python Tools/egyptian_typeset.py '𓐷𓀀𓐰𓉐𓐸𓐱𓅓' --rtl -o group.svg
           python Tools/egyptian_raster.py '𓒴' --size 2048 -o sign.png
+      - name: Check the specimen with the rebuilt webfonts in Chromium
+        run: |
+          cp "$FONTS"/woff2/*.woff2 .build/web/docs/fonts/*.woff2 docs/fonts/
+          npm install --no-save --prefix .build/browser playwright@1.66.1
+          .build/browser/node_modules/.bin/playwright install --with-deps chromium
+          NODE_PATH="$PWD/.build/browser/node_modules" node sources/check_egyptian_specimen.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

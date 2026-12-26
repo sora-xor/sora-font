@@ -112,6 +112,13 @@ const features = [
 /* /additional-scripts */
 ];
 /* additional-scripts */
+function containsEgyptian(value) {
+  // In an Egyptian sample, keep Latin transliteration in the same family
+  // even when all signs have been replaced with a reading such as ḥtp.
+  return /[\u{13000}-\u{13455}\u{13460}-\u{143FA}ꜢꜣꜤꜥꞼꞽ]/u.test(value) ||
+    (byId("announcement").lang === "egy" && /[\u0313\u0323\u032e\u0331⸢⸣⟨⟩⟦⟧⟪⟫]/u.test(value.normalize("NFD")));
+}
+
 // Upgrade the complete run, including controls, if it contains Extended-A.
 // A unicode-range split would prevent joins across the two blocks.
 function selectEgyptianFont(value, ...elements) {
@@ -313,8 +320,16 @@ function updateTester() {
 /* thai */
   tracking.disabled = tracking.disabled || text.lang === "th";
 /* /thai */
-  tracking.disabled = tracking.disabled || text.lang === "egy";
+  const egyptian = containsEgyptian(text.value);
+  tracking.disabled = tracking.disabled || text.lang === "egy" || egyptian;
   selectEgyptianFont(text.value, text, measure);
+  // A mixed sample still needs the other script's shaping language and
+  // font stack. Resolve that stack afresh when the user changes scripts.
+  text.style.fontFamily = measure.style.fontFamily = "";
+  if (egyptian && text.lang !== "egy") {
+    const fallback = getComputedStyle(text).fontFamily;
+    text.style.fontFamily = measure.style.fontFamily = `var(--egyptian-face, "Sora Egyptian Core"), ${fallback}`;
+  }
   // Use the full kana cell unless the reader explicitly adjusts the slider.
   if (!tracking.dataset.custom) tracking.value = text.lang === "ja" ? 0 : tracking.defaultValue;
 /* /additional-scripts */
@@ -423,7 +438,6 @@ text.oninput = () => {
   }
 /* /urdu */
   else if (/[\u0590-\u05ff]/.test(text.value)) lang = "he";
-  else if (/[\u{13000}-\u{13455}\u{13460}-\u{143FA}ꜢꜣꜤꜥꞼꞽ]/u.test(text.value)) lang = "egy";
   else if (/[\p{Script=Hangul}\u302e\u302f]/u.test(text.value)) lang = "ko";
   else if (/[\p{Script=Hiragana}\p{Script=Katakana}\u{1B11F}-\u{1B128}\uFF61-\uFF9F]/u.test(text.value)) lang = "ja";
   else if (/\p{Script=Bopomofo}/u.test(text.value)) lang = "zh-Hant";
@@ -487,6 +501,7 @@ text.oninput = () => {
     if (["mn", "mn-Mong", "mnc"].includes(selected)) lang = selected;
   }
 /* /mongolian */
+  if (lang === "und" && containsEgyptian(text.value)) lang = "egy";
 /* /additional-scripts */
   text.lang = lang;
   text.dir = "auto";

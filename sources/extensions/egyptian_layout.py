@@ -91,7 +91,7 @@ def _register(table, features):
 
 
 def _patterns():
-    """Yield controls interleaved with (size, x, y) in logical reading order."""
+    """Yield controls interleaved with (size, x, y, columns, rows) in logical reading order."""
     # Wide, shallow signs such as N35 retain the width of a whole row.
     # The special cases precede generic stacks of the same length.
     for rows in (2, 3):
@@ -99,7 +99,7 @@ def _patterns():
         for i in range(rows):
             if i:
                 pattern.append(VERTICAL)
-            pattern.append(("shallow", 0, (rows - 1 - 2 * i) * 120))
+            pattern.append(("shallow", 0, (rows - 1 - 2 * i) * 120, 1, rows))
         yield pattern
     for rows in range(1, 4):
         for columns in product(range(1, 4), repeat=rows):
@@ -115,7 +115,7 @@ def _patterns():
                     if j:
                         pattern.append(HORIZONTAL)
                     x = (2 * j + 1 - count) * CELL / count / 2
-                    pattern.append((size, x, y))
+                    pattern.append((size, x, y, count, rows))
             yield pattern
     # Explicit segments reverse the default precedence, for example two
     # vertical pairs placed side by side rather than three rows.
@@ -125,15 +125,15 @@ def _patterns():
             if pattern:
                 pattern.append(HORIZONTAL)
             if count == 1:
-                pattern.append(("half", x, 0))
+                pattern.append(("half", x, 0, 2, 1))
             else:
-                pattern.extend([START, ("half", x, 185), VERTICAL, ("half", x, -185), END])
+                pattern.extend([START, ("half", x, 185, 2, 2), VERTICAL, ("half", x, -185, 2, 2), END])
         yield pattern
-    yield [("cell", 0, 0), OVERLAY, ("cell", 0, 0)]
+    yield [("cell", 0, 0, 1, 1), OVERLAY, ("cell", 0, 0, 1, 1)]
     for control, (dx, dy) in INSERT.items():
         # These are the conventional coordinates of the seven insertion
         # points. The SVG compositor additionally measures actual white space.
-        yield [("cell", 0, 0), control, ("third", dx, dy)]
+        yield [("cell", 0, 0, 1, 1), control, ("third", dx, dy, 3, 3)]
 
 
 def set_blank_forms(font, names):
@@ -169,7 +169,7 @@ def add_layout(font, italic, envelopes):
             if not base.numberOfContours:
                 glyph.xMin = glyph.yMin = glyph.xMax = glyph.yMax = 0
             else:
-                # A positive uniform scale preserves the extrema.
+                # Positive axis-aligned scaling preserves the extrema.
                 # Use the quantized F2Dot14 matrix written by the pen.
                 glyph.xMin, glyph.xMax = (round(v * sx + x) for v in (base.xMin, base.xMax))
                 glyph.yMin, glyph.yMax = (round(v * sy + y) for v in (base.yMin, base.yMax))
@@ -183,11 +183,14 @@ def add_layout(font, italic, envelopes):
     # Each orientation has its own clockwise base. Size forms use only
     # positive uniform scales, without reflections, shear or nesting.
     mirrors = {name: name + ".mirror" for name in envelopes}
+    expanded = {cmap[cp] + ".vs1" for cp in range(0x13443, 0x13447)}
     substitutions = {size: {} for size in SIZES}
     fitted_forms = {}
     for size, (maxw, maxh) in SIZES.items():
         for reflected in (False, True):
             for base, height in envelopes.items():
+                if base in expanded:
+                    continue
                 name = mirrors[base] if reflected else base
                 width = hmtx[name][0]
                 scale = min(1, maxw / width, maxh / height)
@@ -209,6 +212,69 @@ def add_layout(font, italic, envelopes):
     blanks += [mirrors[name] for name in blanks]
     set_blank_forms(font, blanks + [forms[name] for forms in substitutions.values() for name in blanks])
 
+    # A VS1 loss fills its entire assigned slot. Snap shared boundaries
+    # before subtracting the placement offset so even thirds meet exactly.
+    # Cancel the italic row displacement for these axis-aligned rectangles.
+    patterns = sorted(_patterns(), key=len, reverse=True)
+    losses = {}
+    extra = {size: set() for size in SIZES}
+
+    def bounds(slot, rtl):
+        _, x, y, columns, rows = slot
+        if rtl:
+            x = -x
+        dx, dy = round(x + slope * y), round(y)
+        return (round(370 + x - 370 / columns) - dx, round(365 + y - 370 / rows) - dy,
+                round(370 + x + 370 / columns) - dx, round(365 + y + 370 / rows) - dy)
+
+    for pattern in patterns:
+        for slot in pattern:
+            if isinstance(slot, int) or slot[0] == "shallow":
+                continue
+            for rtl in (False, True):
+                box = bounds(slot, rtl)
+                if box not in losses:
+                    left, bottom, right, top = box
+                    pen = TTGlyphPen(None)
+                    pen.moveTo((left, bottom))
+                    pen.lineTo((left, top))
+                    pen.lineTo((right, top))
+                    pen.lineTo((right, bottom))
+                    pen.closePath()
+                    rect = pen.glyph()
+                    mapping = {}
+                    for base in sorted(expanded):
+                        dest = f"{base}.l{len(losses)}"
+                        variant(dest, rect, 0)
+                        mapping[base] = mapping[mirrors[base]] = dest
+                    losses[box] = mapping
+                extra[slot[0]].update(losses[box].values())
+
+    # The damage mark belongs to a slot, even when the same fitted sign
+    # outline is reused at several sizes. Leave room for italic row offsets.
+    masks = [cmap[cp] for cp in range(0x13447, 0x13456)]
+    dimensions = {"cell": (704, 740), "row": (670 if italic else 704, 352),
+                  "half": (308 if italic else 354, 352),
+                  "third": (166 if italic else 226, 228),
+                  "shallow": (660 if italic else 704, 216)}
+    standalone = {}
+    for name in (*envelopes, *mirrors.values()):
+        width = hmtx[name][0]
+        if width < CELL:
+            fit = max(w for w in (240, 300, 360, 440, 520, 600, 680) if w <= width)
+            standalone.setdefault(fit, []).append(name)
+            dimensions[fit] = (fit, CELL)
+    damage = {}
+    for index, (key, (width, height)) in enumerate(dimensions.items()):
+        mapping = {}
+        for mark in masks:
+            pen = TTGlyphPen(glyf.glyphs)
+            pen.addComponent(mark, (width / CELL, 0, 0, height / CELL, 0, 365 * (1 - height / CELL)))
+            dest = f"{mark}.d{index}"
+            variant(dest, pen.glyph(componentFlags=UNSCALED_COMPONENT_OFFSET), 0)
+            mapping[mark] = dest
+        damage[key] = mapping
+
     # A logical-order shaper runs the first ccmp lookup before rtla. A
     # visual-order shaper like HarfBuzz reverses the buffer and applies rtla
     # first. Distinguish these two passes before grouping asymmetric rows.
@@ -228,8 +294,9 @@ def add_layout(font, italic, envelopes):
     sub = font["GSUB"].table
     pos = font["GPOS"].table
     classes = font["GDEF"].table.GlyphClassDef.classDefs
-    for cp in (0x13440, *range(0x13447, 0x13456)):
-        classes[cmap[cp]] = 3
+    all_masks = masks + [name for mapping in damage.values() for name in mapping.values()]
+    for mark in [cmap[0x13440], *all_masks]:
+        classes[mark] = 3
 
     def lookup(table, subtables, flags=0):
         lookups = table.LookupList.Lookup
@@ -264,7 +331,22 @@ def add_layout(font, italic, envelopes):
     shallow.update(mirrors[name] for name in tuple(shallow))
     narrow = buildCoverage(shallow, gids)
     sizes = {size: single(mapping) for size, mapping in substitutions.items()}
-    groups = {size: buildCoverage(mapping.values(), gids) for size, mapping in substitutions.items()}
+    groups = {size: buildCoverage(set(mapping.values()) | extra[size], gids)
+              for size, mapping in substitutions.items()}
+    expand = {box: single(mapping) for box, mapping in losses.items()}
+    mask_coverage = buildCoverage(masks, gids)
+    mirror_tag = buildCoverage([cmap[0x13440]], gids)
+
+    def mask_rules(coverage, key):
+        # The grouping lookup skips marks. Re-enter with marks visible at
+        # the chosen sign, allowing an intervening explicit mirror control.
+        apply = single(damage[key])
+        return [_context([coverage, mask_coverage], [(1, apply)]),
+                _context([coverage, mirror_tag, mask_coverage], [(2, apply)])]
+
+    hatch = {key: lookup(sub, mask_rules(plain, key)) for key in (*SIZES, "shallow")}
+    individual = lookup(sub, [rule for width, names in standalone.items()
+                              for rule in mask_rules(buildCoverage(names, gids), width)])
     sizes["shallow"] = sizes["row"]
     groups["shallow"] = buildCoverage([substitutions["row"][name] for name in shallow], gids)
     fitted = buildCoverage({g for group in groups.values() for g in group.glyphs}, gids)
@@ -286,7 +368,7 @@ def add_layout(font, italic, envelopes):
         return buildCoverage([name if mode == "ltr" else reverse[name]], gids)
 
     sub_rules, pos_rules = [], []
-    for pattern in sorted(_patterns(), key=len, reverse=True):
+    for pattern in patterns:
         for mode in ("ltr", "visual", "logical"):
             inputs = pattern[::-1] if mode == "visual" else pattern
             trailing = min if mode == "logical" else max
@@ -297,10 +379,13 @@ def add_layout(font, italic, envelopes):
                     before.append(operator(value, mode))
                     after.append(before[-1])
                 else:
-                    size, x, y = value
+                    size, x, y, _, _ = value
                     x = (-x if mode != "ltr" else x) + slope * y
                     before.append(narrow if size == "shallow" else plain)
                     after.append(groups[size])
+                    scale.append((i, hatch[size]))
+                    if size != "shallow":
+                        scale.append((i, expand[bounds(value, mode != "ltr")]))
                     scale.append((i, sizes[size]))
                     place.append((i, move(round(x), round(y), CELL if i == last else 0)))
             sub_rules.append(_context(before, scale))
@@ -308,11 +393,18 @@ def add_layout(font, italic, envelopes):
     compose = lookup(sub, sub_rules, LOOKUP_FLAG_IGNORE_MARKS)
     position = lookup(pos, pos_rules, LOOKUP_FLAG_IGNORE_MARKS)
     # Attach quarter-damage marks to the actual width of the preceding sign.
-    marks = {cmap[cp]: (0, buildAnchor(0, 365)) for cp in range(0x13447, 0x13456)}
+    marks = {name: (0, buildAnchor(0, 365)) for name in all_masks}
     bases = {name: {0: buildAnchor(hmtx[name][0] // 2, 365)} for name in signs}
-    attach = lookup(pos, [buildMarkBasePosSubtable(marks, bases, gids)])
+    subtables = [buildMarkBasePosSubtable(marks, bases, gids)]
+    # Contiguous runs can share a single array of identical anchors. A
+    # single array for all fitted bases would overflow the 16-bit offsets.
+    for start in range(0, len(fitted.glyphs), 512):
+        chunk = {name: {0: buildAnchor(CELL // 2, 365)}
+                 for name in fitted.glyphs[start:start + 512]}
+        subtables.append(buildMarkBasePosSubtable(marks, chunk, gids))
+    attach = lookup(pos, subtables)
     # HarfBuzz applies ccmp inside individual USE syllables. A reversed
     # segment boundary may divide a two-column group into multiple syllables.
     # Compose the group in rlig, after direction and reflection are resolved.
-    _register(sub, {"rtla": [rtl], "ccmp": [prepare, reflect], "rlig": [compose]})
+    _register(sub, {"rtla": [rtl], "ccmp": [prepare, reflect], "rlig": [compose, individual]})
     _register(pos, {"dist": [position], "mark": [attach]})

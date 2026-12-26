@@ -53,6 +53,9 @@ def _check_features(font, shaped):
 def check_cover(original, candidate, corrections):
     """Check each contour, metric and retained mapping after binary round trip."""
     before, after = (TTFont(BytesIO(data), lazy=True) for data in (original, candidate))
+    versions = {item.toUnicode() for item in after["name"].names if item.nameID == 5}
+    if versions != {f"Version {after['head'].fontRevision:.3f}"}:
+        raise ValueError(f"Wrong unhinted Cover version records: {versions}")
     if any(tag in after for tag in ("fpgm", "cvt ")) or after["maxp"].maxSizeOfInstructions:
         raise ValueError("Cover still contains TrueType hinting")
     if (after["prep"].program.getBytecode() != bytes.fromhex("b801ff85b0048d")

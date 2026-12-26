@@ -33,9 +33,13 @@ Use normal letter spacing and a shaping engine with the Egyptian script enabled.
 | 𓄂𓐲𓏏 | U+13432 places the small sign at the upper start |
 | 𓂝𓐶𓎛 | U+13436 overlays two signs |
 | 𓂑︀𓑀 | Rotate with a variation selector and then reflect |
+| 𓀀𓑇𓐰𓉐 | U+13447 marks damage in the upper start quarter of the seated figure |
+| 𓑃︀𓐱𓑃︀ | U+FE00 after each lost sign keeps the shading continuous across the join |
 | ꜥnḫ ḥtp ꜣḫ ꞽ | Latin transliteration letters and combining accents |
 
 The font maps all [38 format-block characters](https://www.unicode.org/Public/18.0.0/charts/nameslist/13430/) and [146 standardized Egyptian sequences](https://www.unicode.org/Public/18.0.0/ucd/StandardizedVariants.txt). Native rules fit up to three rows of one to three signs per row in a 740-unit cell. They include selected grouped columns, seven fixed insertion positions, simple overlays, damage marks and lost signs. An application that skips Egyptian GSUB or GPOS can misplace signs. Use the [SVG typesetter](Egyptian-Typesetting.md) for nested or longer groups, outline-aware insertion and connected cartouches or wall enclosures. The native rules do not draw connecting lines of arbitrary length. Proof small details at the final size. The designs have not received independent Egyptological approval.
+
+Damage modifiers U+13447–U+13455 follow the sign they describe. The hatching follows its position within a group and switches start and end sides in right-to-left text. When transcribing a continuous loss, put U+FE00 after each lost sign. Omit it to leave visible gaps. In the web specimen, choose Egyptian to keep Latin readings such as `ḥtp` in the same typeface when editing.
 
 The static **Sora Egyptian Cover** [Regular](../fonts/ttf/SoraEgyptianCover-Regular.ttf) and [Bold](../fonts/ttf/SoraEgyptianCover-Bold.ttf) faces preserve the English metrics of Sora 2.000. Both can be installed beside the variable family. On the web choose SoraEgyptianCore for the basic block. Use a full WOFF2 on the entire Egyptian run when any Extended-A sign occurs. Splitting a group across fonts prevents shaping.
 
@@ -70,6 +74,7 @@ python sources/check_egyptian_bars.py
 python sources/check_egyptian_cleanup.py
 python sources/check_egyptian_cover.py "$release"/static/*.ttf
 python sources/check_egyptian.py "$release"/{static,variable}/*.ttf "$release"/woff2/SoraEgyptian{,-Italic}'[wght].woff2'
+python sources/check_egyptian_editorial.py "$release"/{static,variable}/*.ttf "$release"/woff2/*.woff2
 python sources/check_egyptian_ink.py "$release"/variable/*.ttf
 python sources/check_egyptian_freetype.py "$release"/{static,variable}/*.ttf --sizes 16 32 64 128 256 512
 for orientation in "" "--mirrored"; do
@@ -83,6 +88,7 @@ python sources/check_egyptian_typeset.py "$release"/{static,variable}/*.ttf
 small=.build/egyptian/small
 python sources/package_egyptian_text.py --source "$release" --output "$small"
 python sources/package_egyptian_text.py --source "$release" --output "$small" --ranges
+python sources/check_egyptian_editorial.py "$small"/{static,variable}/*.ttf
 python sources/check_egyptian_text.py --source "$release" --output "$small"
 fontbakery check-universal --skip-network --error-code-on WARN \
     -c file_size -c contour_count -c interpolation_issues -c math_signs_width \
@@ -96,6 +102,7 @@ for family in static variable; do
 done
 python sources/package_egyptian.py --source "$release" --output dist
 python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
+python sources/check_egyptian_editorial.py docs/fonts/SoraEgyptianCore*.woff2
 ```
 
 The first build retrieves the pinned reference file. To build offline, place that file in `.build/egyptian/UniHieroglyphica.ttf` first. The [builder](../sources/build_egyptian.py) verifies its SHA-256 digest in either case.
@@ -103,5 +110,7 @@ The first build retrieves the pinned reference file. To build offline, place tha
 The static build reads the original Sora 2.000 revision `7f9a9c5d0ccd1c099cfac420aa27133df1c5fdc4` from local Git history and the asterisk and capital sharp S from Sora 2.100 at `c00c43e1cc5fa4a69c316f58daf2867e97f1fa5a`. The original asterisk remains available in stylistic set 1. The cover aligns math operator widths, joins intersecting contours and selects the capital form of U+0312 after capitals. The layout engine handles discretionary hyphens. The packager generates both Core subsets and checks the variable source tables. The [Unicode data license](Egyptian-Unicode-License.txt) covers the rotation data.
 
 The regional test renders every sign and its reflection at 256 pixels per em in all eight named weights. It requires increasing pixel coverage and rejects losses above 2% of the originally dark region between any two weights. Paired layout tests allow two design units of integer rounding when comparing variable instances with static faces. Native FreeType tests report any raster overflow directly. The full poster scan covers both orientations at all three masters and in the two static fonts. The 63-sign regression set also covers every named intermediate weight. Off-grid sizes expose nearly level bars that land on a single scanline at certain pixel boundaries. A separate PNG tool test compares the two raster paths at 256 pixels per em and renders the 39 regression signs up to 4,096 pixels per em.
+
+With Playwright and Chromium installed, run `node sources/check_egyptian_specimen.cjs` to check the fonts Chromium actually uses for transliteration and mixed-script lines.
 
 On macOS with a CoreText-enabled build of `hb-shape`, compare both shaping engines in each direction with `python sources/check_egyptian_engines.py "$release"/{static,variable}/*.ttf`.

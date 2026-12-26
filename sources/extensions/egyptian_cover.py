@@ -84,6 +84,10 @@ def normalize(font):
     subsetter = subset.Subsetter(options)
     subsetter.populate(glyphs=set(order) - {"uni00AD"})
     subsetter.subset(font)
+    # Drop the autohinter credit from the version as we discard its bytecode.
+    for record in font["name"].names:
+        if record.nameID == 5:
+            record.string = f"Version {font['head'].fontRevision:.3f}"
     font["head"].flags &= ~0xC  # no point-size programs or forced integer ppem
     glyf, hmtx = font["glyf"], font["hmtx"]
     del glyf["uni00AD"], hmtx["uni00AD"]
