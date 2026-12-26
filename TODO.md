@@ -2,16 +2,34 @@
 
 ## Word and PowerPoint on Windows
 
-For [issue #17](https://github.com/sora-xor/sora-font/issues/17), use the **[Sora Office Windows test kit](https://github.com/sora-xor/sora-font/actions/runs/51935326919/artifacts/17906882191)**. Sign in to GitHub to download the ZIP. It contains four Office families with their own names. The multilingual fonts below are for a separate test.
+For [issue #17](https://github.com/sora-xor/sora-font/issues/17), sign in to GitHub and **[download the Sora Office Windows test kit](https://github.com/sora-xor/sora-font/actions/runs/51935326919/artifacts/17906882191)**. Extract it to a writable folder on your PC. These fonts have separate Office names. Existing Sora documents need to switch to those families to use the new bold links.
 
-- [x] [Windows GDI matched all 16 fonts](https://github.com/sora-xor/sora-font/actions/runs/51935326919/job/160573596133) from `8018f5e`, including the real Bold and Bold Italic faces. Desktop app checks remain open.
-- [ ] Extract the ZIP to a writable folder on your Windows PC. Save your work, close both desktop apps and run `Test-Sora-Office.cmd`. Keep its window open while reviewing the files in the new results folder. If scripts are blocked, use the [manual test](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#manual-test-if-scripts-are-unavailable) in `Office.md`.
-- [ ] **Word** — Open `Sora-Word.docx`. On pages 1, 5, 9 and 13, select the 12 pt and 48 pt examples and toggle **Ctrl+B** on and off. Check that the joins in **w** and stems and dots in **i** stay intact at 100% zoom. Compare with pages 3, 7, 11 and 15.
-- [ ] **PowerPoint** — Open `Sora-PowerPoint.pptx`. Select the text inside the boxes and repeat on slides 1, 5, 9 and 13. Compare with slides 3, 7, 11 and 15. The four families are Sora Thin Office, Sora ExtraLight Office, Sora Light Office and Sora Medium Office.
-- [ ] Save and reopen a copy in each app. Confirm the weight and italic settings persist. Close both apps and record each result at the prompts. Share `Results.txt` and both original exported PDFs privately for review. Include Windows scaling and a cropped screenshot of any missing strokes.
-- [ ] **Maintainer** — Check both original PDFs with the [PDF checker](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/sources/check_office_pdf.py) included in the ZIP. Close #17 only after both desktop apps pass the visual checks and the fix is available to users.
+- [x] [Windows GDI matched all 16 font files](https://github.com/sora-xor/sora-font/actions/runs/51935326919/job/160573596133) from `8018f5e`, including the real Bold and Bold Italic faces.
+- [x] Word for Mac 16.118.1 opened and printed the preformatted Word sample. All 16 pages used the expected faces and preserved the **w W i I l** outlines. The Windows shortcut checks below remain open.
 
-GitHub lists the download until March 26, 2027. The [build instructions](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#build-and-check) reproduce the kit from the Office branch at `8018f5e`.
+### Set up the test
+
+Save your work and close both desktop apps. Choose one method.
+
+- **With the script** — Run `Test-Sora-Office.cmd` and keep its window open. It temporarily loads the fonts and creates both editable files and their PDFs. Use the new results folder that opens.
+- **Without the script** — Install all 16 TTFs from the four Office folders for your Windows account. Download the [Word sample](https://raw.githubusercontent.com/sora-xor/sora-font/refs/heads/qa/multilingual-windows/documentation/office-17/Sora-Word.docx) and [PowerPoint sample](https://raw.githubusercontent.com/sora-xor/sora-font/refs/heads/qa/multilingual-windows/documentation/office-17/Sora-PowerPoint.pptx). Open them in the desktop apps and export all 16 pages and 16 slides to PDF **before editing**. Use these samples in place of the side-by-side examples in the ZIP so the PDF checker can read both exports.
+
+### Check Ctrl+B at 100% zoom
+
+| Office family | Start on page or slide | Compare with Bold |
+| --- | ---: | ---: |
+| Sora Thin Office | 1 | 3 |
+| Sora ExtraLight Office | 5 | 7 |
+| Sora Light Office | 9 | 11 |
+| Sora Medium Office | 13 | 15 |
+
+- [ ] **Word** — In `Sora-Word.docx`, select the 12 pt example, press **Ctrl+B** and clear the selection. Check that the joins in **w** and the stems and dots in **i** stay intact. Select the text again and press **Ctrl+B** to restore the starting weight. Repeat on the 48 pt lines for each family.
+- [ ] **PowerPoint** — In `Sora-PowerPoint.pptx`, select the letters inside each text box. Repeat the Word checks at both sizes for all four families.
+- [ ] **Both apps** — Check the Italic and Bold Italic samples on the even pages and slides. Save an edited copy in each app with bold applied and confirm the family and emphasis survive reopening. Close both apps.
+- [ ] **Results** — Record each app’s result at the script prompts, or write your own `Results.txt` for the manual test. Include Windows and Office versions, display scaling and any missing strokes with a cropped screenshot. For manual cleanup, remove only the Office fonts you added. Share the report and both original PDFs privately after checking their author information.
+- [ ] **Maintainer** — Run the [PDF checker](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/sources/check_office_pdf.py) from the kit on both exports. Close #17 only after both Windows desktop apps pass the visual and PDF checks and the fix is available to users.
+
+GitHub lists the ZIP until March 26, 2027. The [build instructions](https://github.com/sora-xor/sora-font/blob/8018f5efc03a38cc329d0d7d8e0a912b1ca2beb6/documentation/Office.md#build-and-check) reproduce the kit at `8018f5e`.
 
 ## Native Windows testing for the full multilingual family
 
