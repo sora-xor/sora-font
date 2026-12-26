@@ -18,6 +18,7 @@ from ufo2ft import compileOTF, compileVariableTTF
 from ufo2ft.instantiator import Instantiator
 
 from extensions import cuneiform, cyrillic, cyrillic_plus, finance, latin, latin_plus, marks, ogonek, refinements
+from extensions.static_order import OrderCFFContours, normalize_ttf
 from metadata import WEIGHTS, add_stat, finish, static_name, variable_name
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,6 +130,7 @@ def compile_family(design, italic, dest, variable_only):
         stem = static_name(weight, italic)
         ttf = instantiateVariableFont(vf, {"wght": weight}, overlap=OverlapMode.REMOVE)
         clean_static_contours(ttf)
+        normalize_ttf(ttf)
         finish(ttf, weight, italic)
         del ttf["prep"]
         data = BytesIO()
@@ -139,7 +141,8 @@ def compile_family(design, italic, dest, variable_only):
         ufo = interpolator.generate_instance(instance)
         # CFF decomposes composites. Omit the now unused caron component.
         ufo.lib.setdefault("public.skipExportGlyphs", []).append("caroncomb.alt")
-        otf = compileOTF(ufo, useProductionNames=True, removeOverlaps=True, overlapsBackend="pathops")
+        otf = compileOTF(ufo, useProductionNames=True, removeOverlaps=True, overlapsBackend="pathops",
+                         filters=[..., OrderCFFContours()])
         cuneiform.clean_cff(otf)
         finish(otf, weight, italic)
         output(otf, dest / "otf" / (stem + ".otf"))

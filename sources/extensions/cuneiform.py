@@ -1,7 +1,7 @@
 """Cuneiform for Sora. All coordinates use the upright, 1000-unit design grid."""
 
 from functools import cache
-from math import radians, tan
+from math import radians, sqrt, tan
 from pathlib import Path
 
 from fontTools.pens.filterPen import ContourFilterPen
@@ -109,6 +109,23 @@ def _draw_strokes(masters, italic, layouts):
             _draw(masters[w], cp, paths, i, italic)
 
 
+# At these perpendicular joins, preserve the corner clearances of the
+# reviewed 2.100 masters. Each pair is the directed edge and the offset
+# of the measuring corner from its start, in design units. Identical
+# components share the same treatment regardless of their position.
+_ENDPOINT_CLEARANCES = {
+    (-88-176j, -66-187j), (-96+128j, 4+3j), (-12+24j, -18+21j),
+    (56-72j, 9+7j), (15-6j, -6-15j), (114+19j, 3-18j),
+    (-65+85j, -17-13j), (3-23j, -46-6j), (18+10j, -5+9j),
+    (-110+15j, -3-22j), (84+14j, 1-6j), (8-6j, 5-10j),
+    (26+2j, 24+28j), (132+44j, 130+50j),
+}
+
+
+def _length(v):
+    return sqrt(v.real * v.real + v.imag * v.imag)
+
+
 def _compound(coords):
     """Weight intersecting signs as a unit, retaining the small interior spaces.
 
@@ -122,7 +139,8 @@ def _compound(coords):
     cells = {}
     for path in paths:
         for a, b in zip(path[-1:] + path[:-1], path):
-            edge = a, b, (b - a) / abs(b - a), abs(b - a)
+            v = b - a
+            edge = a, b, v, v.real * v.real + v.imag * v.imag
             for x in range(int(min(a.real, b.real) // 96) - 1, int(max(a.real, b.real) // 96) + 2):
                 for y in range(int(min(a.imag, b.imag) // 96) - 1, int(max(a.imag, b.imag) // 96) + 2):
                     cells.setdefault((x, y), []).append(edge)
@@ -134,24 +152,28 @@ def _compound(coords):
     for path in paths:
         for i, p in enumerate(path):
             before, after = p - path[i - 1], path[(i + 1) % len(path)] - p
-            normal = -1j * (before / abs(before) + after / abs(after))
-            normals[p] = normal / max(abs(normal), .75)
-            for a, b, direction, length in cells[p.real // 96, p.imag // 96]:
+            normal = -1j * (before / _length(before) + after / _length(after))
+            normals[p] = normal / max(_length(normal), .75)
+            for a, b, v, length_sq in cells[p.real // 96, p.imag // 96]:
                 if a == p or b == p:
                     continue
-                projection = (p - a) / direction
-                if 0 < projection.real < length:
-                    distance = abs(projection.imag)
+                # Dot and cross products of the integer grid coordinates
+                # are exact. Dividing first can put an endpoint just inside
+                # the edge on CPUs that fuse floating-point operations.
+                offset = p - a
+                projection = offset * v.conjugate()
+                if 0 < projection.real < length_sq or (v, offset) in _ENDPOINT_CLEARANCES:
+                    distance = abs(projection.imag) / sqrt(length_sq)
                     if distance >= 96:
                         continue
                     side = int(projection.imag < 0)
                     limits[a][side] = min(limits[a][side], distance)
                     limits[b][side] = min(limits[b][side], distance)
-                    delta = -1j * projection.imag * direction
+                    delta = -1j * projection.imag * v
                 else:
                     delta = (a if projection.real <= 0 else b) - p
-                    distance = abs(delta)
-                side = int((delta * normal.conjugate()).real > 0)
+                    distance = _length(delta)
+                side = int(delta.real * normal.real + delta.imag * normal.imag > 0)
                 limits[p][side] = min(limits[p][side], distance)
 
     def move(p, i):

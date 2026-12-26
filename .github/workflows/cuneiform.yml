@@ -50,3 +50,42 @@ jobs:
             dist/Gilgamesh-Sora.html
             output/pdf/Gilgamesh-Sora.*
           if-no-files-found: error
+
+  macos-fonts:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: bash sources/build.sh --cuneiform --output macos-fonts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sora-Cuneiform-macOS
+          path: macos-fonts/
+          if-no-files-found: error
+          retention-days: 3
+
+  compare-fonts:
+    needs: [cuneiform-release, macos-fonts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Sora-Cuneiform
+          path: linux
+      - uses: actions/download-artifact@v8
+        with:
+          name: Sora-Cuneiform-macOS
+          path: macos
+      - name: Compare every Linux and macOS font byte for byte
+        run: |
+          unzip -q linux/dist/Sora-Cuneiform.zip 'fonts/*' -d linux
+          test "$(find linux/fonts -type f | wc -l)" -eq 52
+          diff -qr linux/fonts macos
+          (cd linux/fonts && find . -type f -print0 | sort -z | xargs -0 sha256sum)
+          echo "All 52 desktop and web fonts are byte-identical on Linux and macOS."
