@@ -1,0 +1,16 @@
+/* Keep both font files beside this stylesheet. Use lang="ja" on Japanese text. */
+@font-face {
+  font-family: "Sora JP";
+  src: url("SoraJP%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora JP";
+  src: url("SoraJP-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:lang(ja) { font-family: "Sora JP", sans-serif; }

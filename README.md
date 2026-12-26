@@ -1,5 +1,7 @@
 # SORA typeface
 
+[Sora JP 2.100 ・ 日本語の見本とダウンロード](#sora-jp-2100)
+
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample.png)
 ![Sample](https://raw.githubusercontent.com/sora-xor/sora-font/master/docs/sample-italic-2.png)
 
@@ -7,7 +9,22 @@ SORA is a typeface family commissioned for the [SORA](https://sora.org/) decentr
 
 The SORA typeface is an open-source project and available for download and use following the Open Font License (OFL).
 
-### Currently available styles
+## Sora JP 2.100
+
+[![Sora JP specimen showing English, kanji, hiragana and katakana at different weights and in both widths](docs/sora-jp.png)](docs/sora-jp.png)
+
+Sora JP pairs Sora’s Latin and Cyrillic with original full-width and half-width kana and 30,290 Han characters. Both upright and italic support weights from 100 to 800.
+
+| Download ・ ダウンロード | What’s included |
+| --- | --- |
+| **[Desktop and complete webfonts](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100.zip)** · 60 MiB | Two variable TTFs, full WOFF2s, printable specimens and an offline kana chart |
+| **[Optimized web package](https://github.com/sora-xor/sora-font/releases/download/jp-v2.100/SoraJP-2.100-Web.zip)** · 32 MiB | CSS and WOFF2s that load kana and 2,965 common kanji in about 2 MiB per style, with additional kanji on demand |
+
+デスクトップ版は、`Desktop` フォルダー内のフォントを両方インストールしてください。`Kana.html` を開くと、全角と半角の字形を比較できます。
+
+[Japanese guide](documentation/Japanese.md) · [Full and half-width kana chart](docs/sora-jp-kana.png) · [Release notes and checksums](https://github.com/sora-xor/sora-font/releases/tag/jp-v2.100)
+
+## Currently available styles
 
 | Name                 | Weight class
 | -------------------- | ----------------

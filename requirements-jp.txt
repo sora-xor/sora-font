@@ -1,0 +1,6 @@
+# Japanese build and QA on Python 3.12
+fonttools[woff]==4.69.1
+brotli==1.2.1
+uharfbuzz==0.57.0
+opentype-sanitizer==9.2.0
+fontbakery==1.1.0
