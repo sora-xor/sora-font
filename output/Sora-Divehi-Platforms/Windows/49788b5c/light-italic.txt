@@ -1,0 +1,6 @@
+fonts/ttf/Sora-LightItalic.ttf 1 changed glyf records
+ss_ttabeng.noflag 0x0 unmapped 394 388
+Counter({'unmapped': 1})
+fonts/woff2/Sora-LightItalic.woff2 1 changed glyf records
+ss_ttabeng.noflag 0x0 unmapped 394 388
+Counter({'unmapped': 1})

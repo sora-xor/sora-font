@@ -1,0 +1,19 @@
+Previous c4b5ffe8d28fdfcae10686cd0f65bbe885ea53c8b4585b4ae7ee7214867e01f2
+Current 49788b5cf5bd7208b3b684d91630cc522e5e9493003f9d4cc0f33950b387dc31
+52 fonts, 46 byte-identical. Changed ['fonts/ttf/Sora-LightItalic.ttf', 'fonts/variable/Sora-Italic[wght].ttf', 'fonts/variable/Sora[wght].ttf', 'fonts/woff2/Sora-Italic[wght].woff2', 'fonts/woff2/Sora-LightItalic.woff2', 'fonts/woff2/Sora[wght].woff2']
+Verified positions for 54 instances, 23166 Divehi pairs and 810 text samples.
+Compared 51516 glyphs. Maximum difference in positions or advances was 0 design units.
+The comparison above uses the PREVIOUS reference and new HarfBuzz, not a new OS capture.
+fonts/ttf/Sora-LightItalic.ttf changed sfnt tables ['glyf', 'head', 'loca']
+fonts/ttf/Sora-LightItalic.ttf identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 444 runs
+fonts/variable/Sora-Italic[wght].ttf changed sfnt tables ['GPOS', 'gvar', 'head']
+fonts/variable/Sora-Italic[wght].ttf identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 311244 runs
+fonts/variable/Sora[wght].ttf changed sfnt tables ['GPOS', 'gvar', 'head']
+fonts/variable/Sora[wght].ttf identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 311244 runs
+fonts/woff2/Sora-Italic[wght].woff2 changed sfnt tables ['GPOS', 'gvar', 'head']
+fonts/woff2/Sora-Italic[wght].woff2 identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 311244 runs
+fonts/woff2/Sora-LightItalic.woff2 changed sfnt tables ['glyf', 'head', 'loca']
+fonts/woff2/Sora-LightItalic.woff2 identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 444 runs
+fonts/woff2/Sora[wght].woff2 changed sfnt tables ['GPOS', 'gvar', 'head']
+fonts/woff2/Sora[wght].woff2 identical advances and outlines for 75 characters, identical clusters, glyph IDs, placements and advances for 311244 runs
+1245864 matching shaping runs across changed files

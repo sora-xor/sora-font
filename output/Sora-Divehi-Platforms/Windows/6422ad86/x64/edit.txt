@@ -1,0 +1,57 @@
+Sora-Regular.ttf at 42 px
+  GetFontData matched the complete file
+  row 1 EDIT ink=4549 bounds=362,37..944,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=84
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 2 EDIT ink=3270 bounds=517,41..943,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=56
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 3 EDIT ink=3567 bounds=439,33..944,84 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=142
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+Sora-Italic.ttf at 42 px
+  GetFontData matched the complete file
+  row 4 EDIT ink=4527 bounds=361,37..945,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=92
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 5 EDIT ink=3336 bounds=516,41..944,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=57
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 6 EDIT ink=3581 bounds=440,33..948,84 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=146
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+Sora-Bold.ttf at 42 px
+  GetFontData matched the complete file
+  row 7 EDIT ink=6229 bounds=352,37..944,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=116
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 8 EDIT ink=4184 bounds=505,41..944,84 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=76
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 9 EDIT ink=4708 bounds=428,34..944,85 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=191
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+Sora-BoldItalic.ttf at 42 px
+  GetFontData matched the complete file
+  row 10 EDIT ink=6284 bounds=351,37..945,83 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=116
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 11 EDIT ink=4205 bounds=503,41..945,84 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=76
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+  row 12 EDIT ink=4739 bounds=429,34..948,85 line=114 ascent=74 descent=40
+    height=88 format=0..80 differentPixels=191
+    height=100 format=0..96 differentPixels=0
+    height=122 format=0..114 differentPixels=0
+Exact faces 4/4, EDIT rows 12/12, edit.bmp saved, exit 0

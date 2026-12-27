@@ -1,0 +1,18 @@
+All 34 desktop files match the multilingual ZIP, test kit and files recovered from the Windows x64 guest.
+Microsoft Windows Validation OS build 26100.10068 x64, system DirectWrite SHA-256 bf3e5504d79258626d147b8b635d1d1cdac0d7d874335ee295bf74ad0635df75
+Shaped 23976 runs, rasterized 71928 samples
+Verified positions for 54 instances, 23166 Divehi pairs and 810 text samples.
+Compared 51516 glyphs. Maximum difference in positions or advances was 0 design units.
+Additional pixel tests cover the two variable fonts at 100, 445 and 800, static Light Italic TTF, Regular TTF and Bold Italic OTF.
+EDIT 88 px field at 42 px font size. 0/12 rows match the 160 px reference, 1343 differing pixels.
+EDIT 100 px field at 42 px font size. 12/12 rows match the 160 px reference, 0 differing pixels.
+EDIT 122 px field at 42 px font size. 12/12 rows match the 160 px reference, 0 differing pixels.
+Mixed Divehi, Latin and numbers in UTF-16. All 8 original and reopened texts matched with 0 changed pixels after the selected font was reapplied.
+positions.txt identical to c4b5ffe8 Windows ARM64: True
+edit.bmp identical to c4b5ffe8 Windows ARM64: True
+paragraph.bmp identical to c4b5ffe8 Windows ARM64: True
+document.txt identical to c4b5ffe8 Windows ARM64: True
+All pairs, bare letters and samples compared with HarfBuzz. Counter({'tiles': 17388, 'distinct': 15444}) Minimum peak 8-bit contrast change by size {12: 66, 16: 97, 24: 147, 46: 232}
+pc2-results 99 standalone signs had the expected one circle and 99 explicit circles led to an extra circle.
+Of 17,388 x64 capture images, 16,920 shared the same file name, weight, size and text with the earlier c4b5ffe8 ARM64 capture.
+16,920 matching rectangles and ClearType RGB coverage buffers, 0 different. The remaining 468 x64 images have no ARM64 equivalent in that capture.

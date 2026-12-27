@@ -69,7 +69,8 @@ Use the checked-in `fonts` directory. All 52 files include the new spacing for B
   | Clear upper marks and stacks | ကြည့်ရှု ရွှေ · ខ្មែរ · རྫོང་ཁ |
   | Headline, dots, loops and counters | ः ख छ ख़ १ ॿ · ฐ ๏ ๕ |
 
-- [ ] Run the [Divehi DirectWrite check](https://github.com/sora-xor/sora-font/blob/6da5a043f83b3efdd63ddbfb4570b7c1cf9aa1bd/sources/qa/thaana/windows/README.md) with the same multilingual files on Windows. Check **ދިވެހި ބަސް** and **ޤޫ ފޭ ޕޫ** in the editor, including italic at weight 445 where available. The optional DirectWrite check requires the Windows SDK and Python packages listed in its guide.
+- [x] Tested [Divehi on Windows x64](output/Sora-Divehi-Platforms/README.md#windows-x64) in multilingual Sora `318da3ee`. All 34 font files passed 23,976 DirectWrite runs under CPU emulation. All 12 text-field rows and eight plain-text save-and-reopen cases passed. [Inspect the Windows captures](output/Sora-Divehi-Platforms/Windows/Windows-x64.html).
+- [x] Ran the [Divehi DirectWrite check](sources/qa/thaana/windows/README.md) on native ARM64 Windows Validation OS, including italic at weight 445. All 34 multilingual files passed. All 12 Win32 EDIT rows matched the reference after sizing the field from the selected font. [Eight multiline save-and-reopen checks](output/Sora-Divehi-Platforms/Windows/Paragraph.html) also passed in four styles at 18 and 36 px. These plain-text tests reapplied each style. See the [native results and proofs](output/Sora-Divehi-Platforms/README.md#native-windows).
 
 - [ ] Run the [Burmese WPF checks](https://github.com/sora-xor/sora-font/blob/6da5a043f83b3efdd63ddbfb4570b7c1cf9aa1bd/sources/qa/burmese/windows/README.md#wpf-proofs) for multilingual Sora. Review the ten proofs for **ကြည့်ရှု**, **မြှိုက်**, **စက္ကန့်၂** and consecutive lines of **ကြယ်ရောင်**.
 
