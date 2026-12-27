@@ -17,11 +17,21 @@ from check import load_font
 from check_bashkir import check_web_subset
 from metadata import VENDOR_ID
 from multilingual_web import RUN_PUNCTUATION
-from multilingual_web_marks import MARK_FAMILIES, mark_stylesheet
+from multilingual_web_marks import MARK_FAMILIES, language_stylesheet, mark_stylesheet
 
 # The dotted circle, join controls and variation selector may have to
 # travel with different bases when the browser splits a shaping run.
 SHARED_CONTROLS = {0x200C, 0x200D, 0x25CC, 0xFE00}
+# These inherited marks need overlapping CSS ranges. Check their exact
+# owners independently of the Unicode data used by the subset builder.
+MARK_RANGES = {
+    "latin-cyrillic": {0x0303, 0x0307, 0x0308, 0x0951, 0x0952, 0x20F0},
+    "armenian": {0x0308},
+    "hebrew": {0x0307, 0x0308},
+    "indic": {0x0951, 0x0952, 0x20F0},
+    "thai": {0x0303},
+}
+SHARED_MARKS = set.union(*MARK_RANGES.values())
 
 
 def require(condition, message):
@@ -62,7 +72,10 @@ def check_web(archive, fonts):
         require(len(bundle.namelist()) == len(set(bundle.namelist())), "Duplicate archive member")
         require(bundle.read("sora-marks.css") == mark_stylesheet(), "Stale language-specific web CSS")
         packed = {name for name in bundle.namelist() if name.endswith(".woff2")}
-        rules = re.findall(r"@font-face\s*\{([^}]+)\}", bundle.read("sora.css").decode())
+        css = bundle.read("sora.css")
+        localized = language_stylesheet(RUN_PUNCTUATION)
+        require(css.endswith(localized), "Missing or stale punctuation rules in sora.css")
+        rules = re.findall(r"@font-face\s*\{([^}]+)\}", css.removesuffix(localized).decode())
         aliases = re.findall(r'url\("([^"]+)"\)', bundle.read("sora-marks.css").decode())
         require(aliases and set(aliases) <= packed, "Missing fonts for combining mark examples")
         require(packed and len(packed) == len(rules), "Wrong number of web fonts or CSS rules")
@@ -88,9 +101,11 @@ def check_web(archive, fonts):
                 name = src[1]
                 seen.add(name)
                 codes = ranges(fields["unicode-range"])
-                duplicated = (covered & codes) - SHARED_CONTROLS
+                duplicated = (covered & codes) - SHARED_CONTROLS - SHARED_MARKS
                 require(not duplicated, f"Duplicate CSS character assignment in {name}: {duplicated}")
                 group = name.removeprefix("fonts/Sora-").removesuffix(f"-{style}.woff2")
+                require(codes & SHARED_MARKS == MARK_RANGES.get(group, set()),
+                        f"Incorrect inherited mark coverage in {name}")
                 # Explicitly guard the controls in the browser regressions.
                 controls = {0x25CC} if group in MARK_FAMILIES else set()
                 if group in {"indic", "thai"}:
@@ -118,8 +133,8 @@ def check_web(archive, fonts):
                     maximum = max(width for width, _ in font["hmtx"].metrics.values())
                     require(font["hhea"].advanceWidthMax == maximum,
                             f"Stale maximum advance in {name}")
-                    # Joiners, spaces and some punctuation occur in multiple
-                    # files for shaping, but only one CSS rule may own them.
+                    # Extra punctuation and spaces are available to the
+                    # language aliases even outside the main CSS ranges.
                     require(codes <= widths.keys() <= reference.keys(), f"CSS coverage mismatch in {name}")
                     require(all(width == reference[cp] for cp, width in widths.items()),
                             f"Advance changed in {name}")

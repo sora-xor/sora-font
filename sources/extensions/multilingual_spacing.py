@@ -127,8 +127,10 @@ def _other_contexts(table, font, italic):
             uni0F5A uni0F72.narrow;
     ''')
     # The Manchu and Mongolian isolated forms have different descenders.
-    _context(table, font, {'mong'}, 'kern', '''
-        pos [u1839.F.init._isol u1841.Zr.init._isol] u18A9' <0 -64 0 0>;
+    # DirectWrite can use the default Mongolian NA even when mnc is requested.
+    # Keep the lower combining sign clear with optional kerning turned off.
+    _context(table, font, {'mong'}, 'mark', '''
+        pos [u1828.N.init._isol u1839.F.init._isol u1841.Zr.init._isol] u18A9' <0 -64 0 0>;
         pos [u1828.N.init._isol.mnc u1836.Y.init._isol.mnc] u18A9' <0 -80 0 0>;
         pos u1867.Sp.init._isol.mnc u18A9' <0 -116 0 0>;
     ''')
@@ -184,11 +186,24 @@ def apply(font):
     if not {0x1820, 0x1000, 0x05D0, 0x0F40, 0x1780, 0x060C} <= font.getBestCmap().keys():
         return False
     table = font['GPOS'].table
-    # A static TTF may have inherited our contextual rules by instancing the VF.
+    # A static TTF may inherit these rules from the VF. At lighter weights
+    # the Mongolian punctuation pair is zero, so there may be no kern feature.
     records = table.FeatureList.FeatureRecord
-    if any(records[i].FeatureTag == 'kern' for tag, lang in _languages(table)
-           if tag == 'mong' for i in lang.FeatureIndex):
-        return False
+    for script, lang in _languages(table):
+        if script != 'mong':
+            continue
+        for i in lang.FeatureIndex:
+            feature = records[i]
+            if feature.FeatureTag == 'kern':
+                return False
+            if feature.FeatureTag != 'mark':
+                continue
+            for index in feature.Feature.LookupListIndex:
+                for sub in table.LookupList.Lookup[index].SubTable:
+                    sub = getattr(sub, 'ExtSubTable', sub)
+                    if (isinstance(sub, ot.ChainContextPos) and sub.Format == 3
+                            and sub.InputCoverage[0].glyphs == ['u18A9']):
+                        return False
     italic = bool(font['head'].macStyle & 2)
     _other_contexts(table, font, italic)
     return _apply_pairs(font, table, _pair_data(font, italic))

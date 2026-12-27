@@ -255,6 +255,9 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
     setMacOverlapFlags(vf["glyf"])
     has_cuneiform = 0x12000 in vf.getBestCmap()
     has_mongolian = 0x1820 in vf.getBestCmap()
+    # The compact Divehi builds share U+25CC with the full family. Order
+    # its twelve dots identically before hinting or CFF subroutinization.
+    order_static_contours = has_cuneiform or 0x0780 in vf.getBestCmap()
     if has_mongolian:
         from extensions import mongolian
         mongolian.prune(vf)
@@ -312,7 +315,7 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         if 0x10D0 in ttf.getBestCmap():
             from extensions.georgian import clean_static_joins
             clean_static_joins(ttf)
-        if has_cuneiform:
+        if order_static_contours:
             normalize_ttf(ttf)
         if has_mongolian:
             mongolian.prune(ttf)
@@ -332,7 +335,7 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         # CFF decomposes composites. Omit the now unused caron component.
         ufo.lib.setdefault("public.skipExportGlyphs", []).append("caroncomb.alt")
         otf = compileOTF(ufo, useProductionNames=True, removeOverlaps=True, overlapsBackend="pathops",
-                         filters=[..., OrderCFFContours()] if has_cuneiform else None)
+                         filters=[..., OrderCFFContours()] if order_static_contours else None)
         if has_mongolian:
             mongolian.prune(otf)
         if not {0x12000, 0x0F00, 0x0995}.isdisjoint(otf.getBestCmap()):

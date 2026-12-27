@@ -18,9 +18,16 @@ complete WOFF2 files.
 
 Punctuation, combining marks and joiners
 
-Use sora.css alone for ordinary mixed-script text. To keep script-specific
-spacing around punctuation, or show a mark with a dotted circle, load this
-optional companion after sora.css. It reuses the same webfonts.
+Use sora.css alone for ordinary mixed-script text. Put a lang attribute on
+each passage that needs script-specific punctuation spacing. Keep the
+punctuation inside the same element. For example
+
+    <span lang="am">፳–፴</span>
+    <span lang="bo">དུ/རུ</span>
+
+The zero-specificity language rules in sora.css reuse the same files.
+If your own CSS overrides the language rules, or a passage inherits its
+language, load this optional companion after sora.css.
 
     <link rel="stylesheet" href="sora-marks.css">
 

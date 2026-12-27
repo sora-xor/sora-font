@@ -239,11 +239,25 @@ async function packaged(page, cdp, dir, mode) {
     await cdp.send('Network.setCacheDisabled', {cacheDisabled: false});
     assert.deepEqual(requests.sort(), expected.sort(), 'Expected every web subset in the specimen');
   }
-  const faces = await page.evaluate(() => [...document.fonts].map(f => f.status));
-  assert.equal(faces.length, web ? expected.length : mode === 'variable' ? 2 : 16);
-  assert(faces.every(status => status === 'loaded'), 'Unloaded font ' + faces);
+  // Language-specific faces share the same 26 URLs. Count actual requests
+  // above, then validate the CSS names and resolve every face independently.
+  const faces = await page.evaluate(async () => {
+    const records = [...document.fonts];
+    await Promise.all(records.map(f => f.load()));
+    return records.map(f => ({family: f.family.replaceAll('"', ''), style: f.style, status: f.status}));
+  });
+  const fileCount = web ? expected.length : mode === 'variable' ? 2 : 16;
+  const primary = faces.filter(f => f.family === 'Sora');
+  assert.equal(primary.length, fileCount);
+  const aliases = faces.filter(f => f.family !== 'Sora');
+  const localized = web && fs.readFileSync(path.join(dir, 'sora.css'), 'utf8').includes('Sora Mark ');
+  const groups = localized ? ['hebrew', 'arabic-thaana', 'indic', 'thai', 'tibetan',
+    'myanmar', 'ethiopic', 'khmer', 'mongolian'] : [];
+  assert.deepEqual(aliases.map(f => f.family + '/' + f.style).sort(),
+    groups.flatMap(group => ['normal', 'italic'].map(style => 'Sora Mark ' + group + '/' + style)).sort());
+  assert(faces.every(f => f.status === 'loaded'), 'Unloaded face in ' + mode);
   await currency(page, cdp, samples);
-  console.log(mode, faces.length, 'WOFF2 files loaded, currency widths passed at 16 styles');
+  console.log(mode, fileCount, 'WOFF2 files loaded, currency widths passed at 16 styles');
   return samples;
 }
 

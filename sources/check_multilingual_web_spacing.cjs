@@ -20,7 +20,10 @@ samples += [('mn', text) for text in MONGOLIAN_JOINS]
 samples += [('km', text) for text in ('ហឺរីរ៉ូ', '(រ៉្វា)', '(រួ)')]
 samples += [pair for _, words in GROUPS.values() for pair in words]
 samples += [pair for words in RUN_SAMPLES.values() for pair in words if pair not in samples]
-print(json.dumps([('mn-Mong' if lang == 'mn' else lang, text) for lang, text in samples]))
+# Repeat the reviewed punctuation and mark cases without the helper class.
+plain = [('mn-Mong' if lang == 'mn' else lang, text, False)
+         for words in RUN_SAMPLES.values() for lang, text in words]
+print(json.dumps([('mn-Mong' if lang == 'mn' else lang, text) for lang, text in samples] + plain))
 `], {cwd: 'sources'}));
 
 // Keep the release stylesheet URLs intact. Answer all requests locally.
@@ -113,11 +116,11 @@ async function verify(page) {
     canvas.width = 1600;
     canvas.height = 180;
     const ctx = canvas.getContext('2d', {willReadFrequently: true});
-    const runs = examples.map(([lang, text]) => {
+    const runs = examples.map(([lang, text, scoped = true]) => {
       const node = document.body.appendChild(document.createElement('span'));
       node.lang = lang;
       node.textContent = text;
-      node.className = 'sora-run';
+      if (scoped) node.className = 'sora-run';
       node.dir = ['he', 'ar', 'ur', 'dv'].includes(lang) ? 'rtl' : 'ltr';
       return node;
     });

@@ -112,6 +112,8 @@ The main [Sora variable fonts](fonts/variable/) and all eight static weights bal
 
 ## Burmese · မြန်မာစာ
 
+In the full Sora family, `font-variant-numeric: tabular-nums` aligns ordinary Burmese, Shan and Myanmar Tai Laing digits on the same grid. It also aligns ৲, ৻ and ꠸ with currency amounts. Normal text keeps proportional spacing.
+
 [![Burmese and English in Sora, including stacked consonants and tabular digits](docs/sora-burmese.png)](docs/index.html?lang=my)
 
 Compare **ဝ** with the lowercase **o**. Both have broad shoulders, short straight sides and the same stroke weight. The narrower Burmese zero **၀** keeps its own shape. Try [မင်္ဂလာပါ](docs/index.html?lang=my) or see the [Burmese guide](documentation/Burmese.md) for text settings, coverage and sources.

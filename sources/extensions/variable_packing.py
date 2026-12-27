@@ -9,7 +9,7 @@ from fontTools.ttLib.tables.DefaultTable import DefaultTable
 from extensions.dzongkha_packing import compact_gvar, positioning_graph, sections
 
 
-def pack_reverse(data, links):
+def pack_reverse(data, links, *, order_root=None):
     """Emit whole extension bodies first, then the lookups that refer to them.
 
     Node numbers are topological, with children before parents. Positions are
@@ -36,7 +36,9 @@ def pack_reverse(data, links):
 
             pos = {}
             size = end
-            for node in sorted(needed):
+            order = (order_root(needed, links) if order_root and root == len(data) - 1
+                     else sorted(needed))
+            for node in order:
                 size += len(data[node])
                 pos[node] = size
 

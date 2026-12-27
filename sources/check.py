@@ -166,7 +166,12 @@ def check_main_latin(font):
                     + ids("⁄") + ids("345", dnom=True) + ids(" A/2", tnum=tabular))
         require(ids("2026 12/345 A/2", frac=True, tnum=tabular) == expected,
                 f"fraction shaping changed adjacent text with tnum={tabular}")
-
+        for style in ("ss01", "salt"):
+            options = {"tnum": tabular, style: True}
+            expected = (ids("77 ", **options) + ids("71", numr=True)
+                        + ids("⁄") + ids("77", dnom=True) + ids(" /7", **options))
+            require(ids("77 71/77 /7", frac=True, **options) == expected,
+                    f"alternate seven in fractions with {options}")
 
 def check_shaping(font, weight):
     if weight:

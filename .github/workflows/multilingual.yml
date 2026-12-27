@@ -45,6 +45,7 @@ jobs:
           python sources/check_devanagari.py --fonts "$FONTS" --variable-only
           python sources/check_cyrillic.py --fonts "$FONTS"
           python sources/check_bashkir.py --fonts "$FONTS"
+          python sources/check_main_correctness.py --fonts "$FONTS" --report .build/main-correctness.json
           python sources/check_webfonts.py --fonts "$FONTS"
           python sources/check_multilingual_marks.py --fonts "$FONTS" --static --dotted-circle
           python sources/check_outlines.py --fonts "$FONTS"
@@ -56,6 +57,7 @@ jobs:
           python sources/check_tibetan.py --fonts "$FONTS" --extended
           python sources/check_khmer.py --fonts "$FONTS"
           python sources/check_thai.py --fonts "$FONTS" --variable-only --extended
+          python sources/check_thai_tibetan.py --fonts "$FONTS"
           python sources/check_burmese.py --fonts "$FONTS"
       - name: Validate each desktop format separately
         run: |

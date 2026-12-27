@@ -64,6 +64,12 @@ Sora TC 2.101
 
 Sora Multilingual 2.100 — Shaping and metadata corrections
 
+* Completed the tabular grid for Shan and Myanmar Tai Laing digits,
+  the Bengali rupee mark and ganda, and the North Indic rupee mark.
+  The new alternates are selected only when tabular figures are on.
+* Updated the Mongolian joining stroke and punctuation, and added
+  Manchu-specific nasal clusters and refined f and r forms to the
+  main family. All scripts remain available under the Sora name.
 * Kept Khmer subscripts clear of opening brackets and separated
   upper marks in ហឺរីរ៉ូ. Preserved vowel placement in both styles.
 * Kept the Bengali vowel in See (মেনু) clear of English punctuation
@@ -238,10 +244,6 @@ Additional scripts in separate builds
   Added four Sora Tiny faces at optical size 3.5 for 3–4 px labels.
   The reading proof now starts at 3 px. Corrected the spacing of
   accented Cyrillic і and ј in the optical cuts.
-* Corrected the small-size weight progression of Cyrillic в, ь, ъ and п
-  in Sora Mongolian. Aligned localized Manchu joins with the shared
-  spine, cleared the upper Ali Gali marks and refreshed the shared
-  Manchu forms. Kept the Mongolian font active during specimen edits.
 * Drew Manchu positional forms, syllables and punctuation for both styles.
   Corrected final k and ng, the two dots on marked k, and the joined
   vowel loops. Separated the flags in niyalma and the medial t and d
@@ -273,10 +275,6 @@ Additional scripts in separate builds
   Surveyed all four Sanhuaitang volumes. Restored the slope and inward
   turn of long medial f in jafafi and hafan. Added 24 printed details
   and 124 checks for the syllabary, dialogues, grammar and dictionary.
-  Confirmed both medial forms of f in three impressions of jafafi on
-  leaf 42a of the imperial dictionary, juan 8. Raised the stem above
-  the pointed loop in initial tu and du, preserving advance widths.
-  Added eight print details and four readings in context.
   See documentation/Manchu.md for the shared Mongolian source and credits.
 
 * Added Sora Egyptian with 5,067 signs, 146 standardized variants,

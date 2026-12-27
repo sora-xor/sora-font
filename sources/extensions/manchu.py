@@ -248,11 +248,11 @@ def velar(p, c, first, last, alt):
             p.stroke((0, top - 141), (0, top - 28), (0, top + 64, -137, top + 89, -308, top + 89))
             p.stroke((-315, top + 382), (0, top + 382))
         if last and c == 'ᡴ':
-            # Final k sweeps out directly. A tooth and bent stem here
-            # would turn ek into eke.
-            p.stroke((-9, top), (175, top, 279, top + 91, 279, top + 245),
-                     (279, top + 408, 166, top + 501, -32, top + 501),
-                     (-213, top + 501, -324, top + 349, -483, top + 349))
+            # In ek and ūk the bow continues down to the left. Only the
+            # very tip rises (Qingwen jian, book 3, scans 13–14).
+            p.stroke((-9, top), (169, top, 279, top + 83, 279, top + 202),
+                     (279, top + 409, -181, top + 501, -411, top + 501),
+                     (-463, top + 501, -503, top + 485, -530, top + 446))
             if alt == 'marked':
                 p.dot(-514, top - 90)
                 p.dot(-514, top + 148)
@@ -296,10 +296,13 @@ def labial(p, c, first, last, alt):
         if alt == 'hook':
             tail(p, top + 350, 'turned')
         else:
-            arch(p, top, 315, 640)
-            # The return of final b runs almost level below its loop
-            # in the ninth series (I.33–34).
-            p.stroke((0, top + 640), (-162, top + 640, -354, top + 675, -504, top + 615))
+            # The ninth series (Qingwen jian 3.19–20) has a falling
+            # return under the loop of b. It levels out only near the
+            # upturned end. Keep the old advance at each master.
+            bottom = top + (675, 676, 677)[p.index]
+            p.stroke((-9, top), (193, top, 315, top + 102, 315, top + 262),
+                     (315, top + 532, -122, bottom, -408, bottom),
+                     (-463, bottom, -501, bottom - 17, -533, bottom - 57))
         return 0
     if c == 'ᡦ':
         # A double lobe differentiates p from b.
@@ -365,12 +368,23 @@ def dental(p, c, first, last, alt):
     dot = c == 'ᡩ'
     if first:
         advance = 724 if dot else 545
-        p.join(0 if alt == 'front' else -p.bar / 2, advance)
         if alt == 'front':
-            p.stroke((0, 220), (82, 183, 151, 104, 172, 28))
-            p.stroke((141, 10), (242, 62, 287, 128, 287, 220),
-                     (287, 324, 210, 388, 0, 388))
+            # In tufun (Qingwen jian, book 19, scan 43) and tun (Qingwen
+            # qimeng IV.8), the stem rises above the pointed shoulder.
+            # Draw one return to keep the joint clean at heavy weights.
+            b, s = p.bar / 2, p.stem / 2
+            top = -(4, 27, 52)[p.index] / p.scale  # retain the original bearings
+            peak = top + 114
+            inner = peak + (35, 83, 108)[p.index]
+            p.join(top, advance)
+            p.shape((0, 226 - b), (0, 226 + b), (70, 209 + b, 125, inner + 49, 173, inner),
+                    (300 - s, inner + 25, 321 - s, 219 + .3*b, 321 - s, 251),
+                    (321 - s, 348 - b, 207, 388 - b, 0, 388 - b), (0, 388 + b),
+                    (222, 388 + b, 321 + s, 340 + .35*b, 321 + s, 251),
+                    (321 + s, 190, 303 + .6*s, peak + 59, 173, peak),
+                    (118, peak + 62 - .69*b, 72, 212 - b, 0, 226 - b))
         else:
+            p.join(-p.bar / 2, advance)
             arch(p, 0, 298, 388)
         p.stroke((-290, 388), (9, 388))
         if dot:

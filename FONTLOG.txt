@@ -64,6 +64,12 @@ Sora TC 2.101
 
 Sora Multilingual 2.100 — Shaping and metadata corrections
 
+* Completed the tabular grid for Shan and Myanmar Tai Laing digits,
+  the Bengali rupee mark and ganda, and the North Indic rupee mark.
+  The new alternates are selected only when tabular figures are on.
+* Updated the Mongolian joining stroke and punctuation, and added
+  Manchu-specific nasal clusters and refined f and r forms to the
+  main family. All scripts remain available under the Sora name.
 * Kept Khmer subscripts clear of opening brackets and separated
   upper marks in ហឺរីរ៉ូ. Preserved vowel placement in both styles.
 * Kept the Bengali vowel in See (মেনু) clear of English punctuation

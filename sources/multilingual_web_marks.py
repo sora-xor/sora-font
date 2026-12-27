@@ -2,7 +2,8 @@
 
 # These are language tags, including script-specific subtags for Mongolian.
 MARK_FAMILIES = {
-    'latin-cyrillic': 'en pl ga ro mo tr az crh tt uk ru kk ba sr bg be mn-Cyrl',
+    'latin-cyrillic': 'en fr pl ga ro mo tr az crh tt uk ru kk ba sr bg be mn-Cyrl',
+    'armenian': 'hy',
     'hebrew': 'he yi',
     'arabic-thaana': 'ar ur dv fa',
     'indic': 'hi mr ne sa bn as',
@@ -15,6 +16,35 @@ MARK_FAMILIES = {
 }
 
 
+def _faces(name, family):
+    rules = []
+    for style in ('normal', 'italic'):
+        rules.append(f'''@font-face {{
+  font-family: "{family}";
+  src: url("fonts/Sora-{name}-{style}.woff2") format("woff2");
+  font-style: {style};
+  font-weight: 100 800;
+  font-display: swap;
+}}''')
+    return rules
+
+
+def language_stylesheet(groups):
+    """Keep shared punctuation and the surrounding text in one shaping run.
+
+    Ordinary unicode-range rules cannot assign a slash to Tibetan in one
+    sentence and to Latin in the next. Reuse the existing files for explicit
+    language spans. Zero specificity lets a page select another face.
+    """
+    rules = []
+    for name in groups:
+        family = f"Sora Mark {name}"
+        rules.extend(_faces(name, family))
+        selectors = ", ".join(f"[lang]:lang({tag})" for tag in MARK_FAMILIES[name].split())
+        rules.append(f':where({selectors}) {{ font-family: "{family}", "Sora", sans-serif; }}')
+    return ("\n/* Language-specific punctuation */\n" + "\n\n".join(rules) + "\n").encode()
+
+
 def mark_stylesheet():
     rules = ['''/* Optional companion to sora.css. Use <span class="sora-mark" lang="he">◌ַ</span>
    to demonstrate a combining mark, or <span class="sora-run" lang="hi">(हूँ)</span>
@@ -22,14 +52,7 @@ def mark_stylesheet():
    language tags. Each rule reuses the original webfont URL. */''']
     for name, languages in MARK_FAMILIES.items():
         family = f"Sora Mark {name}"
-        for style in ('normal', 'italic'):
-            rules.append(f'''@font-face {{
-  font-family: "{family}";
-  src: url("fonts/Sora-{name}-{style}.woff2") format("woff2");
-  font-style: {style};
-  font-weight: 100 800;
-  font-display: swap;
-}}''')
+        rules.extend(_faces(name, family))
         selectors = ',\n'.join(f'.{cls}:lang({lang})'
                                  for cls in ('sora-mark', 'sora-run') for lang in languages.split())
         rules.append(selectors + ' {\n  font-family: "' + family + '", "Sora", sans-serif;\n}')
@@ -47,9 +70,16 @@ def add_mark_styles(contents):
     contents["README.txt"] += """
 Punctuation, combining marks and joiners
 
-Use sora.css alone for ordinary mixed-script text. To keep script-specific
-spacing around punctuation, or show a mark with a dotted circle, load this
-optional companion after sora.css. It reuses the same webfonts.
+Use sora.css alone for ordinary mixed-script text. Put a lang attribute on
+each passage that needs script-specific punctuation spacing. Keep the
+punctuation inside the same element. For example
+
+    <span lang="am">፳–፴</span>
+    <span lang="bo">དུ/རུ</span>
+
+The zero-specificity language rules in sora.css reuse the same files.
+If your own CSS overrides the language rules, or a passage inherits its
+language, load this optional companion after sora.css.
 
     <link rel="stylesheet" href="sora-marks.css">
 

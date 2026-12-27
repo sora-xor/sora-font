@@ -25,8 +25,7 @@ def apply(font):
     lookups = table.LookupList.Lookup
     features = {r.FeatureTag: r.Feature.LookupListIndex for r in table.FeatureList.FeatureRecord}
     bar, upper, lower = features["frac"]
-    if lookups[bar].LookupType == 8 and lookups[upper].LookupType == 8:
-        return
+    contextual = lookups[bar].LookupType == 8 and lookups[upper].LookupType == 8
     cmap = font.getBestCmap()
     digits = [cmap[ord(c)] for c in "0123456789"]
     slash, fraction = cmap[0x2F], cmap[0x2044]
@@ -41,10 +40,16 @@ def apply(font):
 
     numerators = replacements("numr")
     denominators = replacements("dnom")
-    tabular = replacements("tnum")
+    # salt/ss01 can select an alternate seven before tnum and frac run.
+    # Follow each enabled combination to its actual input glyph. Sora has
+    # one set of small figures, shared by all full-size digit variants.
+    variants = [replacements(tag) for tag in ("salt", "ss01", "tnum")]
     up, down = {}, {}
     for digit in digits:
-        for variant in (digit, tabular.get(digit, digit)):
+        forms = {digit}
+        for mapping in variants:
+            forms |= {mapping[g] for g in forms if g in mapping}
+        for variant in forms:
             up[variant] = numerators[digit]
             down[variant] = denominators[digit]
 
@@ -53,7 +58,7 @@ def apply(font):
     contexts = subtables(lower)
     targets = {s.SubstLookupRecord[0].LookupListIndex for s in contexts}
     if (len(targets) != 1 or len(contexts) != 2
-            or subtables(bar)[0].mapping != {slash: fraction}
+            or (not contextual and subtables(bar)[0].mapping != {slash: fraction})
             or any(s.Format != 3 or len(s.InputCoverage) != 1 for s in contexts)):
         raise ValueError("Unexpected Sora fraction lookup structure")
     target, = targets

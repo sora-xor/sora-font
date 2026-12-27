@@ -28,6 +28,7 @@ def apply(font):
     from . import context_fractions, latin_attachment
     from . import main_arabic_spacing, main_deva_spacing, main_latin_anchors
     from . import main_bengali_boundary, main_khmer_spacing
+    from . import main_ethiopic_spacing, main_thai_tibetan, main_tabular
 
     share_localized_forms(font)
     context_fractions.apply(font)
@@ -37,5 +38,8 @@ def apply(font):
     main_arabic_spacing.apply(font)
     main_khmer_spacing.apply(font)
     main_bengali_boundary.apply(font)
+    main_ethiopic_spacing.apply(font)
+    main_thai_tibetan.apply(font)
+    main_tabular.apply(font)
     # Measure the final advance set, including unencoded glyphs in the CFF.
     font["OS/2"].recalcAvgCharWidth(font)

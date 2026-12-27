@@ -20,6 +20,7 @@
 }
 
 .sora-mark:lang(en),
+.sora-mark:lang(fr),
 .sora-mark:lang(pl),
 .sora-mark:lang(ga),
 .sora-mark:lang(ro),
@@ -37,6 +38,7 @@
 .sora-mark:lang(be),
 .sora-mark:lang(mn-Cyrl),
 .sora-run:lang(en),
+.sora-run:lang(fr),
 .sora-run:lang(pl),
 .sora-run:lang(ga),
 .sora-run:lang(ro),
@@ -54,6 +56,27 @@
 .sora-run:lang(be),
 .sora-run:lang(mn-Cyrl) {
   font-family: "Sora Mark latin-cyrillic", "Sora", sans-serif;
+}
+
+@font-face {
+  font-family: "Sora Mark armenian";
+  src: url("fonts/Sora-armenian-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora Mark armenian";
+  src: url("fonts/Sora-armenian-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+.sora-mark:lang(hy),
+.sora-run:lang(hy) {
+  font-family: "Sora Mark armenian", "Sora", sans-serif;
 }
 
 @font-face {

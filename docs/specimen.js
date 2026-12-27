@@ -163,19 +163,23 @@ if (/^(hi|mr|ne)(?:-Deva)?(?:-IN|-NP)?$/i.test(language)) {
 /* /devanagari */
 /* amharic */
 const amharicSamples = [["ሰማያዊ ሰማይ", "am"], ["ሰላም · Hello", "am"]];
+const joinedNumerals = ["calt", "Joined numerals", "፲፪፻፴፬", "am"];
 if (/^am(?:-Ethi)?(?:-ET)?$/i.test(language)) {
   language = "am";
   tracking.defaultValue = 0;
   samples.unshift(...amharicSamples, ["አማርኛ", "am"], ["አዲስ አበባ", "am"],
     ["ሰማዩ ጥርት ብሏል።", "am"], ["U · ሀሁሂሃሄህሆ", "am"], ["፲፪፻፴፬ · 1,234", "am"]);
-  features.unshift(["calt", "Joined numerals", "፲፪፻፴፬", "am"]);
+  features.unshift(joinedNumerals);
   const kerning = features.find(item => item[0] === "kern");
   kerning[2] = "ኢትዮጵያ\nሰማይ";
   kerning[3] = "am";
   const tabular = features.find(item => item[0] === "tnum");
   tabular[2] = "12,108.00 ብር\n44,996.73 ብር\n80,377.11 ብር";
   tabular[3] = "am";
-} else samples.push(...amharicSamples);
+} else {
+  samples.push(...amharicSamples);
+  features.push(joinedNumerals);
+}
 /* /amharic */
 /* bengali */
 const bengaliSamples = [["নীল আকাশ", "bn"], ["Sora বাংলা", "bn"]];
@@ -330,8 +334,10 @@ function updateTester() {
     const fallback = getComputedStyle(text).fontFamily;
     text.style.fontFamily = measure.style.fontFamily = `var(--egyptian-face, "Sora Egyptian Core"), ${fallback}`;
   }
-  // Use the full kana cell unless the reader explicitly adjusts the slider.
-  if (!tracking.dataset.custom) tracking.value = text.lang === "ja" ? 0 : tracking.defaultValue;
+  // Keep the designed spacing for kana and Ethiopic unless the reader adjusts it.
+  if (!tracking.dataset.custom) {
+    tracking.value = ["ja", "am", "und-Ethi"].includes(text.lang) ? 0 : tracking.defaultValue;
+  }
 /* /additional-scripts */
   poster.style.setProperty("--tracking", tracking.disabled ? "normal" : tracking.value / 100 + "em");
 
@@ -488,17 +494,19 @@ text.oninput = () => {
   if (/[\u1780-\u17ff\u19e0-\u19ff]/.test(text.value)) lang = "km";
 /* /khmer */
 /* mongolian */
+  // Follow the current writing mode through edits, falling back to the selected sample.
+  const mongolianLanguage = [text.lang, byId("announcement").lang].find(code =>
+    ["mn", "mn-Mong", "mnc"].includes(code));
   if (/\p{Script=Mongolian}/u.test(text.value)) {
     // Use the Manchu forms when pasting distinctive letters or editing a shared one.
     const editingManchu = text.lang === "mnc" || byId("announcement").lang === "mnc";
     const manchu = /[\u1808\u1809\u185D\u185F-\u1861\u1864-\u1869\u186C-\u1871\u1873-\u1877]/.test(text.value) ||
       (editingManchu && !/[\u1821\u1822\u1824-\u1827\u182B-\u182D\u1831-\u1833\u1837\u1839\u183B-\u1842]/.test(text.value));
     lang = manchu ? "mnc" : "mn-Mong";
-  } else if (byId("announcement").lang === "mn" && /[\p{Script=Cyrillic}₮]/u.test(text.value)) lang = "mn";
-  else if (/^[、。〈〉《》「」『』！（），：；？［］\s]+$/u.test(text.value)) {
-    // A bracket typed before the first letter should keep the selected column direction.
-    const selected = byId("announcement").lang;
-    if (["mn", "mn-Mong", "mnc"].includes(selected)) lang = selected;
+  } else if (mongolianLanguage && /^[\p{Punctuation}∙0-9\s]*$/u.test(text.value)) {
+    lang = mongolianLanguage;
+  } else if (["mn", "mn-Mong"].includes(mongolianLanguage) && /[\p{Script=Cyrillic}₮]/u.test(text.value)) {
+    lang = "mn";
   }
 /* /mongolian */
   if (lang === "und" && containsEgyptian(text.value)) lang = "egy";

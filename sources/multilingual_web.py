@@ -9,13 +9,13 @@ import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.woff2 import WOFF2FlavorData
-from fontTools.unicodedata import category, ot_tags_from_script, script
+from fontTools.unicodedata import category, ot_tags_from_script, script, script_extension
 
 from check import require
 from check_thaana import check_language as check_divehi_language
 from extensions.mongolian import restore_languages
 from metadata import variable_name
-from multilingual_web_marks import add_mark_styles
+from multilingual_web_marks import add_mark_styles, language_stylesheet
 
 
 # Keep related writing systems together when they share characters in a
@@ -66,21 +66,27 @@ RUN_PUNCTUATION = {
     "thai": "()",
     "tibetan": """!-();,%"'?:/.[]{}«»“”‘’""",
     "myanmar": """%!"',;?()[]{}/“”‘’""",
+    "ethiopic": ",;–—",
+    "khmer": "()",
     "mongolian": "()",
 }
 RUN_SAMPLES = {
-    "latin-cyrillic": [("ga", "B\u0307 b\u0307l"), ("ro", "ŞşŢţ"), ("az", "fi")],
-    "hebrew": [("he", "(וַ֚)"), ("he", "יְבָרֶכְךָ֥,")],
+    "latin-cyrillic": [("ga", "B\u0307 b\u0307l"), ("ro", "ŞşŢţ"), ("az", "fi"),
+                       ("en", "A\u0951 A\u0952")],
+    "armenian": [("hy", "Ա\u0308")],
+    "hebrew": [("he", "(וַ֚)"), ("he", "יְבָרֶכְךָ֥,"), ("he", "א\u0307 א\u0308")],
     "arabic-thaana": [("ar", "?تعرف"), ("ar", ",لِآثَارِ"), ("ur", "ئ—"),
                       ("ar", "(نَحْنُ)"), ("ar", "(تُفَّاحٌ)")],
     "indic": [("hi", "हूँ)"), ("hi", "में)"), ("hi", "ब्राह्मी[दिखाएँ]"),
               ("hi", "(जादू)"), ("hi", "जादू, कला"), ("ne", "(काठमाडौँ)"),
               ("mr", "(मराठी)"), ("ne", "नेपाली?"), ("bn", "(ট)"), ("bn", "“বাংলা,” — ভাষা;"),
               ("bn", "তুমি কি আসবে?"), ("bn", "খাবারের তালিকা (মেনু) দেখে সে বলল, “শুধু আলু?”"),
-              ("as", "অসমীয়া?")],
-    "thai": [("th", "โ)"), ("th", "ไ)")],
-    "tibetan": [("bo", "(རྡོ)"), ("bo", "འུ,")],
+              ("as", "অসমীয়া?"), ("sa", "क\u20F0 अ\u20F0")],
+    "thai": [("th", "โ)"), ("th", "ไ)"), ("th", "ก\u0303"), ("th", "ใช้สิทธิ์ปั๊มบัตร ชี้ปั๊บ (จิ๊)")],
+    "tibetan": [("bo", "(རྡོ)"), ("bo", "འུ,"), ("bo", "དུ/རུ ༼ཚྭ༽")],
     "myanmar": [("my", "ပေါ်)"), ("my", "ခေါ်”")],
+    "ethiopic": [("am", "፳–፴ ፳—፴፩ ፳,ጄ ፳;፴")],
+    "khmer": [("km", "(រ៉្វា) ហឺរីរ៉ូ")],
     "mongolian": [("mn", "(ᠬᠡᠯᠡ)"), ("mnc", "(ᠮᠠᠨᠵᡠ)")],
 }
 
@@ -97,6 +103,20 @@ def partition(codes):
         elif sc in {"Zyyy", "Zinh", "Zzzz"}:
             sc = next((tag for low, high, tag in BLOCKS if low <= cp <= high), "Latn")
         groups.setdefault(keys[sc], set()).add(cp)
+    return groups
+
+
+def web_partition(codes):
+    """Keep inherited marks with every supported base script in both CSS and cmap."""
+    groups = partition(codes)
+    owners = {tag: name for name in groups for tag in GROUPS[name][0].split()}
+    # A single CSS range per mark can split a cluster (e.g. क + U+20F0)
+    # even when both glyphs are in the same WOFF2. Desktop editions use
+    # partition() directly and do not need overlapping web ranges.
+    for cp in codes:
+        if script(cp) == "Zinh" and category(chr(cp)).startswith("M"):
+            for tag in script_extension(cp) & owners.keys():
+                groups[owners[tag]].add(cp)
     return groups
 
 
@@ -229,7 +249,7 @@ def web_files(fonts, common):
         path = fonts / "variable" / (variable_name(italic) + ".ttf")
         face = hb.Face(path.read_bytes())
         codes = set(face.unicodes)
-        groups = partition(codes)
+        groups = web_partition(codes)
         require(set(groups) == set(GROUPS), f"Expected full multilingual source in {path}")
         # Shared cmap entries alone cannot prevent a browser from splitting
         # a suffix or assigning the end of an acronym to the wrong face.
@@ -255,7 +275,7 @@ def web_files(fonts, common):
   unicode-range: {ranges(css_codes(name, primary))};
 }}
 """)
-    contents["sora.css"] = "\n".join(rules).encode()
+    contents["sora.css"] = "\n".join(rules).encode() + language_stylesheet(RUN_PUNCTUATION)
     contents["README.txt"] = f"""Sora Multilingual for the web
 
 Keep sora.css, fonts/ and OFL.txt together. In your page head use

@@ -9,6 +9,7 @@ from fontTools.ttLib.tables.DefaultTable import DefaultTable
 
 from extensions.dzongkha_packing import positioning_graph
 from extensions.variable_packing import pack_reverse
+from extensions.substitution_packing import compact_substitutions
 
 
 BASELINE = json.loads((Path(__file__).resolve().parents[1] / "sora-desktop-baseline.json")
@@ -37,8 +38,11 @@ def repack(source, target):
         # tables in their original binary form, including packed name data.
         with TTFont(BytesIO(original), lazy=True, recalcTimestamp=False, recalcBBoxes=False) as font:
             for tag in ("GPOS", "GSUB"):
-                graph = positioning_graph(before, tag)
-                packed = pack_reverse(*graph)
+                if tag == "GSUB":
+                    graph, packed = compact_substitutions(before)
+                else:
+                    graph = positioning_graph(before, tag)
+                    packed = pack_reverse(*graph)
                 if len(packed) < before.reader.tables[tag].length:
                     graphs[tag] = graph
                     font[tag] = DefaultTable(tag)
