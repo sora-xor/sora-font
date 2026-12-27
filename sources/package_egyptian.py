@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import ots
+from egyptian_subset import remove_coretext_probes
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from package import ROOT, archive
@@ -28,8 +29,12 @@ def check_web_source(desktop, web):
     with TTFont(desktop, lazy=True) as full, TTFont(web, lazy=True) as compressed:
         if compressed.flavor != "woff2":
             raise ValueError(f"Expected WOFF2 data in {web}")
-        # WOFF2 repacks glyf and loca, but leaves these tables intact.
-        for tag in ("name", "cmap", "GSUB", "GPOS", "GDEF", "fvar", "gvar", "meta"):
+        # Require the exact same character map except for the desktop
+        # lead-unit probes, including all format 14 variation sequences.
+        remove_coretext_probes(full)
+        if full.getTableData("cmap") != compressed.reader["cmap"]:
+            raise ValueError(f"Unexpected cmap difference between {desktop.name} and {web.name}")
+        for tag in ("name", "GSUB", "GPOS", "GDEF", "fvar", "gvar", "meta"):
             if full.reader[tag] != compressed.reader[tag]:
                 raise ValueError(f"{tag} differs between {desktop.name} and {web.name}")
 
@@ -37,6 +42,7 @@ def check_web_source(desktop, web):
 def web_subset(source, dest, *, prebuilt=False):
     """Retain the original Latin, transliteration, controls and their layout."""
     with TTFont(source, recalcTimestamp=False) as font:
+        remove_coretext_probes(font)
         codes = set(font.getBestCmap())
         if not (COMMON | EXTENDED) <= codes or "fvar" not in font:
             raise ValueError(f"Expected the full variable repertoire in {source}")

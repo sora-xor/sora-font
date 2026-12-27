@@ -12,7 +12,7 @@ import ots
 import uharfbuzz as hb
 from check_egyptian import check_variants
 from check_egyptian_freetype import LEGACY
-from check_egyptian_package import shaped
+from check_egyptian_package import check_cmap, shaped
 from egyptian_subset import LIMIT, SIGNS, build, select, sequences
 from fontTools.ttLib import TTFont
 from package_egyptian_text import editions, text_files
@@ -40,7 +40,7 @@ class TextTests(TestCase):
             for source, _ in text_files(self.source):
                 a = hb.Font(hb.Face(source.read_bytes()))
                 with TTFont(source, lazy=True) as full:
-                    codes = set(full.getBestCmap())
+                    codes = check_cmap(full)
                     variants = sequences(full, SIGNS)
                 for label, signs in editions(True):
                     prefix = f"Sora Egyptian Ranges/{label}/"
@@ -53,7 +53,7 @@ class TextTests(TestCase):
                         self.assertLess(len(data), LIMIT)
                         ots.sanitize(str(path), check=True, capture_output=True)
                         with TTFont(path, lazy=True) as page:
-                            self.assertEqual(set(page.getBestCmap()), (codes - SIGNS) | signs)
+                            self.assertEqual(check_cmap(page), (codes - SIGNS) | signs)
                             self.assertEqual(sequences(page, SIGNS),
                                              {(cp, v) for cp, v in variants if cp not in SIGNS or cp in signs})
                             self.assertEqual(page["post"].formatType, 2)
@@ -80,7 +80,7 @@ class TextTests(TestCase):
             with patch("sys.argv", ["egyptian_subset", str(font), str(text), "-o", str(output)]):
                 egyptian_subset.main()
             with TTFont(output) as actual:
-                self.assertEqual(SIGNS.intersection(actual.getBestCmap()), select(text.read_text()))
+                self.assertEqual(SIGNS.intersection(check_cmap(actual)), select(text.read_text()))
             with (
                 patch.object(egyptian_subset, "LIMIT", 1),
                 self.assertRaisesRegex(ValueError, "full font"),
@@ -102,7 +102,7 @@ class TextTests(TestCase):
                     self.assertLess(len(data), LIMIT)
                     ots.sanitize(str(dest), check=True, capture_output=True)
                     with TTFont(source) as full, TTFont(dest) as small:
-                        self.assertEqual(set(small.getBestCmap()), (set(full.getBestCmap()) - SIGNS) | signs)
+                        self.assertEqual(check_cmap(small), (check_cmap(full) - SIGNS) | signs)
                         self.assertEqual(sequences(small, SIGNS), sequences(full, SIGNS))
                         self.assertEqual(len(sequences(small, SIGNS)), 146)
                         self.assertEqual(small["post"].formatType, 2)

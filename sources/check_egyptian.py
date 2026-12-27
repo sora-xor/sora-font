@@ -232,7 +232,7 @@ def check_font(path):
                     or any(source.getBestCmap().get(cp) != f"u{cp:05X}" or
                            f"u{cp:05X}.m" not in source.getReverseGlyphMap() for cp in SIGNS)):
                 raise ValueError("Missing PostScript names for Egyptian signs or reflections")
-        cover_face = "fvar" not in source and source["head"].fontRevision == 2.0
+        cover_face = "fvar" not in source
         if "meta" not in source or "Egyp" not in source["meta"].data.get("slng", "").replace(",", " ").split():
             raise ValueError("Missing Egyp in supported scripts")
     with TemporaryDirectory() as temp:

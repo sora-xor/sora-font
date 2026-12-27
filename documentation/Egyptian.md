@@ -4,7 +4,7 @@
 
 Install the [upright](../fonts/variable/SoraEgyptian%5Bwght%5D.ttf) and [italic](../fonts/variable/SoraEgyptian-Italic%5Bwght%5D.ttf) variable fonts and select **Sora Egyptian**. Both include Sora’s Latin and Cyrillic and support weights 100–800. For the web, use the [upright](../fonts/woff2/SoraEgyptian%5Bwght%5D.woff2) and [italic](../fonts/woff2/SoraEgyptian-Italic%5Bwght%5D.woff2) WOFF2s.
 
-For Pages, TextEdit and other native macOS applications, install [Sora Egyptian Mac](../output/Sora-Egyptian-Mac/) or **Sora Egyptian Mac Cover** for densely annotated groups. The Mac fonts keep all 5,067 signs and use the same outlines, metrics and layout as their standard counterparts. Choose the Mac family in the application. No changes to the inscription are needed.
+On macOS, install the same **Sora Egyptian** or **Sora Egyptian Cover** TTFs in Font Book. Version 2.101 keeps densely annotated groups together in CoreText. If a document uses the earlier Mac-specific fonts, select the corresponding standard family. The Unicode text stays the same.
 
 ## Try the signs
 
@@ -102,7 +102,6 @@ for family in static variable; do
     fontbakery check-universal --skip-network --error-code-on WARN --json "$small/$family.json" "$small/$family"/*.ttf || exit 1
     python sources/check_egyptian_reports.py "$small/$family.json" "$small/$family" || exit 1
 done
-python sources/package_egyptian_mac.py --source "$release" --output dist
 python sources/package_egyptian.py --source "$release" --output dist
 python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
 python sources/check_egyptian_editorial.py docs/fonts/SoraEgyptianCore*.woff2
@@ -116,8 +115,8 @@ The regional test renders every sign and its reflection at 256 pixels per em in 
 
 With Playwright and Chromium installed, run `node sources/check_egyptian_specimen.cjs` to check the fonts Chromium actually uses for transliteration and mixed-script lines.
 
-A dense quadrat can make CoreText inject dotted circles between a sign and its modifiers. The fonts keep these placeholders transparent during grouping and restore the drawing for a typed circle. Independently, at a 64-unit UTF-16 buffer boundary CoreText can ask the font for a high surrogate in isolation. Only the Mac families answer the five such probes for the Egyptian blocks. Those non-scalar entries are internal to CoreText font selection. Use the standard family for general distribution, web fonts and subsetting.
+CoreText can insert dotted circles between signs and modifiers. The fonts keep these placeholders transparent during grouping and restore the drawing for a typed circle. At a 64-unit UTF-16 boundary CoreText can also query the lead unit of a surrogate pair by itself. The desktop format 12 character map answers those five non-text lookups (D80C–D810) with the empty, zero-advance placeholder. Tools that enumerate the map must exclude surrogate units from text. The supplied subsetter regenerates only the lookups needed by the retained repertoire. The WOFF2 maps contain only Unicode scalar values.
 
-On macOS run `python sources/check_egyptian_mac.py --source "$release" --mac dist/Sora-Egyptian-Mac` to check the actual fonts, glyph IDs, positions and line widths with both private and process-registered fonts.
+On macOS, run `python sources/check_egyptian_mac.py dist/Sora-Egyptian.zip` to compare the four packaged desktop fonts with OpenType shaping in both directions. The test checks private and process-registered fonts, rejects fallback and missing glyphs, and compares glyph positions and line widths.
 
 On macOS with a CoreText-enabled build of `hb-shape`, compare both shaping engines in each direction with `python sources/check_egyptian_engines.py "$release"/{static,variable}/*.ttf`.

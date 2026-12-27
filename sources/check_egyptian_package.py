@@ -11,6 +11,25 @@ from fontTools.ttLib import TTFont
 from package_egyptian import COMMON, EXTENDED, STYLES, variations
 
 
+def check_cmap(font):
+    """Verify the native probes separately and return only text coverage."""
+    cmap = font.getBestCmap()
+    codes = set(cmap) - set(range(0xD800, 0xE000))
+    probes = {int.from_bytes(chr(cp).encode("utf-16-be")[:2], "big")
+              for cp in codes if cp in COMMON or cp in EXTENDED or 0x13430 <= cp <= 0x13455}
+    for table in font["cmap"].tables:
+        units = {cp: name for cp, name in table.cmap.items() if 0xD800 <= cp <= 0xDFFF}
+        native = not font.flavor and (table.platformID, table.platEncID, table.format) == (3, 10, 12)
+        if units != (dict.fromkeys(probes, cmap[0x25CC]) if native else {}):
+            raise ValueError("Unexpected UTF-16 probe mappings")
+    if not font.flavor:
+        placeholder = cmap[0x25CC]
+        if (not probes <= cmap.keys() or font["hmtx"][placeholder][0]
+                or font["glyf"][placeholder].numberOfContours):
+            raise ValueError("Missing or visible CoreText probes")
+    return codes
+
+
 def shaped(font, text, direction):
     """Glyph numbers change after subsetting. Compare placed ink and advances."""
     buffer = hb.Buffer()
@@ -26,8 +45,8 @@ def shaped(font, text, direction):
 
 def check_pair(full, core):
     with TTFont(full) as original, TTFont(core) as small:
-        cmap = set(original.getBestCmap())
-        if not (COMMON | EXTENDED) <= cmap or small.getBestCmap().keys() != cmap - EXTENDED:
+        cmap = check_cmap(original)
+        if not (COMMON | EXTENDED) <= cmap or check_cmap(small) != cmap - EXTENDED:
             raise ValueError(f"Unexpected subset coverage in {core}")
         os2 = small["OS/2"]
         if os2.xAvgCharWidth != os2.recalcAvgCharWidth(small):
@@ -60,6 +79,11 @@ def check_pair(full, core):
 def check_package(path):
     with ZipFile(path) as archive, TemporaryDirectory() as directory:
         folder = Path(directory)
+        for name in ("Static/SoraEgyptianCover-Regular.ttf", "Static/SoraEgyptianCover-Bold.ttf",
+                     *(f"Web/SoraEgyptian{style}[wght].woff2" for style in STYLES)):
+            with archive.open("Sora Egyptian/" + name) as stream, TTFont(stream, lazy=True) as font:
+                if not (COMMON | EXTENDED) <= check_cmap(font):
+                    raise ValueError(f"Missing signs in {name}")
         for style in STYLES:
             before = f"SoraEgyptian{style}[wght].ttf"
             after = f"SoraEgyptianCore{style}[wght].woff2"

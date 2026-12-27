@@ -94,7 +94,7 @@ def prepare(core=False):
     return roman, slanted
 
 
-def output(font, path):
+def output(font, path, *, prepare_web=None):
     if 0x1000 in font.getBestCmap():
         from extensions.burmese_position import apply as add_burmese_anchors
         add_burmese_anchors(font)
@@ -166,6 +166,8 @@ def output(font, path):
         dest = path.parent.parent / "woff2" / path.with_suffix(".woff2").name
         dest.parent.mkdir(exist_ok=True)
         with TTFont(path, recalcTimestamp=False) as web:
+            if prepare_web is not None:
+                prepare_web(web)
             if "fvar" in web or 0x12000 not in font.getBestCmap():
                 web.flavor = "woff2"
                 if multilingual and "fvar" in web:
@@ -266,8 +268,10 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         deep_metrics(vf)
     if egyptian:
         from build_egyptian import extend
+        from egyptian_subset import remove_coretext_probes
         extend(vf, egyptian, italic)
-        output(vf, dest / "variable" / (variable_name(italic, egyptian=True) + ".ttf"))
+        output(vf, dest / "variable" / (variable_name(italic, egyptian=True) + ".ttf"),
+               prepare_web=remove_coretext_probes)
         return
     if korean:
         from build_korean import extend

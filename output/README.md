@@ -13,13 +13,12 @@ Start with **Sora Multilingual 2.100** for 19 scripts in one family. Install the
 
 ## Egyptian hieroglyphs
 
-All [complete desktop fonts](../documentation/Egyptian.md) support 5,067 signs. The Cover fonts match the whitepaper’s English metrics. The variable fonts cover weights 100–800.
+The [four desktop fonts](../documentation/Egyptian.md) include 5,067 signs and support dense annotations on macOS. The Cover fonts match the whitepaper’s English metrics. The variable fonts cover weights 100–800.
 
 | Edition | Files |
 | --- | --- |
 | Variable | [Upright](../fonts/variable/SoraEgyptian%5Bwght%5D.ttf) · [Italic](../fonts/variable/SoraEgyptian-Italic%5Bwght%5D.ttf) |
 | Cover | [Regular](../fonts/ttf/SoraEgyptianCover-Regular.ttf) · [Bold](../fonts/ttf/SoraEgyptianCover-Bold.ttf) |
-| Native macOS with dense annotations | [Sora Egyptian Mac](Sora-Egyptian-Mac/Variable/) · [Mac Cover](Sora-Egyptian-Mac/Static/) |
 | Full webfonts | [Upright](../fonts/woff2/SoraEgyptian%5Bwght%5D.woff2) · [Italic](../fonts/woff2/SoraEgyptian-Italic%5Bwght%5D.woff2) |
 | Optional subsets | [Text](Sora-Egyptian-Text/) · [Unicode ranges](Sora-Egyptian-Ranges/) |
 

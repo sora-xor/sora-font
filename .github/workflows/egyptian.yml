@@ -87,7 +87,6 @@ jobs:
           done
       - name: Verify the archive and the Core subsets
         run: |
-          python sources/package_egyptian_mac.py --source "$FONTS" --output dist
           python sources/package_egyptian.py --source "$FONTS" --output dist --web-root .build/web
           python sources/check_egyptian_package.py dist/Sora-Egyptian.zip
           python sources/check_egyptian_editorial.py .build/web/docs/fonts/SoraEgyptianCore*.woff2
@@ -112,7 +111,6 @@ jobs:
           name: Sora-Egyptian
           path: |
             dist/Sora-Egyptian.zip
-            dist/Sora-Egyptian-Mac.zip
             .build/egyptian/small/Sora-Egyptian-*.zip
           if-no-files-found: error
 
@@ -132,11 +130,4 @@ jobs:
       - name: Check dense groups in private and registered CoreText fonts
         run: |
           python -m pip install $(grep -E '^(fonttools|uharfbuzz|skia-pathops|opentype-sanitizer)' requirements.txt)
-          unzip -q .build/download/dist/Sora-Egyptian.zip -d .build/unpacked
-          unzip -q .build/download/dist/Sora-Egyptian-Mac.zip -d .build/unpacked
-          mkdir -p .build/reference/{static,variable}
-          cp ".build/unpacked/Sora Egyptian/Variable/"*.ttf .build/reference/variable/
-          for weight in Regular Bold; do
-            cp ".build/unpacked/Sora Egyptian/Static/SoraEgyptianCover-$weight.ttf" ".build/reference/static/Sora-$weight.ttf"
-          done
-          python sources/check_egyptian_mac.py --source .build/reference --mac ".build/unpacked/Sora Egyptian Mac"
+          python sources/check_egyptian_mac.py .build/download/dist/Sora-Egyptian.zip

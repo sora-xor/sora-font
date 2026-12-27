@@ -1,11 +1,13 @@
-"""Compare native macOS text runs with the unmodified OpenType reference."""
+"""Verify the packaged Sora Egyptian desktop families in native CoreText."""
 
 import argparse
 import json
 import random
+from io import BytesIO
 from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 import ots
 import uharfbuzz as hb
@@ -51,35 +53,32 @@ def dense_samples(font):
         yield " " * offset + grid(["𓂑︀𓑀𓑇"] * 9)
 
 
-def verify_pair(original, mac):
-    """Only the names and five non-text probe responses may differ."""
-    with TTFont(original, lazy=True) as a, TTFont(mac, lazy=True) as b:
-        before, after = a.getBestCmap(), b.getBestCmap()
-        if any(0xD800 <= cp <= 0xDFFF for cp in before):
-            raise ValueError("Probe entries escaped into the standard font")
-        if after != {**before, **dict.fromkeys(PROBES, before[0x25CC])}:
-            raise ValueError(f"Unexpected character coverage in {mac}")
-        if not b["name"].getDebugName(1).startswith("Sora Egyptian Mac"):
-            raise ValueError(f"Missing separate install name for {mac}")
-        for table in a.reader.keys() - {"cmap", "name", "head"}:
-            if a.reader[table] != b.reader[table]:
-                raise ValueError(f"{table} changed in {mac}")
-    ots.sanitize(str(mac), capture_output=True, check=True)
-
-
-def compare(executable, original, mac):
-    verify_pair(original, mac)
-    ref = hb.Font(hb.Face(original.read_bytes()))
-    with TTFont(original, lazy=True) as font:
+def compare(executable, path):
+    """Compare a shipping TTF to OpenType shaping without the internal probes."""
+    ots.sanitize(str(path), capture_output=True, check=True)
+    with TTFont(path, lazy=True, recalcTimestamp=False, recalcBBoxes=False) as font:
+        family = "Sora Egyptian" if "fvar" in font else "Sora Egyptian Cover"
+        if font["name"].getDebugName(1) != family:
+            raise ValueError(f"Unexpected family in {path.name}")
         examples = [*samples(), *dense_samples(font)]
+        cmap = font.getBestCmap()
+        for unit in PROBES:
+            if cmap.pop(unit, None) != cmap[0x25CC]:
+                raise ValueError(f"Missing CoreText lookup {unit:04X} in {path.name}")
+        reference = BytesIO()
+        font.save(reference)
+    ref = hb.Font(hb.Face(reference.getvalue()))
+    visible, width = shape(ref, examples[0], "ltr")
+    if len(visible) != 18 or width != 740:
+        raise ValueError("Expected nine signs and nine damage masks in one quadrat")
     cases = [{"text": text, "rtl": rtl} for text in examples for rtl in (False, True)]
     for options in ([], ["--registered"]):
-        output = check_output([executable, mac, *options], input=json.dumps(cases).encode())
-        verify_positions(mac, ref, cases, json.loads(output))
-    print(f"Passed {mac.name} ({2 * len(cases)} native CoreText lines, private and registered)")
+        output = check_output([executable, path, *options], input=json.dumps(cases).encode())
+        verify_positions(path, ref, cases, json.loads(output))
+    print(f"Passed {path.name} ({2 * len(cases)} native CoreText lines, private and registered)")
 
 
-def verify_positions(mac, ref, cases, results):
+def verify_positions(path, ref, cases, results):
     """Match every visible CoreText glyph against the OpenType reference."""
     for case, result in zip(cases, results, strict=True):
         direction = "rtl" if case["rtl"] else "ltr"
@@ -94,29 +93,27 @@ def verify_positions(mac, ref, cases, results):
             found = next((p for p in remaining if p[0] == gid and
                           abs(p[1] - x) <= 1 and abs(p[2] - y) <= 1), None)
             if found is None:
-                raise ValueError(f"{mac.name} {case} unexpected glyph {(gid, x, y)}, expected {remaining[:3]}")
+                raise ValueError(f"{path.name} {case} unexpected glyph {(gid, x, y)}, expected {remaining[:3]}")
             remaining.remove(found)
         if remaining or abs(advance - result["advance"]) > 1:
-            raise ValueError(f"{mac.name} {case} missing {remaining}, advance {result['advance']} vs {advance}")
+            raise ValueError(f"{path.name} {case} missing {remaining}, advance {result['advance']} vs {advance}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--mac", type=Path, required=True)
+    parser.add_argument("archive", type=Path, help="Standard Sora-Egyptian.zip")
     parser.add_argument("--probe", type=Path)
     args = parser.parse_args()
-    with TemporaryDirectory() as temp:
+    with TemporaryDirectory() as temp, ZipFile(args.archive) as archive:
         probe = args.probe
         if probe is None:
             probe = Path(temp) / "coretext"
             check_output(["swiftc", Path(__file__).with_suffix(".swift"), "-o", probe])
-        for style in ("Regular", "Bold"):
-            compare(probe, args.source / "static" / f"Sora-{style}.ttf",
-                    args.mac / "Static" / f"SoraEgyptianMacCover-{style}.ttf")
-        for style in ("", "-Italic"):
-            compare(probe, args.source / "variable" / f"SoraEgyptian{style}[wght].ttf",
-                    args.mac / "Variable" / f"SoraEgyptianMac{style}[wght].ttf")
+        for name in ("Static/SoraEgyptianCover-Regular.ttf", "Static/SoraEgyptianCover-Bold.ttf",
+                     "Variable/SoraEgyptian[wght].ttf", "Variable/SoraEgyptian-Italic[wght].ttf"):
+            path = Path(temp) / Path(name).name
+            path.write_bytes(archive.read("Sora Egyptian/" + name))
+            compare(probe, path)
 
 
 if __name__ == "__main__":

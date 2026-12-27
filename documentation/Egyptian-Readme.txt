@@ -12,10 +12,10 @@ the asterisk, capital sharp S and selected math operators. Stylistic set
 1 includes the split asterisk. The layout engine handles soft hyphens.
 You can install the cover fonts alongside Sora Egyptian.
 
-Native macOS applications
-Use the separate Sora Egyptian Mac or Sora Egyptian Mac Cover family for
-dense groups with variation selectors, reflection and damage marks. This
-keeps CoreText from switching fonts partway through an inscription.
+On macOS, install these same TTFs in Font Book. Version 2.101 keeps
+densely annotated groups together in CoreText. If your document uses
+the earlier Mac-specific fonts, select Sora Egyptian or Sora Egyptian
+Cover in the application. Keep the original Unicode text.
 
 Smaller desktop files
 Each full TTF exceeds 1 MiB. The separate Text edition includes 200

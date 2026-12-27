@@ -2,7 +2,7 @@
 
 The exporter reads Egyptian Unicode text and draws the supplied Sora Egyptian outlines into a standalone SVG. The SVG retains the original inscription in its title. The visible signs are paths, so readers can view and print them without installing the font.
 
-For editable text in native macOS applications, select **Sora Egyptian Mac** or **Sora Egyptian Mac Cover** from the separate Mac package. Those fonts keep dense groups such as a three-by-three grid of `𓂑︀𓑀𓑇` in one family even across CoreText buffer boundaries. The SVG exporter works with the standard package on every platform.
+For editable text in native macOS applications, install the standard **Sora Egyptian** or **Sora Egyptian Cover** fonts from this package. Version 2.101 keeps dense groups such as a three-by-three grid of `𓂑︀𓑀𓑇` together across CoreText buffer boundaries.
 
 ## Run from the extracted font package
 

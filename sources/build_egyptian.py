@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
 
+from egyptian_subset import add_coretext_probes
 from extensions import (
     egyptian,
     egyptian_bars,
@@ -46,6 +47,18 @@ def egyptian_source():
         path.parent.mkdir(exist_ok=True, parents=True)
         path.write_bytes(data)
     return path
+
+
+def finish_desktop(font):
+    """Version the Egyptian families independently of their Latin sources."""
+    version = "2.101"
+    font["head"].fontRevision = float(version)
+    for record in font["name"].names:
+        if record.nameID == 3:
+            record.string = version + ";" + record.toUnicode().split(";", 1)[1]
+        elif record.nameID == 5:
+            record.string = "Version " + version
+    add_coretext_probes(font)
 
 
 def name_family(font):
@@ -285,6 +298,7 @@ def extend(font, source_path, italic):
     font["OS/2"].recalcAvgCharWidth(font)
     font["OS/2"].usLastCharIndex = 0xFFFF
     name_family(font)
+    finish_desktop(font)
     # Each added outline already carries its bounds. Avoid expanding every
     # complex figure another eight times when serializing the composites.
     font["maxp"].recalc(font)
