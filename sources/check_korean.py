@@ -11,23 +11,13 @@ from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
-from build_korean import KR_VERSION
+from korean_layout import (FILLERS, JAMO, KR_VERSION, LEADING, SYLLABLES, TONES, TRAILING, VOWELS,
+                           block, cluster_rules, layout, shape)
 from check import check_currency
 from extensions.korean_symbols import MARKS, RANGES
-from metadata import VENDOR_ID, WEIGHTS, style
+from metadata import EXPANDED_VERSIONS, VENDOR_ID, WEIGHTS, style
 
 
-def block(first, last):
-    return "".join(map(chr, range(first, last + 1)))
-
-
-SYLLABLES = block(0xAC00, 0xD7A3)
-LEADING = block(0x1100, 0x115F) + block(0xA960, 0xA97C)
-VOWELS = block(0x1160, 0x11A7) + block(0xD7B0, 0xD7C6)
-TRAILING = block(0x11A8, 0x11FF) + block(0xD7CB, 0xD7FB)
-JAMO = LEADING + VOWELS + TRAILING + block(0x3131, 0x318E)
-FILLERS = "\u115f\u1160\u3164"
-TONES = "\u302e\u302f"
 HALFWIDTH = "".join(c for c in block(0xFFA0, 0xFFDC) if name(c, ""))
 RADICALS = "".join(c for c in block(0x2E80, 0x2FDF) if name(c, ""))
 SYMBOLS = MARKS + "".join(block(first, last) for first, last in RANGES)
@@ -35,19 +25,6 @@ SYMBOLS = MARKS + "".join(block(first, last) for first, last in RANGES)
 # characters here, since a shaper can silently replace them with unified forms.
 HANJA = "".join(bytes((row, col)).decode("euc_kr")
                 for row in range(0xCA, 0xFE) for col in range(0xA1, 0xFF))
-
-
-def layout(font, text, **features):
-    buf = hb.Buffer()
-    buf.add_str(text)
-    buf.language = "ko"
-    buf.guess_segment_properties()
-    hb.shape(font, buf, features)
-    return zip(buf.glyph_infos, buf.glyph_positions, strict=True)
-
-
-def shape(font, text, **features):
-    return [(i.codepoint, p.x_advance) for i, p in layout(font, text, **features)]
 
 
 def check_metadata(font, italic):
@@ -68,9 +45,10 @@ def check_tables(path, italic):
     with TTFont(path, lazy=True) as ttf:
         names = ttf["name"].getDebugName
         ps = "SoraKR-" + style(400, italic)
-        if (names(3), names(5), names(6)) != (f"{KR_VERSION};{VENDOR_ID};{ps}", "Version " + KR_VERSION, ps):
+        version = next((v for v in EXPANDED_VERSIONS if names(5) == "Version " + v), KR_VERSION)
+        if (names(3), names(5), names(6)) != (f"{version};{VENDOR_ID};{ps}", "Version " + version, ps):
             raise ValueError("Unexpected Korean version, unique identifier or PostScript name")
-        if abs(ttf["head"].fontRevision - float(KR_VERSION)) > .00001:
+        if abs(ttf["head"].fontRevision - float(version)) > .00001:
             raise ValueError("Incorrect font revision")
         if "Adobe" not in names(0) or "SIL Open Font License" not in names(13):
             raise ValueError("Missing Korean source credit or license")
@@ -91,6 +69,7 @@ def check_tables(path, italic):
             raise ValueError("Unexpected STAT axes or instances")
         check_halfwidth_bounds(ttf)
         check_jamo_names(ttf)
+        return cluster_rules(ttf)
 
 
 def check_halfwidth_bounds(ttf):
@@ -119,7 +98,7 @@ def check_jamo_names(ttf):
         for sub in lookup.SubTable:
             table = getattr(sub, "ExtSubTable", sub)
             for src, dest in getattr(table, "mapping", {}).items():
-                if src in letters:
+                if src in letters and isinstance(dest, str):
                     expected = f"uni{letters[src]:04X}.kr{ttf.getGlyphID(dest)}"
                     if dest != expected:
                         raise ValueError(f"Expected historical jamo name {expected}, found {dest}")
@@ -128,8 +107,41 @@ def check_jamo_names(ttf):
         raise ValueError(f"Expected 1,481 positional jamo, found {len(forms):,}")
 
 
+def check_clusters(font, rules):
+    """Compare glyph identity, position and advance, including mixed NFC input."""
+    def run(text):
+        return [(i.codepoint, p.x_advance, p.x_offset, p.y_offset) for i, p in layout(font, text)]
+
+    circle = font.get_nominal_glyph(0x25CC)
+    for letters, cluster in rules.items():
+        slot = 0 if cluster in LEADING else 1 if cluster in VOWELS else 2
+        for block in ("한", "ᅀᆞᇫ", "ᄒᆞᆫ", "하"):
+            if slot >= len(block):
+                continue
+            for tone in ("", *TONES):
+                suffix = block[slot + 1:] + tone
+                text = block[:slot] + letters + suffix
+                compact = block[:slot] + cluster + suffix
+                expected = run(compact)
+                width = 1250 if tone else 1000
+                if (sum(row[1] for row in expected) != width
+                        or any(row[0] in (0, circle) for row in expected)):
+                    raise ValueError(f"Invalid reference block {compact!r}: {expected}")
+                for spelling in {text, normalize("NFC", text)}:
+                    actual = run(spelling)
+                    if actual != expected:
+                        raise ValueError(f"Incorrect cluster {spelling!r} vs {compact!r}: {actual} vs {expected}")
+    for text in ("ᅡ", "ᆞ", "ᆫ", "ᄀ", "가 ◌〯", "한◌〮"):
+        result = run(text)
+        if "◌" in text and not any(row[0] == circle for row in result):
+            raise ValueError(f"Lost an explicit dotted circle in {text!r}")
+        if len(text) == 1 and result != [(font.get_nominal_glyph(ord(text)), 1000, 0, 0)]:
+            raise ValueError(f"Isolated jamo {text!r} took a positional form")
+
+
 def check_symbols(font):
-    for char in SYMBOLS + HALFWIDTH:
+    extra = "≠∞" if any(font.face.get_name(5) == "Version " + v for v in EXPANDED_VERSIONS) else ""
+    for char in SYMBOLS + extra + HALFWIDTH:
         gid = font.get_nominal_glyph(ord(char))
         expected = 500 if char in HALFWIDTH else 1000
         if not gid or font.get_glyph_h_advance(gid) != expected:
@@ -267,7 +279,7 @@ def check_drawings(font, glyphs):
 
 def check_font(path):
     italic = "-Italic" in path.stem
-    check_tables(path, italic)
+    rules = check_tables(path, italic)
     # Check the sanitized sfnt for both the desktop and compressed web files.
     with TemporaryDirectory() as temp:
         sfnt = Path(temp) / "sanitized.ttf"
@@ -278,6 +290,7 @@ def check_font(path):
 
     check_metadata(font, italic)
     hanja = check_hanja(font)
+    hanja_set = set(hanja)
     glyphs = {char: font.get_nominal_glyph(ord(char)) for char in SYLLABLES + JAMO + TONES + hanja}
     for char, gid in glyphs.items():
         if not gid:
@@ -288,6 +301,7 @@ def check_font(path):
     for weight in (100, 400, 625, 800):
         font.set_variations({"wght": weight})
         check_old_hangul(font, glyphs)
+        check_clusters(font, rules)
         check_tones(font, glyphs)
         check_symbols(font)
         check_currency(font)
@@ -301,6 +315,8 @@ def check_font(path):
                 raise ValueError(f"Empty outline for {char} at {weight}")
             if box.y_bearing > 970 or box.y_bearing + box.height < -290:
                 raise ValueError(f"{char} exceeds Sora line metrics at {weight}")
+            if not italic and char in hanja_set and (box.x_bearing < 0 or box.x_bearing + box.width > 1000):
+                raise ValueError(f"Upright Hanja {char} exceeds its cell at {weight}")
             if char not in TONES and font.get_glyph_h_advance(gid) != 1000:
                 raise ValueError(f"Expected a full-em advance for {char} at {weight}")
 

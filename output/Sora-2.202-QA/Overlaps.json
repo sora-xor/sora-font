@@ -1,0 +1,242 @@
+[
+  {
+    "file": "ttf/Sora-Thin.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Thin.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Thin.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-Thin.ttf"
+  },
+  {
+    "file": "ttf/Sora-ExtraLight.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-ExtraLight.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-ExtraLight.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-ExtraLight.ttf"
+  },
+  {
+    "file": "ttf/Sora-Light.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Light.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Light.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-Light.ttf"
+  },
+  {
+    "file": "ttf/Sora-Regular.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Regular.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Regular.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-Regular.ttf"
+  },
+  {
+    "file": "ttf/Sora-Medium.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Medium.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Medium.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-Medium.ttf"
+  },
+  {
+    "file": "ttf/Sora-SemiBold.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-SemiBold.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-SemiBold.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-SemiBold.ttf"
+  },
+  {
+    "file": "ttf/Sora-Bold.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Bold.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Bold.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-Bold.ttf"
+  },
+  {
+    "file": "ttf/Sora-ExtraBold.ttf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-ExtraBold.otf",
+    "glyphs": 4729,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-ExtraBold.woff2",
+    "glyphs": 4729,
+    "same_points_as": "ttf/Sora-ExtraBold.ttf"
+  },
+  {
+    "file": "ttf/Sora-ThinItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-ThinItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-ThinItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-ThinItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-ExtraLightItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-ExtraLightItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-ExtraLightItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-ExtraLightItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-LightItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-LightItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-LightItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-LightItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-Italic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-Italic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-Italic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-Italic.ttf"
+  },
+  {
+    "file": "ttf/Sora-MediumItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-MediumItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-MediumItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-MediumItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-SemiBoldItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-SemiBoldItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-SemiBoldItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-SemiBoldItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-BoldItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-BoldItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-BoldItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-BoldItalic.ttf"
+  },
+  {
+    "file": "ttf/Sora-ExtraBoldItalic.ttf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "otf/Sora-ExtraBoldItalic.otf",
+    "glyphs": 4679,
+    "changed_pixels": 0
+  },
+  {
+    "file": "woff2/Sora-ExtraBoldItalic.woff2",
+    "glyphs": 4679,
+    "same_points_as": "ttf/Sora-ExtraBoldItalic.ttf"
+  }
+]

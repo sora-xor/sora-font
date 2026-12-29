@@ -1,0 +1,3 @@
+Using DWriteCreateFactory
+Loaded C:\windows\system32\dwrite.dll
+58 faces, 18270 shaped runs, 54810 checked textures, 160 captured proofs

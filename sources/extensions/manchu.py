@@ -13,7 +13,7 @@ def head(p, y):
 
 
 def tail(p, y, kind='plain'):
-    """Final a, its turned form after bows, and the short final hook."""
+    """Final a, a bent alternate and the short final hook."""
     if kind in ('turned', 'hook'):
         p.stroke((-p.stem / 2, y), (6, y))
         end = (-282, y + 296, -316, y + 142, -493, y + 142) if kind == 'turned' else (-248, y + 296)
@@ -23,6 +23,18 @@ def tail(p, y, kind='plain'):
     p.stroke((-283, y + 322), (-283, y + 182, -184, y + 114, -44, y + 114),
              (p.stem / 2, y + 114))
     p.stroke((-283 - p.stem / 2, y + 322), (-18, y + 322, 225, y + 358, 452, y + 482))
+
+
+def vowel_return(p, y, *, after_dz=False):
+    """Leftward endings in the palace syllabary, Berlin images 47–49."""
+    # In e, ba, ke and loanword Ha the stroke leaves the spine and falls
+    # nearly to its left tip. In dzi the neck is longer and the tip closer.
+    bottom = y + 296
+    reach = 358 if after_dz else 443
+    p.stroke((-p.stem / 2, y), (6, y))
+    p.stroke((0, y - 9), (0, y + (98 if after_dz else 62)),
+             (0, y + 216, -reach * .54, bottom, -reach, bottom),
+             (-reach - 45, bottom, -reach - 78, bottom - 18, -reach - 105, bottom - 55))
 
 
 def loop(p, y, *, lower=False):
@@ -97,7 +109,10 @@ def vowel(p, c, first, last, alt):
         dot = c == 'ᡝ' and not first and alt not in ('plain', 'turned')
         if last:
             turned = alt in ('turned', 'single', 'dottedTurn') or (first and c == 'ᡝ')
-            tail(p, y, 'turned' if turned else 'plain')
+            if turned:
+                vowel_return(p, y)
+            else:
+                tail(p, y)
         else:
             p.stroke((-284, y + 150), (0, y + 150))
             if alt == 'double':
@@ -127,7 +142,7 @@ def vowel(p, c, first, last, alt):
             p.stroke((-399, 121), (-244, 35, -117, 0, 0, 0))
             arch(p, 0, 258, 349)
         elif last and alt == 'short':
-            tail(p, y, 'hook')
+            vowel_return(p, y, after_dz=True)
         elif last:
             p.spine(y, y + 148)
             p.stroke((-394, y + 284), (-260, y + 196, -138, y + 148, 0, y + 148))
@@ -591,7 +606,7 @@ def syllable(p, chars, form, first, last):
             p.dot(222, y + 136)
         p.stroke((-268, y), (0, y))
         if last:
-            tail(p, y, 'turned')
+            vowel_return(p, y)
         else:
             p.join(y, advance)
         return advance

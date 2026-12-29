@@ -200,7 +200,9 @@ def finish_package(source, folder, dest, entries, report):
     terms = (ROOT / "OFL.txt").read_text(encoding="utf-8")
     entries["OFL.txt"] = (credits + "\n\n" + terms[terms.index("This Font Software is licensed") :]).encode()
     entries["README.txt"] = (
-        "Sora multilingual desktop\n\n"
+        "Sora multilingual desktop · optimized edition\n\n"
+        "These are separate builds. For the Windows Office proofs, use the\n"
+        "original static TrueTypes from Sora-Multilingual.zip.\n\n"
         "Every file contains all 4,349 characters across 19 scripts, including\n"
         "99 Armenian characters. Try Հայերեն · Երևան · Բարե՛վ, աշխարհ։ · 12 500 ֏\n\n"
         "Install one format at a time. All three use the same Sora menu names.\n"

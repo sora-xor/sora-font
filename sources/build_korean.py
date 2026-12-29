@@ -11,14 +11,12 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
+from korean_layout import KR_VERSION
 from extensions import hanja, korean_symbols, old_hangul
 from extensions.hangul import BRACKETS, FINALS, INITIALS, VOWELS, Drawing, bowl_model, positions
 
 
 ROOT = Path(__file__).resolve().parent.parent
-# Sora KR has its own patch number so font managers can distinguish the
-# production build from the 2.100 modern-only and historical previews.
-KR_VERSION = "2.102"
 REVISION = "f8d157532fbfaeda587e826d4cd5b21a49186f7c"
 SOURCE = "NotoSansCJKkr-VF.ttf"
 URL = f"https://raw.githubusercontent.com/notofonts/noto-cjk/{REVISION}/Sans/Variable/TTF/{SOURCE}"
@@ -61,12 +59,12 @@ def name_family(font, source):
     font["meta"].data = {"dlng": "Kore, Latn, Cyrl", "slng": "Hang, Kore, Hani, Latn, Cyrl"}
 
 
-def extend(font, italic, source_path):
+def extend(font, italic, source_path, *, expanded=False):
     with TTFont(BytesIO(source_path.read_bytes()), lazy=True) as source:
-        build(font, italic, source)
+        build(font, italic, source, expanded=expanded)
 
 
-def build(font, italic, source):
+def build(font, italic, source, *, expanded=False):
     """Share variable positional forms across all 19 × 21 × 28 blocks."""
     if font["head"].unitsPerEm != 1000:
         raise ValueError("Sora KR requires 1000 units per em")
@@ -139,7 +137,7 @@ def build(font, italic, source):
 
     variants = hanja.extend(source, cmap, add, skew)
     old_hangul.extend(font, source, cmap, add, skew, bowls)
-    korean_symbols.extend(font, source, cmap, add, skew)
+    korean_symbols.extend(font, source, cmap, add, skew, expanded=expanded)
     hanja.separate_aliases(font, cmap)
     # Preserve names for print workflows that recover text from PostScript.
     post = font["post"]

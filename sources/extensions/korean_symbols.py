@@ -82,10 +82,12 @@ def flatten_halfwidth(font, skew):
         font["hmtx"][name] = 500, glyph.xMin
 
 
-def extend(font, source, cmap, add, skew):
+def extend(font, source, cmap, add, skew, *, expanded=False):
     src = source.getBestCmap()
     sets = [font.getGlyphSet(location={"wght": weight}) for weight in WEIGHTS]
     codes = set(map(ord, MARKS))
+    if expanded:
+        codes.update(map(ord, "≠∞"))
     for first, last in RANGES:
         codes.update(range(first, last + 1))
     for cp in sorted(codes - cmap.keys()):

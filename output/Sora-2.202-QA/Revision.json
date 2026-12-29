@@ -1,0 +1,1373 @@
+{
+  "before": "2.201",
+  "after": "2.202",
+  "fonts": 158,
+  "static_fonts": 48,
+  "version_only": 110,
+  "files": [
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Bold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-BoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-ExtraBold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-ExtraBoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-ExtraLight.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-ExtraLightItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Italic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Light.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-LightItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Medium.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-MediumItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Regular.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-SemiBold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-SemiBoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-Thin.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/otf/Sora-ThinItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Bold.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-BoldItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-ExtraBold.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-ExtraBoldItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-ExtraLight.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-ExtraLightItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Italic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Light.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-LightItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Medium.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-MediumItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Regular.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-SemiBold.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-SemiBoldItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-Thin.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/ttf/Sora-ThinItalic.ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/variable/Sora-Italic[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/variable/Sora[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Bold.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-BoldItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-ExtraBold.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-ExtraBoldItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-ExtraLight.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-ExtraLightItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Italic[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Light.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-LightItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Medium.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-MediumItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Regular.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-SemiBold.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-SemiBoldItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-Thin.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora-ThinItalic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Cuneiform/fonts/woff2/Sora[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-arabic-thaana-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-arabic-thaana-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-armenian-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-armenian-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-cuneiform-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-cuneiform-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-ethiopic-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-ethiopic-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-georgian-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-georgian-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-greek-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-greek-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-gujarati-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-gujarati-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-gurmukhi-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-gurmukhi-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-hebrew-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-hebrew-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-indic-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-indic-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-kannada-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-kannada-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-khmer-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-khmer-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-lao-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-lao-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-latin-cyrillic-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-latin-cyrillic-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-malayalam-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-malayalam-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-mongolian-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-mongolian-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-myanmar-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-myanmar-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-odia-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-odia-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-sinhala-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-sinhala-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-tamil-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-tamil-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-telugu-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-telugu-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-thai-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-thai-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-tibetan-italic.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "Web/fonts/Sora-tibetan-normal.woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/otf/Sora-Bold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3738
+    },
+    {
+      "file": "fonts/otf/Sora-BoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3639
+    },
+    {
+      "file": "fonts/otf/Sora-ExtraBold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3738
+    },
+    {
+      "file": "fonts/otf/Sora-ExtraBoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3652
+    },
+    {
+      "file": "fonts/otf/Sora-ExtraLight.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3520
+    },
+    {
+      "file": "fonts/otf/Sora-ExtraLightItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3430
+    },
+    {
+      "file": "fonts/otf/Sora-Italic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3631
+    },
+    {
+      "file": "fonts/otf/Sora-Light.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3528
+    },
+    {
+      "file": "fonts/otf/Sora-LightItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3471
+    },
+    {
+      "file": "fonts/otf/Sora-Medium.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3700
+    },
+    {
+      "file": "fonts/otf/Sora-MediumItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3634
+    },
+    {
+      "file": "fonts/otf/Sora-Regular.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3694
+    },
+    {
+      "file": "fonts/otf/Sora-SemiBold.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3744
+    },
+    {
+      "file": "fonts/otf/Sora-SemiBoldItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3650
+    },
+    {
+      "file": "fonts/otf/Sora-Thin.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3706
+    },
+    {
+      "file": "fonts/otf/Sora-ThinItalic.otf",
+      "tables": [
+        "CFF ",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3611
+    },
+    {
+      "file": "fonts/ttf/Sora-Bold.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3963
+    },
+    {
+      "file": "fonts/ttf/Sora-BoldItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3819
+    },
+    {
+      "file": "fonts/ttf/Sora-ExtraBold.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3981
+    },
+    {
+      "file": "fonts/ttf/Sora-ExtraBoldItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3830
+    },
+    {
+      "file": "fonts/ttf/Sora-ExtraLight.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3781
+    },
+    {
+      "file": "fonts/ttf/Sora-ExtraLightItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3625
+    },
+    {
+      "file": "fonts/ttf/Sora-Italic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3789
+    },
+    {
+      "file": "fonts/ttf/Sora-Light.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3756
+    },
+    {
+      "file": "fonts/ttf/Sora-LightItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3625
+    },
+    {
+      "file": "fonts/ttf/Sora-Medium.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3943
+    },
+    {
+      "file": "fonts/ttf/Sora-MediumItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3763
+    },
+    {
+      "file": "fonts/ttf/Sora-Regular.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3871
+    },
+    {
+      "file": "fonts/ttf/Sora-SemiBold.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 4002
+    },
+    {
+      "file": "fonts/ttf/Sora-SemiBoldItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3823
+    },
+    {
+      "file": "fonts/ttf/Sora-Thin.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3961
+    },
+    {
+      "file": "fonts/ttf/Sora-ThinItalic.ttf",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "loca",
+        "name"
+      ],
+      "redrawn_glyphs": 3772
+    },
+    {
+      "file": "fonts/variable/Sora-Italic[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/variable/SoraJP-Italic[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/variable/SoraJP[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/variable/SoraKR-Italic[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/variable/SoraKR[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/variable/Sora[wght].ttf",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/Sora-Bold.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3963
+    },
+    {
+      "file": "fonts/woff2/Sora-BoldItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3819
+    },
+    {
+      "file": "fonts/woff2/Sora-ExtraBold.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3981
+    },
+    {
+      "file": "fonts/woff2/Sora-ExtraBoldItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3830
+    },
+    {
+      "file": "fonts/woff2/Sora-ExtraLight.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3781
+    },
+    {
+      "file": "fonts/woff2/Sora-ExtraLightItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3625
+    },
+    {
+      "file": "fonts/woff2/Sora-Italic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3789
+    },
+    {
+      "file": "fonts/woff2/Sora-Italic[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/Sora-Light.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3756
+    },
+    {
+      "file": "fonts/woff2/Sora-LightItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3625
+    },
+    {
+      "file": "fonts/woff2/Sora-Medium.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3943
+    },
+    {
+      "file": "fonts/woff2/Sora-MediumItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3763
+    },
+    {
+      "file": "fonts/woff2/Sora-Regular.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3871
+    },
+    {
+      "file": "fonts/woff2/Sora-SemiBold.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 4002
+    },
+    {
+      "file": "fonts/woff2/Sora-SemiBoldItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3823
+    },
+    {
+      "file": "fonts/woff2/Sora-Thin.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 3961
+    },
+    {
+      "file": "fonts/woff2/Sora-ThinItalic.woff2",
+      "tables": [
+        "glyf",
+        "head",
+        "hmtx",
+        "name"
+      ],
+      "redrawn_glyphs": 3772
+    },
+    {
+      "file": "fonts/woff2/SoraJP-Italic[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/SoraJP[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/SoraKR-Italic[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/SoraKR[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    },
+    {
+      "file": "fonts/woff2/Sora[wght].woff2",
+      "tables": [
+        "head",
+        "name"
+      ],
+      "redrawn_glyphs": 0
+    }
+  ]
+}

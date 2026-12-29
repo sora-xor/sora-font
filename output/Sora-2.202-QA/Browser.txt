@@ -1,0 +1,3 @@
+index.html 31 samples in upright and italic at 1366, 390, 320 px passed.
+Web/Specimen.html 29 samples in upright and italic at 1366, 390, 320 px passed.
+Optional.html passed 16 layouts with both local font pairs in Chromium 151.0.7922.34

@@ -19,13 +19,13 @@ from check_dzongkha import DZONGKHA, check_dzongkha, check_dzongkha_variation
 from check_georgian import GEORGIAN, check_georgian, check_georgian_variation
 from check_khmer import check_khmer, check_khmer_variation
 from check_manchu import check_manchu
-from check_mongolian import check_mongolian, check_mongolian_variation
+from check_mongolian import check_mongolian, check_mongolian_variation, has_dagalga_anchors
 from check_thaana import check_thaana
 from check_thai import REQUIRED as THAI, check_thai, check_thai_variation
 from check_tibetan import REQUIRED as TIBETAN, check_tibetan, check_tibetan_variation
 from check_urdu import check_urdu, check_urdu_edges, check_urdu_variation, shape as shape_urdu
-from metadata import (URDU_ASCENT, URDU_DESCENT, URDU_VERSION, VENDOR_ID, VERSION,
-                      WEIGHTS, static_name, style, variable_name)
+from metadata import (EXPANDED_VERSIONS, MULTILINGUAL_VERSIONS, URDU_ASCENT, URDU_DESCENT, URDU_VERSION, VENDOR_ID, VERSION,
+                      WEIGHTS, is_multilingual, multilingual_version, static_name, style, variable_name)
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGNS = "₺₽₸₮₴₹₩₿"
@@ -132,6 +132,15 @@ def check_accents(font):
 
 def check_main_latin(font):
     """Probe mark attachment and Latin language systems in the full family."""
+    # HarfBuzz can fall back between MOL and ROM. DWriteCore uses ROM for
+    # legacy mo, so ordinary shaping tests alone can hide a missing record.
+    latin = font.face.get_table_script_tags("GSUB").index("latn")
+    languages = font.face.get_script_language_tags("GSUB", latin)
+    for tag in ("CRT ", "TRK ", "MOL ", "ROM "):
+        require(tag in languages, f"missing Latin language system {tag.strip()}")
+        features = font.face.get_language_feature_tags("GSUB", latin, languages.index(tag))
+        require("locl" in features, f"missing Latin locl for {tag.strip()}")
+
     for letter in "BFMPVXbfpqvxÆæ":
         for accent in ("\u0307", "\u0301"):
             text = letter + accent
@@ -148,14 +157,31 @@ def check_main_latin(font):
             require(mark.codepoint and pos.x_advance == 0 and left < center < left + a.width,
                     f"unattached Latin accent in {text!r}")
     romanian = shape(font, "ȘșȚț", language="ro")
-    for lang in ("ro", "mo"):
+    for lang in ("ro", "ro-MD", "mo"):
         require(shape(font, "ŞşŢţ", language=lang) == romanian,
                 f"missing comma-below substitutions for {lang}")
     turkish = shape(font, "fi", language="tr")
     require(len(turkish) == 2, "missing Turkish dotted i")
+    default_i = font.get_nominal_glyph(ord("i"))
+    dotted_i = turkish[1][0]
+    require(dotted_i and dotted_i != default_i, "fi split without the localized dotted i")
+    for lang, expected in (("crh", dotted_i), ("tr", dotted_i), ("mo", default_i),
+                           ("ro-MD", default_i), ("und", default_i), ("en", default_i)):
+        require([gid for gid, _ in shape(font, "i", language=lang)] == [expected],
+                f"incorrect standalone i for {lang}")
     for lang in ("az", "crh", "kk", "tt"):
         require(shape(font, "fi", language=lang) == turkish,
                 f"missing dotted i substitution for {lang}")
+    # These same strings need opposite treatments in Crimean Tatar and
+    # Moldavian. A default locl rule can pass the positive checks above
+    # while silently changing the other language or untagged Latin text.
+    cedillas = [font.get_nominal_glyph(ord(c)) for c in "Şş"]
+    for lang in ("und", "en", "crh", "tr", "az", "kk", "tt"):
+        require([gid for gid, _ in shape(font, "Şş", language=lang)] == cedillas,
+                f"unexpected comma below instead of cedilla for {lang}")
+    for lang in ("und", "en", "mo", "ro", "ro-MD"):
+        require([gid for gid, _ in shape(font, "fi", language=lang)] ==
+                [font.get_nominal_glyph(0xFB01)], f"unexpected change to fi for {lang}")
     # Applications often enable fractions for an entire paragraph. Check
     # both sides of the fraction and an ordinary slash outside its span.
     def ids(text, **features):
@@ -172,6 +198,7 @@ def check_main_latin(font):
                         + ids("⁄") + ids("77", dnom=True) + ids(" /7", **options))
             require(ids("77 71/77 /7", frac=True, **options) == expected,
                     f"alternate seven in fractions with {options}")
+
 
 def check_shaping(font, weight):
     if weight:
@@ -315,7 +342,7 @@ def load_font(path):
         return hb.Font(hb.Face(sfnt.read_bytes()))
 
 
-def check_font(path, italic, weight, cmap, *, desktop_forms=False):
+def check_font(path, italic, weight, cmap, *, desktop_forms=False, expected_revision=None):
     hb_font = load_font(path)
     font = TTFont(path, recalcTimestamp=False, lazy=True)
     name = font["name"].getDebugName
@@ -409,6 +436,14 @@ def check_font(path, italic, weight, cmap, *, desktop_forms=False):
                 require(font["gvar"].variations.get(names[ord(char)]), f"no weight variation for {char}")
     family_name = "Sora Urdu" if (name(16) or name(1)) == "Sora Urdu" else "Sora"
     version = URDU_VERSION if family_name == "Sora Urdu" else VERSION
+    if 0x2080 in actual and name(5).removeprefix("Version ") in EXPANDED_VERSIONS:
+        version = name(5).removeprefix("Version ")
+    if is_multilingual(actual):
+        version = expected_revision or multilingual_version(font)
+        require(name(5) == "Version " + version and f"{font['head'].fontRevision:.3f}" == version,
+                f"Incorrect font revision in {path}")
+        if "CFF " in font:
+            require(font["CFF "].cff.topDictIndex[0].version == version, f"Incorrect CFF version in {path}")
     require(name(5).startswith("Version " + version), name(5))
     require(os2.achVendID == VENDOR_ID, f"Incorrect OS/2 vendor ID in {path}")
     require(name(3) == f"{version};{VENDOR_ID};{name(6)}", f"Inconsistent unique font ID in {path}")
@@ -459,6 +494,8 @@ def check_font(path, italic, weight, cmap, *, desktop_forms=False):
     require((hhea.ascent, hhea.descent, hhea.lineGap) ==
             (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == expected_metrics, "line metrics")
     windows = (1220, 480 if thai else 320)
+    if mongolian and has_dagalga_anchors(font):
+        windows = (1220, 530)
     if deep_tibetan:
         windows = (2180, 1640)
     elif tibetan:
@@ -469,6 +506,8 @@ def check_font(path, italic, weight, cmap, *, desktop_forms=False):
         windows = (max(windows[0], 1440), max(windows[1], 640))
     if 0x0679 in actual:
         windows = (max(windows[0], 1760), max(windows[1], 640))
+    if 0x0695 in actual:
+        windows = (windows[0], max(windows[1], 800))
     if family_name == "Sora Urdu":
         windows = (URDU_ASCENT, URDU_DESCENT)
     require((os2.usWinAscent, os2.usWinDescent) == windows, "Windows metrics")
@@ -585,6 +624,8 @@ def files(variable_only=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--multilingual-version", choices=MULTILINGUAL_VERSIONS,
+                        help="Require this revision on every full multilingual file")
     parser.add_argument("--fonts", type=Path, default=ROOT / "fonts")
     parser.add_argument("--variable-only", action="store_true")
     parser.add_argument("--amharic", action="store_true", help="require Ethiopic coverage and Amharic shaping")
@@ -606,7 +647,10 @@ def main():
     parser.add_argument("--urdu", action="store_true", help="require Urdu coverage and shaping")
     args = parser.parse_args()
     paths = list(files(args.variable_only))
-    cmap = set(TTFont(args.fonts / paths[0][0]).getBestCmap())
+    with TTFont(args.fonts / paths[0][0], lazy=True) as first:
+        cmap = set(first.getBestCmap())
+        if args.multilingual_version is None and is_multilingual(cmap):
+            args.multilingual_version = multilingual_version(first)
     if args.amharic:
         require(AMHARIC <= cmap, "Incomplete or missing Ethiopic coverage")
     if args.arabic:
@@ -641,7 +685,7 @@ def main():
         require(0x0679 in cmap, "Urdu missing from this build")
     for rel, italic, weight in paths:
         try:
-            check_font(args.fonts / rel, italic, weight, cmap)
+            check_font(args.fonts / rel, italic, weight, cmap, expected_revision=args.multilingual_version)
             if args.fonts.resolve() == ROOT / "fonts" and weight is None and rel.suffix == ".woff2":
                 require((ROOT / "docs/fonts" / rel.name).read_bytes() == (args.fonts / rel).read_bytes(),
                         "specimen font out of date")

@@ -1,0 +1,784 @@
+{
+  "test": "Automated orthography and feature checks",
+  "shaperglot": "1.2.0",
+  "files": {
+    "Sora[wght].ttf": {
+      "sha256": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+      "languages": {
+        "az_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "vi_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ha_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "yo_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ],
+          "auxiliary_samples": {
+            "ǐ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǐ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "ǒ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǒ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "ǒ̩": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǒ̩": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            }
+          }
+        },
+        "ig_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ],
+          "auxiliary_samples": {
+            "ɵ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ɵ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            }
+          }
+        },
+        "ff_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "pcm_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "bm_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "tw_akuapem_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "fa_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ps_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ckb_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ug_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "sd_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "el_Grek": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ta_Taml": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "te_Telu": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "kn_Knda": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ml_Mlym": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "gu_Gujr": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "or_Orya": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "pa_Guru": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "si_Sinh": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "lo_Laoo": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "my_Mymr": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        }
+      }
+    },
+    "Sora-Italic[wght].ttf": {
+      "sha256": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+      "languages": {
+        "az_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "vi_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ha_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "yo_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ],
+          "auxiliary_samples": {
+            "ǐ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǐ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "ǒ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǒ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "ǒ̩": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ǒ̩": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            }
+          }
+        },
+        "ig_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ],
+          "auxiliary_samples": {
+            "ɵ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            },
+            "Ɵ": {
+              "all_codepoints_mapped": true,
+              "shapes_including_nfd": true
+            }
+          }
+        },
+        "ff_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "pcm_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "bm_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "tw_akuapem_Latn": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Small caps for Latin letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "fa_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ps_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ckb_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ug_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "sd_Arab": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Positional forms for Arabic letters",
+              "status": "PASS"
+            }
+          ]
+        },
+        "el_Grek": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ta_Taml": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "te_Telu": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "kn_Knda": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "ml_Mlym": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "gu_Gujr": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "or_Orya": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "pa_Guru": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "si_Sinh": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "lo_Laoo": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        },
+        "my_Mymr": {
+          "checks": [
+            {
+              "test": "Mandatory orthography codepoints",
+              "status": "PASS"
+            },
+            {
+              "test": "Auxiliary orthography codepoints",
+              "status": "PASS"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "architectures": [
+    "ARM64",
+    "AMD64"
+  ],
+  "runs_per_architecture": 18270,
+  "captures_per_architecture": 160,
+  "identical_raw_sha256": {
+    "samples.tsv": "daa52757ae25b6b41c25c3b0634f7b3ecd75e50ce0566c61cd952b95c6ceea47",
+    "fonts.sha256": "9ec9722b15372c1b9f4b38e70338e8ca20827880aa402ddc88e1de45db84e0ad",
+    "regular.tsv": "4021916936e7896e2de83a105b6f310cd7541010548cff00c94d18563360c064",
+    "italic.tsv": "4021916936e7896e2de83a105b6f310cd7541010548cff00c94d18563360c064",
+    "engine.txt": "bb694edc2821931c41d0259faa9d9ae3fedf0f4756ff44f8042721433919b8a2",
+    "run.tsv": "6cc85f3b9acc8fcd83c41c828233a1178b49bcb7d8d18f2c670f5a7ea64c6563",
+    "proof.bin": "59597710d388af9bca92dcf47ae178fca5a575ebef25b57d44369b1bbb2a31a7",
+    "Italic-800.png": "b0ccfd642c197c2a09b465e0f92b7469d43639d07654e6947dca0249c89ce05c",
+    "Upright-400.png": "49d4c22d95c5331d8d6ea576cceceffe1ec9aefb44252f6fc905d39ce8c40de6",
+    "Optional.png": "8bd62803e5e266d3148bf32b52db7421494a7596b79d7fa42795ca9530142667",
+    "Endings.png": "512443a919cd90278b9c57d5e9b85ffca8b1aafb502410f287b14e2c5018a02d",
+    "EndingWidths.tsv": "cc5be893769eb6b90b65580ec339b6bc9c3fadecc1ee40c4fd1661a08b68e627"
+  }
+}

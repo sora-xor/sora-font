@@ -1,0 +1,6 @@
+-r requirements.txt
+gflanguages==0.7.7
+glyphsets==1.1.0
+shaperglot==1.2.0
+lxml==6.2.1
+pypdf==6.21.4

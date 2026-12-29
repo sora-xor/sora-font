@@ -1,0 +1,96 @@
+{
+  "universal/variable": {
+    "results": {
+      "PASS": 189,
+      "SKIP": 35,
+      "WARN": 12,
+      "INFO": 6
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 2,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 2,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 2,
+      "('WARN', '<FontBakeryCheck:file_size>')": 2,
+      "('WARN', '<FontBakeryCheck:overlapping_path_segments>')": 2,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 2
+    }
+  },
+  "universal/ttf": {
+    "results": {
+      "PASS": 1186,
+      "SKIP": 522,
+      "WARN": 96,
+      "INFO": 48
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 16,
+      "('WARN', '<FontBakeryCheck:contour_count>')": 16,
+      "('WARN', '<FontBakeryCheck:file_size>')": 16,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 16
+    }
+  },
+  "universal/otf": {
+    "results": {
+      "PASS": 1058,
+      "SKIP": 666,
+      "WARN": 80,
+      "INFO": 48
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 16,
+      "('WARN', '<FontBakeryCheck:file_size>')": 16,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 16
+    }
+  },
+  "release/variable": {
+    "results": {
+      "PASS": 193,
+      "SKIP": 35,
+      "WARN": 14,
+      "INFO": 6
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 2,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 2,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 2,
+      "('WARN', '<FontBakeryCheck:file_size>')": 2,
+      "('WARN', '<FontBakeryCheck:overlapping_path_segments>')": 2,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 2,
+      "('WARN', '<FontBakeryCheck:sora/desktop_growth>')": 2
+    }
+  },
+  "release/ttf": {
+    "results": {
+      "PASS": 1250,
+      "SKIP": 522,
+      "WARN": 80,
+      "INFO": 48
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 16,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 16,
+      "('WARN', '<FontBakeryCheck:sora/desktop_growth>')": 16
+    }
+  },
+  "release/otf": {
+    "results": {
+      "PASS": 1106,
+      "SKIP": 666,
+      "WARN": 80,
+      "INFO": 48
+    },
+    "flagged": {
+      "('WARN', '<FontBakeryCheck:opentype/gdef_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_non_mark_chars>')": 16,
+      "('WARN', '<FontBakeryCheck:opentype/gdef_spacing_marks>')": 16,
+      "('WARN', '<FontBakeryCheck:unreachable_glyphs>')": 16,
+      "('WARN', '<FontBakeryCheck:sora/desktop_growth>')": 16
+    }
+  }
+}

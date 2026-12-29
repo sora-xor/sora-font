@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 from check import files, require
 from check_burmese import MYANMAR
 from specimen import bundle
-from metadata import VENDOR_ID, VERSION, WEIGHTS, add_stat, static_name, style, variable_name
+from metadata import VENDOR_ID, VERSION, WEIGHTS, add_stat, multilingual_version, static_name, style, variable_name
 
 ROOT = Path(__file__).resolve().parent.parent
 STAMP = time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH", "1798243200")))[:6]
@@ -32,7 +32,7 @@ def archive(path, entries):
     print(f"Created {path}")
 
 
-def office_face(folder, base, bold, italic):
+def office_face(folder, base, bold, italic, version=VERSION):
     """Return a family-relative filename and the style-linked TrueType bytes."""
     source_weight = 700 if bold else base
     source = folder / "ttf" / (static_name(source_weight, italic) + ".ttf")
@@ -45,13 +45,13 @@ def office_face(folder, base, bold, italic):
         names, os2 = font["name"], font["OS/2"]
         require(os2.achVendID == VENDOR_ID, f"Rebuild {source} with the current vendor ID")
         require("glyf" in font and "fvar" not in font and font.flavor is None
-                and names.getDebugName(5) == "Version " + VERSION
+                and names.getDebugName(5) == "Version " + version
                 and names.getDebugName(6) == source.stem and os2.usWeightClass == source_weight,
                 f"Unexpected source face in {source}")
 
         # Remove the typographic family override too, so both legacy and modern
         # font menus see exactly four styles in this independent family.
-        labels = {1: family, 2: role, 3: f"{VERSION};{os2.achVendID};{ps}",
+        labels = {1: family, 2: role, 3: f"{version};{os2.achVendID};{ps}",
                   4: family + " " + role, 6: ps}
         names.names = [n for n in names.names if n.nameID not in labels and n.nameID not in (16, 17)]
         for key, value in labels.items():
@@ -85,6 +85,10 @@ def package_office(fonts, dest, *, multilingual=False):
     """Build the core and multilingual kits in separate paths under dist."""
     basename = "Sora-Multilingual" if multilingual else BASENAME
     directory = "Multilingual-Office" if multilingual else "Office"
+    version = VERSION
+    if multilingual:
+        with TTFont(fonts / "ttf/Sora-Regular.ttf", lazy=True) as regular:
+            version = multilingual_version(regular)
     license_file = ROOT / ("OFL.txt" if multilingual else "documentation/googlefonts/OFL.txt")
     entries = {"OFL.txt": license_file, "AUTHORS.txt": ROOT / "AUTHORS.txt",
                "FONTLOG.txt": ROOT / "FONTLOG.txt"}
@@ -99,7 +103,7 @@ def package_office(fonts, dest, *, multilingual=False):
         for base in (100, 200, 300, 500):
             for bold in (False, True):
                 for italic in (False, True):
-                    name, data = office_face(fonts, base, bold, italic)
+                    name, data = office_face(fonts, base, bold, italic, version)
                     path = stage / name
                     path.parent.mkdir(exist_ok=True)
                     path.write_bytes(data)

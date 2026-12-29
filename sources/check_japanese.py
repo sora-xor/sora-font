@@ -14,6 +14,7 @@ from fontTools.ttLib import TTFont
 from jp_checks import check_bashkir, check_currency
 from extensions.japanese import SLANT, kana_masters
 from jp_metadata import VERSION, WEIGHTS, style
+from metadata import EXPANDED_VERSIONS
 
 SUPPLEMENT = ({0x1B000, 0x1B001, 0x1B132, 0x1B155} | set(range(0x1B11F, 0x1B129))
               | set(range(0x1B150, 0x1B153)) | set(range(0x1B164, 0x1B168)))
@@ -214,7 +215,8 @@ def check_metadata(sfnt, italic):
     with TTFont(sfnt, lazy=True) as tt:
         names = tt["name"]
         prefix = "SoraJP-"
-        expected = {1: "Sora JP", 2: style(400, italic), 5: "Version " + VERSION,
+        version = next((v for v in EXPANDED_VERSIONS if round(tt["head"].fontRevision, 3) == float(v)), VERSION)
+        expected = {1: "Sora JP", 2: style(400, italic), 5: "Version " + version,
                     6: prefix + style(400, italic)}
         for key, value in expected.items():
             if names.getDebugName(key) != value:
@@ -266,7 +268,10 @@ def check_font(path, kanji):
     if len(han) < 30290:
         raise ValueError(f"Unexpectedly few Han characters ({len(han)})")
     check_variants(font, han)
-    check_metrics(font, han | kanji | KANA | set(map(ord, "　、。「」々𠮷髙﨑𱍐")), 1000)
+    lists = set()
+    if any(font.face.get_name(5) == "Version " + v for v in EXPANDED_VERSIONS):
+        lists = set(range(0x2460, 0x2474)) | set(map(ord, "←↑→↓○●◎△▲▽▼□■◇◆★☆‥≠∞"))
+    check_metrics(font, han | kanji | KANA | lists | set(map(ord, "　、。「」々𠮷髙﨑𱍐")), 1000)
     check_metrics(font, [0x3099, 0x309A], 0)
     check_metrics(font, range(0xFF61, 0xFFA0), 500)
     for cp in han | KANA:

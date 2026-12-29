@@ -1,0 +1,506 @@
+{
+  "scope": "Technical checks only. No reader verdicts. Counts cover the listed fonts and weights.",
+  "platform": {
+    "macOS": "27.3.1",
+    "uharfbuzz": "0.57.0",
+    "HarfBuzz": "15.0.0"
+  },
+  "proof": "f72761737d7ec94b0d7775bd72021f899f7221d2ab02fafbbb8efa56add2cc45",
+  "reader_sha256": "2b4b4820510848270325f5327fc414e7d2469184f5ec171742f5835098f2b1ee",
+  "fonts": {
+    "ttf/Sora-Thin.ttf": "23caa809d65d825610383b57f588e0204e2e10c1d45f97c7a564c47ae8b23617",
+    "otf/Sora-Thin.otf": "8b81facc62a8130ab517e8eb7720c5b6e111db673a976294d2b0d6d168e944cb",
+    "ttf/Sora-Regular.ttf": "80978806ab5b19594e96596cbe8395216b40f5a634f07ab6c6382c7d57eaf6da",
+    "otf/Sora-Regular.otf": "7dc205a5b28814e2f8008ab493b242dba35b2983cecf3c0444b7c11484c56199",
+    "ttf/Sora-Bold.ttf": "e1435308d328bd936cf4331b17f1200b247cb03773e7e87212aec13a4e1d0703",
+    "otf/Sora-Bold.otf": "cc2df5941e851372481fc0a34869521f5d05637a85a702ab9214d5ad3f58166a",
+    "ttf/Sora-ExtraBold.ttf": "b7819610d7d7c455826a5caa08696fbdc1bbbc006c7566cc2fc559349e7fa135",
+    "otf/Sora-ExtraBold.otf": "95fb687d5c3f35a2693f261f0d6732b9a8111854d6e95de21e983f8dbe7acd7b",
+    "variable/Sora[wght].ttf": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+    "ttf/Sora-ThinItalic.ttf": "4dc9dc4eb4244ba72bb050a5d7a2feb229179f9124aa97929be829bf72acff59",
+    "otf/Sora-ThinItalic.otf": "16528438b9eeb5b06e53b79bb3a99692566e59de76936923d9790bb2f99478ee",
+    "ttf/Sora-Italic.ttf": "2de5201fde66e0252c2d9b7fc4707a563806f2c36e581467440b280494d0b72f",
+    "otf/Sora-Italic.otf": "66583f10ec07e34264f69da1116244cf1bc445d335d5a832da30e51f05b44936",
+    "ttf/Sora-BoldItalic.ttf": "dca7e071f06f112980e126e3beb3680f28b059300c49feb341473ec6cc55ce01",
+    "otf/Sora-BoldItalic.otf": "a61f6d77226be2561016dfb42270fa776a68fccf4486ca7fd0caa28aa5fe8f10",
+    "ttf/Sora-ExtraBoldItalic.ttf": "9a53ab84c5a0f38d0f14b67cfbe82f396b3b014d7f4574f8509ee1ad00ed35ff",
+    "otf/Sora-ExtraBoldItalic.otf": "cf304717eef6a603d359ef996aa763b2d4a8e8d1842e409579389a3ffa45387d",
+    "variable/Sora-Italic[wght].ttf": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991"
+  },
+  "weights": [
+    100,
+    400,
+    700,
+    800
+  ],
+  "styles": [
+    "upright",
+    "italic"
+  ],
+  "instances": 24,
+  "languages": 25,
+  "lines_per_instance": {
+    "as supplied": 170,
+    "NFD": 48,
+    "NFC": 3,
+    "control": 10
+  },
+  "normalization": "Only variants differing from the exact text are counted. Comparison words count once per spelling.",
+  "vertical_metrics": [
+    -640,
+    1200
+  ],
+  "engine_checks": {
+    "CoreText as supplied": {
+      "lines": 4080,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz as supplied": {
+      "lines": 4080,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz tnum as supplied": {
+      "lines": 4080,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "CoreText NFD": {
+      "lines": 1152,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz NFD": {
+      "lines": 1152,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz tnum NFD": {
+      "lines": 1152,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "CoreText NFC": {
+      "lines": 72,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz NFC": {
+      "lines": 72,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    },
+    "HarfBuzz tnum NFC": {
+      "lines": 72,
+      "empty": 0,
+      ".notdef": 0,
+      "dotted_circle": 0,
+      "outside_vertical_metrics": 0
+    }
+  },
+  "extents": {
+    "CoreText": {
+      "az": [
+        -286,
+        970
+      ],
+      "vi": [
+        -244,
+        1188
+      ],
+      "ha": [
+        -221,
+        786
+      ],
+      "yo": [
+        -244,
+        968
+      ],
+      "ig": [
+        -244,
+        970
+      ],
+      "ff": [
+        -245,
+        967
+      ],
+      "pcm": [
+        -244,
+        968
+      ],
+      "bm": [
+        -245,
+        968
+      ],
+      "tw": [
+        -221,
+        828
+      ],
+      "el": [
+        -245,
+        793
+      ],
+      "fa": [
+        -249,
+        875
+      ],
+      "ckb": [
+        -455,
+        960
+      ],
+      "ug": [
+        -421,
+        878
+      ],
+      "ps": [
+        -439,
+        837
+      ],
+      "sd": [
+        -311,
+        1013
+      ],
+      "ta": [
+        -327,
+        864
+      ],
+      "te": [
+        -455,
+        839
+      ],
+      "kn": [
+        -507,
+        781
+      ],
+      "ml": [
+        -257,
+        865
+      ],
+      "gu": [
+        -275,
+        914
+      ],
+      "or": [
+        -438,
+        870
+      ],
+      "pa": [
+        -318,
+        892
+      ],
+      "si": [
+        -271,
+        979
+      ],
+      "lo": [
+        -295,
+        1170
+      ],
+      "my": [
+        -436,
+        948
+      ]
+    },
+    "HarfBuzz": {
+      "az": [
+        -286,
+        970
+      ],
+      "vi": [
+        -244,
+        1188
+      ],
+      "ha": [
+        -221,
+        786
+      ],
+      "yo": [
+        -244,
+        968
+      ],
+      "ig": [
+        -244,
+        970
+      ],
+      "ff": [
+        -245,
+        967
+      ],
+      "pcm": [
+        -244,
+        968
+      ],
+      "bm": [
+        -245,
+        968
+      ],
+      "tw": [
+        -221,
+        828
+      ],
+      "el": [
+        -245,
+        793
+      ],
+      "fa": [
+        -249,
+        875
+      ],
+      "ckb": [
+        -455,
+        960
+      ],
+      "ug": [
+        -421,
+        878
+      ],
+      "ps": [
+        -439,
+        837
+      ],
+      "sd": [
+        -311,
+        1013
+      ],
+      "ta": [
+        -327,
+        864
+      ],
+      "te": [
+        -455,
+        843
+      ],
+      "kn": [
+        -507,
+        781
+      ],
+      "ml": [
+        -257,
+        865
+      ],
+      "gu": [
+        -275,
+        914
+      ],
+      "or": [
+        -438,
+        870
+      ],
+      "pa": [
+        -318,
+        892
+      ],
+      "si": [
+        -271,
+        979
+      ],
+      "lo": [
+        -295,
+        1170
+      ],
+      "my": [
+        -436,
+        948
+      ]
+    },
+    "HarfBuzz tnum": {
+      "az": [
+        -286,
+        970
+      ],
+      "vi": [
+        -244,
+        1188
+      ],
+      "ha": [
+        -221,
+        786
+      ],
+      "yo": [
+        -244,
+        968
+      ],
+      "ig": [
+        -244,
+        970
+      ],
+      "ff": [
+        -245,
+        967
+      ],
+      "pcm": [
+        -244,
+        968
+      ],
+      "bm": [
+        -245,
+        968
+      ],
+      "tw": [
+        -221,
+        828
+      ],
+      "el": [
+        -245,
+        793
+      ],
+      "fa": [
+        -249,
+        875
+      ],
+      "ckb": [
+        -455,
+        960
+      ],
+      "ug": [
+        -421,
+        878
+      ],
+      "ps": [
+        -439,
+        837
+      ],
+      "sd": [
+        -311,
+        1013
+      ],
+      "ta": [
+        -327,
+        864
+      ],
+      "te": [
+        -455,
+        843
+      ],
+      "kn": [
+        -507,
+        781
+      ],
+      "ml": [
+        -257,
+        865
+      ],
+      "gu": [
+        -275,
+        914
+      ],
+      "or": [
+        -438,
+        870
+      ],
+      "pa": [
+        -318,
+        892
+      ],
+      "si": [
+        -271,
+        979
+      ],
+      "lo": [
+        -295,
+        1170
+      ],
+      "my": [
+        -436,
+        948
+      ]
+    }
+  },
+  "coretext_fallbacks": {},
+  "optional_isolated_controls": {
+    "yo U+0069 U+030C": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01D0": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+0049 U+030C": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01CF": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "ig U+0275": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "ig U+019F": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01D2": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01D1": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01D2 U+0329": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    },
+    "yo U+01D1 U+0329": {
+      "CoreText Sora": 24,
+      "HB Sora": 24
+    }
+  },
+  "coretext_minus_harfbuzz_x_units": {
+    "ອ່ານ · U+0EC8, static TTF": [
+      -31,
+      -22
+    ],
+    "နှံ့": [
+      -282,
+      -144
+    ],
+    "နွံ့": [
+      -282,
+      -144
+    ]
+  },
+  "burmese_dot_contacts": {
+    "method": "Positioned ink of the lower dot in န့် versus a following North Indic sign, with one unit of tolerance",
+    "contacts_out_of_24": {
+      "adjacent U+A838 default": 0,
+      "adjacent U+A838 tnum": 0,
+      "adjacent U+A839 default": 0,
+      "adjacent U+A839 tnum": 0,
+      "U+0020 U+A838 default": 0,
+      "U+0020 U+A838 tnum": 0,
+      "U+0020 U+A839 default": 0,
+      "U+0020 U+A839 tnum": 0,
+      "U+2009 U+A838 default": 0,
+      "U+2009 U+A838 tnum": 0,
+      "U+2009 U+A839 default": 0,
+      "U+2009 U+A839 tnum": 0,
+      "U+202F U+A838 default": 0,
+      "U+202F U+A838 tnum": 0,
+      "U+202F U+A839 default": 0,
+      "U+202F U+A839 tnum": 0
+    }
+  },
+  "text_source": "2.200",
+  "version": "2.202"
+}

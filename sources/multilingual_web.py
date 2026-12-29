@@ -13,10 +13,14 @@ from fontTools.unicodedata import category, ot_tags_from_script, script, script_
 
 from check import require
 from check_thaana import check_language as check_divehi_language
+from extensions.burmese_position import NEIGHBOURS
 from extensions.mongolian import restore_languages
-from metadata import variable_name
-from multilingual_web_marks import add_mark_styles, language_stylesheet
+from metadata import EXPANDED_VERSIONS, variable_name
+from multilingual_web_marks import (EXPANDED_MARK_FAMILIES, MARK_FAMILIES, add_mark_styles,
+                                    language_stylesheet)
 
+
+EXPANDED_NAMES = {"Version " + version for version in EXPANDED_VERSIONS}
 
 # Keep related writing systems together when they share characters in a
 # cluster. A block's Common and Inherited characters belong with its letters.
@@ -46,9 +50,26 @@ GROUPS = {
                            ("mnc", "ᠮᡝᠩᡯᡳ\u202fᡳ ᠠᡩᠠᡴᡳ\u202fᠪᡝ")]),
     "cuneiform": ("Xsux Pcun Ugar Xpeo", [("sux", "𒀭𒂗𒆠"), ("uga", "𐎀𐎁"), ("peo", "𐎠𐎡")]),
 }
+# Keep GROUPS stable for the earlier desktop packages. Give each added
+# writing system an independent web download, including its own layout.
+ADDITIONAL_GROUPS = {
+    "greek": ("Grek", [("el", "Ελλάδα"), ("el", "Μαΐου"), ("el", "α\u0314\u0301"),
+                       ("grc", "ἄνθρωπος")]),
+    "gurmukhi": ("Guru", [("pa", "ਪੰਜਾਬੀ"), ("pa", "ਸਿੱਖਿਆ")]),
+    "gujarati": ("Gujr", [("gu", "ગુજરાતી"), ("gu", "ક્ષેત્ર")]),
+    "odia": ("Orya", [("or", "ଓଡ଼ିଆ"), ("or", "ଶିକ୍ଷା")]),
+    "tamil": ("Taml", [("ta", "தமிழ்"), ("ta", "வணக்கம்")]),
+    "telugu": ("Telu", [("te", "తెలుగు"), ("te", "విద్యార్థి")]),
+    "kannada": ("Knda", [("kn", "ಕನ್ನಡ"), ("kn", "ಕ್ಷೇತ್ರ")]),
+    "malayalam": ("Mlym", [("ml", "മലയാളം"), ("ml", "കേരളം")]),
+    "sinhala": ("Sinh", [("si", "සිංහල"), ("si", "ශ්‍රී ලංකා")]),
+    "lao": ("Laoo", [("lo", "ພາສາລາວ"), ("lo", "ນ້ຳ")]),
+}
+WEB_GROUPS = {**GROUPS, **ADDITIONAL_GROUPS}
+ADDITIONAL_INDIC = ADDITIONAL_GROUPS.keys() - {"greek", "lao"}
 BLOCKS = [(0x600, 0x6FF, "Arab"), (0x900, 0x9FF, "Deva"), (0x1CD0, 0x1CFF, "Deva"),
           (0xA830, 0xA839, "Deva"), (0xA8E0, 0xA8FF, "Deva"), (0xE00, 0xE7F, "Thai"), (0xF00, 0xFFF, "Tibt"),
-          (0x1800, 0x18AF, "Mong")]
+          (0x1800, 0x18AF, "Mong"), (0x370, 0x3FF, "Grek")]
 # These can occur inside a cluster or grapheme run. Keep a copy in each
 # file, even when the character normally belongs to another CSS range.
 SHARED = {0x20, 0xA0, 0x200B, 0x200C, 0x200D, 0x202F, 0x25CC, 0xFE00}
@@ -70,6 +91,14 @@ RUN_PUNCTUATION = {
     "khmer": "()",
     "mongolian": "()",
 }
+# A language alias can use the shared danda without requesting the Devanagari
+# subset. The ordinary CSS range remains in the same place as earlier releases.
+EXPANDED_RUN_PUNCTUATION = {
+    **RUN_PUNCTUATION,
+    **{name: "।॥" for name in ADDITIONAL_GROUPS if name in ADDITIONAL_INDIC},
+    "greek": ";·",
+    "lao": "()",
+}
 RUN_SAMPLES = {
     "latin-cyrillic": [("ga", "B\u0307 b\u0307l"), ("ro", "ŞşŢţ"), ("az", "fi"),
                        ("en", "A\u0951 A\u0952")],
@@ -90,9 +119,25 @@ RUN_SAMPLES = {
     "mongolian": [("mn", "(ᠬᠡᠯᠡ)"), ("mnc", "(ᠮᠠᠨᠵᡠ)")],
 }
 
+# Keep these signs in the Myanmar language alias as well as their usual
+# CSS ranges. Otherwise a digit can start a new shaping run and trigger
+# a full terminal advance instead of the intended pair spacing.
+MYANMAR_SIGNS = {ord(ch) for widths in NEIGHBOURS.values() for signs in widths.values()
+                 for ch in signs if script(ord(ch)) == "Zyyy"}
+# Also keep both halves of mirrored pairs and common punctuation with
+# zero pair adjustment. A split before a period adds the full overhang.
+MYANMAR_SIGNS.update(map(ord, "〈〉《》「」『』︵︶+-.:<=>~–—…«»‹›·•−、。\u2007\u2009"))
+MYANMAR_SAMPLES = [("my", text) for text in
+                   ("ပေါ်", "ဉ", "ပေါ်\u200b", "ပေါ်\u200bက", "ပေါ်(", "ပေါ်4", "ခေါ်7",
+                    "ပေါ်%", "ပေါ်₹", "ဉ၌", "ဉ၂", "ဉ[", "ဉ(", "ပေါ်.", "ဉ:", "ပေါ်–", "ဉ…")]
+
+
+MYANMAR_NA_SAMPLES = [("my", text) for text in
+                      ("စက္ကန့်၂", "န့်", "န့", "စက္ကန့်)", "စက္ကန့်_", "စက္ကန့်,", "စက္ကန့်;")]
+
 
 def partition(codes):
-    keys = {tag: name for name, (tags, _) in GROUPS.items() for tag in tags.split()}
+    keys = {tag: name for name, (tags, _) in WEB_GROUPS.items() for tag in tags.split()}
     groups = {}
     for cp in sorted(codes):
         sc = script(cp)
@@ -109,7 +154,7 @@ def partition(codes):
 def web_partition(codes):
     """Keep inherited marks with every supported base script in both CSS and cmap."""
     groups = partition(codes)
-    owners = {tag: name for name in groups for tag in GROUPS[name][0].split()}
+    owners = {tag: name for name in groups for tag in WEB_GROUPS[name][0].split()}
     # A single CSS range per mark can split a cluster (e.g. क + U+20F0)
     # even when both glyphs are in the same WOFF2. Desktop editions use
     # partition() directly and do not need overlapping web ranges.
@@ -117,6 +162,9 @@ def web_partition(codes):
         if script(cp) == "Zinh" and category(chr(cp)).startswith("M"):
             for tag in script_extension(cp) & owners.keys():
                 groups[owners[tag]].add(cp)
+    if "greek" in groups:
+        # Dasia, koronis and dialytika tonos have generic Script_Extensions.
+        groups["greek"].update({0x0314, 0x0343, 0x0344} & set(codes))
     return groups
 
 
@@ -125,7 +173,9 @@ def css_codes(name, primary):
     # Chromium splits Marathi eyelash ra (र्‍य) when the joiner is only in
     # the Latin CSS range, even with a copy in the Indic font's cmap.
     extra = set()
-    if name in {"indic", "thai"}:
+    if name in ADDITIONAL_INDIC:
+        extra.update({0x200C, 0x200D})
+    elif name in {"indic", "thai"}:
         extra.add(0x200D)
     elif name == "myanmar":
         extra.update({0x200C, 0x200D, 0xFE00})
@@ -167,8 +217,18 @@ def languages(face, scripts):
 
 
 def subset(face, codes, name):
-    samples = GROUPS[name][1] + RUN_SAMPLES.get(name, [])
-    codes = codes | set(map(ord, RUN_PUNCTUATION.get(name, "")))
+    samples = WEB_GROUPS[name][1] + RUN_SAMPLES.get(name, [])
+    codes = codes | set(map(ord, EXPANDED_RUN_PUNCTUATION.get(name, "")))
+    if name == "latin-cyrillic" and 0x018F in codes:
+        samples += [("az", "Azərbaycan"), ("vi", "Tiếng Việt"), ("yo", "ọmọ"), ("ha", "ƙasa")]
+    if name == "arabic-thaana" and 0x0695 in codes:
+        samples += [("fa", "خانۀ من"), ("ckb", "سڵاو ڕۆژ باش"), ("ug", "ئۇيغۇرچە"),
+                    ("ps", "پښتو ژبه"), ("sd", "سنڌي ٻولي")]
+    if name == "myanmar" and face.get_name(5) in {"Version 2.102", "Version 2.104", *EXPANDED_NAMES}:
+        codes = codes | (MYANMAR_SIGNS & set(face.unicodes))
+        samples += MYANMAR_SAMPLES
+        if face.get_name(5) in {"Version 2.104", *EXPANDED_NAMES}:
+            samples += MYANMAR_NA_SAMPLES
     if name == "mongolian" and MONGOLIAN_PUNCTUATION.issubset(face.unicodes):
         codes = codes | MONGOLIAN_PUNCTUATION
         samples = samples + [("mn", "ᠨ ∙ ᠤᠴᠠᠷᠠᠯ ︵ᠮᠣᠩᠭᠣᠯ︶"), ("mnc", "︵ᠮᠠᠨᠵᡠ︶ ∙ ᡥᡝᡵᡤᡝᠨ")]
@@ -182,7 +242,7 @@ def subset(face, codes, name):
         # Latin and Cyrillic acronyms in an otherwise Mongolian paragraph.
         scripts.add("mong")
         samples = samples + [("mn", " ︵∙︶ "), ("mnc", " ︵∙︶ "), ("mn", "ODIHR︶"), ("mn", "МУИС︶")]
-    for sc in GROUPS[name][0].split():
+    for sc in WEB_GROUPS[name][0].split():
         scripts.update(ot_tags_from_script(sc))
     request.layout_script_tag_set.clear()
     request.layout_script_tag_set.update(sorted(int.from_bytes(tag.encode(), "big") for tag in scripts))
@@ -250,7 +310,9 @@ def web_files(fonts, common):
         face = hb.Face(path.read_bytes())
         codes = set(face.unicodes)
         groups = web_partition(codes)
-        require(set(groups) == set(GROUPS), f"Expected full multilingual source in {path}")
+        expanded = face.get_name(5) in EXPANDED_NAMES
+        expected = WEB_GROUPS if expanded else GROUPS
+        require(set(groups) == set(expected), f"Expected full multilingual source in {path}")
         # Shared cmap entries alone cannot prevent a browser from splitting
         # a suffix or assigning the end of an acronym to the wrong face.
         require(0x202F in groups["mongolian"] and
@@ -265,7 +327,7 @@ def web_files(fonts, common):
             rel = f"fonts/Sora-{name}-{style}.woff2"
             contents[rel] = subset(face, primary | (codes & SHARED), name)
             print(f"{rel}: {len(primary)} code points, {len(contents[rel])} bytes", flush=True)
-            rules.append(f"""/* {GROUPS[name][0]} */
+            rules.append(f"""/* {WEB_GROUPS[name][0]} */
 @font-face {{
   font-family: "Sora";
   font-style: {style};
@@ -275,7 +337,9 @@ def web_files(fonts, common):
   unicode-range: {ranges(css_codes(name, primary))};
 }}
 """)
-    contents["sora.css"] = "\n".join(rules).encode() + language_stylesheet(RUN_PUNCTUATION)
+    families = EXPANDED_MARK_FAMILIES if expanded else MARK_FAMILIES
+    punctuation = EXPANDED_RUN_PUNCTUATION if expanded else RUN_PUNCTUATION
+    contents["sora.css"] = "\n".join(rules).encode() + language_stylesheet(punctuation, families)
     contents["README.txt"] = f"""Sora Multilingual for the web
 
 Keep sora.css, fonts/ and OFL.txt together. In your page head use
@@ -294,7 +358,7 @@ Use one main Sora stylesheet at a time. For offline apps or pages that use
 most scripts together, the Multilingual Variable ZIP also includes two
 complete WOFF2 files.
 """.encode()
-    add_mark_styles(contents)
+    add_mark_styles(contents, families)
     contents["README.txt"] += BILINGUAL
     return contents
 

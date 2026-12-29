@@ -4,9 +4,11 @@
 
 Soramitsu commissioned Barnbrook to design Sora for the [SORA](https://sora.org/) project and released the typeface as open source. Jonathan Barnbrook and Julián Moncada designed this sans serif for user interfaces. Its name means sky in Japanese. A tall x-height, generous counters and details drawn from early screen typography give Sora its character.
 
-**Sora Multilingual 2.100 is the main production release.** The family covers 4,349 Unicode characters across [19 scripts](documentation/Building.md#multilingual-release), with eight weights, matching italics and two variable fonts. Try Khmer, [Georgian](docs/index.html?lang=ka), Ukrainian, Kazakh and [Bashkir](docs/index.html?lang=ba) in the same fonts.
+**[Sora 2.202](https://github.com/sora-xor/sora-font/releases/tag/v2.202) is the current release.** It covers 5,756 characters across 29 script tags, adding Vietnamese, Greek, Lao, Sorani Kurdish, Uyghur and eight South Asian scripts to the languages below. [Download the variable fonts](https://github.com/sora-xor/sora-font/releases/download/v2.202/Sora-2.202-Variable.zip) or read [what is new](documentation/Coverage-2.202.md).
 
-The current release corrects Khmer and Bengali spacing at punctuation, Latin accents, Armenian raised signs and Arabic and Devanagari vowel placement. It also restores localized forms and keeps surrounding numbers unchanged when fractions are enabled. Replace older copies of Sora 2.100 before installing these fonts.
+**This repository’s [fonts](fonts/) folder holds Sora Multilingual 2.100.** That version covers 4,349 Unicode characters across [19 scripts](documentation/Building.md#multilingual-release), with eight weights, matching italics and two variable fonts. Try Khmer, [Georgian](docs/index.html?lang=ka), Ukrainian, Kazakh and [Bashkir](docs/index.html?lang=ba) in the same fonts.
+
+Version 2.100 corrects Khmer and Bengali spacing at punctuation, Latin accents, Armenian raised signs and Arabic and Devanagari vowel placement. It also restores localized forms and keeps surrounding numbers unchanged when fractions are enabled. Replace older copies of Sora 2.100 before installing these fonts.
 
 ## Try Sora
 

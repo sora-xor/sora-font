@@ -11,6 +11,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
 from check import ROOT, files, load_font, require
+from extensions.main_layout import has_language_sets
 from metadata import WEIGHTS
 from package_multilingual import REPERTOIRE, SCRIPTS
 
@@ -92,6 +93,26 @@ def check_figures(font, repertoire):
                 f"Missing tabular alternate for U+{cp:04X}")
 
 
+def check_language_sets(font):
+    """Check the fallback when the shaper gives the font default Latin."""
+    def run(lang, text, **features):
+        return [(g.codepoint, p.x_advance, p.x_offset, p.y_offset)
+                for g, p in shape(font, lang, text, **features)]
+
+    # Both strings include fi and cedillas. Each set must leave the other
+    # language's distinguishing forms alone, even with ss01 enabled.
+    for text in ("ŞşŢţ ȘșȚț Iıİi fi film affix", "S\u0327s\u0327T\u0327t\u0327 fi"):
+        for tag, lang in (("ss02", "crh"), ("ss03", "mo")):
+            for alternate in (False, True):
+                expected = run(lang, text, ss01=alternate)
+                require(expected != run("und", text, ss01=alternate),
+                        f"Missing automatic forms for {lang}")
+                for requested in ("und", "en", lang):
+                    actual = run(requested, text, ss01=alternate, **{tag: True})
+                    require(actual == expected,
+                            f"Unexpected {tag} shaping for {requested} with ss01={alternate}")
+
+
 def check_setting(font, repertoire):
     for lang, text, i, j in CASES:
         clearance(placed(font, [(lang, text)]), i, j, text)
@@ -121,12 +142,14 @@ def check_setting(font, repertoire):
                 "Fraction feature changes unrelated year")
 
 
-def check_one(path, weight):
+def check_one(path, weight, *, require_language_sets=False):
     font = load_font(path)
     repertoire = set(font.face.unicodes)
     with TTFont(path, lazy=True) as tt:
         require(tt["name"].getBestFamilyName() == "Sora", "Unexpected family")
         scripts = set(tt["meta"].data["slng"].split(", "))
+        sets = has_language_sets(tt)
+        require(sets or not require_language_sets, f"Missing ss02 and ss03 in {path.name}")
     require(SCRIPTS <= scripts, f"{path.name} is missing {sorted(SCRIPTS - scripts)}")
     require(REPERTOIRE <= repertoire, f"{path.name} lacks {sorted(REPERTOIRE - repertoire)[:8]}")
     weights = [weight] if weight else list(WEIGHTS) + [375, 625]
@@ -135,6 +158,8 @@ def check_one(path, weight):
             font.set_variations({"wght": w})
         try:
             check_setting(font, repertoire)
+            if sets:
+                check_language_sets(font)
         except Exception as exc:
             raise ValueError(f"{path.name} at {w} — {exc}") from exc
     return dict(sha256=sha256(path.read_bytes()).hexdigest(), weights=weights,
@@ -145,8 +170,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fonts", type=Path, default=ROOT / "fonts")
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--require-language-sets", action="store_true",
+                        help="Require the named ss02 and ss03 controls on every face")
     args = parser.parse_args()
-    results = {str(rel): check_one(args.fonts / rel, w) for rel, _, w in files()}
+    results = {str(rel): check_one(args.fonts / rel, w, require_language_sets=args.require_language_sets)
+               for rel, _, w in files()}
     if args.report:
         args.report.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     print(f"Correctness checks passed on {len(results)} files, "

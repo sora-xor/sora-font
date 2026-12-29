@@ -23,7 +23,11 @@ from fontTools.ttLib.tables.ttProgram import Program
 WEIGHTS = dict(zip(range(100, 801, 100),
                    ("Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold")))
 VERSION = "2.100"
-URDU_VERSION = "2.102"
+MULTILINGUAL_VERSION = "2.104"
+EXPANDED_VERSION = "2.202"
+EXPANDED_VERSIONS = ("2.200", "2.201", EXPANDED_VERSION)
+MULTILINGUAL_VERSIONS = (VERSION, "2.102", MULTILINGUAL_VERSION, *EXPANDED_VERSIONS)
+URDU_VERSION = "2.104"
 # Space for the joined run, including stacked damma and low kasratan, plus
 # a little clearance for integer pixel rounding at small text sizes.
 URDU_ASCENT, URDU_DESCENT = 1820, 680
@@ -80,8 +84,24 @@ def add_stat(font, italic, weight=None):
     buildStatTable(font, axes, elidedFallbackName="Regular", macNames=False)
 
 
-def finish(font, weight, italic, family_name="Sora"):
+def is_multilingual(codes):
+    """Identify the full edition without changing core or companion versions."""
+    return {0x12000, 0x1000, 0x1780}.issubset(codes)
+
+
+def multilingual_version(font):
+    """Read one supported revision before checking the whole input family against it."""
+    revision = f"{font['head'].fontRevision:.3f}"
+    if revision not in MULTILINGUAL_VERSIONS:
+        raise ValueError(f"Unsupported Sora Multilingual revision {revision}")
+    return revision
+
+
+def finish(font, weight, italic, family_name="Sora", *, mongolian_text=False):
     version = URDU_VERSION if family_name == "Sora Urdu" else VERSION
+    multilingual = family_name == "Sora" and is_multilingual(font.getBestCmap())
+    if multilingual:
+        version = MULTILINGUAL_VERSION
     variable = "fvar" in font
     names = font["name"]
     # Keep one source for legacy (RIBBI) and typographic family names.
@@ -186,6 +206,17 @@ def finish(font, weight, italic, family_name="Sora"):
     if tibetan:
         scripts += ", Tibt"
     font["meta"].data = {"dlng": "Latn, Cyrl", "slng": scripts}
+    if family_name == "Sora Urdu":
+        font["meta"].data["dlng"] = "Arab, Latn, Cyrl"
+        # U+2011 uses the existing hyphen drawing. Line breaking depends
+        # on the character in the text, so no new glyph is needed.
+        for table in font["cmap"].tables:
+            if table.isUnicode() and 0x002D in table.cmap:
+                table.cmap[0x2011] = table.cmap[0x002D]
+                # PowerPoint may display fallback labels for bidi isolates.
+                # Direction is determined from text before glyph selection.
+                for control in range(0x2066, 0x206A):
+                    table.cmap[control] = table.cmap[0x200E]
     os2.fsSelection = 0x80 | (0x20 if weight == 700 else 0 if italic else 0x40) | int(italic)
     # Stacks reach 630 units below the baseline in Myanmar and 577 in
     # Tibetan. Allow room above for upper vowels on the following line.
@@ -211,6 +242,9 @@ def finish(font, weight, italic, family_name="Sora"):
         line_metrics = (URDU_ASCENT, -URDU_DESCENT, 0)
     os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = line_metrics
     os2.usWinAscent, os2.usWinDescent = 1220, 320
+    if mongolian_text:
+        # Allow for the lowered Ali Gali sign without changing line spacing.
+        os2.usWinDescent = 530
     if thai:
         os2.usWinDescent = 480
     if bengali or khmer or burmese or tibetan:
@@ -226,6 +260,10 @@ def finish(font, weight, italic, family_name="Sora"):
         # it can reach 1741 units, beyond the unpositioned glyph bounds.
         os2.usWinAscent = max(os2.usWinAscent, 1760)
         os2.usWinDescent = max(os2.usWinDescent, 640)
+    if 0x0695 in font.getBestCmap():
+        # ExtraBold kasratan below the V of ڕ reaches -759. Only the
+        # expanded compact Arabic editions need additional clipping room.
+        os2.usWinDescent = max(os2.usWinDescent, 800)
     if family_name == "Sora Urdu":
         os2.usWinAscent, os2.usWinDescent = URDU_ASCENT, URDU_DESCENT
     if devanagari:
@@ -247,6 +285,8 @@ def finish(font, weight, italic, family_name="Sora"):
         cff.fontNames[0] = ps
         top = cff.topDictIndex[0]
         top.FullName, top.FamilyName, top.Weight = family[4], family_name, WEIGHTS[weight]
+        if family_name == "Sora Urdu" or multilingual:
+            top.version = version
         if bengali:
             years = "2022, 2023, 2025" if mongolian else "2022, 2025"
             top.Copyright = f"Copyright 2019 The Sora Project Authors. Copyright {years} The Noto Project Authors."

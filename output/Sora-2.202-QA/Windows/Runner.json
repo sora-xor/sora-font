@@ -1,0 +1,30 @@
+{
+  "targets": {
+    "ARM64": "aarch64-windows-gnu",
+    "x64": "x86_64-windows-gnu"
+  },
+  "zig": "0.17.1",
+  "isolation": "QEMU with Hypervisor.framework (ARM64) or TCG (x64), one virtual CPU, 2048 MiB RAM per guest, no network adapters",
+  "compiled": {
+    "ARM64": {
+      "coverage.exe": "48bebda478174cbfb53a84b2ac549668a3e1704ccbfc74071d01443eb142c161",
+      "advances.exe": "2e6dcda4709d412f17385910e56217fa32464b949a6b3fb72ebac1985384bc54"
+    },
+    "x64": {
+      "coverage.exe": "4d7e125627b349e16d5b2e7aa3c8f8320509590825fbde301d196f97746a0458",
+      "advances.exe": "11fe708347fb5ddc94540d5a7e94d5be31a4b91901767dd30f174d8ad824522c"
+    }
+  },
+  "sources": {
+    "sources/qa/windows/spacing_directwrite.cpp": "70c719329732633ba1071bb81ef6e9484ff394dc50ce5ffa1a8ed78b9526dad7",
+    "sources/qa/windows/directwrite.h": "6fcff044db50b0c01d3798e638affb3d0757cff30b587e2226ca74b7ec3c550e",
+    "sources/qa/windows/spacing_directwrite.py": "2dd047e9bde7f8fddeee14ee1f39d9c8b624759508cad1b668ae0297ba58910f",
+    "sources/qa/coverage_windows/advances.cpp": "34c26a03ac39bc73b807b32e108839ede1c7b92b0d3c6cd3e70fc34e4b6dd439",
+    "sources/qa/coverage_windows/coverage.py": "d3726c9102aa129dad152569a992cf50d8c977be3b6339e2bfe43d05b0bbe633",
+    "sources/qa/coverage_windows/optional.py": "1121150f74d09240ca918b5b3e624e22339ab515fe17070e0a2cc0ff06c37012",
+    "sources/qa/coverage_windows/compare_architectures.py": "2bacb05e8e81c5546bb88873561f70835f81ea5fe5512ecdcc25d199f4d32feb",
+    "sources/check_mixed_signs.py": "d79a84193dd4a659a1ef954c3c5a0f6fd6f04c75ce0a6f2368ac83d232cbc9b7",
+    "sources/check_burmese.py": "49ff252da55b57a78b815bb191d813e5e73acd8bb7431a05b223399b150770e3",
+    "sources/check_coverage_macos.swift": "b8fb47a4546a913f5e7305993721980701777624372687d5b7a19383d50b972f"
+  }
+}

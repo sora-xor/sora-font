@@ -1,0 +1,251 @@
+{
+  "harfbuzz": "15.0.0",
+  "variable_weights": [
+    100,
+    125,
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425,
+    450,
+    475,
+    500,
+    525,
+    550,
+    575,
+    600,
+    625,
+    650,
+    675,
+    700,
+    725,
+    750,
+    775,
+    800
+  ],
+  "tabular": [
+    false,
+    true
+  ],
+  "sweep": "Additional split runs for every integer weight 100–800, using boxes and positioned ink.",
+  "variable_only": false,
+  "web_subsets": true,
+  "core_text": {
+    "macOS": "27.3.1",
+    "variable_weights": [
+      100,
+      400,
+      700,
+      800
+    ],
+    "tabular": false
+  },
+  "prefixes": [
+    "န့်",
+    "န့",
+    "စက္ကန့်",
+    "နှံ့",
+    "နွံ့",
+    "သူ့",
+    "ငွေ့",
+    "လှူ့",
+    "ငှူ့",
+    "ဟှူ့",
+    "ဏွ့"
+  ],
+  "signs": "꠸꠹",
+  "following_digits": "०१२३४५६७८९0123456789၀၁၂၃၄၅၆၇၈၉",
+  "spacing_controls": [
+    "န့် ",
+    "န့် ",
+    "န့် "
+  ],
+  "minimum_required_clearance": 24,
+  "synthetic": {
+    "prefixes": [
+      "န့",
+      "န့်"
+    ],
+    "overhangs": {
+      "greek": [
+        "Grek",
+        "Ϳϳϼ"
+      ],
+      "malayalam": [
+        "Mlym",
+        "ഽ൰"
+      ],
+      "lao": [
+        "Laoo",
+        "ງ"
+      ],
+      "mongolian": [
+        "Mong",
+        "ᢧ"
+      ]
+    },
+    "native_controls": " ကဉ၂၊။)",
+    "terminal_space": 0,
+    "tabular": false,
+    "variable_weights": "All integers 100–800 in HarfBuzz",
+    "checks": {
+      "native_controls": 59556,
+      "split": 39928,
+      "forced": 39928,
+      "split_web": 19628,
+      "core_text_adjacent": 560
+    }
+  },
+  "formatting": {
+    "prefixes": [
+      "န့",
+      "န့်"
+    ],
+    "following": "က ",
+    "checks": {
+      "isolated": 8508,
+      "harfbuzz_span": 17016,
+      "base_clearance": 8508,
+      "core_text_plain_and_opposite_slant": 384,
+      "core_text_opposite_slant_followers": 864
+    },
+    "extra_advance": 0,
+    "core_text_weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "scope": "Isolated advance equals nominal NA plus 104. Identical positions before an ordinary letter or space, including a span ending at the boundary.",
+    "core_text_followers": "Nine opposite-slant followers"
+  },
+  "cross_style": {
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "tolerance": 1,
+    "checks": 4608,
+    "contacts": 0,
+    "minimum_dot_clearance": 32,
+    "tightest": [
+      "န့ in Sora[wght].ttf at 700",
+      "ϳ in Sora-Italic[wght].ttf at 100"
+    ],
+    "scope": "Both variable TTFs, all pairs of named weights and slants. Both NA endings before each of the nine followers in its own script."
+  },
+  "screen": {
+    "prefix": "န့်",
+    "tolerance": 1,
+    "contacts": 0,
+    "checks": {
+      "Sora[wght].ttf": {
+        "100": 4612,
+        "400": 4612,
+        "800": 4612
+      },
+      "Sora-Italic[wght].ttf": {
+        "100": 4612,
+        "400": 4612,
+        "800": 4612
+      }
+    },
+    "scope": "Separate LTR letters, numbers, punctuation and symbols shaping to one positive-width glyph. Only the ink of the Burmese lower dot is tested."
+  },
+  "units_per_em": 1000,
+  "checks": {
+    "sweep": 123376,
+    "split": 7216,
+    "adjacent": 7216,
+    "spaced": 1968,
+    "following_digit": 24320,
+    "sweep_web": 61688,
+    "split_web": 2552,
+    "core_text_adjacent": 880
+  },
+  "contacts": 0,
+  "sha256": {
+    "Web/fonts/Sora-greek-italic.woff2": "ea35ce6f5c46013146996ca019154bdc98194b7c7fa50beff1781353e1deb62e",
+    "Web/fonts/Sora-greek-normal.woff2": "29fb774ba3c829ca56b3be104a44f4161bf7501fb587ef5617fd30c027482f11",
+    "Web/fonts/Sora-indic-italic.woff2": "e534bf93e09c94e2938b2eeb1804477bd8be55652b17eb05a21ff00d4cdf1bde",
+    "Web/fonts/Sora-indic-normal.woff2": "b2997dba127c827756fd566aa8a94d776006e2f43d6ac3f02e4a12d8517f7080",
+    "Web/fonts/Sora-lao-italic.woff2": "8d909ce7d9cb56caae172805c16fea4d2078003656f3dc22976c347efd5c708d",
+    "Web/fonts/Sora-lao-normal.woff2": "fd9e1ac88eea9d1da02676d5c3a3a9890411ad15c2a50a9302c3f7c78723a287",
+    "Web/fonts/Sora-malayalam-italic.woff2": "4af02cf3f4bbfc5de64ade03ce7e122f47257f1e5e3a574137457de5d807919a",
+    "Web/fonts/Sora-malayalam-normal.woff2": "c37cbbd01c645735b85c20b1d41289e185d768152f8f7253991152e1a87a27d2",
+    "Web/fonts/Sora-mongolian-italic.woff2": "9a065fde769f66779b7e31c76bf37197bebc7a069192716e5ef9533231b9dad5",
+    "Web/fonts/Sora-mongolian-normal.woff2": "2c8d6b7280e9db28471445923f7e51478ee3d3f51745795a575211f3aad8771c",
+    "Web/fonts/Sora-myanmar-italic.woff2": "2d4834aae429d14031f809c71899aefdbcf5cb6dfdf9c5f862b591f5aa8bc607",
+    "Web/fonts/Sora-myanmar-normal.woff2": "f6fadd64b1b68b5aaad8e7565a6c5d2b2b22d074dc74871b1585c260452024eb",
+    "fonts/otf/Sora-Bold.otf": "cc2df5941e851372481fc0a34869521f5d05637a85a702ab9214d5ad3f58166a",
+    "fonts/otf/Sora-BoldItalic.otf": "a61f6d77226be2561016dfb42270fa776a68fccf4486ca7fd0caa28aa5fe8f10",
+    "fonts/otf/Sora-ExtraBold.otf": "95fb687d5c3f35a2693f261f0d6732b9a8111854d6e95de21e983f8dbe7acd7b",
+    "fonts/otf/Sora-ExtraBoldItalic.otf": "cf304717eef6a603d359ef996aa763b2d4a8e8d1842e409579389a3ffa45387d",
+    "fonts/otf/Sora-ExtraLight.otf": "9a9cbebe1083be41800ae1d122cf169ac187710ecc8e996ef6b9e8387d88b0c8",
+    "fonts/otf/Sora-ExtraLightItalic.otf": "64f9beb21846a7c013ffaf7fbfbaf388dac99c254411546134ac461b34e6aaf1",
+    "fonts/otf/Sora-Italic.otf": "66583f10ec07e34264f69da1116244cf1bc445d335d5a832da30e51f05b44936",
+    "fonts/otf/Sora-Light.otf": "6fc99e19e39ff60aafefef78e6571ee2548413e79b4e9c1ce446e08acf928414",
+    "fonts/otf/Sora-LightItalic.otf": "439dd929e8a522086b28b1b41dda486d6c524e2c75b6cc41994b39c871a5556d",
+    "fonts/otf/Sora-Medium.otf": "2ed3208b6cb334bf2a0c170c012455508174b0c456a5ae39cb8bb210f04950b5",
+    "fonts/otf/Sora-MediumItalic.otf": "9704c8fd1986f95e575ea044eedaa6e842e4f00386c42b963dac4df5639915b2",
+    "fonts/otf/Sora-Regular.otf": "7dc205a5b28814e2f8008ab493b242dba35b2983cecf3c0444b7c11484c56199",
+    "fonts/otf/Sora-SemiBold.otf": "f162ffcade320bbf112a996f42ee70182c41ef133b5003751bc8812f8972f556",
+    "fonts/otf/Sora-SemiBoldItalic.otf": "d61416409ac1c8fe6d70416e026598a589368a96012e5d4eece4c3725007fb60",
+    "fonts/otf/Sora-Thin.otf": "8b81facc62a8130ab517e8eb7720c5b6e111db673a976294d2b0d6d168e944cb",
+    "fonts/otf/Sora-ThinItalic.otf": "16528438b9eeb5b06e53b79bb3a99692566e59de76936923d9790bb2f99478ee",
+    "fonts/ttf/Sora-Bold.ttf": "e1435308d328bd936cf4331b17f1200b247cb03773e7e87212aec13a4e1d0703",
+    "fonts/ttf/Sora-BoldItalic.ttf": "dca7e071f06f112980e126e3beb3680f28b059300c49feb341473ec6cc55ce01",
+    "fonts/ttf/Sora-ExtraBold.ttf": "b7819610d7d7c455826a5caa08696fbdc1bbbc006c7566cc2fc559349e7fa135",
+    "fonts/ttf/Sora-ExtraBoldItalic.ttf": "9a53ab84c5a0f38d0f14b67cfbe82f396b3b014d7f4574f8509ee1ad00ed35ff",
+    "fonts/ttf/Sora-ExtraLight.ttf": "2e9c1c848e5ff8ce205eca1c207699d4a7b01955a15b6ae5cd26c9e09e449dce",
+    "fonts/ttf/Sora-ExtraLightItalic.ttf": "336b7269a7c9d2d3ca095eafacb1f0b6da93910962b98f12acb6321e83be4fc6",
+    "fonts/ttf/Sora-Italic.ttf": "2de5201fde66e0252c2d9b7fc4707a563806f2c36e581467440b280494d0b72f",
+    "fonts/ttf/Sora-Light.ttf": "fcea334cfdbfb2e87314b99912f8068798a74ceb05fde67e69a8a26a2499fb9e",
+    "fonts/ttf/Sora-LightItalic.ttf": "5c44cfbb474c7973df5f64faef43f137df24abef9b79db3c6011596cf6b6e80f",
+    "fonts/ttf/Sora-Medium.ttf": "a9b87f191634ef66650939e8af86c3a6129e3e104a1dbb340594ba768ee7d396",
+    "fonts/ttf/Sora-MediumItalic.ttf": "266c312d93e58ffad1c15a3cfc2a8c35e73e38670dbb777498cc92aa69cd1c8f",
+    "fonts/ttf/Sora-Regular.ttf": "80978806ab5b19594e96596cbe8395216b40f5a634f07ab6c6382c7d57eaf6da",
+    "fonts/ttf/Sora-SemiBold.ttf": "ad075ac4d86a5bb201aaa62fc4c4fbd9b44d822fff8bfd1303cb1373c01d6b9c",
+    "fonts/ttf/Sora-SemiBoldItalic.ttf": "9115d3f15a75ce0f169f4311023476e59d85ea20b58ce8eede09ba3787cf5fe2",
+    "fonts/ttf/Sora-Thin.ttf": "23caa809d65d825610383b57f588e0204e2e10c1d45f97c7a564c47ae8b23617",
+    "fonts/ttf/Sora-ThinItalic.ttf": "4dc9dc4eb4244ba72bb050a5d7a2feb229179f9124aa97929be829bf72acff59",
+    "fonts/variable/Sora-Italic[wght].ttf": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+    "fonts/variable/Sora[wght].ttf": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+    "fonts/woff2/Sora-Bold.woff2": "52ae379698a3e9352fdc53eb62a7352e485bc8d73edcdea54c4cd4bf1fcf0122",
+    "fonts/woff2/Sora-BoldItalic.woff2": "f192ae73c4b5c351176b60558d72afb2b004ef3ab90d9cadd4abdca1b816478f",
+    "fonts/woff2/Sora-ExtraBold.woff2": "34f22d2a95ef03a4b420c15666605bb29d14b1dd444cde6d706d0e901794304b",
+    "fonts/woff2/Sora-ExtraBoldItalic.woff2": "c7579c4d5623a2f92b3969dcd584ef5c1fed1fec01534a8ceb18bca4d60ca063",
+    "fonts/woff2/Sora-ExtraLight.woff2": "e0bb05a94adf3fd8339834ad1cf19610227c70c6d9624bd4269822edabd14d88",
+    "fonts/woff2/Sora-ExtraLightItalic.woff2": "30a8e76344017dac793ed0e292fca560774aec1274f7291bd215eb62742b2425",
+    "fonts/woff2/Sora-Italic.woff2": "b90db5e573ae3c95bc25b3efe8847c6e2deaab684f9f4db0cde38acc8a71023f",
+    "fonts/woff2/Sora-Italic[wght].woff2": "a1adf017fa8e8c0a221ea8325a760a451720b19f8bc3f101cd3a0c6644a15067",
+    "fonts/woff2/Sora-Light.woff2": "a91423e6a7167e68e204698ebca17f2eb510790d06abf2b1ca38a38cfc8d84f8",
+    "fonts/woff2/Sora-LightItalic.woff2": "5ba2f0af9cf815e21669f5ba86771a83a7cababd27f11acaca153c2ab12579e5",
+    "fonts/woff2/Sora-Medium.woff2": "d4a010019c5674edcd2f7a839d685866a58c95bf3f57461c4a9f55fc982db7b6",
+    "fonts/woff2/Sora-MediumItalic.woff2": "983ce26742d097c5b163d0df24447c8befee96619ff4e67d00b0e4e6a90f60ac",
+    "fonts/woff2/Sora-Regular.woff2": "558c0519e53476216ee92a868ec6e880ce04a99de5fa72b6e1e6c589d1cf60c2",
+    "fonts/woff2/Sora-SemiBold.woff2": "e608ecbbe6a82884debf6effd3375a13de6b278502854832594b3c68fcd001d6",
+    "fonts/woff2/Sora-SemiBoldItalic.woff2": "b85e2a4f7eb34872e9f2a4e4c7941e91cb079a46ebbfe59eefd0a5077a56d0a2",
+    "fonts/woff2/Sora-Thin.woff2": "c176b17d0140fb53cf4dba5bedb6751c4e3171c912042486033700dde0a9fee9",
+    "fonts/woff2/Sora-ThinItalic.woff2": "559b7aca877d9f002cadbc19fc26a9a400e5e30bb41e97bb171d182b7703b9db",
+    "fonts/woff2/Sora[wght].woff2": "907be88a51b2b27b13858653b721de798481dd7a291b79f2d0a66406f35bf1ed"
+  }
+}

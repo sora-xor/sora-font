@@ -43,14 +43,14 @@ def name_family(font, source):
         names.setName(text, key, 3, 1, 0x409)
 
 
-def build_font(base, source_path, italic):
+def build_font(base, source_path, italic, *, expanded=False):
     # Reopen the completed Sora binary so adding tens of thousands of glyphs
     # cannot alter the core family or its static builds.
     font = TTFont(base, recalcTimestamp=False)
     font["meta"].data = {"dlng": "Jpan, Latn, Cyrl", "slng": "Jpan, Hani, Hira, Kana, Latn, Cyrl"}
     with TTFont(source_path, lazy=True) as source:
         name_family(font, source)
-        japanese.extend(font, source, italic)
+        japanese.extend(font, source, italic, expanded=expanded)
     return font
 
 

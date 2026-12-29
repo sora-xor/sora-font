@@ -1,0 +1,408 @@
+{
+  "reference": "Sora-2.200",
+  "release": "Sora-2.202",
+  "harfbuzz": "15.0.0",
+  "scope": "Nominal horizontal advances per mapped code point, before shaping.",
+  "variable_weights": [
+    100,
+    800
+  ],
+  "step": 1,
+  "units_per_em": 1000,
+  "previous_codepoints": 5750,
+  "added": [
+    "U+019F",
+    "U+01CF",
+    "U+01D0",
+    "U+01D1",
+    "U+01D2",
+    "U+0275"
+  ],
+  "corrected_masters": [
+    100,
+    400,
+    800
+  ],
+  "corrected_advances": {
+    "U+A838": [
+      595,
+      650,
+      756
+    ],
+    "U+A839": [
+      638,
+      677,
+      752
+    ]
+  },
+  "comparisons": 16399000,
+  "unchanged": 16393296,
+  "corrected": 5704,
+  "unexpected_changes": 0,
+  "files": {
+    "fonts/variable/Sora[wght].ttf": {
+      "reference_sha256": "5e8d43444da2cf1db06f3208fa9b5260b117bc8c8610b2b1093b97729f0601a8",
+      "sha256": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+      "weights": 701,
+      "unchanged": 4029348,
+      "corrected": 1402
+    },
+    "fonts/woff2/Sora[wght].woff2": {
+      "reference_sha256": "63ef099d073b142b4472a9b300c9aec748f583a3b896cf496e3fb6ea9eef6362",
+      "sha256": "907be88a51b2b27b13858653b721de798481dd7a291b79f2d0a66406f35bf1ed",
+      "weights": 701,
+      "unchanged": 4029348,
+      "corrected": 1402
+    },
+    "fonts/ttf/Sora-Thin.ttf": {
+      "reference_sha256": "c4fe67acdb5dd539eedf6592c6e5694725695609f05b437fc28c7986995fcbaf",
+      "sha256": "23caa809d65d825610383b57f588e0204e2e10c1d45f97c7a564c47ae8b23617",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Thin.otf": {
+      "reference_sha256": "fe7aae1b3ad8295e48f2b693f2d770466d4b62134a5cb0084df7b7f4300d4a69",
+      "sha256": "8b81facc62a8130ab517e8eb7720c5b6e111db673a976294d2b0d6d168e944cb",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Thin.woff2": {
+      "reference_sha256": "51088ef5d4bfb1da4fe2ecd215e626556ea9c91a20de30c29d5f0dcfd850b594",
+      "sha256": "c176b17d0140fb53cf4dba5bedb6751c4e3171c912042486033700dde0a9fee9",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-ExtraLight.ttf": {
+      "reference_sha256": "85c3e12d37f0dd4fe9c7833c4d1f2e78ddf909f87dbbb50b5b788f56c98416ba",
+      "sha256": "2e9c1c848e5ff8ce205eca1c207699d4a7b01955a15b6ae5cd26c9e09e449dce",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-ExtraLight.otf": {
+      "reference_sha256": "f5768c6458cad45d90bc100c8c039da498742d7af1a5c2f9e4d91329143d7284",
+      "sha256": "9a9cbebe1083be41800ae1d122cf169ac187710ecc8e996ef6b9e8387d88b0c8",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-ExtraLight.woff2": {
+      "reference_sha256": "b0dc5d1496481a25f672282272ae044c3628d3e6feea4cca37a54db54bb90b86",
+      "sha256": "e0bb05a94adf3fd8339834ad1cf19610227c70c6d9624bd4269822edabd14d88",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-Light.ttf": {
+      "reference_sha256": "ea73822dd8fbfd8a1b4e8b4fb74430d4c38b729ed36372b7b6e713b6a2cbd6f1",
+      "sha256": "fcea334cfdbfb2e87314b99912f8068798a74ceb05fde67e69a8a26a2499fb9e",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Light.otf": {
+      "reference_sha256": "99139708bef68008ce11f3b504948f449a0cadc63b31ff6b7ae17e0543f4c179",
+      "sha256": "6fc99e19e39ff60aafefef78e6571ee2548413e79b4e9c1ce446e08acf928414",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Light.woff2": {
+      "reference_sha256": "e7eb742169adfcabaa7a10cee8cad4adcca97b8f182fc9b0b306fb7a8fd711c1",
+      "sha256": "a91423e6a7167e68e204698ebca17f2eb510790d06abf2b1ca38a38cfc8d84f8",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-Regular.ttf": {
+      "reference_sha256": "40ba8e38e3bbea1b2cc382a8a4f0ec58ff03cdf4f84d9abd6bcb0c1e96a6b4f1",
+      "sha256": "80978806ab5b19594e96596cbe8395216b40f5a634f07ab6c6382c7d57eaf6da",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Regular.otf": {
+      "reference_sha256": "76ed4bd21999b60c628a7da95f7c1901d56a04d515c01fefccffb8758ae0b3dc",
+      "sha256": "7dc205a5b28814e2f8008ab493b242dba35b2983cecf3c0444b7c11484c56199",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Regular.woff2": {
+      "reference_sha256": "c6c32b0f6f608bd99b417c0d6c7c38d24960b0bfa7f9267371ffa4380271d856",
+      "sha256": "558c0519e53476216ee92a868ec6e880ce04a99de5fa72b6e1e6c589d1cf60c2",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-Medium.ttf": {
+      "reference_sha256": "903f1b34ae4c24326a3f92daab800785784b4f7379cbd3af5678a395aa1a385e",
+      "sha256": "a9b87f191634ef66650939e8af86c3a6129e3e104a1dbb340594ba768ee7d396",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Medium.otf": {
+      "reference_sha256": "9f046734ef29942fa65c9fc44a77389754d1a47a364ddcb226bf2dcd95f9cab7",
+      "sha256": "2ed3208b6cb334bf2a0c170c012455508174b0c456a5ae39cb8bb210f04950b5",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Medium.woff2": {
+      "reference_sha256": "83fcff6be76861c45684bce25b9602b99024f64bb817aa858ea49b8ba258eab2",
+      "sha256": "d4a010019c5674edcd2f7a839d685866a58c95bf3f57461c4a9f55fc982db7b6",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-SemiBold.ttf": {
+      "reference_sha256": "e7402e31500010cb2b059b2fc4dfcbee0714fae42039c1c0a7c6f081f26c8a98",
+      "sha256": "ad075ac4d86a5bb201aaa62fc4c4fbd9b44d822fff8bfd1303cb1373c01d6b9c",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-SemiBold.otf": {
+      "reference_sha256": "56e14decef6ff8dc16390f9fae903695dc61ab6975120444b763fe869509cce9",
+      "sha256": "f162ffcade320bbf112a996f42ee70182c41ef133b5003751bc8812f8972f556",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-SemiBold.woff2": {
+      "reference_sha256": "10121e1b036bfc69264076935e017368519b9865836915e1177c71078b49ec10",
+      "sha256": "e608ecbbe6a82884debf6effd3375a13de6b278502854832594b3c68fcd001d6",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-Bold.ttf": {
+      "reference_sha256": "0d6f67121b8f3d8d7bdd97597254906d14b881d9e22a445f9759b015a88e1846",
+      "sha256": "e1435308d328bd936cf4331b17f1200b247cb03773e7e87212aec13a4e1d0703",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Bold.otf": {
+      "reference_sha256": "8988946d675b5e03aa864acba2f434fa4d54ccd7147714c32509bb097c4ed205",
+      "sha256": "cc2df5941e851372481fc0a34869521f5d05637a85a702ab9214d5ad3f58166a",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Bold.woff2": {
+      "reference_sha256": "1790dcbe28e84009beaaa629edc09bda490e1a6f100af3e336a987b7dc85030a",
+      "sha256": "52ae379698a3e9352fdc53eb62a7352e485bc8d73edcdea54c4cd4bf1fcf0122",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-ExtraBold.ttf": {
+      "reference_sha256": "73e386f46e78b0710e9234700816aacbc786da0880cdc4698d0a234d78f6648d",
+      "sha256": "b7819610d7d7c455826a5caa08696fbdc1bbbc006c7566cc2fc559349e7fa135",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-ExtraBold.otf": {
+      "reference_sha256": "2eb9a00aa4ff2c1b1b355192a06628648d9d69bddbce59f194532273e1ffe7b2",
+      "sha256": "95fb687d5c3f35a2693f261f0d6732b9a8111854d6e95de21e983f8dbe7acd7b",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-ExtraBold.woff2": {
+      "reference_sha256": "e2df658fb77b51290a26a84ec33cd15d25305754455f299ef4144d4fc9149213",
+      "sha256": "34f22d2a95ef03a4b420c15666605bb29d14b1dd444cde6d706d0e901794304b",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/variable/Sora-Italic[wght].ttf": {
+      "reference_sha256": "8787e50a22d2ee68efa846c2ec7aed2a8cd59ecf750be8c0d58aa494ac13b8fe",
+      "sha256": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+      "weights": 701,
+      "unchanged": 4029348,
+      "corrected": 1402
+    },
+    "fonts/woff2/Sora-Italic[wght].woff2": {
+      "reference_sha256": "4c0ac76d50c23d7ba5853717662fd07ef3133c2c6eeb69f2140c86b27f1a442e",
+      "sha256": "a1adf017fa8e8c0a221ea8325a760a451720b19f8bc3f101cd3a0c6644a15067",
+      "weights": 701,
+      "unchanged": 4029348,
+      "corrected": 1402
+    },
+    "fonts/ttf/Sora-ThinItalic.ttf": {
+      "reference_sha256": "f533435cf28c0aab47b43c95ec23d6f760d7c00a4031906c7cce1cf810e393be",
+      "sha256": "4dc9dc4eb4244ba72bb050a5d7a2feb229179f9124aa97929be829bf72acff59",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-ThinItalic.otf": {
+      "reference_sha256": "2a909bb16399788d244e3e34b451308c42e3e129826869ec93e636d045a0b8ae",
+      "sha256": "16528438b9eeb5b06e53b79bb3a99692566e59de76936923d9790bb2f99478ee",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-ThinItalic.woff2": {
+      "reference_sha256": "8df135e5853179f69cacee31d68cdabbfb7cbd6d23f48f3a91fdc23f6d0eb7f6",
+      "sha256": "559b7aca877d9f002cadbc19fc26a9a400e5e30bb41e97bb171d182b7703b9db",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-ExtraLightItalic.ttf": {
+      "reference_sha256": "40e14d5cf6e9a3a24c5e3692f98c6be86450b2f098258744d92855ae15437c81",
+      "sha256": "336b7269a7c9d2d3ca095eafacb1f0b6da93910962b98f12acb6321e83be4fc6",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-ExtraLightItalic.otf": {
+      "reference_sha256": "2accac261384bf1bae3c3aea38e6b68d78a93ad9371dd48e0c2f25ddee7867d6",
+      "sha256": "64f9beb21846a7c013ffaf7fbfbaf388dac99c254411546134ac461b34e6aaf1",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-ExtraLightItalic.woff2": {
+      "reference_sha256": "36e46c6deff87e1c116114f58169f0aa9fd71d5db90baaa73eb61628bd5d36b4",
+      "sha256": "30a8e76344017dac793ed0e292fca560774aec1274f7291bd215eb62742b2425",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-LightItalic.ttf": {
+      "reference_sha256": "f51bb9cbd165349d88978e95b8537ae5e0f5d8200d98ab03dae0f421351eaa07",
+      "sha256": "5c44cfbb474c7973df5f64faef43f137df24abef9b79db3c6011596cf6b6e80f",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-LightItalic.otf": {
+      "reference_sha256": "df3909bd02fa380d58cd2e35af1953d256a14eb66fa42c81393c7107bb4d9eb1",
+      "sha256": "439dd929e8a522086b28b1b41dda486d6c524e2c75b6cc41994b39c871a5556d",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-LightItalic.woff2": {
+      "reference_sha256": "c27d075fac2921d5e551089e6d56261d009e39fd7f7fd8f462568bb63b6bd9ed",
+      "sha256": "5ba2f0af9cf815e21669f5ba86771a83a7cababd27f11acaca153c2ab12579e5",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-Italic.ttf": {
+      "reference_sha256": "62cd57a5170f5c782d5e5f076b8b84f1415455d82a22732de5dc0452bc638690",
+      "sha256": "2de5201fde66e0252c2d9b7fc4707a563806f2c36e581467440b280494d0b72f",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-Italic.otf": {
+      "reference_sha256": "3b2021cecae25acaf0eadc59d96ed41c4440a744d085d6aed1f0f8eb8e2328fd",
+      "sha256": "66583f10ec07e34264f69da1116244cf1bc445d335d5a832da30e51f05b44936",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-Italic.woff2": {
+      "reference_sha256": "58de992b45772639488d6a0c58eb29c5c4afd8fef15be3e1ced0ca884a227c2e",
+      "sha256": "b90db5e573ae3c95bc25b3efe8847c6e2deaab684f9f4db0cde38acc8a71023f",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-MediumItalic.ttf": {
+      "reference_sha256": "f85b6e7d1197fdab46ecd8fd5ba19c2d202e1deca917d59e9d1eb826f9a4699c",
+      "sha256": "266c312d93e58ffad1c15a3cfc2a8c35e73e38670dbb777498cc92aa69cd1c8f",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-MediumItalic.otf": {
+      "reference_sha256": "f8ebbecd0e366e21d6657dd67138b8abc2796064d64ea12b3df634a4b8435521",
+      "sha256": "9704c8fd1986f95e575ea044eedaa6e842e4f00386c42b963dac4df5639915b2",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-MediumItalic.woff2": {
+      "reference_sha256": "43ee57699a077d4b673b2a01d9d672d65c8bb1a08195126c36de4d5ff11b96e1",
+      "sha256": "983ce26742d097c5b163d0df24447c8befee96619ff4e67d00b0e4e6a90f60ac",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-SemiBoldItalic.ttf": {
+      "reference_sha256": "85d161663c85fbde0b70c33c56a0b12a47079feaf731b617f843994116c204f8",
+      "sha256": "9115d3f15a75ce0f169f4311023476e59d85ea20b58ce8eede09ba3787cf5fe2",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-SemiBoldItalic.otf": {
+      "reference_sha256": "b92d829feca710afd5b94ef91d050111355f65d5887e1f94c371e574c4c4685e",
+      "sha256": "d61416409ac1c8fe6d70416e026598a589368a96012e5d4eece4c3725007fb60",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-SemiBoldItalic.woff2": {
+      "reference_sha256": "7823e270ef84df7e62825d86e48180e60136facb6de6126386b55eb985abfc64",
+      "sha256": "b85e2a4f7eb34872e9f2a4e4c7941e91cb079a46ebbfe59eefd0a5077a56d0a2",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-BoldItalic.ttf": {
+      "reference_sha256": "b3b51c5a91aae7e1356118c37a8e9c50de51d88b978243d32552e5e972e541d5",
+      "sha256": "dca7e071f06f112980e126e3beb3680f28b059300c49feb341473ec6cc55ce01",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-BoldItalic.otf": {
+      "reference_sha256": "af8ef1dc20552477066ad99f2c0157d75e2613e3905e341e3d90dfa49be022ca",
+      "sha256": "a61f6d77226be2561016dfb42270fa776a68fccf4486ca7fd0caa28aa5fe8f10",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-BoldItalic.woff2": {
+      "reference_sha256": "92213fba753b7e9a96b3aa7d06908e16c2e0b9ecd43a493a44b751eaf6a8fe36",
+      "sha256": "f192ae73c4b5c351176b60558d72afb2b004ef3ab90d9cadd4abdca1b816478f",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/ttf/Sora-ExtraBoldItalic.ttf": {
+      "reference_sha256": "0e224d6ff111ff7a15d0aa1f779e5958330cf5981fbf3190871ccbc3ec7fbc49",
+      "sha256": "9a53ab84c5a0f38d0f14b67cfbe82f396b3b014d7f4574f8509ee1ad00ed35ff",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/otf/Sora-ExtraBoldItalic.otf": {
+      "reference_sha256": "dab46b34808c3ca4a3d8a31b56f95d9bb6c4900fa8c4349ea4e70769a675e270",
+      "sha256": "cf304717eef6a603d359ef996aa763b2d4a8e8d1842e409579389a3ffa45387d",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    },
+    "fonts/woff2/Sora-ExtraBoldItalic.woff2": {
+      "reference_sha256": "0ec510fce65605ad29fc67426b885e4fd08b2af24d56e1dbd1b0513289d2fdbd",
+      "sha256": "c7579c4d5623a2f92b3969dcd584ef5c1fed1fec01534a8ceb18bca4d60ca063",
+      "weights": 1,
+      "unchanged": 5748,
+      "corrected": 2
+    }
+  }
+}

@@ -5,10 +5,11 @@ into that em. Only jamo which occur together in a block get these forms.
 """
 
 from copy import copy, deepcopy
-from unicodedata import name
+from collections import defaultdict
+from unicodedata import name, normalize
 
 from fontTools.otlLib.builder import (
-    buildCoverage, buildLigatureSubstSubtable, buildLookup, buildSinglePosSubtable,
+    buildCoverage, buildLigatureSubstSubtable, buildLookup, buildMultipleSubstSubtable, buildSinglePosSubtable,
     buildSingleSubstSubtable, buildValue,
 )
 from fontTools.otlLib.maxContextCalc import maxCtxFont
@@ -150,6 +151,178 @@ def repertoire(cp):
             or 0xD7B0 <= cp <= 0xD7C6 or 0xD7CB <= cp <= 0xD7FB)
 
 
+def chain(action, current, before=(), after=(), components=()):
+    """A substitution guarded by adjacent glyphs, given in reading order."""
+    def coverage(group):
+        result = ot.Coverage()
+        result.glyphs = list(group)
+        return result
+
+    rule = ot.ChainContextSubst()
+    rule.Format = 3
+    rule.BacktrackCoverage = [coverage(group) for group in reversed(before)]
+    # A nested ligature must consume only input glyphs. DirectWrite
+    # rejects a substitution that crosses into the lookahead.
+    rule.InputCoverage = [coverage(group) for group in (current, *components)]
+    rule.LookAheadCoverage = [coverage(group) for group in after]
+    rule.BacktrackGlyphCount = len(before)
+    rule.InputGlyphCount = len(rule.InputCoverage)
+    rule.LookAheadGlyphCount = len(after)
+    record = ot.SubstLookupRecord()
+    record.SequenceIndex = 0
+    record.LookupListIndex = action
+    rule.SubstLookupRecord = [record]
+    rule.SubstCount = 1
+    return rule
+
+
+def move_internal_tones(lookups, cmap):
+    """Restore adjacency when DirectWrite puts a tone inside a leading cluster."""
+    leads = [g for cp, g in cmap.items() if 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97C]
+    following = [cmap[cp] for cp in range(0xAC00, 0xD7A4)] + leads
+    tones = [cmap[cp] for cp in (0x302E, 0x302F)]
+    # L + mark + L(VT) becomes mark + L + L(VT). A second pass
+    # handles a three-letter initial. Only consume an internal mark.
+    insert, remove = [], []
+    for tone in tones:
+        insert.append(chain(len(lookups), leads, after=[[tone], following]))
+        sub = buildMultipleSubstSubtable({g: [tone, g] for g in leads})
+        lookups.append(buildLookup([sub], table="GSUB"))
+        remove.append(chain(len(lookups), leads, before=[[tone]], components=[[tone]], after=[following]))
+        sub = buildLigatureSubstSubtable({(g, tone): g for g in leads})
+        lookups.append(buildLookup([sub], table="GSUB"))
+    start = len(lookups)
+    for rules in (insert, remove, insert, remove):
+        lookups.append(buildLookup(rules, table="GSUB"))
+    return list(range(start, len(lookups)))
+
+
+def native_blocks(lookups, cmap):
+    """Complete historical tone placement and modern composition in GSUB."""
+    def append(subtables, extension=False):
+        lookups.append(buildLookup(subtables, table="GSUB", extension=extension))
+        return len(lookups) - 1
+
+    leads = [g for cp, g in cmap.items() if 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97C]
+    # The modern vowels enter cmap before the U+1160 filler. Coverage
+    # tables must follow glyph order, which here is code point order.
+    vowels = [cmap[cp] for cp in (*range(0x1160, 0x11A8), *range(0xD7B0, 0xD7C7))]
+    finals = [g for cp, g in cmap.items() if 0x11A8 <= cp <= 0x11FF or 0xD7CB <= cp <= 0xD7FB]
+    tones = [cmap[0x302E], cmap[0x302F]]
+    circle = cmap[0x25CC]
+    # DirectWrite supplies (tone, dotted circle) after a decomposed
+    # sequence it could not classify. The cluster is now one L, V, T.
+    # Match a complete block before moving its tone into the first cell.
+    insert, remove = [], []
+    for tone in tones:
+        prefix = append([buildMultipleSubstSubtable({g: [tone, g] for g in leads})])
+        for middle in ([vowels, finals], [vowels]):
+            insert.append(chain(prefix, leads, after=[*middle, [tone], [circle]]))
+            remove.append(chain(len(lookups), middle[-1], before=[[tone], leads, *middle[:-1]],
+                                components=[[tone], [circle]]))
+        append([buildLigatureSubstSubtable({(g, tone, circle): g for g in vowels + finals})])
+    indices = [append(insert), append(remove)]
+
+    # Some engines pass modern letters through unchanged. Compose only
+    # modern syllables, after historical clusters have taken precedence.
+    closed = {}
+    opened = {}
+    for cp in range(0xAC00, 0xD7A4):
+        seq = tuple(cmap[ord(ch)] for ch in normalize("NFD", chr(cp)))
+        if len(seq) == 3:
+            closed[seq] = cmap[cp]
+        else:
+            opened[seq] = cmap[cp]
+    items = list(closed.items())
+    indices.append(append([buildLigatureSubstSubtable(dict(items[i:i+3024]))
+                           for i in range(0, len(items), 3024)], extension=True))
+    # An LV followed by an archaic final still needs all three positional
+    # drawings. Skip those open forms using a context with no actions.
+    skip = chain(0, leads, after=[vowels, finals])
+    skip.SubstLookupRecord = []
+    skip.SubstCount = 0
+    compose = append([buildLigatureSubstSubtable(opened)])
+    indices.append(append([skip, chain(compose, leads, components=[vowels])]))
+    return indices
+
+
+def prepare_clusters(lookups, cmap, clusters):
+    """Recover letters hidden by a shaper's early modern Hangul composition."""
+    def append(subtables, extension=False):
+        lookups.append(buildLookup(subtables, table="GSUB", extension=extension))
+        return len(lookups) - 1
+
+    # Index modern blocks by their first and last jamo. A leading pair
+    # can straddle L + LVT, a vowel pair LV + V, and a final pair LVT + T.
+    # Reopen a block only when its neighbours complete a supported cluster.
+    first, last = defaultdict(list), defaultdict(list)
+    parts = {}
+    for cp in range(0xAC00, 0xD7A4):
+        block = cmap[cp]
+        seq = [cmap[ord(ch)] for ch in normalize("NFD", chr(cp))]
+        first[seq[0]].append(block)
+        last[seq[-1]].append(block)
+        parts[block] = seq
+
+    # Each MultipleSubst subtable uses 16-bit offsets. Extension subtables
+    # keep all the sequences addressable even with 11,172 full syllables.
+    blocks = list(parts)
+    split = append([buildMultipleSubstSubtable({g: parts[g] for g in blocks[i:i + 4000]})
+                    for i in range(0, len(blocks), 4000)], extension=True)
+    rules = [chain(split, [cmap[cp] for cp in range(0xAC00, 0xD7A4, 28)],
+                   after=[[g for cp, g in cmap.items()
+                           if 0x11A8 <= cp <= 0x11FF or 0xD7CB <= cp <= 0xD7FB]])]
+    for seq in clusters:
+        if seq[-1] in first:
+            rules.append(chain(split, first[seq[-1]], before=[[g] for g in seq[:-1]]))
+        elif seq[0] in last:
+            rules.append(chain(split, last[seq[0]], after=[[g] for g in seq[1:]]))
+    reopen = append(rules)
+
+    # HarfBuzz supplies a dotted circle before a tone it has separated
+    # from a multi-letter vowel or final. Consume it only in that context,
+    # before the cluster ligatures erase the distinction from single jamo.
+    circle = cmap[0x25CC]
+    tones = [cmap[0x302E], cmap[0x302F]]
+    join = append([buildLigatureSubstSubtable({(circle, tone): tone for tone in tones})])
+    vowels = {g for cp, g in cmap.items() if 0x1160 <= cp <= 0x11A7 or 0xD7B0 <= cp <= 0xD7C6}
+    finals = [g for cp, g in cmap.items() if 0x11A8 <= cp <= 0x11FF or 0xD7CB <= cp <= 0xD7FB]
+    rules = []
+    for seq, target in clusters.items():
+        if target in vowels or target in finals:
+            context = [[g] for g in seq]
+            rules.append(chain(join, [circle], before=context, after=[tones]))
+            if target in vowels:
+                rules.append(chain(join, [circle], before=context + [finals], after=[tones]))
+    return [reopen, append(rules)]
+
+
+def position_clusters(lookups, active, filler):
+    """Position all parts even if a shaper never assigned a jamo feature mask."""
+    # The cluster ligature can inherit the mask of an isolated letter.
+    # Run the same positional choices in ccmp. Guard the vowel substitution
+    # with the positioned initial so a standalone vowel stays full-width.
+    initials = [filler]
+    for index in active["ljmo"]:
+        rule, = lookups[index].SubTable
+        action, = rule.SubstLookupRecord
+        sub, = lookups[action.LookupListIndex].SubTable
+        initials.extend(sub.mapping.values())
+    active["ccmp"].extend(active["ljmo"])
+    for index in active["vjmo"]:
+        rule, = lookups[index].SubTable
+        action, = rule.SubstLookupRecord
+        guarded = chain(action.LookupListIndex, rule.InputCoverage[0].glyphs, before=[initials],
+                        after=[c.glyphs for c in rule.LookAheadCoverage])
+        active["ccmp"].append(len(lookups))
+        lookups.append(buildLookup([guarded], table="GSUB"))
+    # GSUB runs in LookupList order. Place the final contexts after the
+    # guarded medials, reusing the existing substitution actions.
+    for index in active["tjmo"]:
+        active["ccmp"].append(len(lookups))
+        lookups.append(lookups[index])
+
+
 def extend(font, source, cmap, add, skew, bowls):
     src = source.getBestCmap()
     jamo = {g: cp for cp, g in src.items() if repertoire(cp)}
@@ -191,7 +364,10 @@ def extend(font, source, cmap, add, skew, bowls):
                     if lig.LigGlyph in base:
                         sequence = (first, *lig.Component)
                         clusters[tuple(base[g] for g in sequence)] = base[lig.LigGlyph]
-    active = {"ccmp": [lookup(buildLigatureSubstSubtable(clusters))]}
+    active = {"ccmp": move_internal_tones(lookups, cmap)}
+    active["ccmp"].extend(prepare_clusters(lookups, cmap, clusters))
+    active["ccmp"].append(lookup(buildLigatureSubstSubtable(clusters)))
+    active["ccmp"].extend(native_blocks(lookups, cmap))
     horizontal = set()
     closed_o = None
     for tag in ("ljmo", "vjmo", "tjmo"):
@@ -243,6 +419,13 @@ def extend(font, source, cmap, add, skew, bowls):
             for coverage in rule.InputCoverage + rule.LookAheadCoverage:
                 coverage.glyphs = [base[g] for g in coverage.glyphs]
             active[tag].append(lookup(rule))
+    position_clusters(lookups, active, cmap[0x115F])
+    # DirectWrite's Hangul path reorders marks to the left and omits
+    # GPOS. Supply spacing forms there. Shapers using standard required
+    # ligatures and mark positioning keep the logical, zero-width forms.
+    spacing = {cmap[cp]: f"uni{cp:04X}.spacing" for cp in (0x302E, 0x302F)}
+    active["ccmp"].append(lookup(buildSingleSubstSubtable(spacing)))
+    active["rlig"] = [lookup(buildSingleSubstSubtable({v: k for k, v in spacing.items()}))]
     register(table, active)
 
 
@@ -276,6 +459,22 @@ def register(table, active):
     sortFeatureList(table)
 
 
+def spacing_tones(font):
+    """Append left-side spacing variants without changing existing glyph IDs."""
+    cmap = font.getBestCmap()
+    glyf = font["glyf"]
+    variations = font["gvar"].variations
+    for cp in (0x302E, 0x302F):
+        origin, dest = cmap[cp], f"uni{cp:04X}.spacing"
+        glyph = deepcopy(glyf[origin])
+        glyph.coordinates.translate((1250, 0))
+        glyph.recalcBounds(glyf)
+        glyf[dest] = glyph
+        font["hmtx"][dest] = 250, glyph.xMin
+        variations[dest] = deepcopy(variations[origin])
+    font.setGlyphOrder(glyf.glyphOrder)
+
+
 def print_layout(font):
     """Preserve logical jamo order and identity in print and PDF output."""
     cmap = font.getBestCmap()
@@ -287,7 +486,7 @@ def print_layout(font):
     for lookup in font["GSUB"].table.LookupList.Lookup:
         for sub in lookup.SubTable:
             for base, dest in getattr(sub, "mapping", {}).items():
-                if base not in jamo:
+                if base not in jamo or not isinstance(dest, str):
                     continue
                 cp = jamo[base]
                 names[dest] = f"uni{cp:04X}.kr{font.getGlyphID(dest)}"
@@ -308,6 +507,7 @@ def print_layout(font):
         glyph.coordinates.translate((-1250, 0))
         glyph.recalcBounds(font["glyf"])
         font["hmtx"][g] = 0, glyph.xMin
+    spacing_tones(font)
 
     blocks = {cmap[cp] for cp in range(0xAC00, 0xD7A4)}
     table = font["GPOS"].table

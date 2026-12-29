@@ -1,12 +1,14 @@
 """Check GDEF, advances and invisible glyphs in Sora's multilingual fonts."""
 
 import argparse
+from functools import cache
 from pathlib import Path
 
 import uharfbuzz as hb
 from fontTools import unicodedata
 from fontTools.ttLib import TTFont
 
+from extensions.script_sources import SCRIPTS, source
 
 ROOT = Path(__file__).resolve().parent.parent
 # Check the encoded glyphs. Mongolian contextual substitutions can consume
@@ -41,12 +43,44 @@ def check_circle(tt, cmap, marks):
             yield f"U+{cp:04X} {glyph} has no dotted circle anchor"
 
 
+@cache
+def reference(italic):
+    """Read the class and zero width of each character in the pinned Noto sources."""
+    result = {}
+    for tag, (suffix, *_) in SCRIPTS.items():
+        font = source("-Italic" if tag == "Grek" and italic else suffix)
+        classes = font["GDEF"].table.GlyphClassDef.classDefs
+        result[tag] = {cp: (classes.get(name) == 3, font["hmtx"][name][0] == 0)
+                       for cp, name in font.getBestCmap().items()}
+    return result
+
+
+def check_adapted(tt, cmap, marks, upstream):
+    """Keep the mark behavior of the ten Noto scripts exactly as their designers set it.
+
+    Their shaping rules depend on wide marks and on spacing vowel signs in the
+    mark class, so the general rules for Sora's own scripts do not apply.
+    """
+    for cp, name in cmap.items():
+        tag = name.split(".")[0]
+        if tag in SCRIPTS:
+            actual = name in marks, tt["hmtx"][name][0] == 0
+            if actual != upstream[tag].get(cp):
+                yield f"U+{cp:04X} {name} differs from Noto Sans in GDEF class or zero width"
+
+
 def check_font(path, dotted_circle):
     with TTFont(path, lazy=True) as tt:
         cmap = tt.getBestCmap()
+        everything = cmap
         classes = tt["GDEF"].table.GlyphClassDef.classDefs
         marks = {g for g, c in classes.items() if c == 3}
         errors = set()
+        adapted = {name for name in tt.getGlyphOrder() if name.split(".")[0] in SCRIPTS}
+        if adapted:
+            errors.update(check_adapted(tt, cmap, marks, reference("Italic" in path.name)))
+        cmap = {cp: name for cp, name in cmap.items() if name not in adapted}
+        marks -= adapted
         blanks, spacing = set(), set()
         zero = marks | {cmap[cp] for cp in INVISIBLE.intersection(cmap)}
         for cp, name in cmap.items():
@@ -94,6 +128,8 @@ def check_font(path, dotted_circle):
         if errors:
             raise ValueError(f"{path}\n" + "\n".join(sorted(errors)))
         checks = f"{len(marks)} GDEF marks and {len(blanks)} blank glyphs"
+        if adapted:
+            checks += f", {len(everything) - len(cmap)} adapted characters matching Noto Sans"
         if dotted_circle:
             checks += " plus dotted circle anchors"
         print(f"{path.name} passed for {checks} at {len(weights)} weight{'s' if len(weights) > 1 else ''}.")

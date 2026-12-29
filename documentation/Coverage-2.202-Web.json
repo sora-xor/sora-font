@@ -1,0 +1,329 @@
+{
+  "archive": "Sora-2.202-Web.zip",
+  "sha256": "76145e0849fe3942c4c47f25ab490edf96348af0a283f1baa04805f1ffd8dc8a",
+  "fontbakery": "1.1.0",
+  "files": [
+    {
+      "file": "fonts/Sora-latin-cyrillic-normal.woff2",
+      "style": "normal",
+      "css_codes": 802,
+      "bytes": 107452,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-greek-normal.woff2",
+      "style": "normal",
+      "css_codes": 366,
+      "bytes": 62084,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-armenian-normal.woff2",
+      "style": "normal",
+      "css_codes": 101,
+      "bytes": 16568,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-hebrew-normal.woff2",
+      "style": "normal",
+      "css_codes": 93,
+      "bytes": 11500,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-arabic-thaana-normal.woff2",
+      "style": "normal",
+      "css_codes": 194,
+      "bytes": 78296,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-indic-normal.woff2",
+      "style": "normal",
+      "css_codes": 320,
+      "bytes": 249080,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-gurmukhi-normal.woff2",
+      "style": "normal",
+      "css_codes": 85,
+      "bytes": 31152,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-gujarati-normal.woff2",
+      "style": "normal",
+      "css_codes": 96,
+      "bytes": 105544,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-odia-normal.woff2",
+      "style": "normal",
+      "css_codes": 97,
+      "bytes": 110440,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-tamil-normal.woff2",
+      "style": "normal",
+      "css_codes": 78,
+      "bytes": 45752,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-telugu-normal.woff2",
+      "style": "normal",
+      "css_codes": 109,
+      "bytes": 124000,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-kannada-normal.woff2",
+      "style": "normal",
+      "css_codes": 100,
+      "bytes": 100388,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-malayalam-normal.woff2",
+      "style": "normal",
+      "css_codes": 124,
+      "bytes": 77792,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-sinhala-normal.woff2",
+      "style": "normal",
+      "css_codes": 114,
+      "bytes": 114116,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-thai-normal.woff2",
+      "style": "normal",
+      "css_codes": 90,
+      "bytes": 23496,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-lao-normal.woff2",
+      "style": "normal",
+      "css_codes": 84,
+      "bytes": 24544,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-tibetan-normal.woff2",
+      "style": "normal",
+      "css_codes": 212,
+      "bytes": 672152,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-myanmar-normal.woff2",
+      "style": "normal",
+      "css_codes": 227,
+      "bytes": 152932,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-georgian-normal.woff2",
+      "style": "normal",
+      "css_codes": 66,
+      "bytes": 14500,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-ethiopic-normal.woff2",
+      "style": "normal",
+      "css_codes": 524,
+      "bytes": 76016,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-khmer-normal.woff2",
+      "style": "normal",
+      "css_codes": 147,
+      "bytes": 49552,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-mongolian-normal.woff2",
+      "style": "normal",
+      "css_codes": 173,
+      "bytes": 171448,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-cuneiform-normal.woff2",
+      "style": "normal",
+      "css_codes": 1638,
+      "bytes": 434168,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-latin-cyrillic-italic.woff2",
+      "style": "italic",
+      "css_codes": 802,
+      "bytes": 114828,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-greek-italic.woff2",
+      "style": "italic",
+      "css_codes": 366,
+      "bytes": 65212,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-armenian-italic.woff2",
+      "style": "italic",
+      "css_codes": 101,
+      "bytes": 18048,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-hebrew-italic.woff2",
+      "style": "italic",
+      "css_codes": 93,
+      "bytes": 13288,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-arabic-thaana-italic.woff2",
+      "style": "italic",
+      "css_codes": 194,
+      "bytes": 83108,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-indic-italic.woff2",
+      "style": "italic",
+      "css_codes": 320,
+      "bytes": 258456,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-gurmukhi-italic.woff2",
+      "style": "italic",
+      "css_codes": 85,
+      "bytes": 32696,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-gujarati-italic.woff2",
+      "style": "italic",
+      "css_codes": 96,
+      "bytes": 109384,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-odia-italic.woff2",
+      "style": "italic",
+      "css_codes": 97,
+      "bytes": 115288,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-tamil-italic.woff2",
+      "style": "italic",
+      "css_codes": 78,
+      "bytes": 47980,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-telugu-italic.woff2",
+      "style": "italic",
+      "css_codes": 109,
+      "bytes": 130372,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-kannada-italic.woff2",
+      "style": "italic",
+      "css_codes": 100,
+      "bytes": 105488,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-malayalam-italic.woff2",
+      "style": "italic",
+      "css_codes": 124,
+      "bytes": 82236,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-sinhala-italic.woff2",
+      "style": "italic",
+      "css_codes": 114,
+      "bytes": 120016,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-thai-italic.woff2",
+      "style": "italic",
+      "css_codes": 90,
+      "bytes": 24844,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-lao-italic.woff2",
+      "style": "italic",
+      "css_codes": 84,
+      "bytes": 26460,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-tibetan-italic.woff2",
+      "style": "italic",
+      "css_codes": 212,
+      "bytes": 715828,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-myanmar-italic.woff2",
+      "style": "italic",
+      "css_codes": 227,
+      "bytes": 161116,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-georgian-italic.woff2",
+      "style": "italic",
+      "css_codes": 66,
+      "bytes": 17572,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-ethiopic-italic.woff2",
+      "style": "italic",
+      "css_codes": 524,
+      "bytes": 83388,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-khmer-italic.woff2",
+      "style": "italic",
+      "css_codes": 147,
+      "bytes": 53004,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-mongolian-italic.woff2",
+      "style": "italic",
+      "css_codes": 173,
+      "bytes": 172688,
+      "file_size": "PASS"
+    },
+    {
+      "file": "fonts/Sora-cuneiform-italic.woff2",
+      "style": "italic",
+      "css_codes": 1638,
+      "bytes": 449276,
+      "file_size": "PASS"
+    }
+  ]
+}

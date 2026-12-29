@@ -1,6 +1,7 @@
 """Small optical sizes for the Mongolian edition of Sora."""
 
-from fontTools.otlLib.builder import buildLookup, buildSinglePos, buildValue
+from fontTools.otlLib.builder import buildAnchor, buildBaseRecord, buildLookup, buildSinglePos, buildValue
+from fontTools.pens.boundsPen import ControlBoundsPen
 from fontTools.ttLib.tables._f_v_a_r import Axis
 from fontTools.ttLib.tables.otTables import Feature, FeatureRecord
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
@@ -138,6 +139,7 @@ _FINE = {
     },
 }
 _BOWLS = {"uni0432": (5, 23), "uni044C": (5,), "uni044A": (9,), "uni044B": (9,)}
+_ABOVE = {"u1885", "u1886"}
 
 
 # Stem contours in г, т, п and л. The curved leg of л has one fewer
@@ -183,12 +185,23 @@ def _micro_details(font, name, peak, variation, size):
     fine = (_TINY if size == 3 else _FINE)[peak].get(name, {}) if size <= 5 else {}
     loop = name.startswith(("_C.", "_Jb."))
     cyrillic = size == 3 and name in (_FEET if peak < 0 else ("uni0434", "uni04E9"))
-    if not (cyrillic or shifts or fine or loop or peak > 0 and name in _BOWLS):
+    above = size <= 5 and name in _ABOVE
+    if not (above or cyrillic or shifts or fine or loop or peak > 0 and name in _BOWLS):
         return
     glyph = font["glyf"][name]
     variation.calcInferredDeltas(list(glyph.coordinates) + [(0, 0)] * 4, glyph.endPtsOfContours)
     coords = variation.coordinates = [(round(x), round(y)) for x, y in variation.coordinates]
     skew = .16 if font["post"].italicAngle else 0
+
+    if above:
+        # Lift the bottom of the Ali Gali marks clear of the raised spine
+        # and SHA dots. Translating the whole mark would clip its top.
+        ceiling = font["OS/2"].usWinAscent
+        amount = .40 if size == 3 else .10
+        for i, (_, y) in enumerate(glyph.coordinates):
+            dx, dy = coords[i]
+            coords[i] = dx, dy + round((ceiling - y - dy) * amount)
+        return
 
     def move(i, dx, dy):
         x, y = coords[i]
@@ -228,10 +241,13 @@ def _micro_details(font, name, peak, variation, size):
         elif name == "uni04E9":
             expand(glyph.endPtsOfContours[0] + 1, glyph.endPtsOfContours[1] + 1, .08)
         else:
+            # Both stems of п have feet. A full flare on each makes
+            # Thin heavier than Light at the smallest optical size.
+            offsets = (-16, 11, -11, 16) if name == "uni043F" else (-14, 5, -5, 14)
             for contour in _FEET[name]:
                 start = glyph.endPtsOfContours[contour - 1] + 1 if contour else 0
                 end = glyph.endPtsOfContours[contour] + 1
-                for i, dx in zip(range(start, end), (-14, 5, -5, 14), strict=True):
+                for i, dx in zip(range(start, end), offsets, strict=True):
                     move(i, dx, 0)
 
     if name in _BOWLS:
@@ -239,6 +255,12 @@ def _micro_details(font, name, peak, variation, size):
         for i in (2, 3):
             move(i, -20, 0)
         for start in _BOWLS[name]:
+            # Carry the outside of the bowl with the counter so в, ь
+            # and ъ still gain ink from Medium to ExtraBold. In ы the
+            # right stem needs the space and already adds enough ink.
+            if size <= 5 and name != "uni044B":
+                for i in range(start + 10, start + 17):
+                    move(i, 28 if size == 3 else 14, 0)
             for i, (dx, dy) in enumerate(zip((0, 8, 25, 38, 38, 38, 25, 8, 0),
                                              (-12, -12, -12, -5, 3, 11, 18, 18, 18)), start):
                 move(i, dx, dy)
@@ -254,7 +276,7 @@ def _outlines(font, fits):
                 factor, space = fits[name][size, peak]
                 detail = size <= 7 and (loop or name in _MICRO_SHIFTS[peak])
                 if size in (3, 5):
-                    detail = detail or name in (_TINY if size == 3 else _FINE)[peak]
+                    detail = detail or name in _ABOVE or name in (_TINY if size == 3 else _FINE)[peak]
                 if not (factor or space or dots or detail):
                     continue
                 coords = [None if p is None else (round(factor * p[0]), round(factor * p[1]))
@@ -274,7 +296,10 @@ def _outlines(font, fits):
 
     # Keep the joining stroke nearer a full pixel row at 3 px.
     for name in font.getGlyphOrder():
-        if not name.startswith(("_", "nirugu")):
+        # Localized Manchu letters can join a shared Mongolian component
+        # directly. Move both sides of the join, excluding punctuation.
+        localized = name.endswith(".mnc") and name not in ("u1808.mnc", "u1809.mnc")
+        if not (localized or name.startswith(("_", "nirugu"))):
             continue
         glyph = font["glyf"][name]
         if glyph.numberOfContours <= 0:
@@ -421,6 +446,82 @@ def pin_dotless_spacing(font):
     gpos.LookupList.Lookup[index] = buildLookup(buildSinglePos(positions, font.getReverseGlyphMap()))
 
 
+def position_dagalga(font):
+    """Attach U+18A9 independently of the two above-base Ali Gali signs."""
+    # The low dots move at small sizes. Use the same peaks as the outlines
+    # and interpolate the clearance in GPOS, including when pinning a cut.
+    locations = [{}]
+    if "fvar" in font:
+        store = font["GDEF"].table.VarStore
+        axes = [a.axisTag for a in font["fvar"].axes]
+        for region in store.VarRegionList.Region:
+            locations.append({axis: r.PeakCoord for axis, r in zip(axes, region.VarRegionAxis)})
+    masters = [font.getGlyphSet(location=loc, normalized=True) for loc in locations]
+    italic = bool(font["post"].italicAngle)
+    deltas = {}
+
+    def device(values):
+        # The two weight deltas are relative to Regular. The remaining
+        # deltas are relative to the matching Thin or ExtraBold endpoint.
+        endpoints = values[1:3]
+        origins = [values[0], values[0]] + endpoints * len(_REGIONS)
+        row = tuple(value - origin for value, origin in zip(values[1:], origins))
+        if any(row):
+            index = deltas.setdefault(row, len(deltas))
+            return buildVarDevTable((store.VarDataCount << 16) | index)
+
+    def bounds(master, name):
+        pen = ControlBoundsPen(master)
+        master[name].draw(pen)
+        return pen.bounds or (0, 0, 0, 0)
+
+    tops = [bounds(m, "u18A9")[3] for m in masters]
+
+    def anchor(name):
+        # The following letter can extend left of its origin, especially
+        # initial/medial dots at 3 px. Tuck the sign under narrow joiners.
+        width = font["hmtx"][name][0]
+        joining = ".fina" not in name and ".isol" not in name and "._isol" not in name
+        x = min(0, max(-80, width - 540)) if joining else 0
+        if name == "nirugu.extend":
+            x = -190  # Short connector inserted between the base and mark.
+        ys = []
+        for master, top in zip(masters, tops):
+            floor = bounds(master, name)[1]
+            if joining and width - x < 540:
+                floor = min(floor, -311)
+            # Preserve 28 units of white space, grouping similar anchors.
+            ys.append(min(0, int((floor - top - 28) // 10) * 10))
+        xs = [x + round(.16 * y) if italic else x for y in ys]
+        return buildAnchor(xs[0], ys[0], deviceX=device(xs), deviceY=device(ys))
+
+    order = font.getReverseGlyphMap()
+    for lookup in font["GPOS"].table.LookupList.Lookup:
+        if lookup.LookupType != 4:
+            continue
+        for table in lookup.SubTable:
+            if "u18A9" not in table.MarkCoverage.glyphs:
+                continue
+            marks = table.MarkArray.MarkRecord
+            marks[table.MarkCoverage.glyphs.index("u18A9")].Class = table.ClassCount
+            table.ClassCount += 1
+            bases = dict(zip(table.BaseCoverage.glyphs, table.BaseArray.BaseRecord, strict=True))
+            # Contextual exits were added after the original mark coverage.
+            for name in order:
+                parent, sep, _ = name.partition(".exit")
+                if sep and parent in bases and name not in bases:
+                    bases[name] = buildBaseRecord(bases[parent].BaseAnchor.copy())
+            names = sorted(bases, key=order.get)
+            for name in names:
+                bases[name].BaseAnchor.append(anchor(name))
+            table.BaseCoverage.glyphs = names
+            table.BaseArray.BaseRecord = [bases[n] for n in names]
+            table.BaseArray.BaseCount = len(names)
+    if deltas:
+        store.VarData.append(buildVarData(range(len(locations) - 1), list(deltas)))
+        store.VarDataCount += 1
+
+
 def add_optical_size(font):
     """Add size-dependent end cuts to a compiled weight-only variable font."""
     cyrillic = {name for cp, name in font.getBestCmap().items()
@@ -447,3 +548,4 @@ def add_optical_size(font):
     font["fvar"].axes.append(axis)
     for instance in font["fvar"].instances:
         instance.coordinates["opsz"] = 14
+    position_dagalga(font)

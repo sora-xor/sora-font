@@ -14,6 +14,21 @@ MARK_FAMILIES = {
     'mongolian': 'mn-Mong mnc',
     'ethiopic': 'am ti',
 }
+EXPANDED_MARK_FAMILIES = {
+    **MARK_FAMILIES,
+    'latin-cyrillic': MARK_FAMILIES['latin-cyrillic'] + ' vi yo ig ha',
+    'arabic-thaana': MARK_FAMILIES['arabic-thaana'] + ' ckb ug ps sd',
+    'greek': 'el grc',
+    'gurmukhi': 'pa',
+    'gujarati': 'gu',
+    'odia': 'or',
+    'tamil': 'ta',
+    'telugu': 'te',
+    'kannada': 'kn',
+    'malayalam': 'ml',
+    'sinhala': 'si',
+    'lao': 'lo',
+}
 
 
 def _faces(name, family):
@@ -29,7 +44,7 @@ def _faces(name, family):
     return rules
 
 
-def language_stylesheet(groups):
+def language_stylesheet(groups, families=MARK_FAMILIES):
     """Keep shared punctuation and the surrounding text in one shaping run.
 
     Ordinary unicode-range rules cannot assign a slash to Tibetan in one
@@ -40,17 +55,17 @@ def language_stylesheet(groups):
     for name in groups:
         family = f"Sora Mark {name}"
         rules.extend(_faces(name, family))
-        selectors = ", ".join(f"[lang]:lang({tag})" for tag in MARK_FAMILIES[name].split())
+        selectors = ", ".join(f"[lang]:lang({tag})" for tag in families[name].split())
         rules.append(f':where({selectors}) {{ font-family: "{family}", "Sora", sans-serif; }}')
     return ("\n/* Language-specific punctuation */\n" + "\n\n".join(rules) + "\n").encode()
 
 
-def mark_stylesheet():
+def mark_stylesheet(families=MARK_FAMILIES):
     rules = ['''/* Optional companion to sora.css. Use <span class="sora-mark" lang="he">◌ַ</span>
    to demonstrate a combining mark, or <span class="sora-run" lang="hi">(हूँ)</span>
    for script-specific punctuation spacing. Both classes also accept inherited
    language tags. Each rule reuses the original webfont URL. */''']
-    for name, languages in MARK_FAMILIES.items():
+    for name, languages in families.items():
         family = f"Sora Mark {name}"
         rules.extend(_faces(name, family))
         selectors = ',\n'.join(f'.{cls}:lang({lang})'
@@ -59,14 +74,14 @@ def mark_stylesheet():
     return ('\n\n'.join(rules) + '\n').encode()
 
 
-def add_mark_styles(contents):
+def add_mark_styles(contents, families=MARK_FAMILIES):
     """Add opt-in, language-scoped CSS without any new font downloads."""
-    for name in MARK_FAMILIES:
+    for name in families:
         for style in ("normal", "italic"):
             path = f"fonts/Sora-{name}-{style}.woff2"
             if path not in contents:
                 raise ValueError(f"Missing font for combining marks: {path}")
-    contents["sora-marks.css"] = mark_stylesheet()
+    contents["sora-marks.css"] = mark_stylesheet(families)
     contents["README.txt"] += """
 Punctuation, combining marks and joiners
 

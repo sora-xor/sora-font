@@ -383,6 +383,14 @@ def extend(font, weight, italic, default=False):
             _incline(d.glyph, rise, skew)
             if default:
                 _space_edges(d)
+                # At 16 px Android 8 rounds Medium italic's 9.46 px advance
+                # down to 9. Retract only the free tip of initial Arabic kaf,
+                # leaving the join, mark anchors and advance undisturbed.
+                if italic and name == "uni0643.init":
+                    for contour in d.glyph:
+                        for point in contour.points:
+                            if point.y > 640:
+                                point.x -= 20
             if flat:
                 level.append(alt)
             else:
@@ -442,6 +450,7 @@ def _vowel_margins(font, side):
     hi = max(v[1] for v in marks.values()) + max(0, shift)
     if side == "arabTop":
         marks["uni064F.stack"] = None
+        marks["uni0653.high"] = None
     else:
         marks["uni064D.deep"] = None
     return list(marks), lo, hi
@@ -507,6 +516,28 @@ def space_vowels(masters):
             elif ".fina." in name:
                 cursive.append(f"pos cursive {alt} <anchor {round(glyph.width)} 137> <anchor NULL>;")
         font.glyphOrder = font.glyphOrder + forms
+
+        # The right tip of the final alef's madda can meet a shadda or
+        # dammatan on the previous letter. Shorten only the wave, keeping
+        # the stem, advance and cursive entry unchanged. Do this after
+        # UrduMarked so the alef can also carry a vowel of its own.
+        alefs = ["uni0622.fina.ur"]
+        if "uni0622.fina.marked.ur" in forms:
+            alefs.append("uni0622.fina.marked.ur")
+        short = []
+        for name in alefs:
+            alt = name[:-3] + ".short.ur"
+            glyph = font.newGlyph(alt)
+            glyph.copyDataFromGlyph(font[name])
+            glyph.unicodes = []
+            font.lib["public.openTypeCategories"][alt] = "base"
+            wave, = [c for c in glyph if min(p.y for p in c.points) > 740]
+            left = min(p.x for p in wave.points)
+            for point in wave.points:
+                point.x = left + round((point.x - left) * .76)
+            short.append(alt)
+            cursive.append(f"pos cursive {alt} <anchor {round(glyph.width)} 137> <anchor NULL>;")
+        font.glyphOrder = font.glyphOrder + short
         font.features.text += f"""
 feature rlig {{
 script arab;
@@ -515,6 +546,10 @@ lookup UrduMarked {{
     lookupflag 0;
     sub [{' '.join(names)}]' [{' '.join(marks)}] by [{' '.join(forms)}];
 }} UrduMarked;
+lookup UrduMadda {{
+    lookupflag 0;
+    sub [{' '.join(marks)}] [{' '.join(alefs)}]' by [{' '.join(short)}];
+}} UrduMadda;
 language URD;
 }} rlig;
 """

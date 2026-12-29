@@ -1,0 +1,409 @@
+{
+  "version": "2.202",
+  "characters": 5756,
+  "scripts": [
+    "Latn",
+    "Cyrl",
+    "Xsux",
+    "Pcun",
+    "Ugar",
+    "Xpeo",
+    "Armn",
+    "Hebr",
+    "Geor",
+    "Arab",
+    "Thaa",
+    "Ethi",
+    "Beng",
+    "Mymr",
+    "Deva",
+    "Khmr",
+    "Thai",
+    "Mong",
+    "Tibt",
+    "Grek",
+    "Guru",
+    "Gujr",
+    "Orya",
+    "Taml",
+    "Telu",
+    "Knda",
+    "Mlym",
+    "Sinh",
+    "Laoo"
+  ],
+  "google_fonts_sets": {
+    "Latin_Core": 319,
+    "Cyrillic_Plus": 284,
+    "Latin_Vietnamese": 231,
+    "Latin_PriAfrican": 177,
+    "Greek_Core": 197,
+    "Greek_Plus": 238
+  },
+  "language_base_and_marks": {
+    "az_Latn": 69,
+    "vi_Latn": 195,
+    "ha_Latn": 58,
+    "yo_Latn": 80,
+    "ig_Latn": 64,
+    "ff_Latn": 56,
+    "pcm_Latn": 63,
+    "bm_Latn": 54,
+    "tw_akuapem_Latn": 44,
+    "fa_Arab": 44,
+    "ps_Arab": 61,
+    "ckb_Arab": 33,
+    "ug_Arab": 34,
+    "sd_Arab": 52,
+    "el_Grek": 39,
+    "ta_Taml": 49,
+    "te_Telu": 73,
+    "kn_Knda": 82,
+    "ml_Mlym": 74,
+    "gu_Gujr": 64,
+    "or_Orya": 63,
+    "pa_Guru": 69,
+    "si_Sinh": 74,
+    "lo_Laoo": 56
+  },
+  "language_auxiliary": {
+    "az_Latn": 2,
+    "vi_Latn": 0,
+    "ha_Latn": 41,
+    "yo_Latn": 54,
+    "ig_Latn": 58,
+    "ff_Latn": 8,
+    "pcm_Latn": 21,
+    "bm_Latn": 6,
+    "tw_akuapem_Latn": 10,
+    "fa_Arab": 14,
+    "ps_Arab": 4,
+    "ckb_Arab": 25,
+    "ug_Arab": 2,
+    "sd_Arab": 4,
+    "el_Grek": 63,
+    "ta_Taml": 2,
+    "te_Telu": 12,
+    "kn_Knda": 3,
+    "ml_Mlym": 0,
+    "gu_Gujr": 3,
+    "or_Orya": 2,
+    "pa_Guru": 7,
+    "si_Sinh": 8,
+    "lo_Laoo": 11
+  },
+  "files": [
+    {
+      "path": "otf/Sora-Bold.otf",
+      "bytes": 3604188,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-BoldItalic.otf",
+      "bytes": 3713436,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-ExtraBold.otf",
+      "bytes": 3561872,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-ExtraBoldItalic.otf",
+      "bytes": 3665524,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-ExtraLight.otf",
+      "bytes": 3638900,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-ExtraLightItalic.otf",
+      "bytes": 3745256,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-Italic.otf",
+      "bytes": 3679572,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-Light.otf",
+      "bytes": 3632368,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-LightItalic.otf",
+      "bytes": 3738616,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-Medium.otf",
+      "bytes": 3624564,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-MediumItalic.otf",
+      "bytes": 3726412,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-Regular.otf",
+      "bytes": 3583616,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-SemiBold.otf",
+      "bytes": 3611896,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-SemiBoldItalic.otf",
+      "bytes": 3716520,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-Thin.otf",
+      "bytes": 3591336,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "otf/Sora-ThinItalic.otf",
+      "bytes": 3695776,
+      "comparisons": 73,
+      "exact_advance_checks": 11632
+    },
+    {
+      "path": "ttf/Sora-Bold.ttf",
+      "bytes": 5509028,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-BoldItalic.ttf",
+      "bytes": 5692416,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-ExtraBold.ttf",
+      "bytes": 5476312,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-ExtraBoldItalic.ttf",
+      "bytes": 5643280,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-ExtraLight.ttf",
+      "bytes": 5530872,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-ExtraLightItalic.ttf",
+      "bytes": 5718036,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-Italic.ttf",
+      "bytes": 5596464,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-Light.ttf",
+      "bytes": 5498128,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-LightItalic.ttf",
+      "bytes": 5677832,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-Medium.ttf",
+      "bytes": 5487548,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-MediumItalic.ttf",
+      "bytes": 5665248,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-Regular.ttf",
+      "bytes": 5436508,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-SemiBold.ttf",
+      "bytes": 5508668,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-SemiBoldItalic.ttf",
+      "bytes": 5683684,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-Thin.ttf",
+      "bytes": 5480896,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "ttf/Sora-ThinItalic.ttf",
+      "bytes": 5645200,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "variable/Sora-Italic[wght].ttf",
+      "bytes": 9055468,
+      "comparisons": 1095,
+      "exact_advance_checks": 8761098
+    },
+    {
+      "path": "variable/Sora[wght].ttf",
+      "bytes": 8827384,
+      "comparisons": 1095,
+      "exact_advance_checks": 8761098
+    },
+    {
+      "path": "woff2/Sora-Bold.woff2",
+      "bytes": 1772164,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-BoldItalic.woff2",
+      "bytes": 1830780,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-ExtraBold.woff2",
+      "bytes": 1728360,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-ExtraBoldItalic.woff2",
+      "bytes": 1784028,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-ExtraLight.woff2",
+      "bytes": 1727828,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-ExtraLightItalic.woff2",
+      "bytes": 1779828,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-Italic.woff2",
+      "bytes": 1732232,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-Italic[wght].woff2",
+      "bytes": 3294428,
+      "comparisons": 1095,
+      "exact_advance_checks": 8761098
+    },
+    {
+      "path": "woff2/Sora-Light.woff2",
+      "bytes": 1721784,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-LightItalic.woff2",
+      "bytes": 1786968,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-Medium.woff2",
+      "bytes": 1753988,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-MediumItalic.woff2",
+      "bytes": 1810372,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-Regular.woff2",
+      "bytes": 1684792,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-SemiBold.woff2",
+      "bytes": 1758596,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-SemiBoldItalic.woff2",
+      "bytes": 1811180,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-Thin.woff2",
+      "bytes": 1659848,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora-ThinItalic.woff2",
+      "bytes": 1707000,
+      "comparisons": 73,
+      "exact_advance_checks": 12483
+    },
+    {
+      "path": "woff2/Sora[wght].woff2",
+      "bytes": 3158228,
+      "comparisons": 1095,
+      "exact_advance_checks": 8761098
+    }
+  ]
+}

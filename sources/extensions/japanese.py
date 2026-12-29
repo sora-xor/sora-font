@@ -18,6 +18,7 @@ SLANT = tan(radians(9))
 # Normalized positions on the source's single Thin-to-Black outline axis.
 HAN = (0, .40, .84)
 REGIONS = ({"wght": (-1, -1, 0)}, {"wght": (0, 1, 1)})
+LIST_SYMBOLS = frozenset(range(0x2460, 0x2474)) | frozenset(map(ord, "←↑→↓○●◎△▲▽▼□■◇◆★☆‥≠∞"))
 
 
 def japanese_codepoint(c):
@@ -27,9 +28,10 @@ def japanese_codepoint(c):
             or c in (0x2015, 0x2016, 0x203B, 0x2103, 0x2116, 0x2121))
 
 
-def japanese_repertoire(source):
+def japanese_repertoire(source, *, expanded=False):
     """Retain the Japanese cmap, including variation sequences used in names."""
-    cmap = {c: g for c, g in source.getBestCmap().items() if japanese_codepoint(c)}
+    cmap = {c: g for c, g in source.getBestCmap().items()
+            if japanese_codepoint(c) or (expanded and c in LIST_SYMBOLS)}
     selectors = next(t.uvsDict for t in source["cmap"].tables if t.format == 14)
     uvs = [(c, sel, g) for sel, rows in selectors.items() for c, g in rows if c in cmap]
     # Adobe-Japan1 CID 19130 gained its own code point in Unicode 15.
@@ -174,7 +176,7 @@ def full_width_ligatures(font, full):
     return expansions
 
 
-def extend(font, source, italic):
+def extend(font, source, italic, *, expanded=False):
     """Add the Japanese repertoire to a freshly built Sora variable TTF."""
     if font["head"].unitsPerEm != 1000 or source["head"].unitsPerEm != 1000:
         raise ValueError("Expected 1000 units per em")
@@ -182,7 +184,7 @@ def extend(font, source, italic):
     fb = FontBuilder(font=font)
     latin = font.getBestCmap()
     sets = [font.getGlyphSet(location={"wght": weight}) for weight in WEIGHTS]
-    cmap, uvs = japanese_repertoire(source)
+    cmap, uvs = japanese_repertoire(source, expanded=expanded)
     names = set(cmap.values())
     ccmp, vertical, history = source_layout(source, names)
     # The horizontal two- and three-em dash ligatures have no vertical

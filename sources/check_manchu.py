@@ -449,17 +449,142 @@ def check_h_ring(bodies, holes, label):
         raise ValueError(f"Check the spacing and opening of the loanword h ring in {label!r}")
 
 
-def qimeng_samples(html, edition="1732"):
+def check_dictionary_finals(font):
+    """Book 3, scans 13 and 19. The last stroke descends as it sweeps left."""
+    # Below 5 px the Mongolian edition shifts the spine and the final
+    # strokes together. Keep all three sections relative to the spine.
+    bar = font.get_glyph_extents(font.get_nominal_glyph(0x180A))
+    shift = round(bar.y_bearing + bar.height / 2 - 365)
+
+    def center(path, y):
+        cuts = sections(path, y + shift)
+        if not cuts:
+            raise ValueError(f"Missing final stroke at {y}")
+        left, _, right, _ = cuts[-1]
+        return (left + right) / 2
+
+    for text in ("ᡝᡴ", "ᡡᡴ", "ᠠᡴ\u180c", "ᠠᠪ", "ᡶᡳᠪ"):
+        path = outline(font, shape(font, text, joined=True)[-1])
+        # The font stores the vertical text sideways. Follow the last
+        # intersection from just right of the spine to near the left tip.
+        if center(path, 46) - center(path, 445) < 20 or not sections(path, -93 + shift):
+            raise ValueError(f"Short or upturned final stroke in {text!r}")
+    if shape(font, "ᠠᡴ\u180b")[-1] != shape(font, "ᡝᡴ")[-1]:
+        raise ValueError("FVS1 should request the curved final k")
+    if shape(font, "ᠠᠪ\u180b")[-1] == shape(font, "ᠠᠪ")[-1]:
+        raise ValueError("FVS1 should retain the alternate final b")
+
+
+def palace_columns():
+    """Berlin, Libri sin. 135/142. Each series ends with a ruled blank."""
+    path = Path(__file__).with_name("manchu_palace.tsv")
+    columns = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        image, column, text = line.split("\t")
+        ref = int(image), int(column)
+        if ref in columns or not 1 <= len(text.split()) <= 9:
+            raise ValueError(f"Check palace table at {ref}")
+        columns[ref] = text
+    # The first series includes ši. The extensions on the third page
+    # vary by series, especially the nine extra forms in -ioi and -iong.
+    endings = ("785", "6683", "2", "672", "6683", "2", "2", "2", "2", "662", "2", "2")
+    expected = {}
+    for j, ending in enumerate(endings):
+        lengths = ("999996" if j == 0 else "999986") + "7998999" + ending
+        for i, length in enumerate(lengths):
+            expected[47 + 4 * j + i // 6, i % 6 + 1] = int(length)
+    if {ref: len(text.split()) for ref, text in columns.items()} != expected:
+        raise ValueError("Check printed syllable counts against the 180 palace columns")
+    return columns
+
+
+def palace_samples(html):
+    columns = palace_columns()
+    details = re.findall(r'<small>(\d+) · (\d)</small></figcaption>\s*'
+                         r'<div class="source-pair">\s*<img src="manchu/pj-([a-z]+)\.jpg"[^>]*>'
+                         r'\s*<span lang="mnc">([^<]+)</span>', html)
+    if len(details) != 36 or len({key for _, _, key, _ in details}) != 36:
+        raise ValueError("Expected 36 details from the printed syllabary")
+    for image, column, key, text in details:
+        if text not in columns.get((int(image), int(column)), "").split():
+            raise ValueError(f"Check printed syllable {key} at {image} · {column}")
+    targets = {
+        (49, 2): {"u186E.Cs.init": 5, "u185F.Ai.fina": 1},
+        (49, 3): {"u186F.Zs.init": 4, "u186F.Zs2.init": 1, "u1873.Iy.fina": 1},
+        (49, 4): {"u185F.Ai.fina": 1, "u1871.Cc.init": 1, "u1877.Ic.init": 1},
+        (61, 3): {"u1870.Rr.init": 3},  # Ran, Ren, Rin
+        (65, 3): {"u1870.Rr.init": 2},  # Rang, Reng
+    }
+    # Each third page starts with ro, ru, rū, then two forms of f.
+    for image in range(49, 94, 4):
+        targets[image, 1] = {"u1876.V.init": 2, "u1876.W.init": 4}
+    # The added -ioi and -iong groups start after the two R syllables.
+    for image, final in ((53, "u1873.I.fina"), (65, "u1829.AG.fina")):
+        targets[image, 4] = {"u1870.Rr.init": 2, "u1874_u1873.GI.init": 1,
+                             "u1864_u1873.GhI.init": 1, "u1865_u1873.GcI.init": 1,
+                             "u1823.O.medi": 7, final: 8}
+        targets[image, 5] = {"u1873.AI.init": 1, "u1823.O.medi": 3, final: 3}
+    return [(text, targets.get(ref, {})) for ref, text in columns.items()]
+
+
+def check_palace(font):
+    """Trace the leftward stroke in series 1."""
+    bar = font.get_glyph_extents(font.get_nominal_glyph(0x180A))
+    spine = round(bar.y_bearing + bar.height / 2)
+
+    def depth(path, distance):
+        cuts = sections(path, spine - distance)
+        if not cuts:
+            raise ValueError(f"Missing vowel stroke at {distance} from spine")
+        left, _, right, _ = cuts[-1]
+        return (left + right) / 2
+
+    for text in "ᡝ ᠪᠠ ᠪᡝ ᡦᠠ ᡦᡝ ᡴᡝ ᡤᡝ ᡥᡝ ᠺᠠ ᡬᠠ ᡭᠠ ᡯ᠋ᡳ".split():
+        path = outline(font, shape(font, text, joined=True)[-1])
+        reach = 395 if text == "ᡯ᠋ᡳ" else 465
+        if depth(path, 340) - depth(path, 90) < 20 or not sections(path, spine - reach):
+            raise ValueError(f"Short or upturned vowel stroke in {text!r}")
+    if shape(font, "ᡯ᠋ᡳ")[0] == shape(font, "ᡯᡳ")[0]:
+        raise ValueError("Preserve the short arm of dz requested by FVS1")
+
+
+def check_palace_k(font):
+    """Series 6, all 112 positions. The vowel alone does not predict the ending."""
+    curved = font.get_glyph_from_name("u1874.G4.fina.mnc")
+    dotted = font.get_glyph_from_name("u1874.Hx2.fina.mnc")
+    # Berlin 67–69. List the curved endings column by column, omitting
+    # blank cells. Note dek but not tek, and Kak, Gak, Hak but not Kok, Gok, Hok.
+    curved_positions = (
+        "268", "3", "12359", "268", "358", "4",
+        "6", "359", "268", "358", "123789", "1238",
+        "359", "2",
+    )
+    columns = palace_columns()
+    for i, positions in enumerate(curved_positions):
+        line = columns[67 + i // 6, i % 6 + 1]
+        for row, text in enumerate(line.split(), 1):
+            expected = curved if str(row) in positions else dotted
+            if shape(font, text)[-1] != expected:
+                raise ValueError(f"Wrong final k in {text!r}")
+
+
+def edition_samples(html, edition="1732"):
     """Match each printing's illustrated readings to its own scan references."""
-    prefix, count = {"1732": ("qm", 88), "sanhuaitang": ("sh", 124)}[edition]
+    prefix, count, illustrated = {
+        "1732": ("qm", 88, 24),
+        "sanhuaitang": ("sh", 124, 24),
+        "yuzhi": ("yz", 124, 40),
+    }[edition]
     path = Path(__file__).with_name(f"manchu_{edition}.tsv")
     lines = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()
              if line and not line.startswith("#")]
-    pairs = re.findall(r'<small>([IV]+\.\d+ [LR]\d)</small></figcaption>\s*'
+    pairs = re.findall(r'<small>((?:[IV]+|\d+)\.\d+ [LR]\d)</small></figcaption>\s*'
                        rf'<div class="source-pair">\s*<img src="manchu/{prefix}-([a-z]+)\.jpg"[^>]*>'
                        r'\s*<span lang="mnc">([^<]+)</span>', html)
     details = [(ref, key, text) for ref, key, text, _ in lines if key != "-"]
-    if pairs != details or len(pairs) != 24 or len(lines) != count:
+    if pairs != details or len(pairs) != illustrated or len(lines) != count:
         raise ValueError(f"Check the {edition} details, scan numbers and readings")
     return [(text, {name: 1 for name in targets.split() if name != "-"})
             for _, _, text, targets in lines]
@@ -480,6 +605,47 @@ def fengse_samples(html):
     if pairs != [(key, word) for key, word, _ in cases]:
         raise ValueError("Check the two f forms and printed headword points")
     return [(word, targets) for _, word, targets in cases]
+
+
+def jafafi_samples(html):
+    """The imperial dictionary (juan 8, 42a), the 1732 primer and Möllendorff."""
+    word = "ᠵᠠᡶᠠᡶᡳ"
+    both = {"u1876.V.medi": 1, "u1876.W.medi": 1}
+    entries = [
+        ("tufun", "ᡨᡠᡶᡠᠨ", {"u1868.Tb.init": 1, "u1876.W.medi": 1}),
+        ("head", word, both),
+        ("kurbume", "ᡴᡠᡵᠪᡠᠮᡝ", {"u182A_u1860.BOh.medi": 1}),
+        ("fiyelembi", "ᡶᡳᠶᡝᠯᡝᠮᠪᡳ", {"u1876.W.init": 1, "u182A_u1873.BI.fina": 1}),
+        ("gloss", word, both),
+        ("repeat", word, both),
+        ("primer", word, both),
+        ("reader", word + "᠈", {**both, "u1808": 1}),
+    ]
+    pairs = re.findall(r'manchu/jf-([a-z]+)\.jpg"[^>]*>\s*<span lang="mnc">([^<]+)</span>', html)
+    if pairs != [(key, text) for key, text, _ in entries]:
+        raise ValueError("Check the printed forms of jafafi and the point in the 1892 text")
+    return [(text, targets) for _, text, targets in entries] + [
+        (" ".join(text for _, text, _ in entries[:4]),
+         {"u1876.V.medi": 1, "u1876.W.medi": 2, "u1876.W.init": 1}),
+        ("ᡨᠠᡨᠠᠮᡝ ᠵᠠᡶᠠᡶᡳ ᠪᡝᠶᡝ", both),
+        ("ᠵᡳᡥᠠ ᠵᠠᡶᠠᡶᡳ", both),  # 1732, II.60 L4
+        ("ᠮᡠᠵᡳᠯᡝᠨ ᠪᡝ ᡨᡝᠩ ᠰᡝᠮᡝ ᠵᠠᡶᠠᡶᡳ᠈ ᡤᡡᠨᡳᠨ ᠵᡳᡵᡴᡡᡶᡳ ᡨᠠᠴᡳᠴᡳ",
+         {"u1876.V.medi": 1, "u1876.W.medi": 2, "u1808": 1}),
+    ]
+
+
+def check_dental_heads(font):
+    # The upright of tu in tufun must stand above the pointed shoulder.
+    # Compare the two heads in ton/tun and their dotted companions.
+    for text in ("ᡨᡠᡶᡠᠨ", "ᡩᡠ", "ᡨᠣᠨ", "ᡩᠣ"):
+        letter = outline(font, shape(font, text)[0])
+        stem = sections(letter, 365)
+        bow = sections(letter, 538)
+        if not stem or len(bow) != 2 or bow[1][0] - bow[0][2] < 80:
+            raise ValueError(f"Closed or missing initial loop in {text!r}")
+        rise = bow[0][0] - stem[0][0]
+        if (text[1] == "ᡠ" and rise < 95) or (text[1] == "ᠣ" and rise > 85):
+            raise ValueError(f"Check the height of the opening stem in {text!r}")
 
 
 def check_fengse(font, cases):
@@ -601,9 +767,12 @@ def check_file(path, reference=None):
     passages = re.findall(r'<p lang="mnc">([^<]+)</p>', source_text)
     samples = printing_samples(source_text)
     primer = primer_samples(source_text)
-    qimeng = qimeng_samples(source_text)
-    sanhuaitang = qimeng_samples(source_text, "sanhuaitang")
+    qimeng = edition_samples(source_text)
+    sanhuaitang = edition_samples(source_text, "sanhuaitang")
+    yuzhi = edition_samples(source_text, "yuzhi")
+    palace = palace_samples(source_text)
     fengse = fengse_samples(source_text)
+    jafafi = jafafi_samples(source_text)
     if len(passages) != 4:
         raise ValueError("Missing Manchu reading examples")
     areas = {}
@@ -616,11 +785,18 @@ def check_file(path, reference=None):
             check_ali_gali(font)
             check_primer(font, primer)
             check_fengse(font, fengse)
+            check_lines(font, jafafi)
+            check_dental_heads(font)
+            check_dictionary_finals(font)
+            check_palace(font)
             if weight in (None, 100, 400, 625, 800):
                 check_prose(font, passages)
                 check_printing(font, samples)
                 check_qimeng(font, qimeng)
                 check_lines(font, sanhuaitang)
+                check_lines(font, yuzhi)
+                check_lines(font, palace)
+                check_palace_k(font)
                 # Use the same short joining strokes as the alphabet specimen.
                 for c in LETTERS:
                     for sample in (c, c + "᠊", "᠊" + c + "᠊", "᠊" + c):

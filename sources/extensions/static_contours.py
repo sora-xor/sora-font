@@ -87,3 +87,35 @@ def clean_joins(glyph):
     glyph.numberOfContours = len(glyph.endPtsOfContours)
     if new:
         glyph.flags[0] |= flags[0] & flagOverlapSimple
+
+
+def merge_overlaps(glyph):
+    """Unite the parts of one simple, unhinted static glyph and tidy the joins.
+
+    The adapted scripts are drawn with overlapping strokes for interpolation.
+    A static font needs the finished silhouette, otherwise outlined text shows
+    the hidden edges. This matches the main build's own static instances.
+    """
+    import pathops
+    from fontTools.ttLib.removeOverlaps import ttfGlyphFromSkPath
+
+    from build import clean_static_contours
+
+    if glyph.numberOfContours <= 0:
+        return glyph
+    path = pathops.Path()
+    glyph.draw(path.getPen(glyphSet=None), None)
+    merged = ttfGlyphFromSkPath(pathops.simplify(path, clockwise=path.clockwise))
+    clean_static_contours(_Single(merged))
+    merged.recalcBounds(None)
+    return merged
+
+
+class _Single(dict):
+    """Present one glyph through the small part of TTFont used for cleanup."""
+
+    def __init__(self, glyph):
+        super().__init__(glyf={"glyph": glyph})
+
+    def getGlyphOrder(self):
+        return ["glyph"]

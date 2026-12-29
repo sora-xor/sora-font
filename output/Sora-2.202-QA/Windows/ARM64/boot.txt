@@ -1,0 +1,14 @@
+
+Microsoft Windows [Version 10.0.26100.10068]
+ARM64 
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    EditionID    REG_SZ    WinVOS
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion
+    BuildLabEx    REG_SZ    26100.10068.arm64fre.ge_release_svc_prod3.261110-2249
+
+coverage 0 
+regular 0 
+italic 0 

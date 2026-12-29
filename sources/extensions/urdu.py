@@ -388,7 +388,7 @@ def _space_figures(font):
             glyph.move((round((glyph.width - lo - hi) / 2), 0))
 
 
-def _stacked_vowels(font):
+def _stacked_vowels(font, weight, italic):
     """Place the outer marks of tall and deep stacks at their own heights.
 
     Android can measure the first and last lines from unpositioned outline
@@ -406,6 +406,34 @@ def _stacked_vowels(font):
         box = glyph.getBounds(font)
         glyph.move((0, edge - round(box.yMax if edge > 0 else box.yMin)))
 
+    # Clear the raised tips of Arabic heh and kaf without moving the
+    # madda toward neighbouring vowels on other letters.
+    madda = font.newGlyph("uni0653.high")
+    madda.copyDataFromGlyph(font["uni0653"])
+    madda.unicodes = []
+    font.lib["public.openTypeCategories"][madda.name] = "mark"
+    attach = next(a for a in madda.anchors if a.name == "_arabTop")
+    attach.y -= 40
+
+    # A joined feh or qaf can carry a dot, shadda, fatha and superscript
+    # alef above the 335-unit rise. Keep the two outer marks legible at
+    # heavy weights without lowering the dot or changing the line metrics.
+    for code in (0x064E, 0x0670):
+        d = arabic.Drawing(font, weight, italic, f"uni{code:04X}.high")
+        d.categories[d.glyph.name] = "mark"
+        d.glyph.width = 0
+        if code == 0x064E:
+            half = d.opt(99, 112, 127)
+            rise, stroke = d.opt(54, 60, 40), d.opt(23, 49, 73)
+            d.path((-half, 0), (half, rise), (half, rise + stroke), (-half, stroke))
+            height = rise + stroke
+        else:
+            half, height = d.opt(12, 25, 37), d.opt(166, 177, 150)
+            d.rect(-half, 0, half, height)
+        d.anchor("_arabTop", 0, d.opt(0, 0, 8))
+        d.anchor("arabTop", 0, height + 32)
+        d.glyph.move((round(788 * d.skew), 788))
+
     font.features.text += """
 feature ccmp {
     script arab;
@@ -414,6 +442,9 @@ feature ccmp {
         lookupflag 0;
         sub uni0651 uni064F' by uni064F.stack;
         sub uni067E uni064D' by uni064D.deep;
+        sub [uni0647 uni0643] uni0653' by uni0653.high;
+        sub [uni0641 uni0642] uni0651 uni064E' uni0670 by uni064E.high;
+        sub uni064E.high uni0670' by uni0670.high;
     } UrduStackedVowels;
     language URD;
     language ARA;
@@ -460,7 +491,7 @@ def extend(masters, italic, *, default_urdu=False):
         font.features.text = fea
         nastaliq.extend(font, weight, italic, default_urdu)
         if default_urdu:
-            _stacked_vowels(font)
+            _stacked_vowels(font, weight, italic)
             _space_figures(font)
             # Keep italic punctuation inside the advance at line endings.
             for char in "ء،؛؟۔٫٬؍":

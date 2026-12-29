@@ -1,0 +1,423 @@
+{
+  "files": {
+    "variable/Sora[wght].ttf": {
+      "sha256": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+      "weights": [
+        100,
+        150,
+        200,
+        300,
+        350,
+        400,
+        437,
+        500,
+        575,
+        600,
+        625,
+        700,
+        800
+      ],
+      "instances": 13,
+      "minimum_mark_gap": 42
+    },
+    "woff2/Sora[wght].woff2": {
+      "sha256": "907be88a51b2b27b13858653b721de798481dd7a291b79f2d0a66406f35bf1ed",
+      "weights": [
+        100,
+        150,
+        200,
+        300,
+        350,
+        400,
+        437,
+        500,
+        575,
+        600,
+        625,
+        700,
+        800
+      ],
+      "instances": 13,
+      "minimum_mark_gap": 42
+    },
+    "ttf/Sora-Thin.ttf": {
+      "sha256": "23caa809d65d825610383b57f588e0204e2e10c1d45f97c7a564c47ae8b23617",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "otf/Sora-Thin.otf": {
+      "sha256": "8b81facc62a8130ab517e8eb7720c5b6e111db673a976294d2b0d6d168e944cb",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "woff2/Sora-Thin.woff2": {
+      "sha256": "c176b17d0140fb53cf4dba5bedb6751c4e3171c912042486033700dde0a9fee9",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "ttf/Sora-ExtraLight.ttf": {
+      "sha256": "2e9c1c848e5ff8ce205eca1c207699d4a7b01955a15b6ae5cd26c9e09e449dce",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 61
+    },
+    "otf/Sora-ExtraLight.otf": {
+      "sha256": "9a9cbebe1083be41800ae1d122cf169ac187710ecc8e996ef6b9e8387d88b0c8",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 62
+    },
+    "woff2/Sora-ExtraLight.woff2": {
+      "sha256": "e0bb05a94adf3fd8339834ad1cf19610227c70c6d9624bd4269822edabd14d88",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 61
+    },
+    "ttf/Sora-Light.ttf": {
+      "sha256": "fcea334cfdbfb2e87314b99912f8068798a74ceb05fde67e69a8a26a2499fb9e",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "otf/Sora-Light.otf": {
+      "sha256": "6fc99e19e39ff60aafefef78e6571ee2548413e79b4e9c1ce446e08acf928414",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "woff2/Sora-Light.woff2": {
+      "sha256": "a91423e6a7167e68e204698ebca17f2eb510790d06abf2b1ca38a38cfc8d84f8",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "ttf/Sora-Regular.ttf": {
+      "sha256": "80978806ab5b19594e96596cbe8395216b40f5a634f07ab6c6382c7d57eaf6da",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "otf/Sora-Regular.otf": {
+      "sha256": "7dc205a5b28814e2f8008ab493b242dba35b2983cecf3c0444b7c11484c56199",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "woff2/Sora-Regular.woff2": {
+      "sha256": "558c0519e53476216ee92a868ec6e880ce04a99de5fa72b6e1e6c589d1cf60c2",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "ttf/Sora-Medium.ttf": {
+      "sha256": "a9b87f191634ef66650939e8af86c3a6129e3e104a1dbb340594ba768ee7d396",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "otf/Sora-Medium.otf": {
+      "sha256": "2ed3208b6cb334bf2a0c170c012455508174b0c456a5ae39cb8bb210f04950b5",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "woff2/Sora-Medium.woff2": {
+      "sha256": "d4a010019c5674edcd2f7a839d685866a58c95bf3f57461c4a9f55fc982db7b6",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "ttf/Sora-SemiBold.ttf": {
+      "sha256": "ad075ac4d86a5bb201aaa62fc4c4fbd9b44d822fff8bfd1303cb1373c01d6b9c",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "otf/Sora-SemiBold.otf": {
+      "sha256": "f162ffcade320bbf112a996f42ee70182c41ef133b5003751bc8812f8972f556",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "woff2/Sora-SemiBold.woff2": {
+      "sha256": "e608ecbbe6a82884debf6effd3375a13de6b278502854832594b3c68fcd001d6",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "ttf/Sora-Bold.ttf": {
+      "sha256": "e1435308d328bd936cf4331b17f1200b247cb03773e7e87212aec13a4e1d0703",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "otf/Sora-Bold.otf": {
+      "sha256": "cc2df5941e851372481fc0a34869521f5d05637a85a702ab9214d5ad3f58166a",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "woff2/Sora-Bold.woff2": {
+      "sha256": "52ae379698a3e9352fdc53eb62a7352e485bc8d73edcdea54c4cd4bf1fcf0122",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "ttf/Sora-ExtraBold.ttf": {
+      "sha256": "b7819610d7d7c455826a5caa08696fbdc1bbbc006c7566cc2fc559349e7fa135",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    },
+    "otf/Sora-ExtraBold.otf": {
+      "sha256": "95fb687d5c3f35a2693f261f0d6732b9a8111854d6e95de21e983f8dbe7acd7b",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    },
+    "woff2/Sora-ExtraBold.woff2": {
+      "sha256": "34f22d2a95ef03a4b420c15666605bb29d14b1dd444cde6d706d0e901794304b",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    },
+    "variable/Sora-Italic[wght].ttf": {
+      "sha256": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+      "weights": [
+        100,
+        150,
+        200,
+        300,
+        350,
+        400,
+        437,
+        500,
+        575,
+        600,
+        625,
+        700,
+        800
+      ],
+      "instances": 13,
+      "minimum_mark_gap": 42
+    },
+    "woff2/Sora-Italic[wght].woff2": {
+      "sha256": "a1adf017fa8e8c0a221ea8325a760a451720b19f8bc3f101cd3a0c6644a15067",
+      "weights": [
+        100,
+        150,
+        200,
+        300,
+        350,
+        400,
+        437,
+        500,
+        575,
+        600,
+        625,
+        700,
+        800
+      ],
+      "instances": 13,
+      "minimum_mark_gap": 42
+    },
+    "ttf/Sora-ThinItalic.ttf": {
+      "sha256": "4dc9dc4eb4244ba72bb050a5d7a2feb229179f9124aa97929be829bf72acff59",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "otf/Sora-ThinItalic.otf": {
+      "sha256": "16528438b9eeb5b06e53b79bb3a99692566e59de76936923d9790bb2f99478ee",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "woff2/Sora-ThinItalic.woff2": {
+      "sha256": "559b7aca877d9f002cadbc19fc26a9a400e5e30bb41e97bb171d182b7703b9db",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 65
+    },
+    "ttf/Sora-ExtraLightItalic.ttf": {
+      "sha256": "336b7269a7c9d2d3ca095eafacb1f0b6da93910962b98f12acb6321e83be4fc6",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 61
+    },
+    "otf/Sora-ExtraLightItalic.otf": {
+      "sha256": "64f9beb21846a7c013ffaf7fbfbaf388dac99c254411546134ac461b34e6aaf1",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 62
+    },
+    "woff2/Sora-ExtraLightItalic.woff2": {
+      "sha256": "30a8e76344017dac793ed0e292fca560774aec1274f7291bd215eb62742b2425",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 61
+    },
+    "ttf/Sora-LightItalic.ttf": {
+      "sha256": "5c44cfbb474c7973df5f64faef43f137df24abef9b79db3c6011596cf6b6e80f",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "otf/Sora-LightItalic.otf": {
+      "sha256": "439dd929e8a522086b28b1b41dda486d6c524e2c75b6cc41994b39c871a5556d",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "woff2/Sora-LightItalic.woff2": {
+      "sha256": "5ba2f0af9cf815e21669f5ba86771a83a7cababd27f11acaca153c2ab12579e5",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 57
+    },
+    "ttf/Sora-Italic.ttf": {
+      "sha256": "2de5201fde66e0252c2d9b7fc4707a563806f2c36e581467440b280494d0b72f",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "otf/Sora-Italic.otf": {
+      "sha256": "66583f10ec07e34264f69da1116244cf1bc445d335d5a832da30e51f05b44936",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "woff2/Sora-Italic.woff2": {
+      "sha256": "b90db5e573ae3c95bc25b3efe8847c6e2deaab684f9f4db0cde38acc8a71023f",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 53
+    },
+    "ttf/Sora-MediumItalic.ttf": {
+      "sha256": "266c312d93e58ffad1c15a3cfc2a8c35e73e38670dbb777498cc92aa69cd1c8f",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "otf/Sora-MediumItalic.otf": {
+      "sha256": "9704c8fd1986f95e575ea044eedaa6e842e4f00386c42b963dac4df5639915b2",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "woff2/Sora-MediumItalic.woff2": {
+      "sha256": "983ce26742d097c5b163d0df24447c8befee96619ff4e67d00b0e4e6a90f60ac",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 51
+    },
+    "ttf/Sora-SemiBoldItalic.ttf": {
+      "sha256": "9115d3f15a75ce0f169f4311023476e59d85ea20b58ce8eede09ba3787cf5fe2",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "otf/Sora-SemiBoldItalic.otf": {
+      "sha256": "d61416409ac1c8fe6d70416e026598a589368a96012e5d4eece4c3725007fb60",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "woff2/Sora-SemiBoldItalic.woff2": {
+      "sha256": "b85e2a4f7eb34872e9f2a4e4c7941e91cb079a46ebbfe59eefd0a5077a56d0a2",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 48
+    },
+    "ttf/Sora-BoldItalic.ttf": {
+      "sha256": "dca7e071f06f112980e126e3beb3680f28b059300c49feb341473ec6cc55ce01",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "otf/Sora-BoldItalic.otf": {
+      "sha256": "a61f6d77226be2561016dfb42270fa776a68fccf4486ca7fd0caa28aa5fe8f10",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "woff2/Sora-BoldItalic.woff2": {
+      "sha256": "f192ae73c4b5c351176b60558d72afb2b004ef3ab90d9cadd4abdca1b816478f",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 46
+    },
+    "ttf/Sora-ExtraBoldItalic.ttf": {
+      "sha256": "9a53ab84c5a0f38d0f14b67cfbe82f396b3b014d7f4574f8509ee1ad00ed35ff",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    },
+    "otf/Sora-ExtraBoldItalic.otf": {
+      "sha256": "cf304717eef6a603d359ef996aa763b2d4a8e8d1842e409579389a3ffa45387d",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    },
+    "woff2/Sora-ExtraBoldItalic.woff2": {
+      "sha256": "c7579c4d5623a2f92b3969dcd584ef5c1fed1fec01534a8ceb18bca4d60ca063",
+      "weights": "static",
+      "instances": 1,
+      "minimum_mark_gap": 42
+    }
+  },
+  "instances": 100,
+  "letters_per_instance": 398,
+  "small_caps_per_instance": 197,
+  "mark_samples": [
+    "Ẹ́",
+    "ẹ̀",
+    "ọ́",
+    "Ọ̀",
+    "ị́",
+    "Ị̀",
+    "Ụ̃",
+    "ụ̀",
+    "ɛ́",
+    "Ɔ̀",
+    "ɓ́",
+    "Ɓ́",
+    "Ɗ́",
+    "Ƙ́",
+    "ɲ́",
+    "Ə́",
+    "ə́",
+    "M̩",
+    "m̩",
+    "n̩",
+    "N̩",
+    "m̉",
+    "ṃ",
+    "ǒ̩",
+    "Ǒ̩"
+  ],
+  "pair_samples": [
+    "íì",
+    "ǐĭ",
+    "ĩï",
+    "ơî",
+    "ửî",
+    "ếî",
+    "ƙƴ",
+    "fɓ",
+    "fɗ",
+    "ỉï",
+    "Îǐ",
+    "Tî",
+    "Kæ",
+    "Ƙî",
+    "ǐÎ",
+    "íÎ",
+    "tƁ",
+    "îƳ"
+  ],
+  "minimum_mark_gap": 42
+}

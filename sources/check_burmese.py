@@ -30,11 +30,11 @@ def shape(font, text, **features):
     return run
 
 
-def _ink(font, text):
+def _ink(font, text, **features):
     """Return positioned filled outlines in visual order, omitting spacers."""
     x = 0
     outlines = []
-    for gid, advance, dx, dy in shape(font, text):
+    for gid, advance, dx, dy in shape(font, text, **features):
         path = pathops.Path()
         font.draw_glyph_with_pen(gid, path.getPen())
         if path:
@@ -44,15 +44,15 @@ def _ink(font, text):
     return outlines
 
 
-def _touching(first, second):
+def _touching(first, second, margin=1):
     # A medial ra can surround another glyph. Test the ink inside the
     # bounding boxes, including a one-unit margin for tangent outlines.
     left, bottom, right, top = first.bounds
     x0, y0, x1, y1 = second.bounds
-    if right + 1 <= x0 or x1 + 1 <= left or top + 1 <= y0 or y1 + 1 <= bottom:
+    if right + margin <= x0 or x1 + margin <= left or top + margin <= y0 or y1 + margin <= bottom:
         return False
     edge = pathops.Path(first)
-    edge.stroke(2, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+    edge.stroke(2 * margin, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
     edge.convertConicsToQuads(0.1)
     return any(abs(pathops.op(path, second, pathops.PathOp.INTERSECTION).area) > 0.01
                for path in (first, edge))
@@ -133,7 +133,10 @@ def check_clearance(font):
     def advance(text):
         return sum(item[1] for item in shape(font, text, kern=False))
 
-    left = advance("ပေါ်")
+    # Measure the in-run advance with a neutral neighbour. A standalone
+    # word can reserve extra room for punctuation shaped by another run.
+    space = advance(" ")
+    left = advance("ပေါ် ") - space
     for right in ("ရှိ", "ခြင်း", "စီး", "၌", "နိုင်", "တွင်", "က"):
         extra = advance("ပေါ်" + right) - left - advance(right)
         needs_space = right not in ("တွင်", "က")
@@ -142,7 +145,7 @@ def check_clearance(font):
 
     # These are script-level distance adjustments. Disabling Latin
     # kerning must not collapse the space or widen a bare consonant.
-    nya = advance("ဉ")
+    nya = advance("ဉ ") - space
     for right in ("ကု", "စု", "စုံ", "ပု", "မှ", "မျှ", "မြန်", "က", "စ", "ပ", "မ"):
         extra = advance("ဉ" + right) - nya - advance(right)
         if extra < 0 or (extra > 0) != (len(right) > 1):
@@ -160,6 +163,42 @@ def check_clearance(font):
         failures.append(f"ကြယ်ရောင် (lines {distance} units apart)")
     if failures:
         raise ValueError("Burmese ink touches or overlaps in " + ", ".join(failures))
+
+
+def check_split_runs(font):
+    """Reproduce the script boundary between a Word run and a closing sign."""
+    for text in ("ပေါ်", "ဉ"):
+        last = _ink(font, text)[-1]
+        width = sum(record[1] for record in shape(font, text, kern=False))
+        for sign in ")]},;”!%?/\"'’":
+            right = _ink(font, sign)[0].transform(translateX=width)
+            if _touching(last, right):
+                raise ValueError(f"Split-run punctuation touches Burmese ink in {text + sign!r}")
+
+
+def check_neighbours(font):
+    """Check both ways an app can lay out the extended Office regression set."""
+    from extensions.burmese_position import NEIGHBOURS
+
+    checked = 0
+    for text, name in (("ပေါ်", "my_tall_aa_asat"), ("ဉ", "mynya")):
+        last = _ink(font, text)[-1]
+        width = sum(g[1] for g in shape(font, text))
+        if sum(g[1] for g in shape(font, text + "\u200b")) != width:
+            raise ValueError(f"Lost end spacing before a trailing zero-width space in {text!r}")
+        signs = "".join(NEIGHBOURS[name].values())
+        for sign in signs:
+            if not font.get_nominal_glyph(ord(sign)):
+                continue
+            for tabular in ((False, True) if sign.isdigit() else (False,)):
+                joined = _ink(font, text + sign, tnum=tabular, kern=False)
+                right = _ink(font, sign, tnum=tabular)[0].transform(translateX=width)
+                if _touching(joined[-2], joined[-1], margin=24):
+                    raise ValueError(f"Insufficient in-run clearance in {text + sign!r}, tnum={tabular}")
+                if _touching(last, right, margin=24):
+                    raise ValueError(f"Insufficient split clearance in {text + sign!r}, tnum={tabular}")
+                checked += 1
+    return checked
 
 
 def check_burmese(font):
@@ -235,7 +274,7 @@ def check_burmese(font):
     check_clearance(font)
 
 
-def check_file(path):
+def check_file(path, *, split_runs=False, neighbours=False):
     with TTFont(path, recalcTimestamp=False) as source:
         # HarfBuzz expects an uncompressed sfnt, including for WOFF2 inputs.
         source.flavor = None
@@ -247,6 +286,10 @@ def check_file(path):
             font.set_variations({"wght": weight})
         try:
             check_burmese(font)
+            if split_runs:
+                check_split_runs(font)
+            if neighbours:
+                check_neighbours(font)
         except ValueError as error:
             raise ValueError(f"{path} (wght={weight}): {error}") from error
 
@@ -258,12 +301,16 @@ def main():
     parser.add_argument("--fonts", type=Path, default=ROOT / "fonts",
                         help="Sora font file or build directory")
     parser.add_argument("--variable-only", action="store_true")
+    parser.add_argument("--split-runs", action="store_true",
+                        help="Also shape Burmese separately from closing punctuation as in Word")
+    parser.add_argument("--neighbours", action="store_true",
+                        help="Check the extended Office spacing, digit and zero-width space cases")
     args = parser.parse_args()
     paths = [args.fonts]
     if args.fonts.is_dir():
         paths = [args.fonts / path for path, _, _ in files(args.variable_only)]
     for path in paths:
-        check_file(path)
+        check_file(path, split_runs=args.split_runs, neighbours=args.neighbours)
     print(f"Passed Burmese coverage and shaping checks for {len(paths)} fonts.")
 
 

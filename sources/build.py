@@ -21,7 +21,7 @@ from ufo2ft.instantiator import Instantiator
 from extensions import cyrillic, cyrillic_plus, finance, latin, latin_plus, marks, ogonek, refinements, spacing
 from extensions.static_order import OrderCFFContours, normalize_ttf
 from extensions.static_woff2 import encode_static
-from metadata import WEIGHTS, add_stat, finish, static_name, variable_name
+from metadata import EXPANDED_VERSION, WEIGHTS, add_stat, finish, static_name, variable_name
 
 ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1798243200")
@@ -46,7 +46,7 @@ def extend_mongolian(masters, italic):
     mongolian_spacing.finish_joins(masters)
 
 
-def prepare(core=False):
+def prepare(core=False, *, expanded=False):
     roman, upright = designspace(False)
     slanted, italic = designspace(True)
     for weight, master in italic.items():
@@ -67,6 +67,11 @@ def prepare(core=False):
         latin_plus.extend(masters, slant)
         marks.extend(masters, slant)
         spacing.extend(masters, slant)
+        if expanded:
+            from extensions import everyday, latin_more, small_caps
+            everyday.extend(masters, slant)
+            latin_more.extend(masters, slant)
+            small_caps.extend(masters, slant)
         if not core:
             from extensions import (amharic, arabic, bengali, burmese, cuneiform, devanagari,
                                     dzongkha, hebrew, khmer, thaana, tibetan, urdu)
@@ -75,8 +80,14 @@ def prepare(core=False):
             # lookups inserted at the Indic feature writers' markers.
             arabic.extend(masters, slant)
             urdu.extend(masters, slant)
+            if expanded:
+                from extensions import arabic_more
+                arabic_more.extend(masters, slant)
             variable_cursive_entries(masters)
             devanagari.extend(masters, slant)
+            if expanded:
+                from extensions import mixed_signs
+                mixed_signs.extend(masters, slant)
             bengali.extend(masters, slant, balance=True)
             burmese.extend(masters, slant)
             hebrew.extend(masters, slant)
@@ -94,13 +105,13 @@ def prepare(core=False):
     return roman, slanted
 
 
-def output(font, path, *, prepare_web=None):
+def output(font, path, *, prepare_web=None, expanded=False):
     if 0x1000 in font.getBestCmap():
         from extensions.burmese_position import apply as add_burmese_anchors
         add_burmese_anchors(font)
     multilingual = {0x12000, 0x1000, 0x1780} <= font.getBestCmap().keys()
     if multilingual:
-        from extensions.main_layout import apply as finish_main_layout
+        from extensions.main_layout import add_language_sets, apply as finish_main_layout
         from extensions.multilingual_spacing import apply as add_multilingual_spacing
         add_multilingual_spacing(font)
         # The two largest italic CFF styles can reuse the name substrings
@@ -111,6 +122,10 @@ def output(font, path, *, prepare_web=None):
     elif 0x1000 in font.getBestCmap():
         from extensions.multilingual_spacing import apply_burmese
         apply_burmese(font)
+    if 0x1000 in font.getBestCmap():
+        from extensions.burmese_position import protect_run_end, refine_na_dot
+        protect_run_end(font)
+        refine_na_dot(font)
     if 0x0995 in font.getBestCmap():
         from extensions.bengali_spacing import apply as add_bengali_spacing
         add_bengali_spacing(font)
@@ -131,6 +146,8 @@ def output(font, path, *, prepare_web=None):
                     font["glyf"][font.getBestCmap()[ord(char)]].removeHinting()
         os2 = font["OS/2"]
         add_stat(font, bool(os2.fsSelection & 1), os2.usWeightClass)
+        if multilingual:
+            add_language_sets(font)
     path.parent.mkdir(exist_ok=True, parents=True)
     if "fvar" in font and 0x10D0 in font.getBestCmap():
         # Static instances already merge overlaps. Keep their common
@@ -145,12 +162,18 @@ def output(font, path, *, prepare_web=None):
                 # The live VF is also used to generate the statics. Keep these
                 # final adjustments local to each exported font.
                 finish_main_layout(variable)
+                add_language_sets(variable)
             # With a lazy in-memory reader, save to a stream so fontTools
             # never needs a source filename for its overwrite check.
             with path.open("wb") as stream:
                 variable.save(stream)
     else:
         font.save(path)
+    # The expanded family is assembled by build_coverage.py after the
+    # original positioning passes. Encode WOFF2 only from the final layout.
+    if multilingual and expanded:
+        print(f"Staged {path.name}", flush=True)
+        return
     if multilingual and "fvar" in font:
         # Pack only the finished export, after language-specific refinements.
         # The in-memory design still supplies the independent static builds.
@@ -246,7 +269,7 @@ def variable_cursive_entries(masters):
 
 def compile_family(design, italic, dest, variable_only, japanese=None, korean=None,
                    simplified_chinese=None, traditional_chinese=None, egyptian=None, family_name="Sora",
-                   deep_tibetan=False, mongolian_text=False):
+                   deep_tibetan=False, mongolian_text=False, expanded=False):
     # Android 8's hinted renderer applies advances twice when HVAR is
     # combined with sparse gvar tuples. Write explicit deltas for Urdu.
     vf = compileVariableTTF(design, useProductionNames=True, flattenComponents=True,
@@ -261,7 +284,7 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
     if has_mongolian:
         from extensions import mongolian
         mongolian.prune(vf)
-    finish(vf, 400, italic, family_name)
+    finish(vf, 400, italic, family_name, mongolian_text=mongolian_text)
     if mongolian_text:
         from extensions.mongolian_text import add_optical_size
         add_optical_size(vf)
@@ -278,7 +301,7 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         return
     if korean:
         from build_korean import extend
-        extend(vf, italic, korean)
+        extend(vf, italic, korean, expanded=expanded)
         output(vf, dest / "variable" / (variable_name(italic, korean=True) + ".ttf"))
         return
     if japanese or simplified_chinese or traditional_chinese:
@@ -293,15 +316,21 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         base.seek(0)
         name = variable_name(italic, japanese=bool(japanese), simplified_chinese=bool(simplified_chinese),
                              traditional_chinese=bool(traditional_chinese))
-        with build_font(base, japanese or simplified_chinese or traditional_chinese, italic) as cjk:
+        options = {"expanded": expanded} if japanese else {}
+        with build_font(base, japanese or simplified_chinese or traditional_chinese, italic, **options) as cjk:
+            if traditional_chinese:
+                from extensions.tc_finish import finish_pair
+                base.seek(0)
+                with build_font(base, traditional_chinese, italic, extension=True) as extra:
+                    finish_pair(cjk, extra, italic)
+                    output(extra, dest / "variable" / (name.replace("SoraTC", "SoraTCExt") + ".ttf"))
             output(cjk, dest / "variable" / (name + ".ttf"))
-        if traditional_chinese:
-            del cjk
-            base.seek(0)
-            with build_font(base, traditional_chinese, italic, extension=True) as extra:
-                output(extra, dest / "variable" / (name.replace("SoraTC", "SoraTCExt") + ".ttf"))
         return
-    output(vf, dest / "variable" / (variable_name(italic) + ".ttf"))
+    export = vf
+    if family_name == "Sora Urdu":
+        from extensions.urdu_office import bold_attachments
+        export = bold_attachments(vf)
+    output(export, dest / "variable" / (variable_name(italic) + ".ttf"), expanded=expanded)
     if variable_only:
         return
 
@@ -319,7 +348,7 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
             normalize_ttf(ttf)
         if has_mongolian:
             mongolian.prune(ttf)
-        finish(ttf, weight, italic, family_name)
+        finish(ttf, weight, italic, family_name, mongolian_text=mongolian_text)
         if deep_tibetan:
             deep_metrics(ttf)
         del ttf["prep"]
@@ -327,7 +356,8 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         ttf.save(data)
         hinted = ttfautohint(in_buffer=data.getvalue(), no_info=True,
                             windows_compatibility=True, epoch=int(os.environ["SOURCE_DATE_EPOCH"]))
-        output(TTFont(BytesIO(hinted), recalcTimestamp=False), dest / "ttf" / (stem + ".ttf"))
+        output(TTFont(BytesIO(hinted), recalcTimestamp=False), dest / "ttf" / (stem + ".ttf"),
+               expanded=expanded)
         ufo = interpolator.generate_instance(instance)
         if "ka-beng" in ufo:
             from extensions.bengali import static_positions
@@ -344,10 +374,13 @@ def compile_family(design, italic, dest, variable_only, japanese=None, korean=No
         if "uni0628.ur" in ufo:
             from extensions.nastaliq import set_static_entries
             set_static_entries(otf)
-        finish(otf, weight, italic, family_name)
+        finish(otf, weight, italic, family_name, mongolian_text=mongolian_text)
+        if mongolian_text:
+            from extensions.mongolian_text import position_dagalga
+            position_dagalga(otf)
         if deep_tibetan:
             deep_metrics(otf)
-        output(otf, dest / "otf" / (stem + ".otf"))
+        output(otf, dest / "otf" / (stem + ".otf"), expanded=expanded)
 
 
 def check_static_coverage(stage, destination):
@@ -406,11 +439,18 @@ def main():
     family.add_argument("--japanese", action="store_true", help="build the Sora JP variable TTFs and WOFF2s")
     family.add_argument("--egyptian", action="store_true", help="build Sora Egyptian variable TTFs and WOFF2s")
     family.add_argument("--korean", action="store_true", help="build the Sora KR variable TTFs and WOFF2s")
+    parser.add_argument("--expanded", action="store_true",
+                        help="add the new Latin, Arabic and symbol masters (use build_coverage.py for all scripts)")
     parser.add_argument("--variable-only", action="store_true", help="quick proof build of both variable fonts")
     parser.add_argument("--output", type=Path, default=ROOT / "fonts")
     parser.add_argument("--serial", action="store_true", help="build one style at a time")
     parser.add_argument("--sources", type=Path, help="also export the extended UFO masters and designspaces")
     args = parser.parse_args()
+    if args.expanded and not (args.core or args.cuneiform or args.arabic or args.arabic_thaana or args.japanese or args.korean
+                              or not any(getattr(args, action.dest) for action in family._group_actions)):
+        parser.error("--expanded supports the multilingual, core, Arabic, cuneiform, JP and KR builds")
+    if args.expanded and args.output.resolve() == ROOT / "fonts":
+        args.output = ROOT / ".build" / ("coverage-" + EXPANDED_VERSION) / "intermediate"
     logging.basicConfig(level=logging.WARNING)
     logging.getLogger("glyphsLib.builder").setLevel(logging.ERROR)
     korean = None
@@ -432,7 +472,8 @@ def main():
     # its original single weight axis and the standard text drawings.
     mongolian_script = args.mongolian or args.manchu
     designs = prepare(core=args.core or args.armenian or args.thaana or args.thai or args.hebrew or tibetan_family or mongolian_script or include_arabic or args.bengali or args.burmese or args.cuneiform or args.devanagari or args.khmer
-                      or args.georgian or args.amharic or args.japanese or args.korean or args.egyptian or chinese)
+                      or args.georgian or args.amharic or args.japanese or args.korean or args.egyptian or chinese,
+                      expanded=args.expanded and not (japanese or korean))
     if mongolian_script:
         for slant, design in enumerate(designs):
             masters = {s.location["Weight"]: s.font for s in design.sources}
@@ -495,6 +536,9 @@ def main():
                         spec["include"] = sorted(font.keys())
             arabic.extend(masters, bool(slant))
             urdu.extend(masters, bool(slant), default_urdu=args.urdu)
+            if args.expanded:
+                from extensions import arabic_more
+                arabic_more.extend(masters, bool(slant))
             if args.arabic_thaana:
                 # Arabic already supplied the shared digits and punctuation.
                 from extensions import thaana
@@ -551,7 +595,7 @@ def main():
             family_name = "Sora Bengali"
         options = dict(family_name=family_name, japanese=japanese, egyptian=egyptian, korean=korean, simplified_chinese=simplified_chinese,
                        traditional_chinese=traditional_chinese, deep_tibetan=args.tibetan,
-                       mongolian_text=args.mongolian)
+                       mongolian_text=args.mongolian, expanded=args.expanded)
         if args.serial:
             for slant, design in enumerate(designs):
                 compile_family(design, bool(slant), stage, args.variable_only, **options)

@@ -12,6 +12,16 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-persia
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ugaritic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gujarati)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gurmukhi)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font
 Name 'Source'. Source is a trademark of Adobe in the United States

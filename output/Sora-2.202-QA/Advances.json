@@ -1,0 +1,154 @@
+{
+  "Sora[wght].ttf": {
+    "sha256": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+    "original_advance_records": 12498,
+    "added_glyphs": 4729,
+    "fitted_width_comparisons": 85122,
+    "weights": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      375,
+      400,
+      450,
+      500,
+      550,
+      575,
+      600,
+      625,
+      650,
+      700,
+      750,
+      800
+    ],
+    "exhaustive": {
+      "first_weight": 100,
+      "last_weight": 800,
+      "weight_count": 701,
+      "denominator": 16384,
+      "harfbuzz": "15.0.0",
+      "fitted_phantom_differences": [
+        {
+          "weight": 206,
+          "glyph": "Telu.13",
+          "gid": 15024,
+          "normalized_numerator": -10595,
+          "advance_numerator": 23732223,
+          "rounded": 1448,
+          "fitted_phantom": 1449
+        },
+        {
+          "weight": 582,
+          "glyph": "Mlym.162",
+          "gid": 16311,
+          "normalized_numerator": 7455,
+          "advance_numerator": 33071103,
+          "rounded": 2018,
+          "fitted_phantom": 2019
+        }
+      ],
+      "formats": {
+        "ttf": {
+          "sha256": "b73f7e2e70e50331b7c7d74e04fe22558a18184b856805638931622cde8e78ca",
+          "added_hvar_records": 4729,
+          "exact_advance_checks": 3315029,
+          "mismatches": 0
+        },
+        "woff2": {
+          "sha256": "907be88a51b2b27b13858653b721de798481dd7a291b79f2d0a66406f35bf1ed",
+          "added_hvar_records": 4729,
+          "exact_advance_checks": 3315029,
+          "mismatches": 0
+        }
+      }
+    }
+  },
+  "Sora-Italic[wght].ttf": {
+    "sha256": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+    "original_advance_records": 12498,
+    "added_glyphs": 4679,
+    "fitted_width_comparisons": 84222,
+    "weights": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      375,
+      400,
+      450,
+      500,
+      550,
+      575,
+      600,
+      625,
+      650,
+      700,
+      750,
+      800
+    ],
+    "exhaustive": {
+      "first_weight": 100,
+      "last_weight": 800,
+      "weight_count": 701,
+      "denominator": 16384,
+      "harfbuzz": "15.0.0",
+      "fitted_phantom_differences": [
+        {
+          "weight": 206,
+          "glyph": "Telu.13",
+          "gid": 14974,
+          "normalized_numerator": -10595,
+          "advance_numerator": 23732223,
+          "rounded": 1448,
+          "fitted_phantom": 1449
+        },
+        {
+          "weight": 409,
+          "glyph": "Grek.252",
+          "gid": 12747,
+          "normalized_numerator": 369,
+          "advance_numerator": 18161663,
+          "rounded": 1108,
+          "fitted_phantom": 1109
+        },
+        {
+          "weight": 409,
+          "glyph": "Grek.314",
+          "gid": 12809,
+          "normalized_numerator": 369,
+          "advance_numerator": 18161663,
+          "rounded": 1108,
+          "fitted_phantom": 1109
+        },
+        {
+          "weight": 582,
+          "glyph": "Mlym.162",
+          "gid": 16261,
+          "normalized_numerator": 7455,
+          "advance_numerator": 33071103,
+          "rounded": 2018,
+          "fitted_phantom": 2019
+        }
+      ],
+      "formats": {
+        "ttf": {
+          "sha256": "13bf2e1656285088f6b51883c6e75a20782d4424640abee33a1cee7d65271991",
+          "added_hvar_records": 4679,
+          "exact_advance_checks": 3279979,
+          "mismatches": 0
+        },
+        "woff2": {
+          "sha256": "a1adf017fa8e8c0a221ea8325a760a451720b19f8bc3f101cd3a0c6644a15067",
+          "added_hvar_records": 4679,
+          "exact_advance_checks": 3279979,
+          "mismatches": 0
+        }
+      }
+    }
+  }
+}

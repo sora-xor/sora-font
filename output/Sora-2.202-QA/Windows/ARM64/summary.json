@@ -1,0 +1,189 @@
+{
+  "files": 34,
+  "faces": 58,
+  "coverage_languages": [
+    "az-Latn",
+    "bm",
+    "ckb",
+    "el",
+    "fa",
+    "ff-Latn",
+    "gu",
+    "ha",
+    "ig",
+    "kn",
+    "lo",
+    "ml",
+    "or",
+    "pa-Guru",
+    "pcm",
+    "ps",
+    "sd-Arab",
+    "si",
+    "ta",
+    "te",
+    "tw",
+    "ug",
+    "vi",
+    "yo"
+  ],
+  "scripts": [
+    "Arab",
+    "Armn",
+    "Beng",
+    "Cyrl",
+    "Deva",
+    "Ethi",
+    "Geor",
+    "Grek",
+    "Gujr",
+    "Guru",
+    "Hebr",
+    "Khmr",
+    "Knda",
+    "Laoo",
+    "Latn",
+    "Mlym",
+    "Mong",
+    "Mymr",
+    "Orya",
+    "Pcun",
+    "Sinh",
+    "Taml",
+    "Telu",
+    "Thaa",
+    "Thai",
+    "Tibt",
+    "Ugar",
+    "Xpeo",
+    "Xsux"
+  ],
+  "variable_weights": [
+    100,
+    150,
+    200,
+    300,
+    350,
+    400,
+    437,
+    500,
+    575,
+    600,
+    625,
+    700,
+    800
+  ],
+  "runs": 18270,
+  "glyphs": 176552,
+  "checked_textures": 54810,
+  "captures": 160,
+  "capture_pixels": 5114725,
+  "advances": 724884,
+  "changed_advances": 0,
+  "normalization": {
+    "unintended_dotted_circles": 0,
+    "pairs": 1160,
+    "by_locale": {
+      "az-Latn": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "vi": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "yo": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 0,
+        "identical_widths": 58
+      },
+      "ig": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 0,
+        "identical_widths": 58
+      },
+      "ff-Latn": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "pcm": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 0,
+        "identical_widths": 58
+      },
+      "fa": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "ug": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "el": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "kn": {
+        "pairs": 58,
+        "identical_glyphs_and_positions": 58,
+        "identical_widths": 58
+      },
+      "si": {
+        "pairs": 116,
+        "identical_glyphs_and_positions": 116,
+        "identical_widths": 116
+      },
+      "ar": {
+        "pairs": 464,
+        "identical_glyphs_and_positions": 464,
+        "identical_widths": 464
+      }
+    }
+  },
+  "windows": [
+    "Microsoft Windows [Version 10.0.26100.10068]",
+    "ARM64",
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+    "EditionID    REG_SZ    WinVOS",
+    "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+    "BuildLabEx    REG_SZ    26100.10068.arm64fre.ge_release_svc_prod3.261110-2249",
+    "coverage 0",
+    "regular 0",
+    "italic 0"
+  ],
+  "sha256": {
+    "run.tsv": "6cc85f3b9acc8fcd83c41c828233a1178b49bcb7d8d18f2c670f5a7ea64c6563",
+    "proof.bin": "59597710d388af9bca92dcf47ae178fca5a575ebef25b57d44369b1bbb2a31a7",
+    "engine.txt": "bb694edc2821931c41d0259faa9d9ae3fedf0f4756ff44f8042721433919b8a2"
+  },
+  "optional": {
+    "rows_per_face": 85,
+    "checks": {
+      "smcp": 2320,
+      "c2sc": 2320,
+      "new_letters": 348,
+      "terminal_widths": 812,
+      "prefix_positions": 116,
+      "base_clearance": 116,
+      "other_split": 812,
+      "split_default": 1276,
+      "adjacent_default": 1276,
+      "split_tnum": 1276,
+      "adjacent_tnum": 1276
+    },
+    "north_indic_clearance_units": 46,
+    "north_indic_closest": "split \u1004\u103e\u1030\u1037\ua838 default in Sora-Italic[wght].ttf at 400",
+    "other_split_clearance_units": 63,
+    "other_split_closest": "\u1014\u1037\u03f3 in Sora-Italic[wght].ttf at 400",
+    "other_split_below_target": null,
+    "maximum_prefix_origin_difference": 0,
+    "maximum_extra_terminal_advance": 0,
+    "contacts": 0
+  }
+}

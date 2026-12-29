@@ -11,6 +11,7 @@ import pathops
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
+from check_manchu import check_dictionary_finals, check_palace
 from mongolian_reading import CYRILLIC_TEXT, TRADITIONAL
 
 
@@ -24,12 +25,12 @@ CJK_PUNCTUATION = "、。〈〉《》「」『』！（），：；？［］"
 CJK = {0x3000, 0xFE35, 0xFE36, *map(ord, CJK_PUNCTUATION)}
 
 
-def shape(font, text, **features):
+def shape(font, text, *, language="mn", **features):
     # Layout engines shape the sideways Mongolian run before rotating it into
     # a vertical column. Keep HarfBuzz's logical left-to-right glyph order.
     buf = hb.Buffer()
     buf.add_str(text)
-    buf.language = "mn"
+    buf.language = language
     buf.guess_segment_properties()
     hb.shape(font, buf, features)
     run = [(i.codepoint, p) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
@@ -44,10 +45,10 @@ def outline(font, gid):
     return path
 
 
-def check_joins(font, text, seen=None, *, skip_invalid=False):
+def check_joins(font, text, seen=None, *, skip_invalid=False, language="mn"):
     # Changing the weight can open gaps even when the right contextual forms
     # are selected. Valid selectors leave zero-width placeholders.
-    run = [(gid, pos) for gid, pos in shape(font, text) if pos.x_advance]
+    run = [(gid, pos) for gid, pos in shape(font, text, language=language) if pos.x_advance]
     if skip_invalid and any(font.glyph_to_string(gid).startswith("fvs") for gid, _ in run):
         return  # An unsupported selector intentionally leaves a visible diagnostic.
     # Measure the actual joining axis at this optical size.
@@ -330,10 +331,62 @@ def check_small_text(font):
             raise ValueError(f"Small counter in {char}")
 
 
+def has_dagalga_anchors(tt):
+    """The separate weight-only edition uses the original shared mark class."""
+    return any(sub.ClassCount > 1 and "u18A9" in sub.MarkCoverage.glyphs
+               for lookup in tt["GPOS"].table.LookupList.Lookup if lookup.LookupType == 4
+               for sub in lookup.SubTable)
+
+
+def check_dagalga(font):
+    """Test the positioned lower sign, including connectors and narrow bases."""
+    dagalga = font.get_nominal_glyph(0x18A9)
+    mongolian = ("ᠨᢩ", "ᠨᢩᠠ", "ᠠᠨᢩᠠ", "ᠭᢩ", "ᠠᠷᠭᢩ\u180eᠠ",
+                 "ᠩᢩᡀ", "ᠪᢩᠹ", "ᡰᢩᢊ", "ᠠᢦᢩᢊ")
+    # Localized vowel endings have their own anchors, including the short i in dzi.
+    manchu = ("ᡝᢩ", "ᠪᠠᢩ", "ᡴᡝᢩ", "ᡯ\u180bᡳᢩ")
+    for text in mongolian + manchu:
+        run = shape(font, text, language="mnc" if text in manchu else "mn")
+        x = 0
+        letters = []
+        mark = None
+        for gid, pos in run:
+            ink = outline(font, gid).transform(1, 0, 0, 1, x + pos.x_offset, pos.y_offset)
+            if gid == dagalga:
+                if pos.x_advance or pos.x_offset >= 0:
+                    raise ValueError(f"Unattached DAGALGA in {text!r}")
+                mark = ink
+            else:
+                letters.append(ink)
+            x += pos.x_advance
+        if mark is None or not mark.area or mark.bounds[1] < -530:
+            raise ValueError(f"Missing or clipped DAGALGA in {text!r}")
+        if text in ("ᠨᢩ", "ᠭᢩ") and letters[0].bounds[1] - mark.bounds[3] < 20:
+            raise ValueError(f"Insufficient space below the dots in {text!r}")
+        if any(pathops.op(letter, mark, pathops.PathOp.INTERSECTION).area for letter in letters):
+            raise ValueError(f"Crowded DAGALGA in {text!r}")
+
+
 def check_reading(font):
     """Measure whole paragraphs and differences visible at text sizes."""
     check_word_details(font)
+    # These reference words move between localized Manchu and shared
+    # Mongolian outlines. Both have to follow the same joining stroke.
+    for word in ("ᠠᢇ", "ᡴᡠᡳ᠇ᡳ"):
+        check_joins(font, word, language="mnc")
     check_small_text(font)
+    # Upper Ali Gali marks must clear the letter, including the two
+    # dots of initial SHA. Check the positioned ink, not just its box.
+    for text in ("ᠱ\u1885", "ᠱ\u1886", "ᠱ\u1886ᠠ", "ᠠᢜ\u1885", "ᡭ\u1886"):
+        run = shape(font, text)
+        index = next(i for i, (gid, _) in enumerate(run)
+                     if gid in (font.get_nominal_glyph(0x1885), font.get_nominal_glyph(0x1886)))
+        base, p = run[index - 1]
+        mark, q = run[index]
+        dx = p.x_advance + q.x_offset - p.x_offset
+        ink = outline(font, mark).transform(1, 0, 0, 1, dx, q.y_offset - p.y_offset)
+        if ink.bounds[3] > 1220 or pathops.op(outline(font, base), ink, pathops.PathOp.INTERSECTION).area:
+            raise ValueError(f"Crowded or clipped upper mark in {text!r}")
     shape(font, CYRILLIC_TEXT)
     # Variable engines can round GPOS and HVAR independently. The
     # fixed optical cuts must match the rounded glyph advances exactly.
@@ -405,6 +458,11 @@ def check_optical_sizes(font, extra=()):
             distances.append(abs(center(first) - center(second)))
         return distances
 
+    # Test the lower sign as the GA dots swing around a detached vowel.
+    for weight, size in ((275, 3), (600, 4.5), (755, 3)):
+        font.set_variations({"wght": weight, "opsz": size})
+        check_dagalga(font)
+
     # Endpoints alone miss collisions where the dots change direction
     # between masters. Check the actual ink after merging intersections.
     ga = font.get_glyph_from_name("u182D.Hx.fina.mvs")
@@ -424,14 +482,23 @@ def check_optical_sizes(font, extra=()):
         limit = 3 if weight in (400, 500) else 10
         if sample(weight, limit) != sample(weight, 14):
             raise ValueError(f"Unexpected optical correction at {weight}")
-    for size in range(3, 10):
-        previous_ink = 0
+    # A wider counter can make one letter lighter while the rest of the
+    # alphabet gets heavier. Measure each letter after merging its contours.
+    letters = {c: font.get_nominal_glyph(ord(c)) for c in CYRILLIC + CYRILLIC.lower() + "᠊"}
+    for half in range(6, 21):
+        size = half / 2
+        previous_ink = {}
         for weight in range(100, 801, 100):
-            ink = sum(area for area, _ in sample(weight, size))
-            if ink <= previous_ink:
-                raise ValueError(f"Optical size {size} reverses weight order at {weight}")
-            previous_ink = ink
-            if weight in (200, 300, 600, 700):
+            font.set_variations({"wght": weight, "opsz": size})
+            check_dagalga(font)
+            check_dictionary_finals(font)
+            check_palace(font)
+            for char, gid in letters.items():
+                ink = abs(pathops.simplify(outline(font, gid)).area)
+                if ink <= previous_ink.get(char, 0):
+                    raise ValueError(f"Weight order reversed for {char} at {weight}, optical size {size}")
+                previous_ink[char] = ink
+            if size.is_integer() and weight in (200, 300, 600, 700):
                 check_reading(font)
     for weight in (100, 800):
         previous = sample(weight, 14)
@@ -547,6 +614,8 @@ def check_font(path, reference=None, extended=False):
                 if tt["hmtx"][name][0] or outline(font, font.get_nominal_glyph(cp)).area:
                     raise ValueError(f"Control U+{cp:04X} must be empty and zero-width")
             static_weight = tt["OS/2"].usWeightClass
+            descent = tt["OS/2"].usWinDescent
+            lower_anchors = has_dagalga_anchors(tt)
         if any(axis.tag == "opsz" for axis in font.face.axis_infos):
             check_low_density(sfnt, font)
     axes = [(a.tag, a.min_value, a.default_value, a.max_value) for a in font.face.axis_infos]
@@ -554,11 +623,19 @@ def check_font(path, reference=None, extended=False):
     optical_axes = weight_axis + [("opsz", 3, 14, 14)]
     if font.face.upem != 1000 or axes not in ([], weight_axis, optical_axes):
         raise ValueError(f"Unexpected em or axes: {font.face.upem}, {axes}")
+    # The weight-only Manchu and multilingual editions have separate metrics.
+    text_edition = axes == optical_axes or lower_anchors
+    if text_edition and descent != 530:
+        raise ValueError("Incorrect clipping limit for Mongolian lower marks")
     if reference:
         check_reference(font, reference, extended)
     for weight in (range(100, 801, 100) if axes else (static_weight,)):
         if axes:
             font.set_variations({"wght": weight})
+        if text_edition:
+            check_dagalga(font)
+            check_dictionary_finals(font)
+            check_palace(font)
         check_reading(font)
     extra = contextual_samples(font) if extended else ()
     if axes == optical_axes:

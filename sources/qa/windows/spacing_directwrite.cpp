@@ -55,7 +55,7 @@ static void capture(IDWriteFactory *factory, DWRITE_GLYPH_RUN &run, FILE *out, u
 }
 
 static void render(IDWriteFactory *factory, IDWriteTextAnalyzer *analyzer, const ScriptProbe &script,
-                   IDWriteFontFace *face, const WCHAR *text, unsigned row, FILE *proof) {
+                   IDWriteFontFace *face, const WCHAR *text, unsigned row, FILE *proof, const WCHAR *feature) {
     const UINT32 limit = 256, length = UINT32(wcslen(text));
     if (!length || length >= limit) exit(2);
     UINT32 count = 0;
@@ -64,11 +64,26 @@ static void render(IDWriteFactory *factory, IDWriteTextAnalyzer *analyzer, const
     DWRITE_SHAPING_GLYPH_PROPERTIES glyphs[limit]{};
     FLOAT advances[limit];
     DWRITE_GLYPH_OFFSET offsets[limit];
+    // A trailing eighth field enables one feature for the entire run.
+    // Seven-column tables keep the original null feature arguments.
+    DWRITE_FONT_FEATURE option{};
+    if (feature) {
+        if (!wcscmp(feature, L"smcp")) option.nameTag = DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS;
+        else if (!wcscmp(feature, L"c2sc")) option.nameTag = DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS_FROM_CAPITALS;
+        else if (!wcscmp(feature, L"tnum")) option.nameTag = DWRITE_FONT_FEATURE_TAG_TABULAR_FIGURES;
+        else { fprintf(stderr, "Unknown feature on row %u\n", row); exit(2); }
+        option.parameter = 1;
+    }
+    const DWRITE_TYPOGRAPHIC_FEATURES options{&option, 1};
+    const DWRITE_TYPOGRAPHIC_FEATURES *range = &options;
+    auto features = feature ? &range : nullptr;
+    const UINT32 *lengths = feature ? &length : nullptr;
+    const UINT32 ranges = feature ? 1 : 0;
     CALL(analyzer->GetGlyphs(text, length, face, FALSE, script.rtl, &script.script, script.locale,
-                             nullptr, nullptr, nullptr, 0, limit, clusters, characters, ids, glyphs, &count));
+                             nullptr, features, lengths, ranges, limit, clusters, characters, ids, glyphs, &count));
     CALL(analyzer->GetGlyphPlacements(text, clusters, characters, length, ids, glyphs, count,
                                       face, 1000, FALSE, script.rtl, &script.script, script.locale,
-                                      nullptr, nullptr, 0, advances, offsets));
+                                      features, lengths, ranges, advances, offsets));
     DWRITE_FONT_METRICS metrics{};
     face->GetMetrics(&metrics);
     if (!count || metrics.designUnitsPerEm != 1000 || face->GetSimulations() != DWRITE_FONT_SIMULATIONS_NONE)
@@ -133,7 +148,9 @@ int wmain(int argc, WCHAR **argv) {
         ScriptProbe script(field[2], *field[3] ? field[3] : nullptr, _wtoi(field[4]) != 0);
         CALL(analyzer->AnalyzeScript(&script, 0, script.length, &script));
         bool save = _wtoi(field[5]) != 0;
-        render(factory, analyzer, script, face, field[6], ++runs, save ? proof : nullptr);
+        WCHAR *feature = wcschr(field[6], L'\t');
+        if (feature) *feature++ = 0;
+        render(factory, analyzer, script, face, field[6], ++runs, save ? proof : nullptr, feature);
         captures += save;
     }
     if (face) face->Release();

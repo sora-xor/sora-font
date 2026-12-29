@@ -2,9 +2,10 @@
 
 import unittest
 
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates, flagOverlapSimple
 
-from extensions.static_contours import clean_joins
+from extensions.static_contours import clean_joins, merge_overlaps
 
 
 def glyph(points):
@@ -48,6 +49,36 @@ class RoundedJoins(unittest.TestCase):
         g = glyph(points)
         clean_joins(g)
         self.assertEqual(len(g.coordinates), len(points))
+
+
+def boxes(*rects):
+    pen = TTGlyphPen(None)
+    for left, bottom, right, top in rects:
+        pen.moveTo((left, bottom))
+        for point in ((left, top), (right, top), (right, bottom)):
+            pen.lineTo(point)
+        pen.closePath()
+    return pen.glyph()
+
+
+class MergedStrokes(unittest.TestCase):
+    def test_crossing_strokes_become_one_silhouette(self):
+        merged = merge_overlaps(boxes((0, 40, 100, 60), (40, 0, 60, 100)))
+        self.assertEqual(merged.numberOfContours, 1)
+        self.assertEqual(len(merged.coordinates), 12)
+        self.assertEqual((merged.xMin, merged.yMin, merged.xMax, merged.yMax), (0, 0, 100, 100))
+
+    def test_separate_parts_stay_separate(self):
+        self.assertEqual(merge_overlaps(boxes((0, 0, 10, 10), (20, 0, 30, 10))).numberOfContours, 2)
+
+    def test_counter_between_strokes_survives(self):
+        frame = boxes((0, 0, 100, 20), (0, 80, 100, 100), (0, 0, 20, 100), (80, 0, 100, 100))
+        self.assertEqual(merge_overlaps(frame).numberOfContours, 2)
+
+    def test_blank_glyph_is_untouched(self):
+        blank = Glyph()
+        blank.numberOfContours = 0
+        self.assertIs(merge_overlaps(blank), blank)
 
 
 if __name__ == "__main__":

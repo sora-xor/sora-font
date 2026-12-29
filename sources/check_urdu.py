@@ -1,9 +1,10 @@
 """Test Urdu coverage and shaping in shipped Sora binaries."""
 
+from itertools import combinations
+
 import pathops
 import uharfbuzz as hb
 from fontTools.pens.areaPen import AreaPen
-from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 
 # CLDR Urdu main and auxiliary letters, signs, figures and punctuation.
@@ -171,29 +172,46 @@ def check_urdu_variation(font):
 
 
 def check_urdu_edges(font):
-    """Test exposed edges in the Urdu-first family, including GPOS shifts."""
+    """Test edges and mark clearance after shaping the Urdu-first family."""
     from metadata import URDU_ASCENT, URDU_DESCENT
 
-    # CFF glyph extents can include off-curve control points. Measure
-    # the actual Bézier extrema before applying the shaping offsets.
-    bounds = {}
+    if shape(font, "۱‑۲") != shape(font, "۱-۲"):
+        raise ValueError("Nonbreaking hyphen differs from the hyphen between Urdu figures")
+
+    # Exercise both final heh (U+0647) and heh goal (U+06C1), marks next to
+    # alef with madda, and three-mark stacks on the highest part of a join.
+    outlines = {}
     for word in ("وجہ", "قیمت", "رِشتہ", "خُشکی", "قُرآنِ", "اللّٰہِ", "فُّببب", "پٍ",
+                 "بهٓ", "بہٓ", "كٓب", "كٓهيعٓصٓ", "ٹّآ", "ٹّآَ", "نٌآ", "نٌآَ", "فَّٰببب", "قَّٰببب",
+                 "ببٓہَب", "اَللَّٰہُمَّ",
                  "آئیے", "ڈاکٹر", "اُردُو", "اَلسَّلام", "اِسلام", "ٹھیلے،", "گُھٹْنے", "مُسَلْسَل",
                  "اِّ", "باِّ", "بلاِّ", "ءُ", *"ء،؍؛؟۔٫٬", *DIGITS):
         x = 0
         left, right = float("inf"), float("-inf")
+        ink = []
         for gid, advance, dx, dy in shape(font, word):
-            if gid not in bounds:
-                pen = BoundsPen(None)
-                font.draw_glyph_with_pen(gid, pen)
-                if pen.bounds is None:
+            if gid not in outlines:
+                path = pathops.Path()
+                font.draw_glyph_with_pen(gid, path.getPen())
+                if not path:
                     raise ValueError(f"Missing Urdu ink in {word}")
-                bounds[gid] = pen.bounds
-            xmin, ymin, xmax, ymax = bounds[gid]
-            if dy + ymax > URDU_ASCENT or dy + ymin < -URDU_DESCENT:
-                raise ValueError(f"Vertical Urdu ink overflow in {word}")
-            left = min(left, x + dx + xmin)
-            right = max(right, x + dx + xmax)
+                outlines[gid] = path
+            placed = outlines[gid].transform(translateX=x + dx, translateY=dy)
+            ink.append((advance, placed))
+            # Tight Bézier bounds exclude off-curve CFF control points.
+            xmin, ymin, xmax, ymax = placed.bounds
+            if ymax > URDU_ASCENT or ymin < -URDU_DESCENT:
+                raise ValueError(f"Vertical Urdu ink overflow in {word} ({ymin}, {ymax})")
+            left = min(left, xmin)
+            right = max(right, xmax)
             x += advance
         if min(left, x - right) < 10:
             raise ValueError(f"Insufficient Urdu edge space in {word} ({left}, {x-right})")
+        # Joined bases share ink by design. A zero-advance mark must clear
+        # every base (including its neighbours) and the other marks.
+        for (a, first), (b, second) in combinations(ink, 2):
+            if a and b:
+                continue
+            area = pathops.op(first, second, pathops.PathOp.INTERSECTION).area
+            if area > 0:
+                raise ValueError(f"Urdu mark collision in {word} ({area:.2f} units²)")

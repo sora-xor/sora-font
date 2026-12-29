@@ -2,7 +2,7 @@
 
 from metadata import VENDOR_ID
 
-VERSION = "2.101"
+VERSION = "2.102"
 # Applicable Windows single-byte sets shared by the TC and TC Ext Latin cores.
 CODE_PAGES = {0: "cp1252", 1: "cp1250", 2: "cp1251", 4: "cp1254", 7: "cp1257"}
 

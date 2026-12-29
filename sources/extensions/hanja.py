@@ -70,6 +70,12 @@ def extend(source, cmap, add, skew):
             positions = (.012, .47 - .065 * density, .92 - .095 * density)
             scale = (.966 + .017 * density, .923 + .015 * density)
             drawing = fit(source, name, 1000, skew, positions=positions, scale=scale)
+            if name == mapping[0x7ECE]:
+                # Center 绎 at weight 800 (upright x=30…1012 → 9…991).
+                # Translate both styles equally without moving the four
+                # phantom points or changing the stroke widths.
+                heavy = drawing[1][-1].coordinates
+                heavy[:-4] = [(dx - 21, dy) for dx, dy in heavy[:-4]]
         rename[name] = add("kr.han." + name, *drawing)
     cmap.update((cp, rename[g]) for cp, g in mapping.items())
     return [(cp, vs, rename.get(g)) for cp, vs, g in variants]
