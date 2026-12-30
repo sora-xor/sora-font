@@ -57,6 +57,23 @@ async function shot(page, name, selector) {
   }
 }
 
+// Linux names a variable face after its file's default instance at any weight.
+// Compare pixels instead. The run has to match an explicit axis setting for
+// the requested weight, and change when the same text is set in Regular.
+async function checkDrawnWeight(target, weight, label) {
+  const draw = value => target.evaluate(async (el, value) => {
+    el.style.fontVariationSettings = value ? '"wght" ' + value : '';
+    await document.fonts.ready;
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  }, value).then(() => target.screenshot({animations: 'disabled', caret: 'hide'}));
+  const shown = await draw();
+  const requested = await draw(weight);
+  const regular = await draw(400);
+  await draw();
+  assert(shown.equals(requested), 'Weight not applied to ' + label);
+  assert(!shown.equals(regular), 'Regular drawn instead of ' + label);
+}
+
 // document.fonts.check() succeeds even if an individual run needs a system font.
 // Inspect the selected platform face on every run, including the live input.
 async function inspect(page, cdp, selector, interactive = false) {
@@ -98,6 +115,7 @@ async function inspect(page, cdp, selector, interactive = false) {
   for (const [i, run] of runs.entries()) {
     const {fonts} = results[i];
     const label = JSON.stringify(run);
+    let unnamedWeight = false;
     if (run.advance !== undefined) assert(run.advance > 0, 'Reversed run ' + label);
     assert(run.dimensions.every(n => n > 0) && run.overflow <= 2, 'Hidden or overflowing ' + label);
     assert(fonts.length, 'No glyphs for ' + label);
@@ -107,11 +125,14 @@ async function inspect(page, cdp, selector, interactive = false) {
       // A companion webfont mapped to the same CSS family can hide a
       // missing script in the primary release.
       const family = interactive && !expanded.includes(run.lang) ? /^Sora[A-Za-z]*-/ : /^Sora-/;
+      const defaultName = f.postScriptName.endsWith(run.italic ? '-Italic' : '-Regular');
       assert(f.isCustomFont && f.glyphCount > 0 && family.test(f.postScriptName)
         && run.italic === f.postScriptName.includes('Italic')
-        && (!expected || f.postScriptName.endsWith('-' + style)),
+        && (!expected || defaultName || f.postScriptName.endsWith('-' + style)),
         'Wrong face ' + JSON.stringify(f) + ' for ' + label);
+      if (run.weight !== 400 && defaultName) unnamedWeight = true;
     }
+    if (unnamedWeight) await checkDrawnWeight(page.locator(selector).nth(i), run.weight, label);
     if (['ar', 'ur', 'he', 'dv'].includes(run.lang)) assert(run.rtl, 'Expected RTL ' + label);
     if (['mn-Mong', 'mnc'].includes(run.lang)) {
       assert(run.vertical && run.sideways, 'Expected vertical text ' + label);
