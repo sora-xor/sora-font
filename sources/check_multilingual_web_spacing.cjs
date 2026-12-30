@@ -171,7 +171,11 @@ async function verify(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  // Full hinting, the headless default on Linux, rounds advances to whole
+  // pixels and would hide spacing differences smaller than that.
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH, args: ['--font-render-hinting=none']
+  });
   try { await verify(await browser.newPage()); }
   finally { await browser.close(); }
 })().catch(err => {console.error(err); process.exitCode = 1;});

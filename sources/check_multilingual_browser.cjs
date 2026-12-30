@@ -379,7 +379,12 @@ async function main() {
   let browser;
   try {
     if (zip) extractWebFiles(dir);
-    browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || process.env.CHROMIUM});
+    // Headless Chromium on Linux defaults to full hinting, which also rounds
+    // every advance to a whole pixel. Turn it off to measure the font's own widths.
+    browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH || process.env.CHROMIUM,
+      args: ['--font-render-hinting=none']
+    });
     console.log('Chromium', browser.version(), input);
     const page = await browser.newPage({offline: true, reducedMotion: 'reduce'});
     const errors = [];
