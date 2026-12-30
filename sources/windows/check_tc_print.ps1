@@ -2,7 +2,8 @@
 # Windows PowerShell -NoProfile -STA -File .\sources\windows\check_tc_print.ps1 -StaticDir <folder>
 # Private font collection and a file-backed XPS writer. No printer or installation required.
 [CmdletBinding()]
-param([Parameter(Mandatory = $true)][string]$StaticDir, [string]$OutputXps)
+param([Parameter(Mandatory = $true)][string]$StaticDir, [string]$OutputXps,
+      [switch]$RequireNative, [switch]$PassThru)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -24,7 +25,7 @@ $references = @(
     [System.Windows.Xps.Packaging.XpsDocument].Assembly.Location
     [System.Windows.Xps.XpsDocumentWriter].Assembly.Location
 )
-Add-Type -ReferencedAssemblies $references -TypeDefinition @'
+$proof = @'
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -153,41 +154,45 @@ public static class SoraTCPrint
         return BitConverter.ToString(System.Text.Encoding.BigEndianUnicode.GetBytes(text));
     }
 
-    // The writer can preserve every outline while losing searchable text.
-    // Check each original position independently before reporting Unicode errors.
-    static void Compare(Glyphs source, Glyphs printed, string label, List<string> losses)
+    // Compare a source run to one or more consecutive output runs. Check each
+    // UTF-16 position and each glyph independently, including the split points.
+    static void Compare(Glyphs source, List<Glyphs> pieces, string label, List<string> stockLosses)
     {
-        GlyphRun a = source.ToGlyphRun(), b = printed.ToGlyphRun();
-        if (a.GlyphIndices.Count != b.GlyphIndices.Count)
-            throw new Exception(label + " glyph count changed.");
-        for (int i = 0; i < a.GlyphIndices.Count; ++i)
-            if (Shape(a, i) != Shape(b, i))
-                throw new Exception(label + " outline mismatch at glyph " + (i + 1));
-        if (source.UnicodeString != printed.UnicodeString)
-            losses.Add(label + " UTF-16 expected " + Units(source.UnicodeString) +
-                       ", recovered " + Units(printed.UnicodeString));
-        if (source.UnicodeString == Rare) {
-            var clusters = b.ClusterMap;
-            if (clusters == null || clusters.Count != 4 || clusters[0] != 0 || clusters[1] != 0 ||
-                clusters[2] != 1 || clusters[3] != 1)
-                losses.Add(label + " supplementary cluster map changed.");
+        GlyphRun a = source.ToGlyphRun();
+        int u = 0, glyph = 0;
+        double x = source.OriginX;
+        string text = "";
+        foreach (Glyphs piece in pieces) {
+            GlyphRun b = piece.ToGlyphRun();
+            if (piece.OriginY != source.OriginY || Math.Abs(x - piece.OriginX) > 0.001 ||
+                piece.FontRenderingEmSize != source.FontRenderingEmSize)
+                throw new Exception(label + " placement changed.");
+            for (int j = 0; j < piece.UnicodeString.Length; j++, u++) {
+                int before = a.ClusterMap == null ? u : a.ClusterMap[u];
+                int after = glyph + (b.ClusterMap == null ? j : b.ClusterMap[j]);
+                if (before != after) throw new Exception(label + " cluster map changed.");
+                if (source.UnicodeString[u] != ' ' && Shape(a, before) != Shape(b, after - glyph))
+                    throw new Exception(label + " outline mismatch at glyph " + (before + 1));
+            }
+            for (int j = 0; j < b.GlyphIndices.Count; j++, glyph++) {
+                if (stockLosses == null && a.AdvanceWidths[glyph] != b.AdvanceWidths[j])
+                    throw new Exception(label + " advance changed.");
+                x += a.AdvanceWidths[glyph];
+            }
+            text += piece.UnicodeString;
+        }
+        if (glyph != a.GlyphIndices.Count) throw new Exception(label + " glyph count changed.");
+        if (source.UnicodeString != text) {
+            string detail = label + " UTF-16 expected " + Units(source.UnicodeString) +
+                            ", recovered " + Units(text);
+            if (stockLosses == null || source.UnicodeString != Rare || text != new String(' ', Rare.Length))
+                throw new Exception("Unexpected XPS text mismatch. " + detail);
+            stockLosses.Add(detail);
         }
     }
 
-    public static void Check(string directory, string path)
+    static List<string> Verify(FixedPage page, byte[] before, string path, bool stock)
     {
-        var page = new FixedPage { Width = Width, Height = Height, Background = Brushes.White };
-        for (int row = 0; row < Styles.Length; row++) {
-            var main = Resolve(directory, "Sora TC", row);
-            var ext = Resolve(directory, "Sora TC Ext", row);
-            Add(page, main, row, 20, Latin);
-            Add(page, main, row, 320, Han);
-            Add(page, ext, row, 660, Rare);
-        }
-        byte[] before = Render(page);
-        using (var output = new XpsDocument(path, FileAccess.ReadWrite))
-            XpsDocument.CreateXpsDocumentWriter(output).Write(page);
-
         using (var input = new XpsDocument(path, FileAccess.Read)) {
             var sequence = input.GetFixedDocumentSequence();
             var document = sequence.References[0].GetDocument(false);
@@ -206,14 +211,16 @@ public static class SoraTCPrint
             if (fonts.Count != 8 || mainFaces != 4 || extFaces != 4)
                 throw new Exception("Unexpected XPS font or glyph count (" + fonts.Count + " fonts, " +
                                     mainFaces + " main, " + extFaces + " supplementary).");
-            if (runs.Count != page.Children.Count) throw new Exception("Unexpected XPS run count.");
+            int columnsPerRow = stock ? 3 : 4;
+            if (runs.Count != Styles.Length * columnsPerRow) throw new Exception("Unexpected XPS run count.");
             var losses = new List<string>();
             string[] columns = { "Latin", "Han", "supplementary Han" };
             for (int row = 0; row < Styles.Length; row++) {
                 for (int col = 0; col < columns.Length; col++) {
                     int index = row * columns.Length + col;
-                    Compare((Glyphs)page.Children[index], runs[index],
-                            Styles[row] + " " + columns[col], losses);
+                    int count = !stock && col == 2 ? 2 : 1;
+                    Compare((Glyphs)page.Children[index], runs.GetRange(row * columnsPerRow + col, count),
+                            Styles[row] + " " + columns[col], stock ? losses : null);
                 }
                 CheckInk(before, after, row, 0, 310);
                 for (int i = 0; i < Han.Length; i++)
@@ -221,14 +228,92 @@ public static class SoraTCPrint
                 for (int i = 0; i < Rare.Length / 2; i++)
                     CheckInk(before, after, row, 660 + i * Em, 660 + (i + 1) * Em);
             }
-            Console.WriteLine("PASS WPF XPS rendering: 8 embedded faces, 68 matching outlines and ink verified.");
-            if (losses.Count != 0)
-                throw new Exception("WPF XPS text verification failed. " + String.Join(" | ", losses.ToArray()));
-            Console.WriteLine("PASS WPF XPS: 8 embedded faces, 68 glyphs, Unicode and rendered ink verified.");
+            return losses;
         }
+    }
+
+    // Exercise independent inputs which do not occur in the printer control.
+    // Include a real space beside supplementary glyphs, and XAML / XML escapes.
+    static void CheckAdditionalInputs(string directory, string parent)
+    {
+        string path = Path.Combine(parent, Guid.NewGuid().ToString("N") + ".xps");
+        var ext = Resolve(directory, "Sora TC Ext", 0);
+        string[] values = { "A\U00020003 \U0002A6A5B", "{A&B<", Rare, Rare };
+        int[] counts = { 5, 1, 2, 1 };
+        var pages = new FixedPage[values.Length];
+        try {
+            for (int i = 0; i < values.Length; i++) {
+                pages[i] = new FixedPage { Width = Width, Height = Height };
+                Add(pages[i], ext, 0, 20, values[i]);
+                var glyphs = (Glyphs)pages[i].Children[0];
+                // The short form of the 2:1 cluster is equivalent. An explicit
+                // advance is shaped input and must keep the original run intact.
+                if (i == 2) glyphs.Indices = glyphs.Indices.Replace("(2:1)", "(2)");
+                if (i == 3) glyphs.Indices = glyphs.Indices.Replace(";", ",103;");
+            }
+            SoraTC.Windows.SoraTcXps.Write(pages, path);
+            bool refused = false;
+            try { SoraTC.Windows.SoraTcXps.Write(pages[0], path); }
+            catch (IOException) { refused = true; }
+            if (!refused) throw new Exception("An existing XPS could be overwritten.");
+            using (var input = new XpsDocument(path, FileAccess.Read)) {
+                var sequence = input.GetFixedDocumentSequence();
+                var doc = sequence.References[0].GetDocument(false);
+                if (sequence.References.Count != 1 || doc.Pages.Count != values.Length)
+                    throw new Exception("Multi-page XPS page count changed.");
+                for (int i = 0; i < values.Length; i++) {
+                    var printed = doc.Pages[i].GetPageRoot(false);
+                    var runs = new List<Glyphs>();
+                    Render(printed);
+                    Inspect(printed, new Dictionary<Uri, int>(), runs);
+                    if (runs.Count != counts[i])
+                        throw new Exception("Unexpected mixed text run count on page " + (i + 1));
+                    Compare((Glyphs)pages[i].Children[0], runs, "Page " + (i + 1), null);
+                }
+            }
+            File.Delete(path);
+            ((Glyphs)pages[0].Children[0]).UnicodeString = "A\uD840";
+            refused = false;
+            try { SoraTC.Windows.SoraTcXps.Write(pages[0], path); }
+            catch (System.Xml.XmlException) { refused = true; }
+            if (!refused || File.Exists(path))
+                throw new Exception("An isolated high surrogate was accepted.");
+        } finally {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        Console.WriteLine("PASS WPF mixed Unicode, escaping, multi-page output, overwrite and invalid input checks.");
+    }
+
+    public static int Check(string directory, string path, string control)
+    {
+        var page = new FixedPage { Width = Width, Height = Height, Background = Brushes.White };
+        for (int row = 0; row < Styles.Length; row++) {
+            var main = Resolve(directory, "Sora TC", row);
+            var ext = Resolve(directory, "Sora TC Ext", row);
+            Add(page, main, row, 20, Latin);
+            Add(page, main, row, 320, Han);
+            Add(page, ext, row, 660, Rare);
+        }
+        byte[] before = Render(page);
+        SoraTC.Windows.SoraTcXps.Write(page, path);
+        Verify(page, before, path, false);
+        Console.WriteLine("PASS WPF Sora TC XPS: 8 embedded faces, 68 matching outlines, ink, Unicode and clusters verified.");
+        CheckAdditionalInputs(directory, Path.GetDirectoryName(path));
+
+        // Keep the Microsoft writer's unmodified file as a separate control.
+        using (var output = new XpsDocument(control, FileAccess.ReadWrite))
+            XpsDocument.CreateXpsDocumentWriter(output).Write(page);
+        var losses = Verify(page, before, control, true);
+        if (losses.Count == 0)
+            Console.WriteLine("PASS stock WPF writer preserved supplementary text.");
+        else
+            Console.WriteLine("FAIL stock WPF writer lost supplementary text. " + String.Join(" | ", losses.ToArray()));
+        return losses.Count;
     }
 }
 '@
+$writer = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'SoraTcXps.cs') -Encoding UTF8 -Raw
+Add-Type -ReferencedAssemblies $references -TypeDefinition ($proof + "`n" + $writer)
 
 $path = if ($OutputXps) {
     $target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputXps)
@@ -239,8 +324,17 @@ $path = if ($OutputXps) {
 } else {
     Join-Path ([IO.Path]::GetTempPath()) ("SoraTC-" + [Guid]::NewGuid().ToString('N') + ".xps")
 }
+$control = Join-Path ([IO.Path]::GetDirectoryName($path)) ([IO.Path]::GetFileNameWithoutExtension($path) + '-native.xps')
+if (Test-Path -LiteralPath $control) { throw 'Choose a new name for both XPS proofs.' }
 try {
-    [SoraTCPrint]::Check($directory, $path)
+    $losses = [SoraTCPrint]::Check($directory, $path, $control)
+    if ($losses -gt 0) {
+        $message = "Stock WPF writer lost supplementary text in $losses runs. Use the Sora TC exporter."
+        if ($RequireNative) { throw $message }
+        Write-Warning $message
+    }
+    if ($PassThru) { $losses }
 } finally {
     if (!$OutputXps -and (Test-Path -LiteralPath $path)) { Remove-Item -LiteralPath $path -Force }
+    if (!$OutputXps -and (Test-Path -LiteralPath $control)) { Remove-Item -LiteralPath $control -Force }
 }
