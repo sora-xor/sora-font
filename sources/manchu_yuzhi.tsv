@@ -1,0 +1,142 @@
+# Yuzhi zengding Qingwen jian, National Archives of Japan 278-0115, https://www.digital.archives.go.jp/file/1070464
+# Book.scan, side and column from left | image key (- for text only) | reading | glyphs expected once
+# The cover is scan 1. Spaces separate syllables. Omit table dividers and retain points in entries.
+# The archive flags book 3 as hand-copied. The other details are from the printed entries.
+# U+180B requests the short arm in dzi and pointed d in ding. U+202F separates the particle in han i and gisun i.
+3.4 L6	ka	ᠺᠠ	u183A_u1820.K2Aa.isol
+3.4 L6	ga	ᡬᠠ	u186C_u1820.KhAa.isol
+3.4 L6	ha	ᡭᠠ	u186D_u1820.KcAa.isol
+3.4 L6	ho	ᡭᠣ	u186D_u1823.KcO.isol
+3.4 R2	tsy	ᡮᡟ	u186E.Cs.init u185F.Ai.fina
+3.4 R3	dzi	ᡯ᠋ᡳ	u186F.Zs2.init u1873.Iy.fina
+3.4 R4	sy	ᠰᡟ	u1830.S.init u185F.Ai.fina
+3.4 R3	ri	ᡰᡳ	u1870.Rr.init u1873.I.fina
+3.4 R4	chi	ᡱᡳ	u1871.Cc.init u1873.I.fina
+3.4 R4	zhi	ᡷᡳ	u1877.Ic.init u1873.I.fina
+3.10 R2	tsan	ᡮᠠᠨ	u186E.Cs.init u1820.A.medi u1828.A.fina
+3.10 R3	dzan	ᡯᠠᠨ	u186F.Zs.init u1820.A.medi u1828.A.fina
+3.13 R1	ak	ᠠᡴ	u1820.AA.init u1874.Hx2.fina
+3.13 R1	ek	ᡝᡴ	u185D.ANi.init u1874.G4.fina
+3.13 R1	ik	ᡳᡴ	u1873.AI.init u1874.Hx2.fina
+3.13 R1	uuk	ᡡᡴ	u1861.AOI.init u1874.G4.fina
+3.19 R1	ab	ᠠᠪ	u1820.AA.init u182A.B.fina
+3.19 R1	ib	ᡳᠪ	u1873.AI.init u182A.B.fina
+3.19 R1	ob	ᠣᠪ	u1823.AO.init u182A.B.fina
+3.19 R1	ub	ᡠᠪ	u1860.AOh.init u182A.B.fina
+3.20 R1	fab	ᡶᠠᠪ	u1876.V.init u1820.A.medi u182A.B.fina
+3.20 R1	fib	ᡶᡳᠪ	u1876.W.init u1873.I.medi u182A.B.fina
+3.21 R1	ao	ᠠᠣ	u1820.AA.init u1823.U.fina
+3.21 R3	bao	ᠪᠠᠣ	u182A_u1820.BA.init u1823.U.fina
+13.3 R1	han	ᡥᠠᠨ ᡳ	u1865.Hc.init u1820.A.medi u1828.A.fina u1873.I.isol
+13.3 R1	araha	ᠠᡵᠠᡥᠠ	u1820.AA.init u1875.R.medi u1820.A.medi u1865.Hc.medi u1820.A.fina
+13.3 R1	cing	ᠴᡳᠩ	u1834.Ch.init u1873.I.medi u1829.AG.fina
+13.3 R1	wen	ᠸᡝᠨ	u1838.W.init u185D.Ah.medi u1828.A.fina
+13.3 R1	zhiprint	ᡷᡳ	u1877.Ic.init u1873.I.fina
+13.3 R1	dzeng	ᡯᡝᠩ	u186F.Zs.init u185D.Ah.medi u1829.AG.fina
+13.3 R1	ding	ᡩ᠋ᡳᠩ	u1869.Tt.init u1873.I.medi u1829.AG.fina
+49.9 R1	ru	ᡰᡠ	u1870.Rr.init u1860.Oh.fina
+23.8 R2	baturu	ᠪᠠᡨᡠᡵᡠ᠈	u182A_u1820.BA.init u1868.Db.medi u1860.O.medi u1875.R.medi u1860.Uh.fina u1808
+32.8 R1	duka	ᡩᡠᡴᠠ᠈	u1869.Tt.init u1860.O.medi u1874.H.medi u1820.A.fina u1808
+35.8 R1	etuku	ᡝᡨᡠᡴᡠ	u185D.ANi.init u1868.Db.medi u1860.O.medi u1874_u1860.GO.fina
+35.8 R1	fu	ᡶᡠ	u1876.W.init u1860.Oh.fina
+45.9 R3	non	ᠨᠣᠨ	u1828.N.init u1823.O.medi u1828.A.fina
+45.9 R3	ula	ᡠᠯᠠ᠈	u1860.AOh.init u182F.L.medi u1820.A.fina u1808
+49.9 R1	ice	ᡳᠴᡝ	u1873.AI.init u1834.Ch.medi u185D.Ah.fina
+49.9 R1	gisun	ᡤᡳᠰᡠᠨ᠈	u1864_u1873.GhI.init u1830.S.medi u1860.Oh.medi u1828.A.fina u1808
+# First series. Read down each column.
+3.3 R1	-	ᠠ ᡝ ᡳ ᠣ ᡠ ᡡ ᠨᠠ ᠨᡝ ᠨᡳ	-
+3.3 R2	-	ᠨᠣ ᠨᡠ ᠨᡡ ᡴᠠ ᡤᠠ ᡥᠠ ᡴᠣ ᡤᠣ ᡥᠣ	-
+3.3 R3	-	ᡴᡡ ᡤᡡ ᡥᡡ ᠪᠠ ᠪᡝ ᠪᡳ ᠪᠣ ᠪᡠ ᠪᡡ	-
+3.3 R4	-	ᡦᠠ ᡦᡝ ᡦᡳ ᡦᠣ ᡦᡠ ᡦᡡ ᠰᠠ ᠰᡝ ᠰᡳ	-
+3.3 R5	-	ᠰᠣ ᠰᡠ ᠰᡡ ᡧᠠ ᡧᡝ ᡧᡳ ᡧᠣ ᡧᡠ ᡧᡡ	-
+3.3 R6	-	ᡨᠠ ᡩᠠ ᡨᡝ ᡩᡝ ᡨᡳ ᡩᡳ	-
+3.4 L1	-	ᡨᠣ ᡩᠣ ᡨᡠ ᡩᡠ ᠯᠠ ᠯᡝ ᠯᡳ	-
+3.4 L2	-	ᠯᠣ ᠯᡠ ᠯᡡ ᠮᠠ ᠮᡝ ᠮᡳ ᠮᠣ ᠮᡠ ᠮᡡ	-
+3.4 L3	-	ᠴᠠ ᠴᡝ ᠴᡳ ᠴᠣ ᠴᡠ ᠴᡡ ᠵᠠ ᠵᡝ ᠵᡳ	-
+3.4 L4	-	ᠵᠣ ᠵᡠ ᠵᡡ ᠶᠠ ᠶᡝ ᠶᠣ ᠶᡠ ᠶᡡ	-
+3.4 L5	-	ᡴᡝ ᡤᡝ ᡥᡝ ᡴᡳ ᡤᡳ ᡥᡳ ᡴᡠ ᡤᡠ ᡥᡠ	-
+3.4 L6	-	ᠺᠠ ᡬᠠ ᡭᠠ ᠺᠣ ᡬᠣ ᡭᠣ ᡵᠠ ᡵᡝ ᡵᡳ	-
+3.4 R1	-	ᡵᠣ ᡵᡠ ᡵᡡ ᡶᠠ ᡶᡝ ᡶᡳ ᡶᠣ ᡶᡠ ᡶᡡ	-
+3.4 R2	-	ᠸᠠ ᠸᡝ ᡮᠠ ᡮᡝ ᡮᡟ ᡮᠣ ᡮᡠ	-
+3.4 R3	-	ᡯᠠ ᡯᡝ ᡯ᠋ᡳ ᡯᠣ ᡯᡠ ᡰᠠ ᡰᡝ ᡰᡳ	-
+3.4 R4	-	ᡰᠣ ᡰᡠ ᠰᡟ ᡱᡳ ᡷᡳ	-
+# Series 2. The top row reads across the columns on each page.
+3.5 R1	-	ᠠᡳ ᡝᡳ ᡳᡳ ᠣᡳ ᡠᡳ ᡡᡳ ᠨᠠᡳ ᠨᡝᡳ ᠨᡳᡳ	-
+3.5 R2–6	-	ᠨᠣᡳ ᡴᡡᡳ ᡦᠠᡳ ᠰᠣᡳ ᡨᠠᡳ	-
+3.6 L1	-	ᠯᠠᡳ ᠯᡝᡳ ᠯᡳᡳ	-
+3.6 L2–6	-	ᠯᠣᡳ ᠴᠠᡳ ᠵᠣᡳ ᡴᡝᡳ ᠺᠠᡳ	-
+3.6 R1–2	-	ᡵᠣᡳ ᠸᠠᡳ	-
+# Series 3. The top row reads across the columns on each page.
+3.7 R1	-	ᠠᡵ ᡝᡵ ᡳᡵ ᠣᡵ ᡠᡵ ᡡᡵ ᠨᠠᡵ ᠨᡝᡵ ᠨᡳᡵ	-
+3.7 R2–6	-	ᠨᠣᡵ ᡴᡡᡵ ᡦᠠᡵ ᠰᠣᡵ ᡨᠠᡵ	-
+3.8 L1	-	ᠯᠠᡵ ᠯᡝᡵ ᠯᡳᡵ	-
+3.8 L2–6	-	ᠯᠣᡵ ᠴᠠᡵ ᠵᠣᡵ ᡴᡝᡵ ᠺᠠᡵ	-
+3.8 R1–2	-	ᡵᠣᡵ ᠸᠠᡵ	-
+# Series 4. The top row reads across the columns on each page.
+3.9 R1	-	ᠠᠨ ᡝᠨ ᡳᠨ ᠣᠨ ᡠᠨ ᡡᠨ ᠨᠠᠨ ᠨᡝᠨ ᠨᡳᠨ	-
+3.9 R2–6	-	ᠨᠣᠨ ᡴᡡᠨ ᡦᠠᠨ ᠰᠣᠨ ᡨᠠᠨ	-
+3.10 L1	-	ᠯᠠᠨ ᠯᡝᠨ ᠯᡳᠨ	-
+3.10 L2–6	-	ᠯᠣᠨ ᠴᠠᠨ ᠵᠣᠨ ᡴᡝᠨ ᠺᠠᠨ	-
+3.10 R1–2	-	ᡵᠣᠨ ᠸᠠᠨ	-
+3.10 R2	-	ᡮᠠᠨ ᡮᡝᠨ ᡮᠣᠨ ᡮᡠᠨ	-
+3.10 R3	-	ᡯᠠᠨ ᡯᡝᠨ ᡯᠣᠨ ᡯᡠᠨ ᡰᠠᠨ ᡰᡝᠨ ᡰᡳᠨ	-
+3.10 R4	-	ᡰᠣᠨ ᡰᡠᠨ	-
+# Series 5. The top row reads across the columns on each page.
+3.11 R1	-	ᠠᠩ ᡝᠩ ᡳᠩ ᠣᠩ ᡠᠩ ᡡᠩ ᠨᠠᠩ ᠨᡝᠩ ᠨᡳᠩ	-
+3.11 R2–6	-	ᠨᠣᠩ ᡴᡡᠩ ᡦᠠᠩ ᠰᠣᠩ ᡨᠠᠩ	-
+3.12 L1	-	ᠯᠠᠩ ᠯᡝᠩ ᠯᡳᠩ	-
+3.12 L2–6	-	ᠯᠣᠩ ᠴᠠᠩ ᠵᠣᠩ ᡴᡝᠩ ᠺᠠᠩ	-
+3.12 R1–2	-	ᡵᠣᠩ ᠸᠠᠩ	-
+3.12 R2	-	ᡮᠠᠩ ᡮᡝᠩ ᡮᠣᠩ ᡮᡠᠩ	-
+3.12 R3	-	ᡯᠠᠩ ᡯᡝᠩ ᡯᠣᠩ ᡯᡠᠩ ᡰᠠᠩ ᡰᡝᠩ ᡰᡳᠩ	-
+3.12 R4	-	ᡰᠣᠩ ᡰᡠᠩ	-
+# Series 6. The top row reads across the columns on each page.
+3.13 R1	-	ᠠᡴ ᡝᡴ ᡳᡴ ᠣᡴ ᡠᡴ ᡡᡴ ᠨᠠᡴ ᠨᡝᡴ ᠨᡳᡴ	-
+3.13 R2–6	-	ᠨᠣᡴ ᡴᡡᡴ ᡦᠠᡴ ᠰᠣᡴ ᡨᠠᡴ	-
+3.14 L1	-	ᠯᠠᡴ ᠯᡝᡴ ᠯᡳᡴ	-
+3.14 L2–6	-	ᠯᠣᡴ ᠴᠠᡴ ᠵᠣᡴ ᡴᡝᡴ ᠺᠠᡴ	-
+3.14 R1–2	-	ᡵᠣᡴ ᠸᠠᡴ	-
+# Series 7. The top row reads across the columns on each page.
+3.15 R1	-	ᠠᠰ ᡝᠰ ᡳᠰ ᠣᠰ ᡠᠰ ᡡᠰ ᠨᠠᠰ ᠨᡝᠰ ᠨᡳᠰ	-
+3.15 R2–6	-	ᠨᠣᠰ ᡴᡡᠰ ᡦᠠᠰ ᠰᠣᠰ ᡨᠠᠰ	-
+3.16 L1	-	ᠯᠠᠰ ᠯᡝᠰ ᠯᡳᠰ	-
+3.16 L2–6	-	ᠯᠣᠰ ᠴᠠᠰ ᠵᠣᠰ ᡴᡝᠰ ᠺᠠᠰ	-
+3.16 R1–2	-	ᡵᠣᠰ ᠸᠠᠰ	-
+# Series 8. The top row reads across the columns on each page.
+3.17 R1	-	ᠠᡨ ᡝᡨ ᡳᡨ ᠣᡨ ᡠᡨ ᡡᡨ ᠨᠠᡨ ᠨᡝᡨ ᠨᡳᡨ	-
+3.17 R2–6	-	ᠨᠣᡨ ᡴᡡᡨ ᡦᠠᡨ ᠰᠣᡨ ᡨᠠᡨ	-
+3.18 L1	-	ᠯᠠᡨ ᠯᡝᡨ ᠯᡳᡨ	-
+3.18 L2–6	-	ᠯᠣᡨ ᠴᠠᡨ ᠵᠣᡨ ᡴᡝᡨ ᠺᠠᡨ	-
+3.18 R1–2	-	ᡵᠣᡨ ᠸᠠᡨ	-
+# Series 9. The top row reads across the columns on each page.
+3.19 R1	-	ᠠᠪ ᡝᠪ ᡳᠪ ᠣᠪ ᡠᠪ ᡡᠪ ᠨᠠᠪ ᠨᡝᠪ ᠨᡳᠪ	-
+3.19 R2–6	-	ᠨᠣᠪ ᡴᡡᠪ ᡦᠠᠪ ᠰᠣᠪ ᡨᠠᠪ	-
+3.20 L1	-	ᠯᠠᠪ ᠯᡝᠪ ᠯᡳᠪ	-
+3.20 L2–6	-	ᠯᠣᠪ ᠴᠠᠪ ᠵᠣᠪ ᡴᡝᠪ ᠺᠠᠪ	-
+3.20 R1–2	-	ᡵᠣᠪ ᠸᠠᠪ	-
+3.20 R1	-	ᡶᠠᠪ ᡶᡝᠪ ᡶᡳᠪ ᡶᠣᠪ ᡶᡠᠪ ᡶᡡᠪ	-
+# Series 10. The top row reads across the columns on each page.
+3.21 R1	-	ᠠᠣ ᡝᠣ ᡳᠣ ᠣᠣ ᡠᠣ ᡡᠣ ᠨᠠᠣ ᠨᡝᠣ ᠨᡳᠣ	-
+3.21 R2–6	-	ᠨᠣᠣ ᡴᡡᠣ ᡦᠠᠣ ᠰᠣᠣ ᡨᠠᠣ	-
+3.22 L1	-	ᠯᠠᠣ ᠯᡝᠣ ᠯᡳᠣ	-
+3.22 L2–6	-	ᠯᠣᠣ ᠴᠠᠣ ᠵᠣᠣ ᡴᡝᠣ ᠺᠠᠣ	-
+3.22 R1–2	-	ᡵᠣᠣ ᠸᠠᠣ	-
+3.21 R3	-	ᠪᠠᠣ ᠪᡝᠣ ᠪᡳᠣ	-
+# Series 11. The top row reads across the columns on each page.
+3.23 R1	-	ᠠᠯ ᡝᠯ ᡳᠯ ᠣᠯ ᡠᠯ ᡡᠯ ᠨᠠᠯ ᠨᡝᠯ ᠨᡳᠯ	-
+3.23 R2–6	-	ᠨᠣᠯ ᡴᡡᠯ ᡦᠠᠯ ᠰᠣᠯ ᡨᠠᠯ	-
+3.24 L1	-	ᠯᠠᠯ ᠯᡝᠯ ᠯᡳᠯ	-
+3.24 L2–6	-	ᠯᠣᠯ ᠴᠠᠯ ᠵᠣᠯ ᡴᡝᠯ ᠺᠠᠯ	-
+3.24 R1–2	-	ᡵᠣᠯ ᠸᠠᠯ	-
+# Series 12. The top row reads across the columns on each page.
+3.25 R1	-	ᠠᠮ ᡝᠮ ᡳᠮ ᠣᠮ ᡠᠮ ᡡᠮ ᠨᠠᠮ ᠨᡝᠮ ᠨᡳᠮ	-
+3.25 R2–6	-	ᠨᠣᠮ ᡴᡡᠮ ᡦᠠᠮ ᠰᠣᠮ ᡨᠠᠮ	-
+3.26 L1	-	ᠯᠠᠮ ᠯᡝᠮ ᠯᡳᠮ	-
+3.26 L2–6	-	ᠯᠣᠮ ᠴᠠᠮ ᠵᠣᠮ ᡴᡝᠮ ᠺᠠᠮ	-
+3.26 R1–2	-	ᡵᠣᠮ ᠸᠠᠮ	-
+# Title, readings next to 清文, supplement and new words.
+13.3 R1	-	ᡥᠠᠨ ᡳ ᠠᡵᠠᡥᠠ ᠨᠣᠩᡤᡳᠮᡝ ᡨᠣᡴᡨᠣᠪᡠᡥᠠ ᠮᠠᠨᠵᡠ ᡤᡳᠰᡠᠨ ᡳ ᠪᡠᠯᡝᡴᡠ ᠪᡳᡨᡥᡝ	-
+13.3 R1	-	ᡷᡳ ᡯᡝᠩ ᡩ᠋ᡳᠩ ᠴᡳᠩ ᠸᡝᠨ	u1877.Ic.init u186F.Zs.init u1869.Tt.init u1834.Ch.init u1838.W.init
+13.3 R1	-	ᠴᡳᠩ ᠸᡝᠨ	u1829.AG.fina u1838.W.init
+45.9 R3	-	ᠨᠣᠨ ᡠᠯᠠ᠈	u1828.A.fina u182F.L.medi u1808
+49.9 R1	-	ᡳᠴᡝ ᡤᡳᠰᡠᠨ᠈	u1834.Ch.medi u1864_u1873.GhI.init u1808

@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 
 from check import check_font, files, load_font, require
-from check_mongolian import CJK, CYRILLIC, MONGOLIAN, check_mongolian, check_reading
+from check_mongolian import CJK, CYRILLIC, MONGOLIAN, check_dagalga, check_mongolian, check_reading
 from metadata import add_stat, finish, static_name, style, variable_name
 from mongolian_reading import reading_proof
 from package import archive
@@ -115,7 +115,7 @@ def fixed_text_faces(path, italic, repertoire, family, size, directory):
             clean_static_contours(face)
             prune(face)
             pin_dotless_spacing(face)
-            finish(face, weight, italic, family_name=family)
+            finish(face, weight, italic, family_name=family, mongolian_text=True)
             add_stat(face, italic, weight)
             stem = static_name(weight, italic, family)
             target = Path(temp) / (stem + ".ttf")
@@ -147,6 +147,7 @@ def fixed_text_faces(path, italic, repertoire, family, size, directory):
                             f"Incorrect advance for {glyph} in {stem}")
             font = load_font(target)
             check_mongolian(font)
+            check_dagalga(font)
             check_reading(font)
             entries[f"{directory}/{target.name}"] = target.read_bytes()
         return entries

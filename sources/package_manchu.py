@@ -90,6 +90,44 @@ https://upload.wikimedia.org/wikipedia/commons/f/f9/NCPSSD-70040220_清文啓蒙
 https://upload.wikimedia.org/wikipedia/commons/4/49/NCPSSD-70040221_清文啓蒙四卷_第三册.pdf#page=31
 https://upload.wikimedia.org/wikipedia/commons/4/4d/NAJDA-278-0115_御製増訂清文鑑36.pdf#page=20
 
+Three settings of jafafi shows the heading tufun jafafi kurbume
+fiyelembi and two smaller occurrences of jafafi in the imperial
+dictionary (book 19, juan 8, leaf 42a). Compare the slope of the
+first f with the short second f. In ᡨᡠᡶᡠᠨ (tufun) the upright extends
+above the pointed loop. The last two examples come from the 1732
+primer and Möllendorff's A Manchu Grammar (1892), p. 25.
+https://www.digital.archives.go.jp/img/4052234#43
+https://upload.wikimedia.org/wikipedia/commons/7/78/NAJDA-278-0142_満漢字清文啓蒙2.pdf#page=22
+https://upload.wikimedia.org/wikipedia/commons/0/0f/A_Manchu_grammar%2C_with_analysed_texts_%28IA_cu31924023341112%29.pdf#page=37
+
+Three panels add 40 details from Yuzhi zengding Qingwen jian.
+The archive identifies the syllabary in book 3 as a manuscript copy.
+Reading the dictionary uses printed entries. Compare zhi, dzeng and ding in
+the small glosses beside 製增訂. U+180B selects the pointed d in ding.
+Labels give book.scan and column from the left on the indicated page.
+Compare ᠺᠠ ᡬᠠ ᡭᠠ and the short arm of ᡯ᠋ᡳ (U+180B after dz). In ᡝᡴ (ek)
+and ᠠᠪ (ab), follow the final stroke down to the left. The printed
+entries include Non ula, a river name, and ice gisun, new words.
+National Archives of Japan, 278-0115
+https://www.digital.archives.go.jp/file/1070464
+https://www.digital.archives.go.jp/img/4052163#4
+https://www.digital.archives.go.jp/img/4052163#13
+https://www.digital.archives.go.jp/img/4052163#19
+https://www.digital.archives.go.jp/img/4052173#3
+https://www.digital.archives.go.jp/img/4050721#9
+https://www.digital.archives.go.jp/img/4050725#9
+
+The palace syllabary, Two endings for k and Rare spellings show 36
+details of the printed 十二字頭 in the Berlin copy of the same work.
+Read 48 · 6 as image 48, column 6 from the left. Compare the lower
+strokes of ᡭᠠ (Ha) and ᡯ᠋ᡳ (dzi), then the endings of ᡭᠠᡴ and ᡭᠣᡴ.
+Staatsbibliothek zu Berlin – Preußischer Kulturbesitz
+Libri sin. 135/142, vol. 1, PPN3346157709
+https://resolver.staatsbibliothek-berlin.de/SBB0000C11D00010043
+https://resolver.staatsbibliothek-berlin.de/SBB0000C11D00010048
+https://resolver.staatsbibliothek-berlin.de/SBB0000C11D00010068
+The Vienna copy is available at https://viewer.onb.ac.at/ABO_+Z43213109
+
 The Three Character Classic uses a single point after lashalahabi in
 the 1832 blockprint, Harvard-Yenching Library, TMO 5161 1132.3.
 https://mps.lib.harvard.edu/assets/images/drs:45708565/full/1800,/0/default.jpg
