@@ -15,11 +15,11 @@ from fontTools.ttLib import TTFont
 from check import files, require
 from check_burmese import MYANMAR
 from specimen import bundle
-from metadata import VENDOR_ID, VERSION, WEIGHTS, add_stat, multilingual_version, static_name, style, variable_name
+from metadata import CORE_VERSION, VENDOR_ID, WEIGHTS, add_stat, multilingual_version, static_name, style, variable_name
 
 ROOT = Path(__file__).resolve().parent.parent
 STAMP = time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH", "1798243200")))[:6]
-BASENAME = "Sora-" + VERSION
+BASENAME = "Sora-" + CORE_VERSION
 
 
 def archive(path, entries):
@@ -32,7 +32,7 @@ def archive(path, entries):
     print(f"Created {path}")
 
 
-def office_face(folder, base, bold, italic, version=VERSION):
+def office_face(folder, base, bold, italic, version=CORE_VERSION):
     """Return a family-relative filename and the style-linked TrueType bytes."""
     source_weight = 700 if bold else base
     source = folder / "ttf" / (static_name(source_weight, italic) + ".ttf")
@@ -85,7 +85,7 @@ def package_office(fonts, dest, *, multilingual=False):
     """Build the core and multilingual kits in separate paths under dist."""
     basename = "Sora-Multilingual" if multilingual else BASENAME
     directory = "Multilingual-Office" if multilingual else "Office"
-    version = VERSION
+    version = CORE_VERSION
     if multilingual:
         with TTFont(fonts / "ttf/Sora-Regular.ttf", lazy=True) as regular:
             version = multilingual_version(regular)
@@ -152,7 +152,7 @@ def main():
     for rel, _, _ in files():
         with TTFont(args.fonts / rel, lazy=True) as font:
             name = font["name"].getDebugName
-            require(font["OS/2"].achVendID == VENDOR_ID and name(3) == f"{VERSION};{VENDOR_ID};{name(6)}",
+            require(font["OS/2"].achVendID == VENDOR_ID and name(3) == f"{CORE_VERSION};{VENDOR_ID};{name(6)}",
                     f"Rebuild {rel} with the current version and vendor ID")
             cmap = font.getBestCmap()
             require(cmap.keys() == variable.getBestCmap().keys(), f"Mixed release coverage in {rel}")

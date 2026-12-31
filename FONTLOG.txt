@@ -1,5 +1,16 @@
 FONTLOG for Sora
 
+Sora Core 2.101 (Latin and Cyrillic edition for Google Fonts)
+
+* Added Vietnamese: every precomposed vowel and tone letter, the hook
+  above, horn, dot below and vertical line below, and the dong sign.
+* Added U+0331, the macron below, for Amarakaeri, Chickasaw, Mezquital
+  Otomi, Secoya and other languages. It joins plain and accented letters.
+* Attached accents to x, X, v, V, p, P, q, m, M, B and F, including the
+  x with circumflex in Aleut. They previously sat beside the letter.
+* Kept every 2.100 character, outline and advance width. The other Sora
+  editions are unchanged.
+
 Sora 2.202
 
 * Merged overlapping contours in the static TrueType, OpenType CFF and

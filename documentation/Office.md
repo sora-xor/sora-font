@@ -46,7 +46,7 @@ Install all four TTFs from each Office folder for your user. Start Word and Powe
 
 Use Python 3.12 with the project requirements installed. Run `python sources/package_office.py` to build `dist/Sora-Multilingual-Office.zip` from the current static TTFs in `fonts/ttf`. The unpacked fonts are in `dist/Multilingual-Office`. The build checks the style links, hinting, outlines and layout data and runs OpenType Sanitizer.
 
-The separate core build uses `python sources/package.py --fonts .build/core` after compiling the core fonts. It still produces `dist/Sora-2.100-Office.zip` and `dist/Office`. Install only one edition of each Office family at a time. Use the fonts from the same ZIP for the test and PDF checks.
+The separate core build uses `python sources/package.py --fonts .build/core` after compiling the core fonts. It still produces `dist/Sora-2.101-Office.zip` and `dist/Office`. Install only one edition of each Office family at a time. Use the fonts from the same ZIP for the test and PDF checks.
 
 To check only the Windows font mapper, run the following from the extracted ZIP. This loads fonts privately for the test process. It does not exercise Word or PowerPoint.
 

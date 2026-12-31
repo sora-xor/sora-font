@@ -24,8 +24,8 @@ from check_thaana import check_thaana
 from check_thai import REQUIRED as THAI, check_thai, check_thai_variation
 from check_tibetan import REQUIRED as TIBETAN, check_tibetan, check_tibetan_variation
 from check_urdu import check_urdu, check_urdu_edges, check_urdu_variation, shape as shape_urdu
-from metadata import (EXPANDED_VERSIONS, MULTILINGUAL_VERSIONS, URDU_ASCENT, URDU_DESCENT, URDU_VERSION, VENDOR_ID, VERSION,
-                      WEIGHTS, is_multilingual, multilingual_version, static_name, style, variable_name)
+from metadata import (CORE_VERSION, EXPANDED_VERSIONS, MULTILINGUAL_VERSIONS, URDU_ASCENT, URDU_DESCENT, URDU_VERSION, VENDOR_ID, VERSION,
+                      WEIGHTS, is_core, is_multilingual, multilingual_version, static_name, style, variable_name)
 
 ROOT = Path(__file__).resolve().parent.parent
 SIGNS = "₺₽₸₮₴₹₩₿"
@@ -438,6 +438,8 @@ def check_font(path, italic, weight, cmap, *, desktop_forms=False, expected_revi
     version = URDU_VERSION if family_name == "Sora Urdu" else VERSION
     if 0x2080 in actual and name(5).removeprefix("Version ") in EXPANDED_VERSIONS:
         version = name(5).removeprefix("Version ")
+    if is_core(actual):
+        version = CORE_VERSION
     if is_multilingual(actual):
         version = expected_revision or multilingual_version(font)
         require(name(5) == "Version " + version and f"{font['head'].fontRevision:.3f}" == version,

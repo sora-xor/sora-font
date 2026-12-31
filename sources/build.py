@@ -46,7 +46,7 @@ def extend_mongolian(masters, italic):
     mongolian_spacing.finish_joins(masters)
 
 
-def prepare(core=False, *, expanded=False):
+def prepare(core=False, *, expanded=False, core_edition=False):
     roman, upright = designspace(False)
     slanted, italic = designspace(True)
     for weight, master in italic.items():
@@ -67,6 +67,9 @@ def prepare(core=False, *, expanded=False):
         latin_plus.extend(masters, slant)
         marks.extend(masters, slant)
         spacing.extend(masters, slant)
+        if core_edition:
+            from extensions import core_latin
+            core_latin.extend(masters, slant)
         if expanded:
             from extensions import everyday, latin_more, small_caps
             everyday.extend(masters, slant)
@@ -473,7 +476,8 @@ def main():
     mongolian_script = args.mongolian or args.manchu
     designs = prepare(core=args.core or args.armenian or args.thaana or args.thai or args.hebrew or tibetan_family or mongolian_script or include_arabic or args.bengali or args.burmese or args.cuneiform or args.devanagari or args.khmer
                       or args.georgian or args.amharic or args.japanese or args.korean or args.egyptian or chinese,
-                      expanded=args.expanded and not (japanese or korean))
+                      expanded=args.expanded and not (japanese or korean),
+                      core_edition=args.core and not args.expanded)
     if mongolian_script:
         for slant, design in enumerate(designs):
             masters = {s.location["Weight"]: s.font for s in design.sources}

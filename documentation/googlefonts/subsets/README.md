@@ -1,5 +1,7 @@
 # Google Fonts subset proposal for Latin text and annotations
 
+**Kept for reference. Do not submit.** The Google Fonts maintainers closed similar proposals in [31](https://github.com/googlefonts/nam-files/pull/31) and [32](https://github.com/googlefonts/nam-files/pull/32) because marks and letters from separate web subsets do not attach reliably. The counts below describe Sora 2.100.
+
 **Upstream review draft.** The two patches target [googlefonts/nam-files at 533d55837754572ad40588fc1821c21adbf65b3e](https://github.com/googlefonts/nam-files/tree/533d55837754572ad40588fc1821c21adbf65b3e). They change the editable Latin definitions and the corresponding machine-readable data. Google Fonts would have to approve, release and deploy any change before hosted delivery could benefit. No changes have been submitted upstream.
 
 ## Why these characters

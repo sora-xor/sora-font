@@ -24,7 +24,9 @@ jobs:
       - name: Compile upright and italic from scratch
         run: bash sources/build.sh --core --output .build/core --sources .build/core-masters
       - name: Check every distribution file
-        run: python sources/check.py --fonts .build/core
+        run: |
+          python sources/check.py --fonts .build/core
+          python sources/check_core_latin.py .build/core/variable/*.ttf .build/core/ttf/*.ttf .build/core/otf/*.otf
       - name: Verify joins and counters between named weights
         run: |
           python sources/check_outlines.py --fonts .build/core

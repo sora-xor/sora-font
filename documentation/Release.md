@@ -1,4 +1,4 @@
-# Sora 2.100
+# Sora 2.101
 
 Open [the interactive specimen](docs/index.html) to try the family offline. You can edit text, compare eight weights and matching italics, and test OpenType features with your own words and numbers.
 
@@ -32,6 +32,6 @@ body { font-family: Sora, sans-serif; }
 .amount { font-variant-numeric: tabular-nums slashed-zero; }
 ```
 
-This core build includes Latin and Cyrillic, with support for Ukrainian, Kazakh and [Bashkir](docs/index.html?lang=ba). Try the new ₺ ₽ ₸ ₮ ₴ ₹ ₩ ₿ signs in a table. Turn on tabular figures to align amounts and slashed zero to distinguish zero from capital O.
+This core build includes Latin and Cyrillic, with support for Vietnamese, Ukrainian, Kazakh and [Bashkir](docs/index.html?lang=ba). Try the new ₺ ₽ ₸ ₮ ₴ ₹ ₩ ₿ signs in a table. Turn on tabular figures to align amounts and slashed zero to distinguish zero from capital O.
 
 Designed by Jonathan Barnbrook and Julián Moncada for SORA. See [OFL.txt](OFL.txt) for the license and [FONTLOG.txt](FONTLOG.txt) for changes. The [source repository](https://github.com/sora-xor/sora-font) includes build instructions and an issue tracker.

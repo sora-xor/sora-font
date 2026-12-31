@@ -77,6 +77,15 @@ def check_latin_more(font):
 
 def _outlines(tt, cmap, weight):
     """Measure connected ink after merging overlaps, for both TTF and CFF."""
+    contours = _ink(tt, cmap, weight)
+    for ch in "ƏəƁƊƘƙƝɲƳƴɓɗƆɔƐɛƟɵ":
+        count = 3 if ch in "ƁƟɵ" else 2 if ch in "ƏəƊɓɗ" else 1
+        if len(contours(ch)) != count:
+            raise ValueError(f"Broken hook, closed counter or detached stroke on {ch}")
+    _accents(contours, VIETNAMESE + CARONS)
+
+
+def _ink(tt, cmap, weight):
     glyphs = tt.getGlyphSet(location={"wght": weight} if "fvar" in tt else None)
 
     def contours(char):
@@ -86,11 +95,11 @@ def _outlines(tt, cmap, weight):
         # Ignore only rounding specks smaller than the area of a design unit.
         return [part for part in path.contours if part.area > 1]
 
-    for ch in "ƏəƁƊƘƙƝɲƳƴɓɗƆɔƐɛƟɵ":
-        count = 3 if ch in "ƁƟɵ" else 2 if ch in "ƏəƊɓɗ" else 1
-        if len(contours(ch)) != count:
-            raise ValueError(f"Broken hook, closed counter or detached stroke on {ch}")
-    for char in VIETNAMESE + CARONS:
+    return contours
+
+
+def _accents(contours, letters):
+    for char in letters:
         base, *marks = normalize("NFD", char)
         if not marks:
             continue

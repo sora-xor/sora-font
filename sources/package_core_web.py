@@ -15,10 +15,11 @@ from fontTools.ttLib import TTFont
 from gfsubsets import CodepointsInSubset
 
 from check_googlefonts import REVIEWED_GAPS
-from metadata import VERSION as RELEASE
+from metadata import CORE_VERSION as RELEASE
 
 ROOT = Path(__file__).resolve().parent.parent
 SUBSETS = "2025.11.4"
+COVERAGE = 683
 PACKAGE = f"Sora-{RELEASE}-Web"
 # Use the same release timestamp as the desktop packages.
 STAMP = time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH", "1798243200")))[:6]
@@ -31,7 +32,7 @@ def check_inputs(fonts, family):
         raise ValueError(f"Use gfsubsets=={SUBSETS} to reproduce the Sora {RELEASE} coverage comparison")
     metadata = (family / "METADATA.pb").read_text(encoding="utf-8")
     subsets = set(re.findall(r'^subsets:\s*"([^"]+)"', metadata, re.MULTILINE)) - {"menu"}
-    if subsets != {"latin", "latin-ext", "cyrillic", "cyrillic-ext"}:
+    if subsets != {"latin", "latin-ext", "cyrillic", "cyrillic-ext", "vietnamese"}:
         raise ValueError("Review the proposed Google Fonts web subsets before packaging")
     hosted = set().union(*(CodepointsInSubset(s) for s in subsets))
     codes = None
@@ -39,7 +40,7 @@ def check_inputs(fonts, family):
         path = fonts / "woff2" / f"{stem}[wght].woff2"
         with TTFont(path) as web, TTFont(family / f"{stem}[wght].ttf") as ttf:
             current = set(web.getBestCmap())
-            if len(current) != 587 or current != ttf.getBestCmap().keys() or (codes is not None and current != codes):
+            if len(current) != COVERAGE or current != ttf.getBestCmap().keys() or (codes is not None and current != codes):
                 raise ValueError(f"Unexpected core coverage in {path}")
             codes = current
             axes = [(a.axisTag, a.minValue, a.defaultValue, a.maxValue) for a in web["fvar"].axes]
@@ -131,8 +132,8 @@ def proof(codes):
 <header>
   <small>Sora {RELEASE} · Core webfonts</small>
   <h1>Web coverage proof</h1>
-  <p>Both complete files include 587 code points. These {len(codes)} fall outside the proposed Latin
-    and Cyrillic web subsets in gfsubsets {SUBSETS}. This comparison uses local subset definitions.</p>
+  <p>Both complete files include {COVERAGE} code points. These {len(codes)} fall outside the proposed Latin,
+    Vietnamese and Cyrillic web subsets in gfsubsets {SUBSETS}. This comparison uses local subset definitions.</p>
   <p>Combining marks appear on a dotted circle. Spaces sit between 1 and 2.
     Check each column for missing characters at different weights.</p>
 </header>
@@ -141,7 +142,7 @@ def proof(codes):
     <output for="weight">400</output></label>
   <span id="status" role="status">Enable JavaScript to change the weight.</span>
 </div>
-<table aria-label="Code points outside the four proposed web subsets">
+<table aria-label="Code points outside the five proposed web subsets">
   <thead><tr><th scope="col">Character</th><th scope="col">Upright</th><th scope="col">Italic</th></tr></thead>
   <tbody>
 {rows}

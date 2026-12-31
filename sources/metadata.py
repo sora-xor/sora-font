@@ -23,6 +23,8 @@ from fontTools.ttLib.tables.ttProgram import Program
 WEIGHTS = dict(zip(range(100, 801, 100),
                    ("Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold")))
 VERSION = "2.100"
+# The Latin and Cyrillic edition submitted to Google Fonts.
+CORE_VERSION = "2.101"
 MULTILINGUAL_VERSION = "2.104"
 EXPANDED_VERSION = "2.202"
 EXPANDED_VERSIONS = ("2.200", "2.201", EXPANDED_VERSION)
@@ -89,6 +91,11 @@ def is_multilingual(codes):
     return {0x12000, 0x1000, 0x1780}.issubset(codes)
 
 
+def is_core(codes):
+    """Only the Latin and Cyrillic core edition has the macron below."""
+    return 0x0331 in codes and not is_multilingual(codes)
+
+
 def multilingual_version(font):
     """Read one supported revision before checking the whole input family against it."""
     revision = f"{font['head'].fontRevision:.3f}"
@@ -102,6 +109,8 @@ def finish(font, weight, italic, family_name="Sora", *, mongolian_text=False):
     multilingual = family_name == "Sora" and is_multilingual(font.getBestCmap())
     if multilingual:
         version = MULTILINGUAL_VERSION
+    elif family_name == "Sora" and is_core(font.getBestCmap()):
+        version = CORE_VERSION
     variable = "fvar" in font
     names = font["name"]
     # Keep one source for legacy (RIBBI) and typographic family names.

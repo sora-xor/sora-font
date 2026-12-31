@@ -11,7 +11,7 @@ from fontTools.ttLib import TTFont
 
 from check import ROOT, check_font, files, require
 from check_bashkir import check_family
-from metadata import VERSION, variable_name
+from metadata import CORE_VERSION, variable_name
 from package import archive
 from specimen import bundle
 
@@ -82,7 +82,7 @@ WOFF2 files with their paths intact. Link the stylesheet from your page.
     if proof:
         data = proof.read_bytes()
         require(data.startswith(b"%PDF-"), "Expected a PDF reading proof")
-        entries[f"Sora-{VERSION}-Proof.pdf"] = data
+        entries[f"Sora-{CORE_VERSION}-Proof.pdf"] = data
     for rel, _, _ in paths:
         entries["fonts/" + rel.as_posix()] = fonts / rel
     contents = {name: src if isinstance(src, bytes) else src.read_bytes() for name, src in entries.items()}

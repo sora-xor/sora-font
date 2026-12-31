@@ -10,6 +10,7 @@ from ufoLib2.objects import Component
 
 LETTER_FORMS = "ƏəƟɵƆɔƐɛƁƊƘƙƝɲƳƴɓɗ"
 ACCENTED = "ĤĥƠơƯưǏǐǑǒǸǹḾḿṄṅṢṣ" + "".join(chr(cp) for cp in range(0x1EA0, 0x1EFA) if chr(cp) not in "ẼẽỲỳ")
+VIETNAMESE = "ƠơƯư" + "".join(chr(cp) for cp in range(0x1EA0, 0x1EFA) if chr(cp) not in "ẼẽỲỳ")
 MARKS = "\u0309\u031b\u0323\u0329"
 
 
@@ -288,29 +289,33 @@ def _caron_spacing(font, names, choose):
                 font.kerning[names[first], names[second]] = choose(*adjustment)
 
 
-def extend(masters, italic):
+def extend(masters, italic, *, vietnamese_only=False):
+    """Add every letter here, or for the core edition just the Vietnamese set."""
+    letters, accented = ("", VIETNAMESE) if vietnamese_only else (LETTER_FORMS, ACCENTED)
     lean = tan(radians(9)) if italic else 0
     for weight, font in masters.items():
         def choose(thin, regular, bold, weight=weight):
             return {100: thin, 400: regular, 800: bold}[weight]
 
-        _letters(font, choose, lean)
+        if letters:
+            _letters(font, choose, lean)
         _marks(font, choose, lean)
         names = {chr(cp): g.name for g in font for cp in g.unicodes}
         alternates = []
-        for char in ACCENTED:
+        for char in accented:
             g = _compose(font, names, char, "", choose, lean)
             names[char] = g.name
             if normalize("NFD", char)[0] in "Iu":
                 alt = _compose(font, names, char, ".salt", choose, lean)
                 alternates.append(f"sub {g.name} by {alt.name};")
-        _caron_spacing(font, names, choose)
+        if letters:
+            _caron_spacing(font, names, choose)
         # An Igbo ị keeps its lower dot when a tone replaces its upper dot.
         _compose(font, names, "ị", ".dotless", choose, lean)
         text = font.features.text
         text = text.replace("uni0133]'", "uni0133 uni1ECB]'")
         text = text.replace("uni0133.dotless];", "uni0133.dotless uni1ECB.dotless];")
-        caps = [names[ch] for ch in LETTER_FORMS + ACCENTED if ch.isupper()]
+        caps = [names[ch] for ch in letters + accented if ch.isupper()]
         for key, extra in (("Uppercase", " ".join(caps)), ("CombiningTopAccents", "uni0309"),
                            ("CombiningNonTopAccents", "uni0323 uni0329 uni031B"),
                            ("Markscomb", "uni0309"), ("MarkscombCase", "uni0309.case")):

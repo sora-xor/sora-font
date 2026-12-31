@@ -175,6 +175,7 @@ For the separate Latin and Cyrillic edition and its Google Fonts review files, u
 ```sh
 sources/build.sh --core --output .build/core --sources .build/core-masters
 python sources/check.py --fonts .build/core
+python sources/check_core_latin.py .build/core/variable/*.ttf .build/core/ttf/*.ttf .build/core/otf/*.otf
 python sources/check_outlines.py --fonts .build/core
 python sources/check_webfonts.py --fonts .build/core
 python sources/check_spacing.py --fonts .build/core
